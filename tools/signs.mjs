@@ -64,6 +64,8 @@ const S=[
 ['s_has',512,160,'ಹಾಸನ','HASSAN','#0b57a4','#ffffff','road'],
 ['s_skl',512,160,'ಸಕಲೇಶಪುರ','SAKLESHPUR','#0b57a4','#ffffff','road'],
 ['s_shi',512,160,'ಶಿರಾಡಿ ಘಾಟ್','SHIRADI GHAT','#0b57a4','#ffffff','road'],
+['lab',384,96,'ನಮ್ಮ ರೋಬೋ ಲ್ಯಾಬ್','NAMMA ROBO LAB','#1b1147','#7df9ff','shop'],
+['dnd',384,96,'ಮೀಟಿಂಗ್ ನಡೀತಿದೆ','IN A MEETING, DO NOT DISTURB','#c3121f','#ffffff','shop'],
 ['s_rvc',512,160,'ಹಸಿರು ಮಾರ್ಗಕ್ಕೆ ಇಲ್ಲಿ ಬದಲಿಸಿ','RV ROAD, CHANGE FOR GREEN LINE','#5b2a86','#ffffff','road'],
 ['s_rvs',512,160,'ಸಿಲ್ಕ್ ಬೋರ್ಡ್','SILK BOARD, VIA RV ROAD','#0b7a3b','#ffffff','road'],
 ['s_hpt',512,160,'ಹೊಸಪೇಟೆ ಜಂಕ್ಷನ್ ಬಸ್','BUS TO HOSAPETE JUNCTION','#0b57a4','#ffffff','road'],
@@ -95,7 +97,7 @@ const S=[
 ['autoback',384,128,'ಸ್ವಲ್ಪ ಅಡ್ಜಸ್ಟ್ ಮಾಡಿ','SWALPA ADJUST MAADI','#0b7a3b','#ffd500','shop'],
 ['chev',512,64,'','','#ffd500','#111','chev'],['chevb',512,64,'','','#1746a2','#fff','chev'],
 ];
-const W=2048; let x=0,y=0,rh=0; const rects={}; const P=6;
+const W=2048; let x=0,y=0,rh=0; const rects={}; const P=5;
 for(const s of S)if(s[1]==512)s[1]=500;const list=[...S].sort((a,b)=>b[2]-a[2]||b[1]-a[1]); let html='';
 const sky=[[0,0,W]]; const place=(w,h)=>{let b=null;for(let i=0;i<sky.length;i++){const x0=sky[i][0];if(x0+w>W)break;let yy=0;for(let j=i;j<sky.length&&sky[j][0]<x0+w;j++)yy=Math.max(yy,sky[j][1]);if(!b||yy+h<b[1]+h&&yy<b[1])b=[x0,yy]}const [x0,y0]=b;const n=[];for(const [a,t,e] of sky){if(e<=x0||a>=x0+w){n.push([a,t,e]);continue}if(a<x0)n.push([a,t,x0]);if(e>x0+w)n.push([x0+w,t,e])}n.push([x0,y0+h,x0+w]);n.sort((p,q)=>p[0]-q[0]);sky.length=0;sky.push(...n);return b};
 for(const s of list){const [id,w,h,kn,en,bg,fg,st]=s; const [px,py]=place(w+P*2,h+P*2); const X=px+P,Y=py+P; y=Math.max(y,py+h+P*2);

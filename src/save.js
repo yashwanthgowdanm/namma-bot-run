@@ -1,7 +1,7 @@
 const KEY = 'namma-bot-run-1';
-const DEF = { coins: 0, tokens: 0, best: 0, bestDist: 0, runs: 0, who: 'kavya', skin: { kavya: 0, kiran: 0 }, owned: { kavya: [0], kiran: [0] }, level: 1, missions: null, ach: {}, stats: {}, set: { q: 'auto', music: .7, sfx: .9, shake: true, intro: true }, seen: false };
+const DEF = { coins: 0, tokens: 0, best: 0, bestDist: 0, runs: 0, who: 'kavya', skin: { kavya: 0, kiran: 0 }, owned: { kavya: [0], kiran: [0] }, level: 1, missions: null, ach: {}, stats: {}, set: { q: 'auto', music: .7, sfx: .9, shake: true, film: 'short' }, seen: false };
 export const save = structuredClone(DEF);
-try { const r = JSON.parse(localStorage.getItem(KEY) || 'null'); if (r) { Object.assign(save, r); save.set = { ...DEF.set, ...r.set }; } } catch { /* private mode: play without saving */ }
+try { const r = JSON.parse(localStorage.getItem(KEY) || 'null'); if (r) { Object.assign(save, r); save.set = { ...DEF.set, ...r.set }; if (r.set?.intro === false && !r.set.film) save.set.film = 'off'; } } catch { /* private mode: play without saving */ }
 export function store() { try { localStorage.setItem(KEY, JSON.stringify(save)); } catch { /* ignore */ } }
 
 // key = stat counted during a run (or best single value for "one" missions)

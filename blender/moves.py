@@ -243,6 +243,12 @@ def clips(g):
     k, n = stroll(30, P(cp=2, alo=8, aro=8, all=22, arl=22), 1); C['walk'] = (k, n, True, 'frame')
     k, n = stroll(34, P(pitch=24, cp=8, sp=4, np=-8, hdp=-14), 0); C['push'] = ([(t, add(p, P(alf=74, arf=74, alo=4, aro=4, all=24, arl=24, ahl=-46, ahr=-46, shL=6, shR=6))) for t, p in k], n, True, 'frame')
     vy = P(alf=20, alo=20, all=96, arf=172, aro=12, arl=16, llf=52, lkn=96, lft=-14, lrf=-6, rkn=12, rft=-34, pitch=-6, cp=-8, hdp=-14, eye=.35, eyew=1.18)
+    # the opening film and the OTP standoffs: tiptoe away, and a firm shake of the head
+    sn = P(pitch=10, cp=14, sp=6, hdp=-10, alf=34, arf=34, alo=22, aro=22, all=104, arl=104, ahl=30, ahr=30, shL=9, shR=9, eyew=1.15, eye=1.15)
+    hs = [(0.00, add(sn, P(llf=30, lkn=34, lft=-24, lto=20, lrf=-10, rkn=34, rft=-26, rto=30, z=.03, hdy=0))), (0.12, add(sn, P(llf=22, lkn=36, lft=-16, lto=24, lrf=4, rkn=70, rft=-20, z=.0, hdy=24))), (0.25, add(sn, P(llf=6, lkn=22, lft=-20, lto=28, lrf=44, rkn=92, rft=-24, z=.05, hdy=52))), (0.38, add(sn, P(llf=-4, lkn=18, lft=-26, lto=32, lrf=50, rkn=62, rft=-26, z=.05, hdy=24)))]
+    C['sneak'] = (cycle(hs, 40), 40, True, 'frame')
+    np_ = add(idl, P(alf=40, arf=40, alo=16, aro=16, all=74, arl=74, ahl=-24, ahr=-24, shL=5, shR=5))
+    C['nope'] = ([(0, idl), (6, add(np_, P(hdy=30, eye=.8))), (12, add(np_, P(hdy=-32, eye=.8))), (18, add(np_, P(hdy=30, eye=.8))), (24, add(np_, P(hdy=-26, eye=.9))), (32, idl)], 32, False, 'frame')
     C['victory'] = ([(0, idl), (7, P(z=-.0, pitch=16, llf=46, lkn=78, lft=26, lrf=42, rkn=76, rft=28, alf=-34, arf=-34, alo=20, aro=20, all=36, arl=110, cp=14, hdp=-6)), (12, add(vy, P(z=.22))), (17, add(vy, P(z=.36, arl=4))), (22, add(vy, P(z=.2, llf=34, lkn=60))), (27, P(pitch=12, llf=48, lkn=80, lft=26, lrf=44, rkn=78, rft=28, arf=120, aro=14, arl=100, alf=10, all=80, cp=10, eye=.35, eyew=1.18)),
                      (34, add(idl, P(arf=158, aro=10, arl=30, alf=14, all=92, cp=-6, hdp=-8, eye=.35, eyew=1.18))), (40, add(idl, P(arf=96, aro=16, arl=126, alf=14, all=92, cp=4, eye=.4, eyew=1.15))), (46, add(idl, P(arf=164, aro=10, arl=18, alf=14, all=92, cp=-7, hdp=-8, eye=.35, eyew=1.18))), (62, idl)], 62, False, None)
     C['pickup'] = ([(0, C['run'][0][0][1]), (5, add(C['run'][0][1][1], P(arf=120, all=40, arl=30, eye=.3))), (10, C['run'][0][4][1])], 10, False, 'cycle')
