@@ -1,0 +1,86 @@
+// Draws the bilingual sign atlas and the silk pattern with Chrome's text shaping (needed for Kannada).
+import puppeteer from 'puppeteer-core'; import fs from 'fs';
+const F='node_modules/@fontsource/baloo-tamma-2/files/baloo-tamma-2-';
+const face=(sub,w)=>`@font-face{font-family:Baloo;font-weight:${w};src:url(data:font/woff2;base64,${fs.readFileSync(F+sub+'-'+w+'-normal.woff2').toString('base64')});${sub=='kannada'?'unicode-range:U+0964-0965,U+0C80-0CFF,U+200C-200D':'unicode-range:U+0000-00FF,U+2013-2026,U+20B9'}}`;
+// id,w,h,kannada,english,bg,fg,style
+const S=[
+['tiffin',512,128,'ನಂದಿ ಟಿಫಿನ್ ರೂಮ್','NANDI TIFFIN ROOM','#b3261e','#ffe9b8','shop'],
+['coffee',512,128,'ಶ್ರೀ ಗಣೇಶ ಕಾಫಿ ವರ್ಕ್ಸ್','SRI GANESHA COFFEE WORKS','#4b2a18','#ffd98a','shop'],
+['silks',512,128,'ಕಮಲ ರೇಷ್ಮೆ ಸೀರೆಗಳು','KAMALA SILK SAREES','#7a0f45','#ffd36b','shop'],
+['books',512,128,'ಮಳೆಗಾಲ ಪುಸ್ತಕ ಅಂಗಡಿ','MALEGAALA BOOK SHOP','#0f4c5c','#fff3d6','shop'],
+['bakery',512,128,'ಅಯ್ಯಂಗಾರ್ ಬೇಕರಿ','IYENGAR BAKERY','#f2b632','#6b1410','shop'],
+['medical',512,128,'ಆರೋಗ್ಯ ಮೆಡಿಕಲ್ಸ್','AROGYA MEDICALS','#ffffff','#0c7a43','shop'],
+['mobile',512,128,'ಮೊಬೈಲ್ ಲೋಕ','MOBILE LOKA','#1746a2','#ffffff','shop'],
+['flower',512,128,'ಮಲ್ಲಿಗೆ ಹೂವಿನ ಅಂಗಡಿ','MALLIGE FLOWERS','#1f7a3d','#fff6c9','shop'],
+['fruit',512,128,'ತಾಜಾ ಹಣ್ಣುಗಳು','FRESH FRUITS','#e4572e','#fff7e0','shop'],
+['hotel',512,128,'ಉಡುಪಿ ಊಟದ ಮನೆ','UDUPI OOTA MANE','#145c3a','#ffe27a','shop'],
+['sweets',512,128,'ಮೈಸೂರು ಪಾಕ್ ಭವನ','MYSORE PAK BHAVAN','#d81b60','#fff1c7','shop'],
+['cinema',512,128,'ಕಾವೇರಿ ಚಿತ್ರಮಂದಿರ','CAUVERY TALKIES','#1b1030','#ff9f43','shop'],
+['darshini',512,128,'ಬಿಸಿ ಬಿಸಿ ದರ್ಶಿನಿ','BISI BISI DARSHINI','#ff7a1a','#ffffff','shop'],
+['robots',512,128,'ರೋಬೋ ರಿಪೇರಿ','ROBO REPAIR','#111827','#5ef2ff','shop'],
+['s_mg',512,160,'ಎಂ.ಜಿ. ರಸ್ತೆ','MG ROAD','#0b7a3b','#ffffff','road'],
+['s_metro',512,160,'ನಮ್ಮ ಮೆಟ್ರೋ','NAMMA METRO','#5b2a86','#ffffff','road'],
+['s_park',512,160,'ಕಬ್ಬನ್ ಉದ್ಯಾನ','CUBBON PARK','#0b7a3b','#ffffff','road'],
+['s_market',512,160,'ಕೆ.ಆರ್. ಮಾರುಕಟ್ಟೆ','KR MARKET','#0b7a3b','#ffffff','road'],
+['s_tech',512,160,'ಹೊರ ವರ್ತುಲ ರಸ್ತೆ','OUTER RING ROAD','#0b7a3b','#ffffff','road'],
+['s_stn',768,128,'ಮಹಾತ್ಮ ಗಾಂಧಿ ರಸ್ತೆ','MAHATMA GANDHI ROAD','#5b2a86','#ffffff','shop'],
+['b_dosa',512,256,'ಗರಿ ಗರಿ ದೋಸೆ!','CRISPY SINCE FOREVER','#ffb703','#7a1c0a','bill'],
+['b_robot',512,256,'ಭವಿಷ್ಯ ಇಲ್ಲಿದೆ','THE FUTURE IS HERE, SWALPA LATE','#1d1147','#7df9ff','bill'],
+['b_coffee',512,256,'ಕಾಫಿ ಆಯ್ತಾ?','COFFEE AAYTHA?','#5b2c14','#ffe0a3','bill'],
+['b_rain',512,256,'ಮಳೆ ಬಂತು, ಓಡು!','RAIN IS COMING. RUN!','#0e4d64','#d9fbff','bill'],
+['b_silk',512,256,'ಮೈಸೂರು ರೇಷ್ಮೆ','DRESS YOUR CHASSIS','#7a0f45','#ffd36b','bill'],
+['b_startup',512,256,'ಹೊಸ ಸ್ಟಾರ್ಟ್‌ಅಪ್','WE DELIVER DELIVERY','#00a884','#ffffff','bill'],
+['work',512,128,'ಕೆಲಸ ಪ್ರಗತಿಯಲ್ಲಿದೆ','WORK IN PROGRESS','#ffd500','#111111','shop'],
+['bus500',512,96,'','500-D  HEBBAL - SILK BOARD','#0a0a0a','#ffb52e','led'],
+['busmkt',512,96,'ಮಾರುಕಟ್ಟೆ','KR MARKET','#0a0a0a','#ffb52e','led'],
+['dabba',384,192,'ಡಬ್ಬ','DABBA','#ff7a1a','#ffffff','logo'],
+['dabba2',384,192,'ಬಿಸಿ ಬಿಸಿ ಊಟ','HOT FOOD, COLD WHEELS','#fff3e0','#d8430a','bill'],
+['taxi',256,64,'','TAXI','#ffd500','#111111','led2'],
+['water',384,96,'ಕುಡಿಯುವ ನೀರು','DRINKING WATER','#ffffff','#0b57a4','shop'],
+['tender',384,128,'ಎಳನೀರು','TENDER COCONUT','#1f7a3d','#ffffff','shop'],
+['dosacart',384,128,'ಬೆಣ್ಣೆ ದೋಸೆ','BENNE DOSE','#b3261e','#ffe9b8','shop'],
+['chai',384,128,'ಫಿಲ್ಟರ್ ಕಾಫಿ','FILTER COFFEE','#4b2a18','#ffd98a','shop'],
+['slow',256,256,'ನಿಧಾನ','SLOW','#ffffff','#111111','tri'],
+['arrowL',256,256,'','','#ffd500','#111111','al'],['arrowR',256,256,'','','#ffd500','#111111','ar'],
+['up',256,256,'','','#00b7ff','#ffffff','up'],
+['busstop',384,128,'ಬಸ್ ನಿಲ್ದಾಣ','BUS STOP','#1746a2','#ffffff','shop'],
+['itpark',512,160,'ಐಟಿ ಪಾರ್ಕ್','NAMMA TECH PARK','#0f172a','#7df9ff','shop'],
+['vidhana',512,128,'ವಿಧಾನ ಸೌಧ','VIDHANA SOUDHA','#4a3a22','#ffe6b0','shop'],
+['plate',192,64,'','KA 01 BOT 7','#ffffff','#111111','led2'],['platey',192,64,'','KA 05 AUTO','#ffd500','#111111','led2'],
+['autoback',384,128,'ಸ್ವಲ್ಪ ಅಡ್ಜಸ್ಟ್ ಮಾಡಿ','SWALPA ADJUST MAADI','#0b7a3b','#ffd500','shop'],
+['chev',512,64,'','','#ffd500','#111','chev'],['chevb',512,64,'','','#1746a2','#fff','chev'],
+];
+const W=2048; let x=0,y=0,rh=0; const rects={}; const P=6;
+for(const s of S)if(s[1]==512)s[1]=500;const list=[...S].sort((a,b)=>b[2]-a[2]||b[1]-a[1]); let html='';
+for(const s of list){const [id,w,h,kn,en,bg,fg,st]=s; if(x+w+P*2>W){x=0;y+=rh+P*2;rh=0}
+ const X=x+P,Y=y+P; x+=w+P*2; rh=Math.max(rh,h);
+ rects[id]=[X,Y,w,h];
+ const txt=(k,e,ks,es,al='center')=>`<div style="display:flex;flex-direction:column;align-items:${al};justify-content:center;height:100%;line-height:1">${k?`<div class=fit style="font-size:${ks}px;font-weight:800;padding-top:.12em">${k}</div>`:''}${e?`<div class=fit style="font-size:${es}px;font-weight:700;letter-spacing:.04em;margin-top:${k?.045*h:0}px;padding-top:.1em">${e}</div>`:''}</div>`;
+ let inner='',extra='';
+ if(st=='shop')inner=txt(kn,en,h*.42,h*.215),extra=`box-shadow:inset 0 0 0 ${h*.045}px ${fg}cc`;
+ if(st=='road')inner=txt(kn,en,h*.4,h*.28),extra=`box-shadow:inset 0 0 0 5px ${bg},inset 0 0 0 9px ${fg}`;
+ if(st=='bill')inner=txt(kn,en,h*.3,h*.13),extra=`background:radial-gradient(circle at 18% 120%,#ffffff40 0 28%,transparent 29%),radial-gradient(circle at 95% -10%,#ffffff30 0 34%,transparent 35%),${bg}`;
+ if(st=='logo')inner=txt(kn,en,h*.42,h*.24);
+ if(st=='led')inner=txt('',kn?kn+'  '+en:en,0,h*.5),extra=`background-image:radial-gradient(${bg} 35%,transparent 36%);background:${bg}`;
+ if(st=='led2')inner=txt('',en,0,h*.7),extra=`box-shadow:inset 0 0 0 3px ${fg}`;
+ const svg=(b)=>`<svg viewBox="0 0 100 100" width=100% height=100%>${b}</svg>`;
+ if(st=='tri')inner=svg(`<path d="M50 8L95 88H5Z" fill="#fff" stroke="#d11" stroke-width="9" stroke-linejoin="round"/>`)+`<div style="position:absolute;inset:44% 0 0 0;text-align:center;font-weight:800;font-size:38px;line-height:1">${kn}<br>${en}</div>`;
+ if(st=='al')inner=svg(`<path d="M62 14L26 50L62 86V64H86V36H62Z" fill="${fg}"/>`);
+ if(st=='ar')inner=svg(`<path d="M38 14L74 50L38 86V64H14V36H38Z" fill="${fg}"/>`);
+ if(st=='up')inner=svg(`<path d="M50 12L86 48H64V88H36V48H14Z" fill="${fg}"/>`);
+ if(st=='chev')extra=`background:repeating-linear-gradient(115deg,${bg} 0 34px,${fg} 34px 68px)`;
+ html+=`<div class=s style="left:${X}px;top:${Y}px;width:${w}px;height:${h}px;background:${bg};color:${fg};${extra}">${inner}</div>`;}
+const H=y+rh+P*2; console.log('atlas height',H); if(H>2048)throw 'too tall';
+const b=await puppeteer.launch({executablePath:'/usr/bin/google-chrome',args:['--no-sandbox']}); const p=await b.newPage(); await p.setViewport({width:W,height:W});
+await p.setContent(`<style>${['kannada','latin'].flatMap(s=>[500,700,800].map(w=>face(s,w))).join('')}body{margin:0;background:#888;font-family:Baloo}.s{position:absolute;overflow:hidden;box-sizing:border-box}.fit{white-space:nowrap}</style>${html}`);
+await p.evaluate(async()=>{await document.fonts.ready;for(const s of document.querySelectorAll('.s'))for(const f of s.querySelectorAll('.fit')){const m=s.clientWidth*.9;if(f.scrollWidth>m)f.style.fontSize=parseFloat(f.style.fontSize)*m/f.scrollWidth+'px'}});
+await new Promise(r=>setTimeout(r,400));
+await p.screenshot({path:'docs/assets/signs.webp',type:'webp',quality:92}); await p.screenshot({path:'/tmp/signs.png'});
+// silk: butas and zari stripes. R = base tint mask, drawn neutral so skins can tint it; gold stays gold via the G/B channel trick in-game
+await p.setViewport({width:512,height:512});
+const buta=(x,y,r,s)=>`<g transform="translate(${x} ${y}) rotate(${r}) scale(${s})"><path d="M0-30C16-22 22-2 12 14C4 26-16 24-18 8C-19-4-8-10-2-4C3 2-2 9-7 7" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/><circle cx="0" cy="9" r="4" fill="#fff"/></g>`;
+let bt='';for(let i=0;i<4;i++)for(let j=0;j<4;j++)bt+=buta(64+i*128+(j%2)*64-(j%2&&i==3?512:0),110+j*96,0,.95)+(j%2&&i==3?buta(64+i*128+64,110+j*96,0,.95):'');
+await p.setContent(`<body style="margin:0;background:#000"><svg width=512 height=512>${bt}<rect y=0 width=512 height=44 fill="#fff"/><rect y=468 width=512 height=44 fill="#fff"/>${[...Array(16)].map((_,i)=>`<path d="M${i*32} 44l16 22l16-22z M${i*32} 468l16-22l16 22z" fill="#fff"/><path d="M${i*32+16} 6l10 16l-10 16l-10-16z M${i*32+16} 474l10 16l-10 16l-10-16z" fill="#000"/>`).join('')}</svg>`);
+await p.screenshot({path:'docs/assets/silk.webp',type:'webp',quality:90}); await b.close();
+const R={};for(const k in rects){const [X,Y,w,h]=rects[k];R[k]=[X/W,1-(Y+h)/W,(X+w)/W,1-Y/W]}
+fs.mkdirSync('build',{recursive:true});fs.writeFileSync('build/signs.json',JSON.stringify(R));

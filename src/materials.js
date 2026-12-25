@@ -1,0 +1,160 @@
+import * as THREE from 'three';
+
+// Uniforms shared by every material in the world.
+export const U = {
+  uTime: { value: 0 }, uBend: { value: new THREE.Vector2(0, 0.0011) }, uFlip: { value: 1 },
+  uOrigin: { value: new THREE.Vector2() }, uFwd: { value: new THREE.Vector2(0, -1) },
+  uNight: { value: 0 }, uWet: { value: 0 }, uRain: { value: 0 }, uWind: { value: 0.5 },
+  uFogCol: { value: new THREE.Color(0.7, 0.75, 0.8) }, uFogSun: { value: new THREE.Color(1, 0.8, 0.5) },
+  uFog: { value: new THREE.Vector4(0.004, 1.0, 0.03, 20) }, // density, max, height falloff, start
+  uSunDir: { value: new THREE.Vector3(0.3, 0.5, -1) }, uSunCol: { value: new THREE.Color(1, 1, 1) },
+  uRefl: { value: null }, uReflOn: { value: 0 }, uRes: { value: new THREE.Vector2(1, 1) }, uNoise: { value: null }, uFlash: { value: 0 },
+};
+
+export const BEND = /* glsl */`
+uniform vec2 uBend; uniform float uFlip; uniform vec2 uOrigin; uniform vec2 uFwd;
+vec3 bendWorld(vec3 p){
+  float d = dot(p.xz - uOrigin, uFwd); float a = max(0., d - 6.); float s = a * a;
+  p.y -= uBend.y * s * uFlip; p.xz += vec2(-uFwd.y, uFwd.x) * uBend.x * s; return p; }
+`;
+export const FOG = /* glsl */`
+uniform vec3 uFogCol; uniform vec3 uFogSun; uniform vec4 uFog; uniform vec3 uSunDir;
+vec3 applyFog(vec3 c, vec3 wp){
+  vec3 v = wp - cameraPosition; float d = length(v); vec3 r = v / max(d, .001);
+  float h = exp(-max(wp.y, 0.) * uFog.z);
+  float f = min(uFog.y, 1. - exp(-pow(max(0., d - uFog.w) * uFog.x, 1.35) * (.35 + .65 * h)));
+  float s = pow(max(dot(r, normalize(uSunDir)), 0.), 6.);
+  return mix(c, mix(uFogCol, uFogSun, s * .85), f); }
+`;
+const HASH = /* glsl */`
+float h21(vec2 p){ p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
+`;
+
+export function noiseTexture() {
+  // tileable multi-octave value noise: R broad, G mid, B fine, A cells
+  const N = 256, data = new Uint8Array(N * N * 4);
+  const rnd = (s) => { let a = s; return () => ((a = (a * 16807) % 2147483647) / 2147483647); };
+  const layer = (freq, seed) => { const r = rnd(seed), g = new Float32Array(freq * freq).map(() => r());
+    return (x, y) => { const u = x / N * freq, v = y / N * freq, i = Math.floor(u), j = Math.floor(v); let a = u - i, b = v - j; a = a * a * (3 - 2 * a); b = b * b * (3 - 2 * b);
+      const q = (m, n) => g[((n + freq) % freq) * freq + (m + freq) % freq]; return (q(i, j) * (1 - a) + q(i + 1, j) * a) * (1 - b) + (q(i, j + 1) * (1 - a) + q(i + 1, j + 1) * a) * b; }; };
+  const L = [4, 8, 16, 32, 64, 128, 256].map((f, i) => layer(f, 11 + i * 97));
+  for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) { const o = (y * N + x) * 4;
+    data[o] = 255 * (L[0](x, y) * .5 + L[1](x, y) * .28 + L[2](x, y) * .15 + L[3](x, y) * .07);
+    data[o + 1] = 255 * (L[2](x, y) * .45 + L[3](x, y) * .3 + L[4](x, y) * .25); data[o + 2] = 255 * (L[5](x, y) * .5 + L[6](x, y) * .5); data[o + 3] = 255 * L[6](x, y); }
+  const t = new THREE.DataTexture(data, N, N); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.magFilter = THREE.LinearFilter; t.minFilter = THREE.LinearMipmapLinearFilter; t.generateMipmaps = true; t.anisotropy = 8; t.needsUpdate = true; return t;
+}
+
+/** Patch a standard/physical material with curved world, packed attributes, AO, wetness and fog. */
+export function patch(mat, kind, opt = {}) {
+  mat.vertexColors = opt.vc !== false;
+  mat.customProgramCacheKey = () => 'nbr-' + kind + (opt.spin ? 's' : '') + (opt.vc === false ? 'n' : '') + (opt.world === false ? 'w' : '');
+  mat.onBeforeCompile = (s) => {
+    for (const k in U) s.uniforms[k] = U[k];
+    s.vertexShader = s.vertexShader.replace('#include <common>', `#include <common>
+      ${BEND} uniform float uTime, uWind; varying vec3 vWP; varying vec2 vPk; varying float vSeed; varying vec3 vWN; varying vec3 vBP;`)
+      .replace('#include <beginnormal_vertex>', `#include <beginnormal_vertex>
+        ${opt.spin ? `float sa = uTime * 3.2 + instanceMatrix[3].z * .35 + instanceMatrix[3].x * .35; mat2 sm = mat2(cos(sa), -sin(sa), sin(sa), cos(sa)); objectNormal.xz = sm * objectNormal.xz;` : ''}`)
+      .replace('#include <begin_vertex>', `#include <begin_vertex>
+        vPk = uv; ${opt.spin ? 'transformed.xz = sm * transformed.xz; transformed.y += sin(uTime * 2.6 + instanceMatrix[3].z * .6) * .07;' : ''}`)
+      .replace('#include <project_vertex>', `
+        vec4 mvPosition = vec4(transformed, 1.); vSeed = 0.;
+        #ifdef USE_BATCHING
+          mvPosition = batchingMatrix * mvPosition; vSeed = fract(dot(floor(batchingMatrix[3].xz), vec2(.1371, .7133)));
+        #endif
+        #ifdef USE_INSTANCING
+          mvPosition = instanceMatrix * mvPosition;
+        #endif
+        mvPosition = modelMatrix * mvPosition; vWP = mvPosition.xyz;
+        ${kind === 'leaf' ? `float gust = sin(uTime * 1.3 + vWP.x * .16 + vWP.z * .13) * .6 + sin(uTime * 2.9 + vWP.x * .5 + uv.y * 6.28) * .4;
+          mvPosition.xyz += vec3(gust, sin(uTime * 4.1 + uv.y * 20. + vWP.z) * .35, gust * .6) * uv.x * uWind * .2;` : ''}
+        mvPosition.xyz = bendWorld(mvPosition.xyz); vBP = mvPosition.xyz;
+        vWN = normalize((vec4(transformedNormal, 0.) * viewMatrix).xyz);
+        mvPosition = viewMatrix * mvPosition; gl_Position = projectionMatrix * mvPosition;`);
+    let f = s.fragmentShader.replace('#include <common>', `#include <common>
+      ${FOG}${HASH} uniform float uTime, uNight, uWet, uRain, uReflOn, uFlash, uFlip; uniform vec3 uSunCol; uniform sampler2D uRefl, uNoise; uniform vec2 uRes; varying vec3 vWP; varying vec2 vPk; varying float vSeed; varying vec3 vWN; varying vec3 vBP; float pkAO = 1.; vec3 pkRefl = vec3(0.);`);
+    if (opt.vc !== false) f = f.replace('#include <color_fragment>', 'diffuseColor.rgb *= vColor.rgb; pkAO = vColor.a;');
+    const wet = `float up = smoothstep(.35, .9, vWN.y); float wt = uWet * up; diffuseColor.rgb *= 1. - .35 * wt; roughnessFactor = mix(roughnessFactor, .16, wt * .8);`;
+    if (kind === 'uber') {
+      f = f.replace('#include <roughnessmap_fragment>', `float roughnessFactor = clamp(vPk.x, .04, 1.); float grime = texture2D(uNoise, (vWP.xz + vWP.y) * .11).r;
+          if (vPk.y > 1.5) roughnessFactor = .4; else { diffuseColor.rgb *= .9 + .2 * grime; roughnessFactor = clamp(roughnessFactor + (grime - .5) * .16, .04, 1.); } ${opt.world === false ? '' : wet}`)
+        .replace('#include <metalnessmap_fragment>', 'float metalnessFactor = vPk.y < 1.5 ? vPk.y : 0.;')
+        .replace('#include <emissivemap_fragment>', 'if (vPk.y > 1.5) { totalEmissiveRadiance += diffuseColor.rgb * (vPk.y - 2.) * (vPk.x < .5 ? 1. : uNight * 1.6); }');
+    } else if (kind === 'sign') {
+      f = f.replace('#include <roughnessmap_fragment>', 'float roughnessFactor = roughness;').replace('#include <emissivemap_fragment>', 'totalEmissiveRadiance += diffuseColor.rgb * (.06 + uNight * .4);');
+    } else if (kind === 'leaf') {
+      f = f.replace('#include <normal_fragment_begin>', THREE.ShaderChunk.normal_fragment_begin.replace('gl_FrontFacing ? 1.0 : - 1.0', '1.0'))
+        .replace('#include <roughnessmap_fragment>', 'float roughnessFactor = .62; roughnessFactor = mix(roughnessFactor, .3, uWet);').replace('#include <emissivemap_fragment>', `
+          float tl = pow(max(dot(normalize(vBP - cameraPosition), normalize(uSunDir)), 0.), 3.); totalEmissiveRadiance += diffuseColor.rgb * uSunCol * (tl * .55 + .05) * pkAO * pkAO;`);
+    } else if (kind === 'window') {   // glass with fake rooms behind it (interior mapping)
+      f = f.replace('#include <roughnessmap_fragment>', 'float roughnessFactor = .15;').replace('#include <metalnessmap_fragment>', 'float metalnessFactor = 0.;')
+        .replace('#include <emissivemap_fragment>', `
+          vec3 wn = normalize(vWN); vec3 tx = normalize(cross(vec3(0., 1., 0.), wn)); vec3 vd = normalize(vBP - cameraPosition);
+          vec2 cs = vec2(2.3, 2.9); vec2 id = floor(vPk / cs); vec2 q = fract(vPk / cs) * cs; vec3 rd = vec3(dot(vd, tx), vd.y, -dot(vd, wn)); rd.z = max(rd.z, .02);
+          vec3 tt = vec3((rd.x > 0. ? cs.x - q.x : -q.x) / (abs(rd.x) < 1e-3 ? 1e-3 : rd.x), (rd.y > 0. ? cs.y - q.y : -q.y) / (abs(rd.y) < 1e-3 ? 1e-3 : rd.y), 2.6 / rd.z);
+          float tm = min(tt.x, min(tt.y, tt.z)); vec3 hp = vec3(q, 0.) + rd * tm; float sd = floor(vSeed * 997. + .5); float r1 = h21(id + sd * 3.), r2 = h21(id * 2. + 31. + sd * 7.);
+          vec3 wall = r2 < .62 ? mix(vec3(1., .62, .27), vec3(1., .8, .5), r1) : mix(vec3(.55, .78, 1.), vec3(.85, .92, 1.), r1); bool bk = tt.z <= tt.x && tt.z <= tt.y; bool fy = !bk && tt.y < tt.x; float shade = fy ? (rd.y > 0. ? 1.25 : .5) : (bk ? .9 : .7);
+          shade *= 1. - .45 * hp.z / 2.6; if (bk) { shade *= mix(1., .45, step(.35, fract(hp.x * 1.1 + r2)) * step(hp.y, .9 + r1)); }
+          float cur = step(q.x, .5 * r2) + step(cs.x - .5 * r1, q.x); float lit = step(.42, r1) * (.55 + .45 * r2);
+          vec3 room = wall * shade * mix(1., .75, cur); totalEmissiveRadiance += room * (lit * uNight * .95 * smoothstep(.3, .8, uNight) + .16 * lit * uNight + .055 * (1. - uNight)); diffuseColor.rgb *= .5;`);
+    } else if (kind === 'road') {
+      f = f.replace('#include <roughnessmap_fragment>', `
+          float ty = floor(vPk.x + .5); vec2 wp = vWP.xz; vec4 n1 = texture2D(uNoise, wp * .035), n2 = texture2D(uNoise, wp * .21), n3 = texture2D(uNoise, wp * .9);
+          float roughnessFactor = .9, hgt = 0., gloss = 0.; vec3 dc = diffuseColor.rgb; float pud = smoothstep(.5, .62, n1.r + (n2.g - .5) * .16);
+          if (ty < .5) { dc *= .82 + .3 * n2.r + .22 * (n3.b - .5); hgt = n3.b * .5 + n2.g * .3; float ck = smoothstep(.018, .0, abs(n2.r - .5)) * step(.52, n1.g); dc *= 1. - .35 * ck; roughnessFactor = .88 - .12 * n2.g; }
+          else if (ty < 1.5) { vec2 p = wp * vec2(4.2, 2.1); p.x += step(1., mod(p.y, 2.)) * .5; vec2 c = floor(p), e = abs(fract(p) - .5); float j = smoothstep(.5, .44, max(e.x, e.y * 1.02)); float r = h21(c); dc *= (.72 + .28 * j) * (.82 + .36 * r); dc = mix(dc, dc * vec3(.8, .92, 1.12), step(.72, r)); hgt = j * .8 + n3.b * .25; roughnessFactor = .84; }
+          else if (ty < 2.5) { vec2 p = wp * vec2(.9, .62); p.x += floor(p.y) * .37; vec2 c = floor(p), e = abs(fract(p) - .5); float j = smoothstep(.5, .485, max(e.x, e.y)); float r = h21(c + 7.); dc *= (.62 + .38 * j) * (.84 + .3 * r + .12 * (n3.b - .5)); hgt = j + n2.g * .3; roughnessFactor = .74 - .15 * r; }
+          else if (ty < 3.5) { dc *= .62 + .7 * n2.r + .3 * (n3.g - .5); dc = mix(dc, dc * vec3(1.25, 1.12, .6), smoothstep(.45, .7, n1.g)); hgt = n3.b + n2.g; pud *= .25; roughnessFactor = .95; }
+          else if (ty < 4.5) { vec2 e = abs(fract(wp * .8) - .5); float j = smoothstep(.5, .49, max(e.x, e.y)); dc *= .8 + .2 * j; gloss = .55; roughnessFactor = .16; }
+          else if (ty < 5.5) { vec2 p = wp * 6.; float r = h21(floor(p * 2.2 + n3.gb * .9)); dc *= .5 + .75 * r; hgt = r * 1.6 + n3.b; roughnessFactor = .95; pud *= .3; }
+          else { dc *= .8 + .32 * n1.r + .14 * (n2.g - .5); hgt = n3.b * .25; roughnessFactor = .85; }
+          float wt = uWet; pud *= smoothstep(.15, .75, wt); dc *= mix(1., .58, wt); dc = mix(dc, dc * .45, pud); roughnessFactor = mix(roughnessFactor, .32, wt * .75); roughnessFactor = mix(roughnessFactor, .05, smoothstep(.55, 1., pud)); diffuseColor.rgb = dc; gloss = max(gloss, max(pud, wt * .32));`)
+        .replace('#include <normal_fragment_maps>', `
+          { float dF = length(vBP - cameraPosition); float amp = (1. - smoothstep(0., .45, pud)) * (1. - .55 * wt) * smoothstep(60., 8., dF) * .9; vec2 g = vec2(dFdx(hgt), dFdy(hgt)); vec3 dpx = dFdx(vBP), dpy = dFdy(vBP);
+            vec3 N = normalize(vWN); vec3 R1 = cross(dpy, N), R2 = cross(N, dpx); float dt = dot(dpx, R1); vec3 gr = sign(dt) * (g.x * R1 + g.y * R2); vec3 wn = normalize(abs(dt) * N - gr * .012 * amp);
+            if (uRain > .01 && dF < 26.) { for (int i = 0; i < 3; i++) { vec2 p = vWP.xz * (1.1 + float(i) * .37) + float(i) * 7.3; vec2 c = floor(p); float r = h21(c + float(i)); float tt = fract(uTime * (1.1 + r * .5) + r * 9.); vec2 o = fract(p) - .5 - (vec2(r, fract(r * 17.)) - .5) * .5; float l = length(o); float w = sin((l - tt * .42) * 46.) * smoothstep(.07, .0, abs(l - tt * .42)) * (1. - tt); wn.xz += normalize(o + 1e-4) * w * .3 * uRain * max(pud, .35); } wn = normalize(wn); }
+            normal = normalize((viewMatrix * vec4(wn, 0.)).xyz);
+            if (uReflOn > .5 && gloss > .01) { vec2 sc = gl_FragCoord.xy / uRes; vec3 rf = texture2D(uRefl, clamp(sc + wn.xz * vec2(.05, .12), .002, .998)).rgb; vec3 vv = normalize(cameraPosition - vBP); float fr = .05 + .95 * pow(1. - max(dot(vv, wn), 0.), 4.); pkRefl = rf * clamp(fr * 1.7, 0., .95) * gloss; } }`);
+    } else if (kind === 'char') {
+      f = f.replace('#include <roughnessmap_fragment>', `float roughnessFactor = roughness; ${opt.world === false ? '' : 'roughnessFactor = mix(roughnessFactor, .12, uWet * .4);'}`);
+      if (opt.world !== false) f = f.replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>
+        { vec3 rv = normalize(cameraPosition - vBP); float rm = pow(1. - max(dot(rv, normalize(vWN)), 0.), 2.6); totalEmissiveRadiance += diffuseColor.rgb * uNight * uNight * .13 * pkAO + mix(vec3(1., .72, .42), vec3(.45, .7, 1.), uNight) * rm * (.1 + .5 * uNight * uNight) * pkAO; }`);
+      if (opt.silk) f = f.replace('diffuseColor.rgb *= vColor.rgb; pkAO = vColor.a;', `pkAO = vColor.a; vec2 su = vPk; float ed = texture2D(map, su).r; vec3 gold = vec3(.95, .62, .16); diffuseColor.rgb = mix(diffuse * vColor.rgb, gold, ed); float silkG = ed;`)
+        .replace('#include <map_fragment>', '').replace('#include <metalnessmap_fragment>', 'float metalnessFactor = mix(.12, .95, silkG); roughnessFactor = mix(roughnessFactor, .26, silkG);');
+    }
+    f = f.replace('#include <logdepthbuf_fragment>', 'if (uFlip < 0. && vWP.y < -.03) discard;');
+    f = f.replace('#include <aomap_fragment>', `
+        reflectedLight.indirectDiffuse *= pkAO; reflectedLight.indirectSpecular *= mix(pkAO, 1., .25) * smoothstep(0., .6, pkAO + .1); reflectedLight.directDiffuse *= mix(1., pkAO, .4);
+        #ifdef USE_CLEARCOAT
+          clearcoatSpecularIndirect *= smoothstep(.2, .9, pkAO);
+        #endif`)
+      .replace('#include <opaque_fragment>', `outgoingLight += pkRefl; outgoingLight += diffuseColor.rgb * uFlash * .5 * pkAO;
+        #include <opaque_fragment>`)
+      .replace('#include <fog_fragment>', opt.world === false ? '' : 'gl_FragColor.rgb = applyFog(gl_FragColor.rgb, vBP);');
+    s.fragmentShader = f;
+  };
+  return mat;
+}
+
+export const M = {};
+export function buildMaterials(signs, silk) {
+  U.uNoise.value = noiseTexture();
+  signs.colorSpace = THREE.SRGBColorSpace; signs.anisotropy = 8; signs.flipY = false; silk.wrapS = silk.wrapT = THREE.RepeatWrapping; silk.flipY = false; silk.anisotropy = 8;
+  const Std = THREE.MeshStandardMaterial;
+  M.uber = patch(new Std({ roughness: 1, metalness: 1 }), 'uber'); M.sign = patch(new Std({ map: signs, roughness: .42 }), 'sign');
+  M.window = patch(new Std({ roughness: .06, envMapIntensity: 1.7 }), 'window'); M.leaf = patch(new Std({ side: THREE.DoubleSide, roughness: .6 }), 'leaf'); M.road = patch(new Std({ roughness: .9 }), 'road');
+  M.uberSpin = patch(new Std({ roughness: 1, metalness: 1, envMapIntensity: 1.5 }), 'uber', { spin: true }); M.signSpin = patch(new Std({ map: signs, roughness: .4 }), 'sign', { spin: true });
+  M.silkTex = silk; M.signs = signs;
+}
+/** Material set for one runner skin. studio = showroom (no fog or weather). */
+export function skinMaterials(sk, studio) {
+  const o = { world: studio ? false : undefined }, Ph = THREE.MeshPhysicalMaterial;
+  const mk = (p, extra = {}) => patch(new Ph(p), 'char', { ...o, ...extra });
+  return {
+    c_shell: mk({ color: sk.shell, roughness: sk.sr ?? .34, metalness: sk.sm ?? 0, clearcoat: .9, clearcoatRoughness: .12, envMapIntensity: 1.1 }),
+    c_shell2: mk({ color: sk.shell2, roughness: .36, metalness: sk.s2m ?? .05, clearcoat: .8, clearcoatRoughness: .15 }),
+    c_dark: mk({ color: sk.dark ?? '#1d2028', roughness: .42, metalness: .55 }), c_gold: mk({ color: sk.gold ?? '#f0a62c', roughness: .22, metalness: 1, envMapIntensity: 1.5 }),
+    silk: mk({ color: sk.silk, map: M.silkTex, roughness: .42, sheen: .7, sheenRoughness: .35, sheenColor: new THREE.Color(sk.silk).lerp(new THREE.Color('#fff'), .35), side: THREE.DoubleSide }, { silk: true }),
+    c_visor: mk({ color: '#04050a', roughness: .06, metalness: .2, clearcoat: 1, clearcoatRoughness: .02, envMapIntensity: 1.6 }),
+    c_glow: mk({ color: '#000', emissive: sk.glow, emissiveIntensity: studio ? 2.2 : 2.8 }), c_hair: mk({ color: sk.hair ?? '#15101c', roughness: .28, metalness: .1, clearcoat: .7, clearcoatRoughness: .2 }), c_white: mk({ color: sk.white ?? '#fffaf0', roughness: .6 }),
+  };
+}

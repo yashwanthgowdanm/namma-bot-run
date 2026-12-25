@@ -1,0 +1,68 @@
+import * as THREE from 'three';
+import * as SkeletonUtils from 'three/examples/jsm/utils/SkeletonUtils.js';
+import { M, patch, skinMaterials } from './materials.js';
+
+const V = () => new THREE.Vector3(), Q = () => new THREE.Quaternion();
+const v1 = V(), v2 = V(), v3 = V(), q1 = Q(), q2 = Q(), UP = new THREE.Vector3(0, 1, 0);
+
+/** Live cloth/hair/earring motion on top of the baked clips. */
+class Springs {
+  constructor(root, chains) { this.j = []; for (const [names, len, stiff, drag, grav] of chains) names.forEach((n, i) => { const b = root.getObjectByName(n); if (!b) return; const nx = names[i + 1] && root.getObjectByName(names[i + 1]); const L = nx ? nx.position.length() : len; this.j.push({ b, L, stiff: stiff * (1 - i * .14), drag, grav, rest: b.quaternion.clone(), cur: null, prev: V() }); }); this.last = V(); }
+  reset() { for (const j of this.j) j.cur = null; }
+  update(dt, wind, origin) {
+    dt = Math.min(dt, .033); const mv = v3.copy(origin).sub(this.last); this.last.copy(origin); if (mv.lengthSq() > 30) this.reset(); const mvc = mv.clone(); const t = performance.now() * .001;
+    for (const j of this.j) { const b = j.b, p = b.parent; b.quaternion.copy(j.rest); b.updateWorldMatrix(false, false); const pos = v1.setFromMatrixPosition(b.matrixWorld); p.matrixWorld.decompose(v2, q1, new THREE.Vector3()); const rq = q1.clone().multiply(j.rest); const ax = UP.clone().applyQuaternion(rq);
+      if (!j.cur) { j.cur = pos.clone().addScaledVector(ax, j.L); j.prev.copy(j.cur); } else { j.cur.add(mvc); j.prev.add(mvc); }
+      const nx = j.cur.clone().add(j.cur.clone().sub(j.prev).multiplyScalar(1 - j.drag)).addScaledVector(ax, j.stiff * dt); nx.y -= j.grav * dt; nx.addScaledVector(wind, dt); nx.x += Math.sin(t * 11 + pos.y * 9) * wind.length() * dt * .16; nx.y += Math.sin(t * 9 + pos.y * 14) * wind.length() * dt * .1;
+      nx.sub(pos).normalize(); const dot = nx.dot(ax); if (dot < -.35) nx.addScaledVector(ax, -.35 - dot).normalize(); j.prev.copy(j.cur); j.cur.copy(pos).addScaledVector(nx, j.L);
+      q2.setFromUnitVectors(ax, nx); b.quaternion.copy(q1.invert().multiply(q2).multiply(rq)); b.updateWorldMatrix(false, false); }
+  }
+}
+
+class Actor {
+  constructor(gltf) { this.root = SkeletonUtils.clone(gltf.scene); this.g = new THREE.Group(); this.g.add(this.root); this.mixer = new THREE.AnimationMixer(this.root); this.clips = {}; for (const c of gltf.animations) this.clips[c.name] = this.mixer.clipAction(c); this.cur = null; this.root.traverse((o) => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; o.frustumCulled = false; } }); }
+  play(n, fade = .12, { once = false, speed = 1, restart = false, from = 0 } = {}) { const a = this.clips[n]; if (!a) return; if (this.cur === a && !restart) { a.timeScale = speed; return a; } a.reset(); a.time = from; a.timeScale = speed; a.setLoop(once ? THREE.LoopOnce : THREE.LoopRepeat, Infinity); a.clampWhenFinished = once; a.enabled = true; a.setEffectiveWeight(1); if (this.cur && this.cur !== a && fade > 0) { a.play(); this.cur.crossFadeTo(a, fade, false); } else { if (this.cur && this.cur !== a) this.cur.stop(); a.play(); } this.cur = a; this.name = n; return a; }
+  get done() { return this.cur && !this.cur.isRunning(); }
+}
+
+export const SKINS = {
+  kavya: [
+    { id: 'silk', name: 'Mysuru Silk', price: 0, shell: '#f7f1e6', shell2: '#c2185b', silk: '#8a0f4e', glow: '#5ff0ff', acc: ['drape', 'braid', 'jasmine', 'jhumka'] },
+    { id: 'techie', name: 'Whitefield Techie', price: 400, shell: '#e8eef5', shell2: '#1f6feb', silk: '#1b2a4a', gold: '#b9c6d8', glow: '#8affc1', acc: ['lanyard', 'headphones', 'backpack', 'braid'] },
+    { id: 'monsoon', name: 'Monsoon Yellow', price: 900, shell: '#ffd12e', shell2: '#20303c', silk: '#0f6b7a', glow: '#ffffff', sr: .22, acc: ['drape', 'glasses', 'braid', 'jhumka'] },
+    { id: 'dasara', name: 'Dasara Gold', price: 2200, shell: '#f3b83f', sm: .85, sr: .24, shell2: '#8f1d1d', silk: '#7a0a22', glow: '#ff8a3c', acc: ['drape', 'braid', 'jasmine', 'jhumka'] },
+    { id: 'neon', name: 'Koramangala Neon', price: 3500, shell: '#191425', sr: .2, shell2: '#ff2e88', silk: '#2a1060', gold: '#7df9ff', glow: '#ff5ad9', dark: '#0c0a14', acc: ['headphones', 'glasses', 'braid', 'jhumka'] },
+  ],
+  kiran: [
+    { id: 'peta', name: 'Mysuru Peta', price: 0, shell: '#f5f0e4', shell2: '#0d6b5e', silk: '#0a5448', glow: '#6ff2ff', acc: ['drape', 'turban'] },
+    { id: 'techie', name: 'Standup Ready', price: 400, shell: '#e6ebf0', shell2: '#ff7a1a', silk: '#39404d', gold: '#c3ccd6', glow: '#8affc1', acc: ['lanyard', 'headphones', 'backpack', 'hair'] },
+    { id: 'cricket', name: 'Gully Cricket', price: 900, shell: '#d5222f', shell2: '#141414', silk: '#141414', gold: '#f2b632', glow: '#ffe27a', acc: ['glasses', 'hair', 'backpack'] },
+    { id: 'raja', name: 'Dasara Raja', price: 2200, shell: '#f3b83f', sm: .85, sr: .24, shell2: '#5b1a8a', silk: '#4a1272', glow: '#ffb03c', acc: ['drape', 'turban'] },
+    { id: 'neon', name: 'Indiranagar Neon', price: 3500, shell: '#12161f', sr: .2, shell2: '#00d5ff', silk: '#07304a', gold: '#ff4fd8', glow: '#5effa1', dark: '#080a10', acc: ['headphones', 'glasses', 'hair', 'drape'] },
+  ],
+};
+
+export class Runner extends Actor {
+  constructor(gltf, who) {
+    super(gltf); this.who = who; this.root.rotation.y = Math.PI; this.tilt = new THREE.Group(); this.g.remove(this.root); this.tilt.add(this.root); this.g.add(this.tilt);
+    this.springs = new Springs(this.root, [[['tail1', 'tail2', 'tail3', 'tail4'], .13, 3.2, .14, 3.4], [['braid1', 'braid2', 'braid3', 'braid4'], .12, 3.2, .1, 3.6], [['card'], .12, 2.0, .06, 5], [['earL'], .05, 2.0, .05, 4], [['earR'], .05, 2.0, .05, 4]]);
+    this.hand = this.root.getObjectByName('handR'); this.handL = this.root.getObjectByName('handL'); this.footL = this.root.getObjectByName('toeL'); this.footR = this.root.getObjectByName('toeR'); this.chest = this.root.getObjectByName('chest'); this.head = this.root.getObjectByName('head');
+  }
+  skin(i, studio) { const sk = this.sk = SKINS[this.who][i] || SKINS[this.who][0]; const ms = skinMaterials(sk, studio); this.mats = ms; this.root.traverse((o) => { if (!o.isMesh) return; const n = o.material.name || o.userData.mn; o.userData.mn = n.replace(/\.\d+$/, ''); o.material = ms[o.userData.mn] || ms.c_shell; }); this.root.traverse((o) => { if (o.name.startsWith('acc_') && !o.parent.name.startsWith('acc_')) o.visible = sk.acc.some((a) => o.name === 'acc_' + a); }); return sk; }
+  update(dt, wind) { this.mixer.update(dt); this.g.updateMatrixWorld(true); this.springs.update(dt, wind, this.g.getWorldPosition(v2).clone()); }
+}
+
+export class Dabba extends Actor {
+  constructor(gltf) { super(gltf); this.root.rotation.y = Math.PI; this.root.traverse((o) => { if (o.isMesh) o.material = o.material.name.startsWith('sign') ? M.sign : M.uber; }); this.wheels = ['wheel0L', 'wheel1L', 'wheel2L', 'wheel0R', 'wheel1R', 'wheel2R'].map((n) => this.root.getObjectByName(n)); this.wq = this.wheels.map((w) => w.quaternion.clone()); this.spin = 0; this.springs = new Springs(this.root, [[['flag1', 'flag2', 'flag3', 'flag4'], .22, 120, .3, .5]]); }
+  update(dt, v, wind) { this.mixer.update(dt); this.spin += v * dt / .19; q1.setFromAxisAngle(v1.set(1, 0, 0), this.spin); this.wheels.forEach((w, i) => w.quaternion.copy(this.wq[i]).multiply(q1)); this.g.updateMatrixWorld(true); this.springs.update(dt, wind, this.g.getWorldPosition(v2).clone()); }
+}
+
+export class Animals {
+  constructor(scene, models) { this.pool = {}; for (const [k, n] of [['cow', 5], ['dog', 5]]) this.pool[k] = [...Array(n)].map(() => { const a = new Actor(models[k]); a.root.traverse((o) => { if (o.isMesh) o.material = M.uber; }); a.g.visible = false; scene.add(a.g); a.kind = k; return a; }); }
+  get(kind, clip, seg, o) {
+    const a = this.pool[kind].find((x) => !x.used); if (!a) return null; a.used = true; a.g.visible = true; const cl = kind + '_' + clip; a.play(cl, 0, { restart: true, from: Math.random() * a.clips[cl].getClip().duration }); let yaw = clip === 'walk' ? 0 : Math.PI / 2 * (Math.random() < .5 ? 1 : -1) + (Math.random() - .5) * .5; if (kind === 'cow' && clip === 'stand') yaw = (Math.random() - .5) * .8 + (Math.random() < .5 ? Math.PI : 0); let fl = 0;
+    const sc = kind === 'dog' ? 1.15 : 1; a.g.scale.setScalar(sc); const place = (x, s) => { const f = seg.f, r = seg.r; a.g.position.set(seg.ox + f.x * s + r.x * x, 0, seg.oz + f.y * s + r.y * x); a.g.rotation.y = seg.yaw + yaw; }; place(o.x, o.s);
+    return { a, update: (dt, ob, ps) => { if (Math.abs(ob.s - ps) > 110) return; if (fl) { ob.x += fl * dt * (kind === 'dog' ? 7 : 4.5); if (Math.abs(ob.x) > 5.5) fl = 0; } a.mixer.update(dt); place(ob.x, ob.s); }, flee: (sd) => { fl = sd; yaw = sd * Math.PI / 2; a.play(kind + (kind === 'dog' ? '_run' : '_walk'), .15, { speed: 2.2 }); }, release: () => { a.used = false; a.g.visible = false; } };
+  }
+}
+export { Actor, Springs };

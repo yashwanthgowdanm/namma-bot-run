@@ -1,0 +1,5 @@
+node_modules/
+build/*.png
+__pycache__/
+build/*.glb
+PROGRESS.md

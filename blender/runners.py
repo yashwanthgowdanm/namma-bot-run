@@ -1,0 +1,404 @@
+"""The two humanoid runners: Kavya and Kiran. Geometry, rig and accessories."""
+import sys, os
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from nbk import *
+
+W = '#ffffff'
+SH, SH2, DK, GO = St(W, mat='c_shell'), St(W, mat='c_shell2'), St(W, mat='c_dark'), St(W, mat='c_gold')
+SI, VI, GL, HA, WH = St(W, mat='silk'), St(W, mat='c_visor'), St(W, mat='c_glow'), St(W, mat='c_hair'), St(W, mat='c_white')
+
+PREVIEW = {'c_shell': ('#f3efe6', .3, 0), 'c_shell2': ('#c2185b', .35, 0), 'c_dark': ('#24262e', .45, .5), 'c_gold': ('#e2a83a', .25, 1),
+           'silk': ('#8e1450', .4, 0), 'c_visor': ('#07080d', .08, 0), 'c_glow': ('#66f0ff', .5, 0), 'c_hair': ('#1a1420', .3, 0), 'c_white': ('#fffdf4', .6, 0)}
+
+
+def dims(g):
+    f = g == 'f'
+    return dict(sx=.158 if f else .205, hx=.082 if f else .092, zsh=1.345 if f else 1.385, zel=1.075 if f else 1.095, zwr=.845 if f else .85,
+                zhip=.89, zkn=.485, zan=.095, zneck=1.43 if f else 1.475, head=1.585 if f else 1.635, f=f)
+
+
+def make_rig(g):
+    d = dims(g)
+    ad = bpy.data.armatures.new('rig'); arm = bpy.data.objects.new('rig', ad)
+    bpy.context.scene.collection.objects.link(arm); bpy.context.view_layer.objects.active = arm
+    bpy.ops.object.mode_set(mode='EDIT')
+    def b(n, h, t, p=None):
+        e = ad.edit_bones.new(n); e.head, e.tail = h, t; e.roll = 0
+        if p: e.parent = ad.edit_bones[p]
+    b('root', (0, 0, 0), (0, 0, .15))
+    b('hips', (0, 0, .93), (0, 0, 1.02), 'root')
+    b('spine', (0, 0, 1.03), (0, 0, 1.13), 'hips')
+    b('chest', (0, 0, 1.15), (0, 0, d['zsh']), 'spine')
+    b('neck', (0, .005, d['zneck'] - .03), (0, .005, d['zneck'] + .05), 'chest')
+    b('head', (0, 0, d['zneck'] + .05), (0, 0, d['zneck'] + .3), 'neck')
+    for s, x in (('L', 1), ('R', -1)):
+        sx, hx = d['sx'] * x, d['hx'] * x
+        b('shoulder.' + s, (sx * .3, 0, d['zsh']), (sx * .9, 0, d['zsh']), 'chest')
+        b('arm.' + s, (sx, 0, d['zsh']), (sx, 0, d['zel']), 'shoulder.' + s)
+        b('fore.' + s, (sx, 0, d['zel']), (sx, 0, d['zwr']), 'arm.' + s)
+        b('hand.' + s, (sx, 0, d['zwr']), (sx, 0, d['zwr'] - .1), 'fore.' + s)
+        b('thigh.' + s, (hx, 0, d['zhip']), (hx, 0, d['zkn']), 'hips')
+        b('shin.' + s, (hx, 0, d['zkn']), (hx, 0, d['zan']), 'thigh.' + s)
+        b('foot.' + s, (hx, 0, d['zan']), (hx, -.12, .04), 'shin.' + s)
+        b('toe.' + s, (hx, -.12, .04), (hx, -.2, .04), 'foot.' + s)
+        ez = d['head'] - .005
+        b('eye.' + s, (.042 * x, -.1, ez), (.042 * x, -.1, ez + .04), 'head')
+        b('ear.' + s, (.108 * x, .01, d['head'] - .05), (.108 * x, .01, d['head'] - .1), 'head')
+    # secondary-motion chains, simulated live in the game
+    tp = d['tail'] = [Vector((d['sx'] * .62, .10 + .02 * i, d['zsh'] + .03 - .13 * i)) for i in range(5)]
+    for i in range(4): b(f'tail{i+1}', tp[i], tp[i + 1], 'chest' if i == 0 else f'tail{i}')
+    if d['f']: bp = [Vector((0, .125 + .012 * i, d['head'] - .02 - .125 * i)) for i in range(5)]
+    else: bp = [Vector((-.03, .135 + .015 * i, d['head'] + .03 - .085 * i)) for i in range(5)]
+    d['braid'] = bp
+    for i in range(4): b(f'braid{i+1}', bp[i], bp[i + 1], 'head' if i == 0 else f'braid{i}')
+    b('card', (0, -.125 if d['f'] else -.15, 1.2), (0, -.13 if d['f'] else -.155, 1.08), 'chest')
+    bpy.ops.object.mode_set(mode='OBJECT')
+    for pb in arm.pose.bones: pb.rotation_mode = 'QUATERNION'
+    return arm, d
+
+
+def chain(names):
+    n = len(names)
+    def fn(t):
+        x = t * n - .5
+        i = int(math.floor(x)); w = x - i
+        a, b = names[max(0, min(n - 1, i))], names[max(0, min(n - 1, i + 1))]
+        return {a: 1.} if a == b else {a: 1 - w, b: w}
+    return fn
+
+
+def body(g, d, arm):
+    f = d['f']; k = Kit('body'); zsh, zel, zwr = d['zsh'], d['zel'], d['zwr']
+    # ---- pelvis
+    k.bone = 'hips'
+    w = .128 if f else .132
+    k.loft([(.845, .06, .06, 0, .005, 2.4), (.87, w * .84, .088, 0, .008, 2.6), (.92, w, .102, 0, .008, 2.6), (.975, w * .93, .092, 0, .004, 2.5), (1.005, w * .82, .08, 0, 0, 2.4)], SH, 28, 4)
+    k.loft([(.972, w * .96, .097, 0, .004, 2.5), (.986, w * .955, .096, 0, .003, 2.5), (1.0, w * .9, .09, 0, .001, 2.4)], GO, 28, 2)
+    k.lathe([(0, 0), (.026, 0), (.03, .008), (.022, .016), (0, .018)], (0, -.09, .986), GO, 16, (90, 0, 0))
+    k.sph(.013, (0, -.106, .986), GL, 10, (1, .5, 1))
+    k.loft([(.835, .03, .05, 0, .004, 3), (.86, .045, .072, 0, .006, 3)], DK, 16, 3)
+    for x in (1, -1):  # silk hip panels
+        k.loft([(.80, .012, .05, 0, 0, 3), (.86, .016, .062, 0, 0, 3), (.94, .017, .06, 0, 0, 3), (.968, .012, .05, 0, 0, 3)], SI, 16, 3, T(x * (w + .008), .004, 0) @ R(0, x * -7, 0), uvs=True, urep=2)
+        k.tube([(x * (w + .017), -.05, .80), (x * (w + .02), 0, .795), (x * (w + .017), .05, .80)], .005, GO, 6)
+    # ---- waist
+    k.bone = 'spine'
+    ww = .072 if f else .088
+    for i in range(5):
+        z = 1.015 + i * .024
+        k.loft([(z - .011, ww * .93, .06, 0, 0, 2.2), (z, ww, .068, 0, 0, 2.2), (z + .011, ww * .93, .06, 0, 0, 2.2)], DK, 22, 2)
+    k.tube([(.0, .068, 1.0), (0, .08, 1.06), (0, .07, 1.14)], .014, GO, 8)
+    # ---- chest
+    k.bone = 'chest'
+    if f:
+        cs = [(1.115, .078, .066, 0, 0, 2.3), (1.15, .098, .082, 0, -.004, 2.3), (1.215, .122, .105, 0, -.014, 2.25), (1.27, .132, .1, 0, -.01, 2.3), (1.33, .128, .08, 0, 0, 2.4), (1.375, .088, .06, 0, .004, 2.2), (1.4, .05, .045, 0, .004, 2)]
+    else:
+        cs = [(1.115, .095, .075, 0, 0, 2.4), (1.16, .125, .092, 0, -.002, 2.5), (1.24, .162, .112, 0, -.008, 2.6), (1.32, .172, .11, 0, -.006, 2.7), (1.385, .15, .086, 0, .002, 2.6), (1.43, .1, .062, 0, .005, 2.3), (1.45, .055, .047, 0, .005, 2)]
+    k.loft(cs, SH, 32, 5)
+    def surf(z, a, o=1.):
+        """Point on the chest shell at height z, angle a (deg, -90 = front)."""
+        s = np.array(cs, float); q = [np.interp(z, s[:, 0], s[:, i]) for i in range(1, 6)]
+        c, e = cos(rad(a)), sin(rad(a)); ex = q[4]
+        return Vector((q[2] + q[0] * o * abs(c) ** (2 / ex) * (1 if c >= 0 else -1), q[3] + q[1] * o * abs(e) ** (2 / ex) * (1 if e >= 0 else -1), z))
+    # silk yoke with gold edge (blouse for Kavya, shirt panel for Kiran)
+    z0, z1 = (1.165, 1.285) if f else (1.2, 1.36)
+    s = np.array(cs, float)
+    band = lambda za, zb, o, n=5: [(z, *(np.interp(z, s[:, 0], s[:, 1:3].T[i]) + o for i in (0, 1)), 0, np.interp(z, s[:, 0], s[:, 4]), np.interp(z, s[:, 0], s[:, 5])) for z in np.linspace(za, zb, n)]
+    k.loft(band(z0, z1, .005), SI, 32, 3, uvs=True, urep=5, vrep=1, cap=False)
+    k.loft(band(z0 - .009, z0 + .006, .008, 3), GO, 32, 2, cap=False)
+    k.loft(band(z1 - .006, z1 + .009, .008, 3), GO, 32, 2, cap=False)
+    # reactor / battery gauge, with ring
+    rz = 1.33 if f else 1.405
+    p = surf(rz, -90)
+    k.lathe([(.0, 0), (.026, 0), (.028, .006), (.022, .012), (.018, .01), (0, .01)], (0, p.y + .008, rz), DK, 20, (90 - (22 if f else 30), 0, 0))
+    k.torus(.0165, .0035, (0, p.y - .002, rz + .002), GL, 20, 6, (90 - (22 if f else 30), 0, 0))
+    # back: battery pack with vents
+    by = .088 if f else .102
+    k.box((.13 if f else .17, .05, .19), (0, by, 1.26 if f else 1.29), SH2, b=.018, seg=3)
+    for i in range(4):
+        k.box((.07, .008, .008), (0, by + .026, 1.225 + i * .022 + (0 if f else .03)), DK, b=.002)
+    k.box((.012, .01, .11), (.05 if f else .066, by + .024, 1.26 if f else 1.29), GL, b=.004)
+    k.box((.012, .01, .11), (-.05 if f else -.066, by + .024, 1.26 if f else 1.29), GL, b=.004)
+    # ---- neck
+    k.bone = 'neck'
+    zn = d['zneck']
+    for i in range(4):
+        k.lathe([(.032, -.009), (.037 if f else .045, 0), (.032, .009)], (0, .005, zn - .035 + i * .019), DK, 18)
+    k.bone = 'chest'
+    k.torus(.052 if f else .064, .007, (0, .004, zn - .04), GO, 28, 8, s=(1, .9, 1))
+    # ---- head
+    k.bone = 'head'
+    H = d['head']; hw, hd, hh = (.1, .112, .128) if f else (.104, .114, .134)
+    hs = [(H - .128, .03, .04, 0, -.01, 2.2), (H - .115, .056, .068, 0, -.018, 2.3), (H - .08, .08, .092, 0, -.012, 2.35), (H - .02, hw * .97, hd * .97, 0, -.004, 2.3), (H + .045, hw, hd, 0, .002, 2.2), (H + .1, hw * .78, hd * .8, 0, .004, 2.1), (H + .13, hw * .4, hd * .42, 0, .004, 2), (H + .138, .002, .002, 0, .004, 2)]
+    k.loft(hs, SH, 32, 5)
+    from scipy.interpolate import PchipInterpolator
+    hA = np.array(hs, float); hI = [PchipInterpolator(hA[:, 0], hA[:, i]) for i in range(1, 6)]
+    def hsurf(t, p_, o):
+        """Point on the head shell: t = angle from front, p_ = elevation."""
+        z = H - .008 + hh * .97 * sin(p_); q = [float(i(z)) for i in hI]
+        a = t - pi / 2; c_, e = cos(a), sin(a); ex = q[4]; o2 = (o - 1) * .11
+        return (q[2] + (q[0] + o2) * abs(c_) ** (2 / ex) * (1 if c_ >= 0 else -1), q[3] + (q[1] + o2) * abs(e) ** (2 / ex) * (1 if e >= 0 else -1), z)
+    d['hsurf'] = hsurf
+    c = (0, 0, 0); FN = dict(fn=hsurf)
+    k.patch(c, c, 60, 43, SH2, 44, 9, 1.055, 3.2, thick=.09, **FN)
+    k.patch(c, c, 56, 39.5, VI, 44, 9, 1.085, 3.2, thick=.05, **FN)
+    for x in (1, -1):   # ear pods
+        k.lathe([(0, 0), (.032, 0), (.034, .006), (.026, .018), (0, .02)], (x * hw * .97, .004, H - .012), SH2, 20, (0, 90 * x, 0))
+        k.torus(.018, .003, (x * (hw * .97 + .018), .004, H - .012), GL, 18, 6, (0, 90, 0))
+    # eyes and mouth
+    for x, s_ in ((1, 'L'), (-1, 'R')):
+        k.bone = 'eye.' + s_
+        k.patch(c, c, 10 if f else 9.5, 11.5 if f else 8.5, GL, 22, 4, 1.11, 2.3 if f else 2.8, 24 * x, 2, **FN)
+        if f:  # lashes
+            for a in (0, 1): k.patch(c, c, 3.6, 1.4, GL, 10, 2, 1.11, 2, (34 + a * 1.5) * x, 13 - a * 6, **FN)
+    k.bone = 'head'
+    def onface(t, p_, o=1.11): return hsurf(rad(t), rad(p_), o)
+    k.tube([onface(t, -21 - (3.5 if f else 1) + (t / 13) ** 2 * 5) for t in np.linspace(-13, 13, 11)], [.0015] + [.0032] * 9 + [.0015], GL, 6)
+    if f: k.sph(.0065, onface(0, 28, 1.09), GL, 10)
+    else:  # LED meese (moustache)
+        for x in (1, -1):
+            k.tube([onface(x * t, -13.5 + 3.2 * sin(t / 26 * 5.2) + (max(0, t - 14) * .55)) for t in np.linspace(1.5, 25, 10)], [.004, .006, .0068, .0066, .006, .0052, .0044, .0036, .0026, .001], GL, 6)
+    # hair / cap line
+    if f:
+        k.loft([(H - .075, .07, .05, 0, .06, 2.2), (H - .02, hw * 1.03, .092, 0, .03, 2.2), (H + .05, hw * 1.06, .108, 0, .016, 2.2), (H + .108, hw * .84, .096, 0, .012, 2.1), (H + .14, hw * .44, .055, 0, .01, 2), (H + .15, .002, .002, 0, .01, 2)], HA, 32, 5)
+        for x in (1, -1):   # swept fringe
+            k.loft([(0, .006, .012, 0, 0, 2), (.05, .017, .03, 0, 0, 2), (.12, .02, .034, 0, 0, 2), (.17, .006, .01, 0, 0, 2)], HA, 14, 4, T(x * .088, -.045, H - .035) @ R(-24, x * -26, 0))
+        k.tube([(0, -.07, H + .118), (0, 0, H + .152), (0, .06, H + .135)], .0035, GO, 6)
+        k.sph(.009, (0, -.082, H + .105), GO, 12)
+    # ---- arms
+    for x, s_ in ((1, 'L'), (-1, 'R')):
+        sx = d['sx'] * x; q = 1. if f else 1.22
+        k.bone = 'shoulder.' + s_
+        k.sph(.037 * q, (sx * .93, 0, zsh), DK, 16)
+        k.bone = 'arm.' + s_
+        k.sph(.044 * q, (sx + x * .004, 0, zsh), DK, 16)
+        k.loft([(zsh + .056, .002, .002, sx + x * .004, 0, 2), (zsh + .052, .018 * q, .022 * q, sx + x * .005, 0, 2), (zsh + .036, .038 * q, .043 * q, sx + x * .007, 0, 2.1), (zsh + .004, .05 * q, .053 * q, sx + x * .008, 0, 2.2), (zsh - .035, .05 * q, .052 * q, sx + x * .008, 0, 2.3), (zsh - .07, .045 * q, .047 * q, sx + x * .006, 0, 2.4)], SI if f else SH2, 24, 4, uvs=f, urep=3)
+        k.loft([(zsh - .064, .049 * q, .051 * q, sx + x * .007, 0, 2.4), (zsh - .08, .047 * q, .049 * q, sx + x * .006, 0, 2.4)], GO, 24, 2)
+        k.loft([(zsh - .08, .036 * q, .038 * q, sx, 0, 2.3), (zsh - .13, .037 * q, .041 * q, sx, 0, 2.3), (zel + .05, .032 * q, .035 * q, sx, 0, 2.3), (zel + .035, .024 * q, .026 * q, sx, 0, 2.2)], SH, 20, 4)
+        k.bone = 'fore.' + s_
+        k.cyl(.027 * q, .062 * q, (sx, 0, zel), DK, 18, (0, 90, 0), b=.006)
+        k.cyl(.013 * q, .066 * q, (sx, 0, zel), GL, 14, (0, 90, 0), b=.003)
+        k.loft([(zel - .03, .024 * q, .026 * q, sx, 0, 2.2), (zel - .05, .035 * q, .039 * q, sx, 0, 2.4), (zel - .11, .037 * q, .041 * q, sx, .002, 2.5), (zwr + .045, .028 * q, .032 * q, sx, 0, 2.4), (zwr + .02, .023 * q, .026 * q, sx, 0, 2.2)], SH, 20, 4)
+        k.loft([(zel - .1, .0385 * q, .0425 * q, sx, .002, 2.5), (zel - .125, .038 * q, .042 * q, sx, .002, 2.5)], SH2, 20, 2)
+        for i in range(4 if f else 1):   # bangles / kada
+            k.torus((.032 if f else .036) * 1., .0036 if f else .0055, (sx, 0, zwr + .026 + i * .0095), GO if i % 2 == 0 else SH2, 22, 6, s=(1, 1.1, 1))
+        # hand
+        k.bone = 'hand.' + s_
+        k.sph(.021 * q, (sx, 0, zwr), DK, 12)
+        q2 = 1. if f else 1.14
+        M = T(sx, 0, zwr - .012)
+        k.loft([(0, .013 * q2, .021 * q2, 0, 0, 2.4), (-.022, .0165 * q2, .036 * q2, 0, -.002, 2.8), (-.06, .0165 * q2, .039 * q2, 0, -.002, 2.8), (-.078, .012 * q2, .034 * q2, 0, -.002, 2.6)], SH, 16, 3, M)
+        for i in range(4):
+            y = (-.029 + i * .019) * q2; ln = [.03, .034, .032, .026][i]
+            m1 = M @ T(0, y, -.076) @ R(0, x * 24, 0)
+            k.loft([(0, .007, .0078, 0, 0, 2), (-.006, .0092, .009, 0, 0, 2.2), (-ln, .0082, .0082, 0, 0, 2.2), (-ln - .004, .005, .005, 0, 0, 2)], DK, 10, 2, m1)
+            m2 = m1 @ T(0, 0, -ln - .003) @ R(0, x * 48, 0)
+            k.loft([(0, .006, .006, 0, 0, 2), (-.005, .0084, .0084, 0, 0, 2.2), (-ln * .8, .0074, .0074, 0, 0, 2.1), (-ln * .8 - .007, .002, .002, 0, 0, 2)], SH, 10, 2, m2)
+        m1 = M @ T(-x * .004, -.036 * q2, -.026) @ R(38, x * 10, 0)
+        k.loft([(0, .009, .009, 0, 0, 2), (-.026, .0095, .0095, 0, 0, 2.1), (-.03, .006, .006, 0, 0, 2)], DK, 10, 2, m1)
+        k.loft([(0, .006, .006, 0, 0, 2), (-.005, .009, .009, 0, 0, 2.1), (-.024, .0076, .0076, 0, 0, 2.1), (-.031, .002, .002, 0, 0, 2)], SH, 10, 2, m1 @ T(0, 0, -.031) @ R(-14, x * 14, 0))
+    # ---- legs
+    zh, zk, za = d['zhip'], d['zkn'], d['zan']
+    for x, s_ in ((1, 'L'), (-1, 'R')):
+        hx = d['hx'] * x; q = 1. if f else 1.06
+        k.bone = 'thigh.' + s_
+        k.sph(.056 * q, (hx, 0, zh - .005), DK, 16)
+        k.loft([(zh - .02, .05 * q, .062 * q, hx + x * .004, .002, 2.2), (zh - .07, .07 * q, .082 * q, hx + x * .006, .002, 2.35), (zh - .15, .069 * q, .08 * q, hx + x * .004, -.002, 2.4), (zh - .27, .054 * q, .064 * q, hx + x * .001, -.004, 2.4), (zk + .058, .045 * q, .053 * q, hx, -.003, 2.4), (zk + .036, .034 * q, .04 * q, hx, 0, 2.2)], SH, 24, 5)
+        k.loft([(zh - .155, .0705 * q, .0815 * q, hx + x * .004, -.002, 2.4), (zh - .2, .0655 * q, .0765 * q, hx + x * .003, -.003, 2.4), (zh - .245, .0595 * q, .0705 * q, hx + x * .002, -.004, 2.4)], SI, 24, 3, uvs=True, urep=4)
+        for z, a, b_ in ((zh - .15, .072, .083), (zh - .25, .0605, .0713)):
+            k.loft([(z + .006, a * q, b_ * q, hx + x * .003, -.003, 2.4), (z - .006, a * q, b_ * q, hx + x * .003, -.003, 2.4)], GO, 24, 2)
+        k.bone = 'shin.' + s_
+        k.cyl(.037 * q, .084 * q, (hx, 0, zk), DK, 20, (0, 90, 0), b=.008)
+        k.cyl(.02 * q, .09 * q, (hx, 0, zk), GL, 16, (0, 90, 0), b=.004)
+        k.loft([(zk + .05, .01, .006, hx, -.045 * q, 2.2), (zk + .035, .03 * q, .015 * q, hx, -.045 * q, 2.4), (zk, .037 * q, .02 * q, hx, -.044 * q, 2.5), (zk - .045, .026 * q, .014 * q, hx, -.043 * q, 2.3), (zk - .056, .008, .004, hx, -.04 * q, 2)], SH2, 18, 4)
+        k.loft([(zk - .034, .034 * q, .037 * q, hx, .004, 2.2), (zk - .065, .047 * q, .055 * q, hx, .009, 2.4), (zk - .14, .05 * q, .063 * q, hx, .014, 2.4), (zk - .25, .037 * q, .045 * q, hx, .006, 2.4), (za + .055, .031 * q, .036 * q, hx, .002, 2.3), (za + .03, .026 * q, .03 * q, hx, 0, 2.2)], SH, 24, 5)
+        k.box((.012, .006, .12), (hx, -.052 * q, zk - .16), GL, b=.0028, rot=(4, 0, 0))
+        for i in range(2 if f else 1): k.torus(.034 * q, .0045, (hx, .002, za + .05 + i * .012), GO, 22, 6, s=(1, 1.15, 1))
+        if f:
+            for i in range(9):
+                a = 2 * pi * i / 9; k.sph(.0052, (hx + .036 * cos(a), .002 + .041 * sin(a), za + .04), GO, 8)
+        # sneaker (foot + toe bones)
+        k.bone = 'foot.' + s_
+        k.sph(.03 * q, (hx, 0, za), DK, 14)
+        y2 = lambda z: T(hx, 0, 0) @ Matrix(((1, 0, 0, 0), (0, 0, -1, 0), (0, 1, 0, 0), (0, 0, 0, 1)))  # loft z -> -Y
+        ft = y2(0)
+        q3 = .96 if f else 1.06
+        toe = lambda t: {'toe.' + s_: 1.} if t > .74 else ({'foot.' + s_: 1.} if t < .6 else {'foot.' + s_: (.74 - t) / .14, 'toe.' + s_: (t - .6) / .14})
+        k.loft([(-.082, .012, .014, 0, .035, 2.2), (-.078, .03 * q3, .03, 0, .045, 2.4), (-.045, .04 * q3, .045, 0, .057, 2.6), (.0, .043 * q3, .048, 0, .06, 2.5), (.045, .045 * q3, .037, 0, .05, 2.5), (.1, .05 * q3, .029, 0, .043, 2.6), (.145, .047 * q3, .025, 0, .04, 2.6), (.178, .03 * q3, .018, 0, .035, 2.3), (.186, .008, .008, 0, .032, 2)], SH2, 22, 4, ft, bones=toe)
+        k.loft([(-.09, .02, .008, 0, .014, 3), (-.086, .036 * q3, .013, 0, .015, 3.5), (-.045, .045 * q3, .015, 0, .015, 4), (.03, .046 * q3, .015, 0, .0145, 4), (.1, .054 * q3, .014, 0, .0145, 4), (.15, .051 * q3, .0135, 0, .015, 3.6), (.186, .032 * q3, .011, 0, .018, 3), (.193, .012, .006, 0, .02, 2.4)], WH, 24, 3, ft, bones=toe)
+        k.loft([(-.093, .024, .0035, 0, .016, 3), (-.089, .0375 * q3, .0035, 0, .016, 3.5), (-.045, .0465 * q3, .0035, 0, .016, 4), (.03, .0475 * q3, .0035, 0, .0155, 4)], GL, 24, 2, ft)
+        for i in range(3):
+            yy = -.035 - i * .024
+            k.tube([(hx - .02, yy, .083 - i * .0085), (hx, yy, .1 - i * .012), (hx + .02, yy, .083 - i * .0085)], .0036, WH, 6)
+        k.loft([(.072, .03 * q3, .034, hx, .004, 2.3), (.098, .037 * q3, .042, hx, .003, 2.3), (.112, .034 * q3, .039, hx, .003, 2.3)], DK, 20, 2)
+    ob = k.build(arm=arm)
+    return ob, surf
+
+
+def accessories(g, d, arm, surf):
+    f = d['f']; out = []; H = d['head']; zsh = d['zsh']
+    TB = chain([f'tail{i}' for i in range(1, 5)]); BB = chain([f'braid{i}' for i in range(1, 5)])
+    tp = d['tail']
+    # --- silk drape over the left shoulder: pallu (f) / angavastram (m)
+    k = Kit('acc_drape'); k.bone = 'chest'
+    if f: path = [(z, a) for z, a in zip(np.linspace(1.135, 1.355, 16), np.linspace(-160, -52, 16))]
+    else: path = [(z, a) for z, a in zip(np.linspace(1.12, 1.43, 14), np.linspace(-70, -50, 14))]
+    pts = []
+    for i, (z, a) in enumerate(path):
+        p = surf(z, a, 1.12) + Vector((0, -.008, 0))
+        t = Vector((.25, 0, 1)) if f else Vector((1, 0, .05))
+        pts.append((p, t))
+    if f: pts = [(p + Vector((0, 0, -.02)), Vector((.15 + .85 * i / 15, -.1, 1 - .8 * i / 15))) for i, (p, t) in enumerate(pts)]
+    top = Vector((d['sx'] * .62, -.02, zsh + (.062 if f else .07)))
+    pts += [(top + Vector((0, -.02, -.002)), (1, 0, 0)), (top + Vector((0, .03, .002)), (1, 0, 0)), (top + Vector((0, .085, -.012)), (1, 0, 0))]
+    k.ribbon(pts, .1 if f else .085, SI, thick=.008, urep=4, nw=6, sag=.004)
+    tl = [tp[0].lerp(tp[1], 0) + Vector((0, 0, .012))] + [tp[0].lerp(tp[4], t) for t in np.linspace(.06, 1.05, 16)]
+    k.ribbon([(p, (1, 0, 0)) for p in tl], [.1 + .05 * i / 16 for i in range(17)] if f else .1, SI, bones=TB, thick=.007, urep=4, nw=6, sag=.006)
+    if f:
+        for i in range(9):   # tassels
+            p = tl[-1]; k.commit(*_drop((p.x - .068 + i * .017, p.y, p.z - .016), .0055, .02), GO, weights=[{'tail4': 1.}] * 13)
+    out.append(k.build(arm=arm))
+    if f:
+        # --- long braid with jasmine and gold tip
+        k = Kit('acc_braid'); bp = d['braid']
+        n = 13
+        for i in range(n):
+            t = i / (n - 1); p = bp[0].lerp(bp[4], t * .94); r = .036 * (1 - t * .48)
+            w = BB(t)
+            for x in (1, -1):
+                v0 = len(k.v)
+                k.sph(r, (p.x + x * r * .42, p.y, p.z), HA, 12, (.85, .72, .95), (0, x * 32, 0))
+                for q in range(v0, len(k.v)): k.vb[q] = w
+        k2 = Kit('acc_jasmine')
+        rng = np.random.default_rng(4)
+        def flower(p, r, w, nrm=None):
+            v0 = len(k2.v); a0 = rng.random() * 6
+            for j in range(5):
+                a = a0 + 2 * pi * j / 5
+                k2.sph(r * .62, (p[0] + cos(a) * r * .62, p[1] + rng.random() * .003, p[2] + sin(a) * r * .62), WH, 6, (1, .6, 1))
+            k2.sph(r * .3, (p[0], p[1] + r * .25, p[2]), GO, 6)
+            for q in range(v0, len(k2.v)): k2.vb[q] = w
+        for i in range(26):   # crescent where the braid begins
+            a = rad(200 + 140 * i / 25); r = .062
+            flower((cos(a) * r, .108 + .02 * abs(cos(a)) * -1 + .012 * (i % 2), H + .012 + sin(a) * r * .8), .0125, {'head': 1.})
+        for i in range(12):
+            t = i / 11; p = bp[0].lerp(bp[4], t * .9)
+            flower((p.x + .026 * sin(i * 1.25) * (1 - t * .4), p.y + .03 * (1 - t * .4), p.z), .0125 * (1 - t * .25), BB(t))
+        for i, r in enumerate((.02, .024, .018)):
+            v0 = len(k.v); p = bp[4]; k.sph(r, (p.x, p.y - .004, p.z + .006 - i * .02), GO if i != 1 else SH2, 14, (1, 1, .7))
+            for q in range(v0, len(k.v)): k.vb[q] = {'braid4': 1.}
+        out += [k.build(arm=arm), k2.build(arm=arm)]
+        # --- jhumka earrings
+        k = Kit('acc_jhumka')
+        for x, s_ in ((1, 'L'), (-1, 'R')):
+            k.bone = 'ear.' + s_; p = (x * .112, .008, H - .05)
+            k.sph(.008, p, GO, 10)
+            k.lathe([(.004, .0), (.012, -.006), (.018, -.018), (.0205, -.028), (.0185, -.029), (.002, -.02)][::-1], (p[0], p[1], p[2] - .008), GO, 16)
+            for i in range(8): a = 2 * pi * i / 8; k.sph(.0032, (p[0] + .0185 * cos(a), p[1] + .0185 * sin(a), p[2] - .04), WH, 6)
+        out.append(k.build(arm=arm))
+    else:
+        # --- Mysuru peta: wrapped silk turban with gold band, crest and tail
+        k = Kit('acc_turban'); k.bone = 'head'
+        rng = np.random.default_rng(2)
+        for i in range(8):
+            t = i / 7; z = H + .048 + .075 * t; r = .122 - .042 * t ** 1.6
+            tilt = (14 if i % 2 else -12) * (1 - .3 * t)
+            k.torus(r, .0225 - .003 * t, (0, .008, z), SI, 36, 12, (-6, tilt, 0), (1, 1.06, .95))
+        k.sph(.085, (0, .008, H + .095), SI, 24, (1, 1.05, .75))
+        for u in range(len(k.luv)): pass
+        k.torus(.134, .0068, (0, .008, H + .05), GO, 40, 8, (-6, -12, 0), (1, 1.06, 1.6))
+        k.lathe([(0, 0), (.024, 0), (.027, .006), (.018, .013), (0, .015)], (0, -.142, H + .078), GO, 18, (76, 0, 0))
+        k.sph(.011, (0, -.157, H + .081), GL, 12)
+        for i in range(5):  # crest feather
+            a = (i - 2) * 15
+            k.loft([(0, .003, .002, 0, 0, 2), (.03, .009, .003, 0, 0, 2), (.055 - abs(i - 2) * .006, .0065, .002, 0, 0, 2), (.068 - abs(i - 2) * .006, .001, .001, 0, 0, 2)], GO, 10, 3, T(0, -.132, H + .09) @ R(-8, a, 0))
+        bp = d['braid']
+        k.ribbon([(bp[0].lerp(bp[4], t) + Vector((0, 0, .02 * (1 - t))), (1, .1, 0)) for t in np.linspace(0, 1.05, 13)], [.045 + .035 * i / 12 for i in range(13)], SI, bones=BB, thick=.007, urep=5, nw=5, sag=.006)
+        out.append(k.build(arm=arm))
+        # plain cap of hair shell for skins without a turban
+        k = Kit('acc_hair'); k.bone = 'head'
+        k.loft([(H - .06, .075, .05, 0, .058, 2.2), (H - .01, .107, .09, 0, .03, 2.2), (H + .055, .111, .11, 0, .012, 2.2), (H + .115, .092, .1, 0, .004, 2.1), (H + .15, .05, .06, 0, .0, 2), (H + .16, .002, .002, 0, 0, 2)], HA, 32, 5)
+        for i in range(5):
+            k.loft([(0, .012, .02, 0, 0, 2), (.05, .024, .032, 0, -.008, 2), (.1, .016, .02, 0, -.02, 2), (.125, .002, .002, 0, -.03, 2)], HA, 14, 4, T(-.066 + i * .033, -.052 + abs(i - 2) * .008, H + .095) @ R(38, (i - 2) * -10, 0))
+        out.append(k.build(arm=arm))
+    # --- shared tech accessories ---------------------------------------
+    k = Kit('acc_lanyard'); k.bone = 'chest'
+    zc = 1.2
+    for x in (1, -1):
+        pp = [surf(z, a, 1.1) + Vector((0, -.006, 0)) for z, a in zip(np.linspace(zc, d['zneck'] - .055, 10), np.linspace(-90 + 3 * x, -90 + 62 * x, 10))]
+        pp += [Vector((x * .045, .035, d['zneck'] - .03))]
+        k.ribbon([(p, (.9, 0, .5 * -x)) for p in pp], .012, SH2, thick=.004, nw=1)
+    k.bone = 'card'
+    y = surf(zc, -90, 1.1).y - .012
+    k.box((.012, .008, .02), (0, y, zc - .004), GO, b=.002)
+    k.box((.066, .007, .092), (0, y - .002, zc - .06), WH, b=.003)
+    k.box((.066, .009, .02), (0, y - .002, zc - .026), SH2, b=.003)
+    k.box((.026, .009, .03), (-.014, y - .003, zc - .062), DK, b=.002)
+    for i in range(3): k.box((.02, .009, .004), (.016, y - .003, zc - .052 - i * .01), DK, b=.001)
+    k.box((.046, .009, .006), (0, y - .003, zc - .093), GL, b=.001)
+    out.append(k.build(arm=arm))
+    k = Kit('acc_headphones'); k.bone = 'head'
+    hw = .118 if f else .118
+    k.tube([(hw * cos(rad(a)), .008, H - .01 + (.166 if f else .172) * sin(rad(a))) for a in np.linspace(4, 176, 22)], .011, SH2, 10)
+    for x in (1, -1):
+        k.lathe([(0, 0), (.044, 0), (.05, .01), (.05, .026), (.038, .036), (0, .038)], (x * (hw - .012), .006, H - .012), SH2, 26, (0, 90 * x, 0))
+        k.torus(.03, .005, (x * (hw + .024), .006, H - .012), GL, 24, 6, (0, 90, 0))
+        k.torus(.036, .013, (x * (hw - .012), .006, H - .012), DK, 22, 8, (0, 90, 0))
+    out.append(k.build(arm=arm))
+    k = Kit('acc_glasses'); k.bone = 'head'
+    hd = .122
+    for x in (1, -1):
+        k.patch((0,)*3, (0,)*3, 19, 13, DK, 26, 3, 1.16, 3, 23 * x, 3, thick=.05, fn=d['hsurf'])
+        k.patch((0,)*3, (0,)*3, 15.5, 10, GL, 26, 3, 1.19, 3, 23 * x, 3, fn=d['hsurf'])
+        k.tube([(x * .083, -.105, H + .008), (x * .118, -.05, H + .008), (x * .117, .03, H + .002)], .005, DK, 8)
+    k.tube([(-.018, -.137, H + .006), (0, -.142, H + .01), (.018, -.137, H + .006)], .005, DK, 8)
+    out.append(k.build(arm=arm))
+    k = Kit('acc_backpack'); k.bone = 'chest'
+    yb = .15 if f else .165; zb = 1.24 if f else 1.27
+    k.loft([(-.15, .09, .035, 0, 0, 4), (-.135, .112, .055, 0, 0, 4), (.03, .115, .06, 0, 0, 3.6), (.12, .1, .05, 0, -.004, 3), (.15, .06, .026, 0, -.006, 2.4)], SH2, 28, 4, T(0, yb, zb))
+    k.loft([(-.12, .07, .02, 0, 0, 4), (-.11, .085, .032, 0, 0, 4), (-.02, .085, .034, 0, 0, 4), (.0, .07, .02, 0, 0, 3.5)], SI, 24, 3, T(0, yb + .05, zb), uvs=True, urep=3)
+    k.box((.13, .008, .012), (0, yb + .083, zb - .02), GO, b=.003)
+    k.torus(.022, .005, (0, yb, zb + .155), DK, 16, 6, (90, 0, 0))
+    for x in (1, -1):
+        k.box((.05, .05, .14), (x * .128, yb, zb - .05), DK, b=.018, seg=2)
+        k.cyl(.021, .13, (x * .137, yb, zb - .02), GL if x > 0 else WH, 14, b=.006)
+        k.ribbon([(surf(z, a, 1.09), (1, 0, 0)) for z, a in zip(np.linspace(1.14, zsh + .01, 9), np.linspace(-38 if x > 0 else -142, -52 if x > 0 else -128, 9))] + [((x * d['sx'] * .55, 0, zsh + (.05 if f else .06)), (1, 0, 0)), ((x * d['sx'] * .5, .09, zsh + .01), (1, 0, 0))], .032, DK, thick=.012, nw=2)
+    out.append(k.build(arm=arm))
+    return out
+
+
+def _drop(p, r, h):
+    v = [(p[0], p[1], p[2] + h / 2)] + [(p[0] + r * cos(a), p[1] + r * sin(a), p[2]) for a in np.arange(6) * pi / 3] + [(p[0] + r * .6 * cos(a), p[1] + r * .6 * sin(a), p[2] - h * .5) for a in np.arange(6) * pi / 3]
+    f = [(0, 1 + i, 1 + (i + 1) % 6) for i in range(6)] + [(1 + i, 7 + i, 7 + (i + 1) % 6, 1 + (i + 1) % 6) for i in range(6)] + [tuple(range(12, 6, -1))]
+    return v, f
+
+
+def make(g):
+    arm, d = make_rig(g)
+    b, surf = body(g, d, arm)
+    acc = accessories(g, d, arm, surf)
+    for o in acc: AO_WITH[o.name] = (b.name,)
+    return arm, d, [b] + acc
+
+
+def preview_mats():
+    for n, (c, r, m) in PREVIEW.items():
+        mt = bpy.data.materials.get(n)
+        if not mt: continue
+        b = mt.node_tree.nodes['Principled BSDF']
+        for l in list(mt.node_tree.links):
+            if l.to_node == b: mt.node_tree.links.remove(l)
+        b.inputs['Base Color'].default_value = (*lin(c), 1); b.inputs['Roughness'].default_value = r; b.inputs['Metallic'].default_value = m
+        if n == 'c_glow': b.inputs['Emission Color'].default_value = (*lin(c), 1); b.inputs['Emission Strength'].default_value = 1.5
+
+
+if __name__ == '__main__':
+    import time
+    for g in ('f', 'm'):
+        reset(); t = time.time()
+        arm, d, obs = make(g)
+        print(g, sum(len(o.data.polygons) for o in obs), 'faces', time.time() - t)
+        preview_mats()
+        for o in obs: o.hide_render = o.name in ('acc_headphones', 'acc_glasses', 'acc_backpack', 'acc_hair')
+        preview(f'/tmp/{g}_front.png', (.9, -3.4, 1.35), (0, 0, .9), (420, 760), 62, 16, sun=(50, 0, 30))
+        preview(f'/tmp/{g}_back.png', (-1.2, 3.3, 1.5), (0, 0, .9), (420, 760), 62, 16, sun=(50, 0, 200))
+        preview(f'/tmp/{g}_head.png', (.35, -1.0, d['head'] + .08), (0, 0, d['head'] - .06), (560, 760), 62, 16, sun=(50, 0, 30))
