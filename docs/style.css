@@ -165,3 +165,6 @@ input[type=range]{accent-color:var(--yellow);width:190px;height:34px}
 .modes .seg{flex-wrap:wrap}@media (max-width:520px){.modes .seg{display:grid;grid-template-columns:1fr 1fr}}
 @media (max-width:520px) and (max-height:780px){#menu .modes p{display:none}#menu .btn{padding-left:15px;padding-right:15px}}
 #big.low{top:62%;font-size:clamp(30px,5vw,60px)}@media (max-aspect-ratio:1/1){#big.low{top:70%}}
+/* nine outfits: the list shrinks a little, then scrolls, so the buttons always stay on screen */
+@media (min-aspect-ratio:1/1){#showroom .side{max-height:100%}#showroom .skins{min-height:0;overflow-y:auto;pointer-events:auto;touch-action:pan-y;scrollbar-width:thin;align-content:start}}
+@media (min-aspect-ratio:1/1) and (min-height:601px) and (max-height:860px){#showroom .skins button{min-height:46px;padding:5px 14px 2px 9px;font-size:17px}#showroom .sw i{height:26px}#showroom .side{gap:10px}#showroom .skins{gap:6px}}
