@@ -69,7 +69,7 @@ Junctions lead only to areas that are truly next to each other. Endless: Bengalu
 
 ## Install
 
-Chrome, Edge and Safari can install the game as an app (menu button, or Settings). A service worker, `docs/sw.js`, keeps a copy for playing offline and, after an update, downloads only the files that changed. Progress is stored in the browser on that device only.
+Chrome, Edge and Safari can install the game as an app (menu button, or Settings). The game opens from the copy saved on the device, so it starts without internet. `src/update.js` compares it with `docs/version.json` when the game opens, when internet comes back, when you return to the app, and from Settings. Changed files download in the background and each one is checked against its hash; then the menu shows an Update Ready card. Later starts the update at the next opening. On mobile data a download over 2 MB asks first, in browsers that tell the game the connection type. `tools/news.json` holds the version number and the What's New lines: raise the number for each release. `node tools/updates.mjs` tests updates between real builds. Progress is stored in the browser on that device only.
 
 ## Days
 
