@@ -64,6 +64,7 @@ const S=[
 ['s_has',512,160,'ಹಾಸನ','HASSAN','#0b57a4','#ffffff','road'],
 ['s_skl',512,160,'ಸಕಲೇಶಪುರ','SAKLESHPUR','#0b57a4','#ffffff','road'],
 ['s_shi',512,160,'ಶಿರಾಡಿ ಘಾಟ್','SHIRADI GHAT','#0b57a4','#ffffff','road'],
+['tow',256,64,'','TOWING','#ffd500','#111111','led2'],
 ['lab',384,96,'ನಮ್ಮ ರೋಬೋ ಲ್ಯಾಬ್','NAMMA ROBO LAB','#1b1147','#7df9ff','shop'],
 ['dnd',384,96,'ಮೀಟಿಂಗ್ ನಡೀತಿದೆ','IN A MEETING, DO NOT DISTURB','#c3121f','#ffffff','shop'],
 ['s_rvc',512,160,'ಹಸಿರು ಮಾರ್ಗಕ್ಕೆ ಇಲ್ಲಿ ಬದಲಿಸಿ','RV ROAD, CHANGE FOR GREEN LINE','#5b2a86','#ffffff','road'],

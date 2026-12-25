@@ -22,7 +22,7 @@ npm start
 | Steam Turbo | E, Shift | Double-tap |
 | Pause, Photo Mode | P | Pause button |
 
-Robots do not eat. Hot dosas, idlis and vadas give off steam, and a turbine in the runner's chest turns that heat into the Steam Turbo. When he catches you he guesses the OTP, or it arrives one second too late, or his own battery gives up and you have to push him.
+Robots do not eat. Hot dosas, idlis and vadas give off steam, and a turbine in the runner's chest turns that heat into the Steam Turbo. When he catches you, one of six scenes plays: he makes you prove you are not a robot, waits for customer care until dark, gets towed from a No Parking spot, guesses the OTP, receives it one second too late, or runs out of battery so that you have to push him.
 
 ## Ways to play
 
