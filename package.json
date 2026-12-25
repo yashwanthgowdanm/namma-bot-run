@@ -7,7 +7,7 @@
   },
   "scripts": {
     "build": "node tools/build.mjs",
-    "assets": "node tools/signs.mjs && python3 blender/make_runners.py && python3 blender/cast.py && python3 blender/city.py && node tools/pack.mjs && python3 audio/compose.py",
+    "assets": "node tools/signs.mjs && node tools/holo.mjs && python3 blender/make_runners.py && python3 blender/cast.py && python3 blender/city.py && node tools/pack.mjs && python3 audio/compose.py",
     "start": "npx --yes http-server docs -c-1 -o"
   },
   "license": "ISC",

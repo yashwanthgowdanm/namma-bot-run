@@ -6,3 +6,4 @@ const NO3D = 'This game needs 3D graphics (WebGL 2), and this browser has it swi
 const make = () => { try { return new Game(document.getElementById('c')); } catch (e) { console.error(e); document.getElementById('ui').innerHTML = `<div class="scr on" id="load"><div class="bx"><div class="logo"><small>ನಮ್ಮ ಬಾಟ್ ರನ್</small>Namma Bot Run</div><p>${NO3D}</p></div></div>`; throw e; } };
 const G = make(); window.__game = G; G.save = save; G.snd.vol = { music: save.set.music, sfx: save.set.sfx };
 G.load((p, t) => G.ui.progress(p, t)).catch((e) => { console.error(e); G.ui.fail('The game could not start. It needs WebGL 2; try an up-to-date Chrome, Edge, Firefox or Safari.'); });
+

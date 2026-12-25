@@ -12,8 +12,10 @@ export const ZONES = {
   nel: { name: 'Nelamangala', road: 'Tumakuru Road', kn: 'ನೆಲಮಂಗಲ', ground: 'g_hwy' }, tum: { name: 'Tumakuru', road: 'Tumakuru Road', end: 'Hampi', km: [275, 70], kn: 'ತುಮಕೂರು', ground: 'g_hwy' }, chi: { name: 'Chitradurga', road: 'Tumakuru Road', end: 'Hampi', km: [140, 200], kn: 'ಚಿತ್ರದುರ್ಗ', ground: 'g_hwy' }, hos: { name: 'Hosapete', road: 'Hampi Road', end: 'Hampi', km: [13, 330], kn: 'ಹೊಸಪೇಟೆ', ground: 'g_hwy' }, hampi: { name: 'Hampi Bazaar', city: 'Hampi', kn: 'ಹಂಪಿ', ground: 'g_hampi' },
   has: { name: 'Hassan', road: 'Hassan Road', end: 'Mangaluru', km: [165, 185], kn: 'ಹಾಸನ', ground: 'g_hwy' }, skl: { name: 'Sakleshpur', road: 'Hassan Road', end: 'Mangaluru', km: [130, 220], kn: 'ಸಕಲೇಶಪುರ', ground: 'g_ghat', bends: 1 }, shi: { name: 'Shiradi Ghat', road: 'Hassan Road', end: 'Mangaluru', km: [100, 250], kn: 'ಶಿರಾಡಿ ಘಾಟ್', ground: 'g_ghat', bends: 1 }, mlr: { name: 'Surathkal Beach', city: 'Mangaluru', kn: 'ಮಂಗಳೂರು', ground: 'g_mlr' },
 };
+/** Where Road Trips begin: the first town on each highway out of Bengaluru. */
+export const GATEWAY = ['ram', 'nel'];
 /** Ticket prices for starting somewhere you have already reached. */
-export const FARE = (z) => z === 'mg' ? 0 : AWAY.includes(z) ? 150 : ROADS.includes(z) ? 100 : 50;
+export const FARE = (z) => z === 'mg' || GATEWAY.includes(z) ? 0 : AWAY.includes(z) ? 150 : ROADS.includes(z) ? 100 : 50;
 export const HOME = ['mg', 'church', 'park', 'market', 'majestic', 'malles', 'basava', 'lalbagh', 'koram', 'indira', 'silk', 'tech', 'metro'], AWAY = ['mysuru', 'hampi', 'mlr'], ROADS = Object.keys(ZONES).filter((k) => ZONES[k].road);
 export const isRoad = (z) => !!ZONES[z].road;
 const NEAR = { mg: ['church', 'park', 'indira', 'metro'], church: ['mg', 'park'], park: ['mg', 'church', 'market', 'majestic', 'metro'], market: ['majestic', 'basava', 'lalbagh', 'park', 'metro', 'ram'], majestic: ['market', 'malles', 'park', 'metro'], malles: ['majestic', 'metro', 'nel'], basava: ['lalbagh', 'market', 'metro'], lalbagh: ['basava', 'market', 'koram', 'metro'], koram: ['indira', 'silk', 'lalbagh'], indira: ['mg', 'koram', 'tech', 'metro'], silk: ['koram', 'tech', 'metro'], tech: ['silk', 'indira'] };
@@ -25,7 +27,13 @@ const OUT = { ram: ['cha'], cha: ['man'], man: ['srp'], srp: ['mysuru'], nel: ['
 const BACK = { srp: ['man'], man: ['cha'], cha: ['ram'], ram: ['market'], hos: ['chi'], chi: ['tum'], tum: ['nel'], nel: ['malles'], shi: ['skl'], skl: ['has'], has: ['nel'] };
 const ENDS = { mysuru: 'srp', hampi: 'hos', mlr: 'shi' };       // the road home; the other choice is the train to KSR Bengaluru, at Majestic
 /** Legal ways on from zone z. prev = where you came from, back = already heading home on a highway. */
-export function ways(z, prev, back) {
+/** Normal runs stay in Bengaluru. Only a Road Trip takes the highways, crossing the city by the shortest way between them. */
+export function ways(z, prev, back, trip) {
+  if (!trip && !isRoad(z) && !ENDS[z]) return near(z, prev, back).filter((k) => !isRoad(k));
+  if (z === 'market') return prev === 'ram' ? ['majestic'] : ['ram']; if (z === 'malles') return prev === 'nel' ? ['majestic'] : ['nel'];
+  if (z === 'majestic') return prev === 'malles' ? ['market'] : prev === 'market' ? ['malles'] : ['market', 'malles']; return near(z, prev, back);
+}
+function near(z, prev, back) {
   if (ENDS[z]) return ['majestic', ENDS[z]]; if (isRoad(z)) return back ? BACK[z] : OUT[z];
   if (z === 'metro') { if (prev === 'silk') return [...RV]; const l = Object.values(LINES).filter((a) => a.includes(prev)); const s = new Set((l.length ? l : [LINES.Purple]).flat()); s.delete(prev); if (RV.includes(prev)) s.add('silk'); return [...s]; } return NEAR[z].filter((k) => k !== prev || NEAR[z].length < 3);
 }

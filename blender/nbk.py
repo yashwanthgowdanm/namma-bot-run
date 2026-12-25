@@ -346,7 +346,7 @@ class Kit:
         me.polygons.foreach_set('use_smooth', [True] * len(k.f))
         uv = me.uv_layers.new(name='UVMap')
         # glTF flips V, undo it for packed (non textured) data
-        packed = [k.mats[m] not in ('sign', 'silk') for m in k.fm]
+        packed = [k.mats[m] not in ('sign', 'silk', 'holo') for m in k.fm]
         out = []; li = 0
         for fi, f in enumerate(k.f):
             for _ in f:

@@ -609,15 +609,12 @@ def ground():
     k = kit('g_hampi'); g(k, -4.2, 4.2, -10, 10, 0, 'slab', '#bd9a6e', sub=4); [g(k, s * 4.2 if s > 0 else -7.5, 7.5 if s > 0 else -4.2, -10, 10, .1, 'slab', '#cfae80') for s in (1, -1)]; [g(k, 7.5 if s > 0 else -45, 45 if s > 0 else -7.5, -10, 10, .02, 'sand', '#c9a877', sub=4) for s in (1, -1)]; [k.box((.34, 1.9, .3), (s * 4.25, -9 + i * 2, .1), P(['#c9a06c', '#dab888'][i % 2], jit=.1), b=.05) for s in (1, -1) for i in range(10)]
     k = kit('g_mlr'); g(k, -4.2, 4.2, -10, 10, 0, 'asphalt', '#75777c', sub=4); g(k, 4.2, 9.4, -10, 10, .16, 'paver', '#c9a58a'); g(k, 9.4, 45, -10, 10, 0, 'grass', '#5c9a48', sub=4); g(k, -7.6, -4.2, -10, 10, .16, 'paver', '#d9c3a0'); g(k, -24, -7.6, -10, 10, -.12, 'sand', '#e8cf9c', sub=5); g(k, -170, -22, -10, 10, -.3, 'water', '#1f7f9a', sub=10); kerb(k, 4.2, L, '#1f5f8a', '#ffffff'); dashes(k, L); edge(k, L, 3.85, '#ffffff')
     k = kit('g_city'); g(k, -90, 90, -10, 10, -11, 'concrete', '#7f7a70', sub=2)
-    k = kit('g_cross'); g(k, -45, 45, -14, 14, 0, 'asphalt', '#73757b', sub=8); [[k.commit([(-3.6 + i * .9, y, .009), (-3.1 + i * .9, y, .009), (-3.1 + i * .9, y + 2.4, .009), (-3.6 + i * .9, y + 2.4, .009)], [(0, 1, 2, 3)], P('#f4f2ea', .6)) for i in range(8)] for y in (-13,)]
-    for s in (1, -1): [k.commit([(s * 6.2 - 1.2, -3.6 + i * .9, .009), (s * 6.2 + 1.2, -3.6 + i * .9, .009), (s * 6.2 + 1.2, -3.1 + i * .9, .009), (s * 6.2 - 1.2, -3.1 + i * .9, .009)], [(0, 1, 2, 3)], P('#f4f2ea', .6)) for i in range(8)]
-    k = kit('g_back'); g(k, -45, 45, -4, 30, .16, 'paver', '#b98a72', sub=6); [k.box((.98, .24, .22), (-44.5 + i, -4, .08), P(['#1c1d20', '#ffcf3a'][i % 2], .8), b=.025) for i in range(90)]
     k = kit('g_corner'); g(k, -20, 20, -20, 20, .16, 'paver', '#b98a72', sub=4)
 
 
 SETS = dict(mysuru=mysuru, hampi=hampi, coast=coast, mg=mg_buildings, market=market_buildings, tech=tech_buildings, land=landmarks, metro=metro_parts, trees=trees, people=people, stalls=stalls, furn=furniture, obst=obstacles, ground=ground)
 if __name__ == '__main__':
-    sys.modules['city'] = sys.modules['__main__']; import city2; SETS.update(city2.SETS2)
+    sys.modules['city'] = sys.modules['__main__']; import city2, neon; SETS.update(city2.SETS2); SETS.update(neon.SETS3)
     import time
     args = sys.argv[1:]; pv = 'preview' in args; pick = [a for a in args if a in SETS] or list(SETS)
     reset(); t0 = time.time()

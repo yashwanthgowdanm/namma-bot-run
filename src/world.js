@@ -24,6 +24,11 @@ const HEAVY = new Set([...Object.values(BLD).flat().map((e) => e[0]), 'raintree'
 // one special challenge that belongs to each of these places
 // how far each hill or rock pile reaches from its centre, so none ever leans over the road
 const WIDE = { hillgreen: 40, hillrock: 19.5, hillfort: 25, boulders3: 10.6, boulders1: 5.4, boulders2: 3.3 };
+// buildings that carry light strips, and old ones that are lit warmly instead
+const LIT = /^(ma|ba|ch|mj|in|ko|mg|tc|mk|hw|ml|my)\d$|^(viaduct|flyover|doubledeck|footbridge|station|portal|skyblock1|toyshop|factory)$/, OLD = /^(vidhana|church|mysorepalace|krmarket|gopuram|hgopuram|citystation|redcourt|bandstand|fortwall|fortgate|mygate|hoysala|mantapa|glasshouse|chariot)$/;
+const HOLO = { mg: [11, 2, 4, 10], church: [9, 2, 10, 3], park: [6, 11], market: [6, 10, 1, 3], majestic: [4, 8, 12, 9, 1], malles: [5, 6, 2, 12], basava: [5, 1, 6, 2], lalbagh: [6, 11], koram: [2, 9, 8, 3, 7], indira: [9, 2, 3, 8, 12], silk: [12, 7, 8, 3], tech: [7, 3, 8, 4] };
+const FACE = { mg: [9, 0], market: [6.9, 6.9], majestic: [9, 9], malles: [8.1, 8.1], basava: [8.1, 8.1], koram: [8.1, 8.1], indira: [9, 0], church: [7.6, 7.6], tech: [12.2, 0], silk: [0, 0] };   // where the shopfronts stand, right and left
+const COR = 10;   // metres from the corner building to the middle of the crossing: narrow streets, so a turn is short
 const SPECIAL = { market: 'carts', metro: 'roof', majestic: 'bays', park: 'garden', lalbagh: 'garden', silk: 'jam', skl: 'rocks', shi: 'rocks', hampi: 'boulders', mlr: 'waves' };
 const GATES = new Set(['metro', 'malles', 'ram', 'cha', 'man', 'nel', 'tum', 'has', 'hos']);   // real railway towns, and the metro tunnel
 const ZERO = new THREE.Matrix4().makeScale(0, 0, 0);
@@ -32,11 +37,12 @@ export class World {
   constructor(gfx, models) {
     this.gfx = gfx; this.scene = gfx.scene; this.pre = {}; const parts = [];
     for (const g of [models.city, models.things]) for (const o of g.scene.children) { const l = []; o.traverse((c) => { if (c.isMesh) { c.updateMatrixWorld(); const ge = c.geometry; for (const n of Object.keys(ge.attributes)) if (!['position', 'normal', 'uv', 'color'].includes(n)) ge.deleteAttribute(n); l.push({ mat: c.material.name.replace(/\.\d+$/, ''), geo: ge }); } }); this.pre[o.name] = l; }
+    { const seen = new Set(); for (const n in this.pre) { const b = n.split('@')[0], k = LIT.test(b) ? 4 : OLD.test(b) ? 8 : 0; if (k) for (const p of this.pre[n]) if (p.mat === 'uber' && !seen.has(p.geo.attributes.uv.array)) { const u = p.geo.attributes.uv, a = u.array; seen.add(a); for (let i = 0; i < u.count; i++) if (a[i * 2 + 1] < 1.5) a[i * 2] += k; } } }
     // fold "name@1" / "name@2" (distant versions) into the full model; most only need a shorter triangle list
     const lodName = (n, i) => this.pre[n + '@' + i]; for (const n of Object.keys(this.pre)) { if (n.includes('@')) continue; for (const p of this.pre[n]) { p.lods = [1, 2].map((i) => { const l = lodName(n, i); return l ? l.find((q) => q.mat === p.mat) || null : undefined; }); parts.push(p); } } for (const n of Object.keys(this.pre)) if (n.includes('@')) delete this.pre[n];
-    this.batch = {}; this.shapes(); const cap = { uber: 3800, sign: 1700, window: 900, leaf: 1700, road: 170 };
+    this.batch = {}; this.shapes(); const cap = { uber: 3800, sign: 1700, window: 900, leaf: 1700, road: 170, holo: 420 };
     for (const k in cap) { const ps = parts.filter((p) => p.mat === k); let v = 0, i = 0; for (const p of ps) { v += p.geo.attributes.position.count; i += p.geo.index.count; for (const q of p.lods) if (q) { i += q.geo.index.count; if (q.geo.attributes.position.array !== p.geo.attributes.position.array) v += q.geo.attributes.position.count; } }
-      const b = new THREE.BatchedMesh(cap[k], v, i, M[k]); b.sortObjects = k === 'uber' || k === 'leaf'; b.renderOrder = { uber: 0, leaf: 1, window: 2, sign: 3, road: 5 }[k]; b.frustumCulled = false; b.castShadow = k === 'uber' || k === 'leaf'; b.receiveShadow = true;
+      const b = new THREE.BatchedMesh(cap[k], v, i, M[k]); b.sortObjects = k === 'uber' || k === 'leaf'; b.renderOrder = { uber: 0, leaf: 1, window: 2, sign: 3, road: 5, holo: 9 }[k]; b.frustumCulled = false; b.castShadow = k === 'uber' || k === 'leaf'; b.receiveShadow = k !== 'holo';
       const obr = b.onBeforeRender, cc = this.cull || (this.cull = new THREE.PerspectiveCamera()); b.perObjectFrustumCulled = true;
       b.onBeforeRender = (r, s, c, g, m) => { cc.fov = Math.min(140, c.fov * 1.28); cc.aspect = gfx.cam.aspect * 1.12; cc.near = .1; cc.far = c.isMirror ? gfx.Q.rfar : 420; cc.updateProjectionMatrix(); cc.matrixWorld.copy(c.matrixWorld); cc.matrixWorldInverse.copy(c.matrixWorldInverse); b._visibilityChanged = true; obr.call(b, r, s, cc, g, m); }; b.onBeforeShadow = (r, o, c, sc, g, m) => { b._visibilityChanged = true; obr.call(b, r, null, sc, g, m); };
       for (const p of ps) { const same = p.lods.map((q) => q && q.geo.attributes.position.array === p.geo.attributes.position.array); const lists = [p.geo.index.array, ...p.lods.filter((q, j) => same[j]).map((q) => q.geo.index.array)]; const all = new Uint32Array(lists.reduce((a, x) => a + x.length, 0)); let o = 0; const off = lists.map((x) => { all.set(x, o); o += x.length; return o - x.length; });
@@ -78,7 +84,7 @@ export class World {
 
   // ---------------------------------------------------------------- segments
   newSeg(zone, ox, oz, yaw, first, len) {
-    const n = len ?? 17 + Math.floor(this.rnd() * 5); const g = { zone, ox, oz, yaw, chunks: new Map(), obs: [], items: [], n, L: (n + 1) * CH + 14, first, next: first ? -8 : 1, bl: first ? -150 : 21, br: first ? -150 : 21, row: first ? 62 : 78, par: this.par = 1 - (this.par || 0), dyn: [], trainT: 2, last: -1, batt: 120, food: 60, power: 150, sp: 0 };
+    const n = len ?? 17 + Math.floor(this.rnd() * 5); const g = { zone, ox, oz, yaw, chunks: new Map(), obs: [], items: [], n, L: (n + 1) * CH + COR, first, next: first ? -8 : 1, bl: first ? -150 : 21, br: first ? -150 : 21, row: first ? 62 : 54, par: this.par = 1 - (this.par || 0), dyn: [], trainT: 2, last: -1, batt: 120, food: 60, power: 150, sp: 0 };
     g.M = new THREE.Matrix4().compose(new THREE.Vector3(ox, 0, oz), new THREE.Quaternion().setFromEuler(new THREE.Euler(0, yaw, 0)), new THREE.Vector3(1, 1, 1)); g.f = new THREE.Vector2(-Math.sin(yaw), -Math.cos(yaw)); g.r = new THREE.Vector2(Math.cos(yaw), -Math.sin(yaw)); return g;
   }
   toWorld(seg, s, x, y, out) { return out.set(seg.ox + seg.f.x * s + seg.r.x * x, y, seg.oz + seg.f.y * s + seg.r.y * x); }
@@ -86,30 +92,30 @@ export class World {
     this.seed = seed % 2147483646 + 1; this.homeward = false; for (const g of [this.seg, this.old, ...(this.arms || [])]) if (g) this.killSeg(g); this.old = null; this.arms = null; this.par = 1; this.turns = 0; this.seen = { [zone]: 1 }; this.prevZone = null;
     this.lv = 0; this.seg = this.newSeg(zone, 0, 0, 0, true, 14); this.junctionDone = false; this.speed = 12; this.view = 210 * this.gfx.Q.view; this.fill(this.seg, 0, this.view);
   }
-  killSeg(g) { for (const c of g.chunks.values()) c.forEach((h) => this.del(h)); g.chunks.clear(); for (const o of g.obs) this.delOb(o); for (const it of g.items) this.freeItem(it); for (const d of g.dyn) this.del(d.h); g.obs = []; g.items = []; g.dyn = []; }
+  killSeg(g) { for (const c of g.chunks.values()) c.forEach((h) => this.del(h)); g.chunks.clear(); for (const o of g.obs) this.delOb(o); for (const it of g.items) this.freeItem(it); for (const d of g.dyn) { this.del(d.h); if (d.h2) this.del(d.h2); } g.obs = []; g.items = []; g.dyn = []; }
   delOb(o) { if (o.h) this.del(o.h); if (o.ani) { o.ani.release(); o.ani = null; } }
   fill(g, s, view, decorOnly) {
     while (g.next <= g.n && g.next * CH < s + view) { const l = []; g.chunks.set(g.next, l); this.decor(g, g.next, l); g.next++; if (g.next > g.n) this.junction(g, l); }
     if (!decorOnly) while (g.row < Math.min(s + view - 25, g.L - 78)) this.rowGen(g);
   }
   /** One or two ways on from here, always real neighbours. A single way on is a sharp bend. */
-  options(z) { const seen = this.seen || (this.seen = {}); const c = ways(z, this.prevZone, this.homeward).map((k) => [k, (seen[k] || 0) + (k === this.prevZone ? 1.5 : 0) + this.rnd() * .9]).sort((a, b) => a[1] - b[1]).map((e) => e[0]).slice(0, 2); for (const k of c) seen[k] = (seen[k] || 0) + (c.length > 1 ? .5 : 1); if (c.length === 1) return this.rnd() < .5 ? [c[0], null] : [null, c[0]]; return this.rnd() < .5 ? c : [c[1], c[0]]; }
+  options(z) { const seen = this.seen || (this.seen = {}); const c = ways(z, this.prevZone, this.homeward, this.trip).map((k) => [k, (seen[k] || 0) + (k === this.prevZone ? 1.5 : 0) + this.rnd() * .9]).sort((a, b) => a[1] - b[1]).map((e) => e[0]).slice(0, 2); for (const k of c) seen[k] = (seen[k] || 0) + (c.length > 1 ? .5 : 1); if (c.length === 1) return this.rnd() < .5 ? [c[0], null] : [null, c[0]]; return this.rnd() < .5 ? c : [c[1], c[0]]; }
   junction(g, l) {
-    const L = g.L, A = (...a) => this.add(l, g, ...a), rural = isRoad(g.zone), one = g.opt = this.options(g.zone); A('g_cross', 0, 0, L); A('g_back', 0, 0, L + 18); void one;
-    A('gantry', 0, 0, L - 27); (g.over = g.over || []).push({ s: L - 27, h: 7.6 }); g.opt.forEach((z, i) => { const x = i ? 2.75 : -2.75; if (z) { A('sgn_' + signFor(g.zone, z, this.homeward).key, x, 6.6, L - 27.5); A(i ? 'arrowR' : 'arrowL', x, 5.0, L - 27.5); } else A('bendboard', x, 3.45, L - 27.4, 0, .85); });
-    for (let i = -2; i <= 2; i++) A(i % 2 ? 'hoardblock' : 'jersey', i * 2.25, 0, L + 9); if (g.opt[0]) A('arrowL', -5.4, 1.4, L + 9); if (g.opt[1]) A('arrowR', 5.4, 1.4, L + 9); for (const x of [-7, 7]) A('cone', x, 0, L + 8.5); g.opt.forEach((z, i) => { if (!z) for (let k = -2; k <= 2; k++) A(k % 2 ? 'hoardblock' : 'jersey', i ? 9 : -9, 0, L + k * 2.25, i ? -Math.PI / 2 : Math.PI / 2); });
+    const L = g.L, A = (...a) => this.add(l, g, ...a), rural = isRoad(g.zone), one = g.opt = this.options(g.zone); A(rural ? 'g_crossr' : 'g_cross', 0, 0, L); A('g_back', 0, 0, L + 12); void one;
+    A('gantry', 0, 0, L - 21); (g.over = g.over || []).push({ s: L - 21, h: 7.6 }); g.opt.forEach((z, i) => { const x = i ? 2.75 : -2.75; if (z) { A('sgn_' + signFor(g.zone, z, this.homeward).key, x, 6.6, L - 21.5); A(i ? 'arrowR' : 'arrowL', x, 5.0, L - 21.5); } else A('bendboard', x, 3.45, L - 21.4, 0, .85); });
+    for (let i = -2; i <= 2; i++) A(i % 2 ? 'hoardblock' : 'jersey', i * 2.25, .12, L + 6.8); if (g.opt[0]) { A('arrowL', -5.4, 1.4, L + 6.8); A('hoL', -4.6, .5, L + 6.2); } if (g.opt[1]) { A('arrowR', 5.4, 1.4, L + 6.8); A('hoR', 4.6, .5, L + 6.2); } A('horing', 0, .02, L); g.opt.forEach((z, i) => { if (!z) for (let k = -2; k <= 2; k++) A(k % 2 ? 'hoardblock' : 'jersey', i ? 9 : -9, 0, L + k * 2.25, i ? -Math.PI / 2 : Math.PI / 2); });
     const o = g.opt.filter(Boolean), pal = o.includes('mysuru') ? 'palace' : o.includes('hampi') ? 'hampi' : o.includes('lalbagh') && this.rnd() < .6 ? 'glass' : o.includes('majestic') && this.rnd() < .6 ? 'station' : o.includes('park') ? 'vidhana' : o.includes('market') ? 'temple' : AHEAD[o[0]] || AHEAD.mg;
-    if (pal === 'palace') { A('mysorepalace', 0, .16, L + 30); for (const x of [-16, -11, 11, 16]) A('palm', x, .16, L + 21, x); for (const x of [-21, -6, 6, 21]) A('flowers', x, .16, L + 20); }
-    else if (pal === 'hampi') { A('hgopuram', 0, .16, L + 22, 0, 1.3); A('mantapa', -14, .16, L + 21); A('mantapa', 14, .16, L + 21); A('boulders3', -25, .16, L + 30); A('hillrock', 12, .16, L + 52, 1, 1.4); A('hillrock', -16, .16, L + 56, 2, 1.5); A('chariot', 7.4, .16, L + 18.5, .4, .8); }
-    else if (pal === 'vidhana') { A('vidhana', 0, .16, L + 30); for (const x of [-16, -12, 12, 16]) A('palm', x, .16, L + 21, x); A('fountain', -13, .16, L + 26, 0, .6); A('fountain', 13, .16, L + 26, 0, .6); }
-    else if (pal === 'glass') { A('glasshouse', 0, .16, L + 23); for (const x of [-20, 20]) A('raintree', x, .16, L + 22, x); for (const x of [-12, 12]) A('flowers', x, .16, L + 20); }
-    else if (pal === 'station') { A('citystation', 0, .16, L + 21); for (const x of [-20, 20]) A('palm', x, .16, L + 20, x); }
-    else if (pal === 'temple') { A('gopuram', 0, .16, L + 20, 0, 1.25); A('mk3', -13, .16, L + 20); A('mk4', 12.6, .16, L + 20); A('mk5', -23, .16, L + 20); A('mk2', 22, .16, L + 20); }
-    else if (pal === 'fort') { A('fortwall', -11, .1, L + 20); A('fortwall', 9, .1, L + 20); A('gopuram', 3, .1, L + 34, 0, 1.4); for (const x of [-20, 20]) A('raintree', x, .1, L + 24, x); }
-    else if (pal === 'rock') { A('hillrock', 0, -.5, L + 44, 1, 1.6); A('boulders1', -13, 0, L + 24, 1, 1.3); A('boulders3', 12, 0, L + 25, 2, 1.3); for (const x of [-21, -6, 6, 20]) A('neem', x, .1, L + 20 + (x & 3), x, .9); }
-    else if (pal === 'green') { A('hillgreen', 0, -1, L + 56, 1, 1.4); A('hillgreen', -34, -1, L + 60, 3, 1.3); A('hillgreen', 36, -1, L + 60, 5, 1.3); for (const x of [-20, -12, -4, 4, 12, 20]) A(x % 3 ? 'raintree' : 'areca', x, .1, L + 20 + (x & 3), x, 1); }
-    else { A(pal[0], -15, .16, L + 20); A(pal[1], 0, .16, L + 20); A(pal[2], 15.5, .16, L + 20); if (rural) for (const x of [-24, 24]) A('raintree', x, .1, L + 21, x); }
-    if (!rural) { for (const x of [-19, -9, 9, 19]) A('lamp', x, 0, L + 15, 0); for (let i = 0; i < 10; i++) A('ppl' + (1 + i % 14), -18 + i * 4 + this.rnd(), .16, L + 15.6 + this.rnd() * 1.6, this.rnd() - .5); } else for (const x of [-9, 9]) A('lamp', x, 0, L + 15, 0);
+    if (pal === 'palace') { A('mysorepalace', 0, .16, L + 25); for (const x of [-16, -11, 11, 16]) A('palm', x, .16, L + 16, x); for (const x of [-21, -6, 6, 21]) A('flowers', x, .16, L + 15); }
+    else if (pal === 'hampi') { A('hgopuram', 0, .16, L + 17, 0, 1.3); A('mantapa', -14, .16, L + 16); A('mantapa', 14, .16, L + 16); A('boulders3', -25, .16, L + 25); A('hillrock', 12, .16, L + 47, 1, 1.4); A('hillrock', -16, .16, L + 51, 2, 1.5); A('chariot', 7.4, .16, L + 13.5, .4, .8); }
+    else if (pal === 'vidhana') { A('vidhana', 0, .16, L + 25); for (const x of [-16, -12, 12, 16]) A('palm', x, .16, L + 16, x); A('fountain', -13, .16, L + 21, 0, .6); A('fountain', 13, .16, L + 21, 0, .6); }
+    else if (pal === 'glass') { A('glasshouse', 0, .16, L + 18); for (const x of [-20, 20]) A('raintree', x, .16, L + 17, x); for (const x of [-12, 12]) A('flowers', x, .16, L + 15); }
+    else if (pal === 'station') { A('citystation', 0, .16, L + 16); for (const x of [-20, 20]) A('palm', x, .16, L + 15, x); }
+    else if (pal === 'temple') { A('gopuram', 0, .16, L + 15, 0, 1.25); A('mk3', -13, .16, L + 15); A('mk4', 12.6, .16, L + 15); A('mk5', -23, .16, L + 15); A('mk2', 22, .16, L + 15); }
+    else if (pal === 'fort') { A('fortwall', -11, .1, L + 15); A('fortwall', 9, .1, L + 15); A('gopuram', 3, .1, L + 29, 0, 1.4); for (const x of [-20, 20]) A('raintree', x, .1, L + 19, x); }
+    else if (pal === 'rock') { A('hillrock', 0, -.5, L + 39, 1, 1.6); A('boulders1', -13, 0, L + 19, 1, 1.3); A('boulders3', 12, 0, L + 20, 2, 1.3); for (const x of [-21, -6, 6, 20]) A('neem', x, .1, L + 15 + (x & 3), x, .9); }
+    else if (pal === 'green') { A('hillgreen', 0, -1, L + 51, 1, 1.4); A('hillgreen', -34, -1, L + 55, 3, 1.3); A('hillgreen', 36, -1, L + 55, 5, 1.3); for (const x of [-20, -12, -4, 4, 12, 20]) A(x % 3 ? 'raintree' : 'areca', x, .1, L + 15 + (x & 3), x, 1); }
+    else { A(pal[0], -15, .16, L + 15); A(pal[1], 0, .16, L + 15); A(pal[2], 15.5, .16, L + 15); if (rural) for (const x of [-24, 24]) A('raintree', x, .1, L + 16, x); }
+    if (!rural) { for (const x of [-19, -9, 9, 19]) A('lamp', x, 0, L + 10, 0); for (let i = 0; i < 10; i++) A('ppl' + (1 + i % 14), -18 + i * 4 + this.rnd(), .16, L + 10.6 + this.rnd() * 1.6, this.rnd() - .5); } else for (const x of [-9, 9]) A('lamp', x, 0, L + 10, 0);
   }
   spawnArms() {
     const g = this.seg, C = this.toWorld(g, g.L, 0, 0, new THREE.Vector3()); this.arms = [1, -1].map((d, i) => { if (!g.opt[i]) return null; const a = this.newSeg(g.opt[i], C.x, C.z, g.yaw + d * Math.PI / 2, false); a.par = (g.par + 1 + i) % 3; return a; });
@@ -136,9 +142,10 @@ export class World {
       if (o.ani) { o.ani.update(dt, o, s); }
       if (o.s + (o.d || 1) < s - 9) { this.delOb(o); g.obs.splice(i, 1); } }
     for (let i = g.items.length - 1; i >= 0; i--) { const it = g.items[i]; if (it.tv) { const car = it.tv; if (car.go0 - s < 55) { it.s += car.tv * dt; this.placeItem(g, it); } } if (it.s < s - 7) { this.freeItem(it); g.items.splice(i, 1); } }
+    if (HOME.includes(g.zone)) this.skyway(g, s, dt, speed);
     // trains on the MG Road viaduct, and on the tracks beside you
     if (g.zone === 'mg' || g.zone === 'indira') { g.trainT -= dt; if (g.trainT < 0) { g.trainT = 13 + this.rnd() * 8; const dir = this.rnd() < .5 ? 1 : -1; for (let k = 0; k < 4; k++) { const h = this.add(null, g, k === 0 ? 'metro_front' : 'metro_mid', 0, -60, 0); g.dyn.push({ h, s: s + (dir > 0 ? 190 + k * 12.3 : -70 - k * 12.3), v: dir > 0 ? -16 : speed + 17, x: dir > 0 ? -13.7 : -10.5, y: 9.3, ry: dir > 0 ? 0 : Math.PI, ttl: 22 }); } } }
-    for (let i = g.dyn.length - 1; i >= 0; i--) { const d = g.dyn[i]; d.s += d.v * dt; d.ttl -= dt; this.move(d.h, g, d.x, d.y, d.s, d.ry); if (d.ttl < 0 || d.s > g.L - 20 || d.s < s - 90) { this.del(d.h); g.dyn.splice(i, 1); } }
+    for (let i = g.dyn.length - 1; i >= 0; i--) { const d = g.dyn[i]; d.s += d.v * dt; d.ttl -= dt; const y = d.bob === undefined ? d.y : d.y + Math.sin(d.ttl * 2.1 + d.bob) * .22; this.move(d.h, g, d.x, y, d.s, d.ry, d.sc || 1); if (d.h2) this.move(d.h2, g, d.x, y, d.s, d.ry); if (d.ttl < 0 || d.s > g.L - 20 || d.s < s - 90) { this.del(d.h); if (d.h2) this.del(d.h2); g.dyn.splice(i, 1); } }
   }
   /** Traffic behaves like traffic: brakes behind whatever is in its lane, or signals and changes lane if there is room. */
   drive(g, o, s, dt) {
@@ -189,7 +196,22 @@ export class World {
       if (g.rv && i === 3) { A('gantry', 0, 0, s0 + 2); A('sgn_rvc', 0, 6.6, s0 + 1.5); (g.over = g.over || []).push({ s: s0 + 2, h: 7.6 }); }
       if (st) { A('station', 0, 0, s0 + 10); for (let k = 0; k < 7; k++) { const sd = R() < .5 ? 1 : -1; A('ppl' + (1 + Math.floor(R() * 14)), sd * (5 + R() * 2), 1.06, s0 + R() * 20, face(sd) + (R() - .5)); } } else { A('catenary', 0, 0, s0 + 10); if (i % 6 === 2 && i > 2) 0; }
       if (!near) for (const sd of [1, -1]) { if ((i + (sd > 0 ? 1 : 0)) % 2 === 0) A('skyblock1', sd * (24 + R() * 6), -11, s0 + (sd > 0 ? 12 : 4), sd > 0 ? -H * (R() < .5 ? 1 : 2) * 0 : 0); A(this.pick(['raintree', 'palm', 'gulmohar', 'neem']), sd * (12 + R() * 6), -11, s0 + R() * 20, R() * 6, 1.15 + R() * .4); A('raintree', sd * (38 + R() * 14), -11, s0 + R() * 20, R() * 6, 1.3); if (R() < .2) A(this.pick(['tc1', 'tc4', 'tc2']), sd * (58 + R() * 10), -11, s0 + 10, face(sd)); if (R() < .16) A('gopuram', sd * 20, -11, s0 + 6, face(sd), 1.2); }
+      if (!near && i % 2) A('nt' + (1 + Math.floor(R() * 3)), (R() < .5 ? 1 : -1) * (40 + R() * 24), -11, s0 + 8, (R() - .5) * 1.2, 1 + R() * .3); if (!near && i % 5 === 3) A('bigscreen', (R() < .5 ? 1 : -1) * 17, -6, s0 + 12, 0);
     }
+    this.future(A, g, i, s0, z, near);
+  }
+  /** What 2050 adds to a street: holograms on the footpath, screens on the walls and roofs, towers behind. */
+  future(A, g, i, s0, z, near) {
+    const R = () => this.rnd(), H = Math.PI / 2, set = HOLO[z]; if (!set) return; const park = z === 'park' || z === 'lalbagh', sd = i % 2 ? 1 : -1, F = FACE[z] || [0, 0];
+    if (R() < (park ? .3 : .62) && s0 > 24 && s0 < g.L - 45) A('ho' + set[Math.floor(R() * set.length)], sd * (5.5 + R() * .5), .14, s0 + 5 + R() * 10, sd * -.22, .92);
+    if (!park && !near) { const f = F[sd > 0 ? 0 : 1]; if (f && i % 3 === (sd > 0 ? 0 : 1)) A('sidescreen', sd * f, -.6 + R() * 1.6, s0 + 6 + R() * 8, sd > 0 ? 0 : Math.PI); if (i % 6 === 4) A('bigscreen', (R() < .5 ? 1 : -1) * (15 + R() * 4), R() * 3, s0 + 14, 0); }
+    if (!near && i % 2 === 0) for (const q of [1, -1]) if (R() < (park ? .5 : .75) && !(g.first && q > 0 && s0 < 90)) A('nt' + (1 + Math.floor(R() * 3)), q * ((park ? 62 : 44) + R() * 26), -.2, s0 + R() * 16, q * -.55 + (R() - .5) * .3, .9 + R() * .45); void H;
+  }
+  /** Sky autos and delivery drones on their own lanes above the street. */
+  skyway(g, s, dt, speed) {
+    if ((g.skyT = (g.skyT ?? 2.5) - dt) > 0) return; g.skyT = 3.2 + this.rnd() * 4.5; const dir = this.rnd() < .6 ? 1 : -1, x = (this.rnd() < .5 ? -1 : 1) * (1.5 + this.rnd() * 4), far = this.view * .8, v = dir > 0 ? -(9 + this.rnd() * 6) : speed + 7 + this.rnd() * 5, s1 = dir > 0 ? s + far : s - 26; if (s1 > g.L - 30 && dir > 0) return;
+    if (this.rnd() < .55) { const y = 10.5 + this.rnd() * 4, ry = dir > 0 ? 0 : Math.PI; g.dyn.push({ h: this.add(null, g, 'auto', x, y, s1, ry), h2: this.add(null, g, 'flykit', x, y, s1, ry), s: s1, v, x, y, ry, bob: this.rnd() * 6, ttl: 16 }); }
+    else { const n = 1 + Math.floor(this.rnd() * 3), y = 8.6 + this.rnd() * 2; for (let k = 0; k < n; k++) g.dyn.push({ h: this.add(null, g, 'drone', x, y, s1, 0, 1.25), sc: 1.25, s: s1 + k * 4.5 * dir, v, x: x + (k % 2) * 1.1, y: y + k * .3, ry: dir > 0 ? 0 : Math.PI, bob: k * 2, ttl: 16 }); }
   }
   // ---------------------------------------------------------------- gameplay rows
   ob(g, name, lane, s, extra = {}) {
@@ -211,14 +233,14 @@ export class World {
       const h = this.ob(g, R() < .55 && !station && !bridge ? 'hookload' : 'movebar', lanes[0], s + 4, { ry: 0 }) || { name: '' }; const wide = R() < .5; h.sw = { t: R() * 3, hold: Math.max(.75, 1.25 - lv * .1), go: .6, path: wide ? [-1, 0, 1, 0] : [lanes[0], lanes[0] ? 0 : lanes[1]] }; if (h.name === 'hookload') g.obs.push({ name: 'crane', t: 'none', lane: 9, x: 6.3, s: s + 4, d: 1, h: this.add(null, g, 'crane', 6.3, 0, s + 4, 0, [-1, 1, 1]) }); this.coins(g, lanes[2], s + 1, 5); adv += 5; g.last = 'works';
     } else if (learn >= 1 && lv >= .4 && q0 > 1 - Math.min(.3, .1 + lv * .06) && s > 90 && !station) {   // set pieces that need a plan
       const a = lanes[0], b = lanes[1], c = lanes[2], gap = v * Math.max(.82, 1.08 - lv * .05); if (R() < .5) { this.ob(g, this.pick(Z.jump), 0, s); this.ob(g, this.pick(Z.jump), -1, s) ; this.ob(g, this.pick(Z.jump), 1, s); for (const l of [-1, 0, 1]) this.ob(g, this.pick(Z.slide), l, s + gap); this.coins(g, 0, s + gap - 2.6, 4, .5, 1.7); adv = gap + v * 1.35; }
-      else { const e = R() < .5 ? 1 : -1, st = (n, l, q) => this.ob(g, n, l, q, { v: 0 }) || this.ob(g, 'jersey', l, q); const B_ = Z.block.filter((n) => !n.startsWith('cow')); st(this.pick(B_), e, s); st(this.pick(B_), 0, s); st(this.pick(B_), -e, s + gap * 1.15); if (R() < .5) st(this.pick(B_), 0, s + gap * 1.15); this.coins(g, -e, s - 5, 6); this.coins(g, e, s + gap * 1.15 - 4, 6); adv = gap * 1.15 + v * 1.3; } g.last = 'plan'; void a; void b; void c;
+      else { const e = R() < .5 ? 1 : -1, st = (n, l, q) => this.ob(g, n, l, q, { v: 0 }) || this.ob(g, 'jersey', l, q); const B_ = Z.block.filter((n) => !n.startsWith('cow')); st(this.pick(B_), e, s); st(this.pick(B_), 0, s); const both = R() < .5, g2 = gap * (both ? 1.5 : 1.2) + 4; st(this.pick(B_), -e, s + g2); if (both) st(this.pick(B_), 0, s + g2); this.coins(g, -e, s - 5, 6); this.coins(g, e, s + g2 - 4, 6); adv = g2 + v * 1.3; } g.last = 'plan'; void a; void b; void c;
     } else if (learn >= 2 && r < .2 && s > 110 && g.last !== 'pit' && !station && !bridge) {   // flooded dig: grind or wall-run across
       const o = { name: 'pit', t: 'pit', s: s + 9, d: 7, x: 0, h: this.add(null, g, 'pit', 0, 0, s + 9) }; g.obs.push(o); const w = learn >= 3 && R() < .55 ? (R() < .5 ? 1 : -1) : 0; const rails = w ? [R() < .6 ? -w : 0] : lanes.slice(0, R() < .5 ? 2 : 1);
       for (const l of rails) { g.obs.push({ name: 'rail', t: 'rail', lane: l, x: l * LANE, s: s + 9, d: 8.6, h: this.add(null, g, 'rail', l * LANE, 0, s + 9) }); this.coins(g, l, s + 2.5, 8, 1.75, 1.75); }
       if (w) { g.obs.push({ name: 'wallrun', t: 'wall', side: w, x: w * 4.0, s: s + 9, d: 9, h: this.add(null, g, 'wallrun', w * 4.0, 0, s + 9) }); for (let i = 0; i < 8; i++) this.item(g, 'coin', w * 3.1, 2.2, s + 2.4 + i * 1.75); } g.last = 'pit'; adv = 22 + v * 1.2;
     } else if (r < .42) {   // long vehicles in one or two lanes
       const two = R() < .3 + hard * .4; const n = this.pick(Z.long); const ls = lanes.slice(0, two ? 2 : 1); let len = 0; for (const l of ls) { const o = this.ob(g, n, l, s + 6, { v: 0 }) || { d: 5, s, x: l * LANE, h: null }; if (!o.h) continue; len = Math.max(len, o.d * 2); if (n === 'metro_front') { o.ry = 0; this.move(o.h, g, o.x, 0, o.s, 0); if (R() < .6) { const o2 = { ...o, name: 'metro_mid', s: o.s + 12.3, h: this.add(null, g, 'metro_mid', o.x, 0, o.s + 12.3) }; g.obs.push(o2); len = 24; } } }
-      const free = lanes[2]; this.coins(g, free, s + 1, Math.min(9, len / 1.7 | 0)); if (len > 9 && hard > .3 && R() < .5) this.low(g, free, s + 6, Z); adv += len; g.last = 'long';
+      const free = lanes[2]; this.coins(g, free, s + 1, Math.min(9, len / 1.7 | 0)); if (len > 9 && hard > .3 && R() < .5) this.low(g, free, s + 6, Z); adv += len + v * .12; g.last = 'long';
     } else if (r < .6) {   // traffic: towards you, or slower ahead of you; later on it cuts across after signalling
       const cnt = R() < .4 + hard * .3 ? 2 : 1, same = g.zone !== 'metro' && R() < .3; for (let i = 0; i < cnt; i++) { const n = this.pick(Z.move), cut = g.zone !== 'metro' && R() < Math.min(.75, lv * .45 + s / 4000) ? 1 : 0; const o = this.ob(g, n, lanes[i], s + (same ? 4 : 26) + i * 11, { v: n === 'metro_front' ? 9 : same ? -(4 + R() * 3) : 5 + R() * 5, ry: same ? Math.PI : 0, cut }); if (o && n === 'metro_front') o.kind = 'rail'; } this.coins(g, lanes[2], s, 7); adv += 14; g.last = 'move';
     } else {   // mixed row, at least one lane always passable

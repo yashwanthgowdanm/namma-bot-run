@@ -44,8 +44,15 @@ def kick(v=1.): t = T(.36); f = 46 + 128 * np.exp(-t * 42); return np.tanh((np.s
 def clap(v=1.): t = T(.28); n = bp(rng.standard_normal(len(t)), 900, 7500); e = sum(np.exp(-np.maximum(t - q, 0) * (190 if i < 2 else 21)) * (t >= q) for i, q in enumerate((0, .011, .023))); return n * e * v * .55
 def hat(v=1., o=False): t = T(.3 if o else .06); return hp(rng.standard_normal(len(t)), 7600, 3) * np.exp(-t * (13 if o else 78)) * v * .4
 def cym(v=1.): t = T(.5); return sum(np.sin(2 * np.pi * f * t + i) for i, f in enumerate((2093, 3171, 4630, 6120, 7411))) * np.exp(-t * 7) * v * .09
+def saw(f0, t, cut):
+    """Bright synth wave whose filter closes along cut(t)."""
+    n = np.arange(1, max(2, int(9000 / f0)))[:46]; return sum(np.sin(2 * np.pi * f0 * k * t + k * .7) / k * np.exp(-(f0 * k / cut) ** 2) for k in n)
 def bass(f0, dur, v=1.):
-    t = T(dur + .05); y = sum(np.sin(2 * np.pi * f0 * n * t) / n * np.exp(-t * n * 1.7) for n in range(1, 11)); y += .7 * np.sin(2 * np.pi * f0 * t); return np.tanh(y * 1.25) * np.clip(t / .004, 0, 1) * np.clip((dur + .05 - t) / .05, 0, 1) * v * .5
+    t = T(dur + .05); cut = 260 + 2300 * np.exp(-t * 15); y = saw(f0 * .996, t, cut) + saw(f0 * 1.004, t, cut) + 1.1 * np.sin(2 * np.pi * f0 * t); return np.tanh(y * .9) * np.clip(t / .003, 0, 1) * np.clip((dur + .05 - t) / .05, 0, 1) * v * .5
+def pluck(f0, dur, v=1., open_=1.):
+    t = T(dur + .22); cut = 500 + 4200 * open_ * np.exp(-t * 11); return (saw(f0 * .997, t, cut) + saw(f0 * 1.003, t, cut)) * np.exp(-t * 7.5) * np.clip(t / .002, 0, 1) * v * .3
+def swell(f0, dur):
+    t = T(dur); cut = 300 + 2600 * (t / dur) ** 2; return sum(saw(f0 * 2 ** (d / 1200), t, cut) for d in (-11, 0, 9)) * np.clip(t / .5, 0, 1) * np.clip((dur - t) / .06, 0, 1) * .14
 
 drone, drums, mrid, bas, lead = (Stem() for _ in range(5))
 # drone: tanpura (P S' S' S) and a soft pad that follows the harmony
@@ -79,6 +86,11 @@ for b4 in range(4): t = T(3.0); drums.add(hp(rng.standard_normal(len(t)), 3500) 
 # bass: off-beat drive with octave jumps
 for i, r in enumerate(ROOT):
     for bt in range(8): [bas.add(bass(hz(r, -2) * (2 if o else 1), d * B, .95), (i * 8 + bt + p) * B, .62, 0, .02) for p, d, o in (((.0, .2, 0), (.5, .22, 0), (.75, .2, 1)) if bt % 4 != 3 else ((0, .2, 0), (.25, .2, 0), (.5, .2, 1), (.75, .2, 0)))]
+# arpeggio in the raga's own notes, passing left and right, opening up as each part builds
+for i, c in enumerate(CH):
+    up = [c[0], c[1], c[2], c[0] + 5, c[2], c[1] + 5, c[2], c[1]]
+    for q in range(32): bas.add(pluck(hz(up[q % 8], 1 if (i // 2) % 2 else 0), S16, .9 if q % 4 == 0 else .62, .35 + .65 * ((i % 4) / 3)), (i * 8 + q / 4) * B, .15, .62 if q % 2 else -.62, .42)
+for b4 in range(4): [bas.add(swell(hz(d, -1), 4 * B), (b4 * 32 + 28) * B, .3, p_, .35) for d, p_ in ((0, -.4), (2, .4), (3, 0))]
 # lead line: (degree, beats); '-' rests. Degrees 0..4 = S R G P N, 5 = upper S
 A = [(5, 1), (4, .5), (5, .5), (6, 1), (5, 1), (4, .5), (3, .5), (4, 1), (3, .5), (2, .5), (3, 1), (2, .5), (3, .5), (4, 1), (5, 1.5), ('-', .5), (5, .5), (6, .5), (7, 1), (6, .5), (5, .5), (4, 1), (5, .5), (4, .5), (3, 1), (2, .5), (1, .5), (2, .75), (3, .25), (2, .5), (1, .5), (0, 1.5), ('-', .5)]
 A2 = [(7, 1), (6, .5), (7, .5), (8, 1), (7, .5), (6, .5), (7, .5), (6, .5), (5, 1), (4, .5), (5, .5), (6, 1), (5, .25), (6, .25), (7, .25), (6, .25), (5, .5), (4, .5), (5, 1.5), ('-', .5), (3, .5), (4, .5), (5, .5), (6, .5), (7, .75), (8, .25), (7, .5), (6, .5), (5, .5), (6, .25), (5, .25), (4, .5), (3, .5), (4, .5), (3, .5), (2, .5), (1, .5), (0, 1.5), ('-', .5)]
@@ -98,7 +110,7 @@ play(A, 0, veena, 0, .34, -.12, .3); play(A2, 24 * B, veena, 0, .34, -.12, .3) i
 play(A2, 32 * B, veena, 0, .34, -.12, .3); play(A2, 32 * B, flute, 1, .1, .35, .45); play(C_, 64 * B, veena, 0, .33, -.12, .28); play(A, 96 * B, flute, 1, .2, .25, .5); play(A, 96 * B, veena, 0, .26, -.2, .3)
 def save(x, fn, br='128k', ch=2):
     raw = (np.clip(x, -1, 1) * 32000).astype('<i2').T.tobytes(); subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-f', 's16le', '-ar', str(SR), '-ac', str(ch), '-i', '-', '-b:a', br, os.path.join(OUT, fn)], input=raw, check=True)
-stems = {n: s.out() for n, s in dict(drone=drone, drums=drums, mridangam=mrid, bass=bas, lead=lead).items()}; stems['lead'] *= 1.25; mix = sum(stems.values()); k = .82 / np.abs(mix).max() * 1.35; 
+stems = {n: s.out() for n, s in dict(drone=drone, drums=drums, mridangam=mrid, bass=bas, lead=lead).items()}; stems['lead'] *= 1.5; mix = sum(stems.values()); k = .82 / np.abs(mix).max() * 1.35; 
 for n, x in stems.items(): y = np.tanh(x * k * 1.05); save(np.concatenate([y, y[:, :SR]], 1), f'm_{n}.mp3', '112k')
 save(np.tanh(mix * k), '../../build/mix_preview.mp3', '160k'); print('loop seconds', N / SR, 'rms', {n: round(float(np.sqrt(np.mean((x * k) ** 2))), 3) for n, x in stems.items()})
 
