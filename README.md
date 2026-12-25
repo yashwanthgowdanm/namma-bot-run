@@ -34,6 +34,25 @@ After a win, bank the bonus or keep going for a bigger one. If Dabba catches you
 
 Dabba stays out of sight until you get into trouble: a stumble, a splash into a dig, or brushing past a cow or a dog. He then stays close for eight seconds, and a stumble in that time ends the run. The battery never runs out: at Low you slow down and Dabba creeps closer, a Battery Cell turns up within about ten seconds, and missing them all for 45 seconds gets you caught. Other ways a run can end: a crash, a missed turn, a closed gate, or Stop and Talk in the pause menu.
 
+## What each place is known for
+
+| Place | Challenge |
+|---|---|
+| KR Market | A flower cart crosses the road |
+| Namma Metro | A ramp leads up onto a moving train, with Metro Tokens along the roof |
+| Majestic | A horn, then a bus pulls out of its bay |
+| Cubbon Park, Lalbagh | Sprinklers to slide under, joggers crossing |
+| Silk Board | A jam with narrow gaps |
+| Sakleshpur, Shiradi Ghat | Fog and falling rocks; a ring shows where each will land |
+| Hampi | Rolling boulders |
+| Mangaluru | Waves wash over the left side of the road |
+
+New players meet these one at a time, and a card explains each one the first time. On calm stretches Dabba can be seen up ahead, asking a cow or a traffic signal for the OTP.
+
+## Coins
+
+Reach a place once and a ticket lets you start there: 50 Gold Coins in Bengaluru, 100 in the highway towns, 150 in Mysuru, Hampi and Mangaluru. The Workshop has five levels for each power-up and the battery. Kavya, Kiran and Dabba each have seven outfits. After every run you get one guess at the four-digit OTP; colours show how close it was, and the right one wins 1,000 coins.
+
 ## Graphics
 
 Auto starts at High and measures the device. If frames are late it lowers wet-road reflections and shadow detail first, then sharpness, and it steps back up when there is room. On Windows laptops with two graphics chips, Settings explains how to give the browser the stronger one.
@@ -48,7 +67,7 @@ Chrome, Edge and Safari can install the game as an app (menu button, or Settings
 
 ## Days
 
-A day lasts three minutes and a night lasts three minutes. Days can be sunny, clear, cloudy or rainy, and nights clear, cloudy or rainy. The game gets harder at each sunrise and sunset, and harder still every 24 hours of game time: higher speed, tighter patterns, traffic that changes lanes, swinging crane loads, rolling barriers, power cuts, closing gates on the railway towns and in the metro, and, from Day 2, a Dabba who throws parcels and blocks lanes.
+A day lasts three minutes and a night lasts three minutes. Days can be sunny, clear, cloudy or rainy, and nights clear, cloudy or rainy. The game gets harder at each sunrise and sunset, and harder still every 24 hours of game time: higher speed, tighter patterns, traffic that changes lanes, swinging crane loads, rolling barriers, power cuts and closing gates on the railway towns and in the metro. From two minutes into a run, Dabba also throws parcels and blocks lanes.
 
 If Dabba catches you, a quarter of your Metro Tokens buys an escape through a metro ticket gate, or a toll barrier on the highways, that he cannot pass. The second escape costs half. The third catch ends the run. Cows and dogs are never hurt.
 

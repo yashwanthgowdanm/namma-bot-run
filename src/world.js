@@ -15,11 +15,16 @@ const OB = {
   fallenpillar: { t: 'jump', h: .62, d: .35 }, lintel: { t: 'slide', b: 1.2, h: 2.44, d: .4 }, boulderblock: { t: 'block', h: 2.0, d: 1.0 }, bananacart: { t: 'block', h: 2.4, d: .6 },
   fishcrates: { t: 'jump', h: .85, d: .3 }, netrack: { t: 'slide', b: 1.12, h: 2.7, d: .1 }, boatblock: { t: 'block', h: 1.6, d: .7 },
   nutstall: { t: 'block', h: 2.3, d: .7 }, foodtruck: { t: 'block', h: 2.6, d: 2.7, veh: 1 }, parcelbox: { t: 'jump', h: .78, d: .3 }, hookload: { t: 'block', h: 3.2, d: .4 }, movebar: { t: 'block', h: 1.7, d: .35 },
+  handcart: { t: 'block', h: 1.4, d: .6 }, sprinkler: { t: 'slide', b: 1.15, h: 2.3, d: .12 }, rockfall: { t: 'jump', h: .85, d: .6 }, rollstone: { t: 'block', h: 2, d: 1, soft: 1 },
   cow: { t: 'block', h: 1.7, d: .95, ani: 'cow' }, cowlie: { t: 'block', h: 1.7, d: .8, ani: 'cow' }, dogsleep: { t: 'jump', h: .4, d: .3, ani: 'dog' },
 };
 const _m = new THREE.Matrix4(), _q = new THREE.Quaternion(), _e = new THREE.Euler(), _p = new THREE.Vector3(), _s = new THREE.Vector3();
 const _sph = new THREE.Sphere(), _box = new THREE.Box3();
 const HEAVY = new Set([...Object.values(BLD).flat().map((e) => e[0]), 'raintree', 'coffeebush', 'gopuram', 'coconutcart', 'flowerstall', 'fruitstall', 'nutstall']);   // detail is dropped sooner on these
+// one special challenge that belongs to each of these places
+// how far each hill or rock pile reaches from its centre, so none ever leans over the road
+const WIDE = { hillgreen: 40, hillrock: 19.5, hillfort: 25, boulders3: 10.6, boulders1: 5.4, boulders2: 3.3 };
+const SPECIAL = { market: 'carts', metro: 'roof', majestic: 'bays', park: 'garden', lalbagh: 'garden', silk: 'jam', skl: 'rocks', shi: 'rocks', hampi: 'boulders', mlr: 'waves' };
 const GATES = new Set(['metro', 'malles', 'ram', 'cha', 'man', 'nel', 'tum', 'has', 'hos']);   // real railway towns, and the metro tunnel
 const ZERO = new THREE.Matrix4().makeScale(0, 0, 0);
 
@@ -58,14 +63,14 @@ export class World {
   glowDecals() {
     const g = new THREE.PlaneGeometry(1, 1).rotateX(-Math.PI / 2); const m = lampGlowMaterial(); this.glow = new THREE.InstancedMesh(g, m, 90); this.glow.frustumCulled = false; this.glow.userData.free = [...Array(90).keys()]; for (let i = 0; i < 90; i++) this.glow.setMatrixAt(i, ZERO); this.scene.add(this.glow);
   }
-  matrix(seg, x, y, s, ry = 0, sc = 1) { _m.compose(_p.set(x, y, -s), _q.setFromEuler(_e.set(0, ry, 0)), typeof sc === 'number' ? _s.set(sc, sc, sc) : _s.set(...sc)); return _m.premultiply(seg.M); }
+  matrix(seg, x, y, s, ry = 0, sc = 1, rx = 0) { _m.compose(_p.set(x, y, -s), _q.setFromEuler(_e.set(rx, ry, 0)), typeof sc === 'number' ? _s.set(sc, sc, sc) : _s.set(...sc)); return _m.premultiply(seg.M); }
   add(list, seg, name, x, y, s, ry = 0, sc = 1, lv = 0) {
-    const ps = this.pre[name]; if (!ps) { console.warn('no prefab', name); return null; } const h = { b: [], name, lv, x, s }; this.matrix(seg, x, y, s, ry, sc);
+    const ps = this.pre[name]; if (!ps) { console.warn('no prefab', name); return null; } const h = { b: [], name, lv, x, s, y, ry, sc }; this.matrix(seg, x, y, s, ry, sc);
     for (const p of ps) { const b = this.batch[p.mat]; try { const gi = p.ids[lv]; const id = b.addInstance(gi < 0 ? p.id : gi); if (gi < 0) b.setVisibleAt(id, false); b.setMatrixAt(id, _m); h.b.push([b, id, p]); } catch (e) { if (!this.warned) { this.warned = 1; console.warn('batch full', p.mat); } } }
     if (list) list.push(h); if ((name === 'lamp' || name === 'oldlamp' || name === 'flyover') && this.glow.userData.free.length) { const i = this.glow.userData.free.pop(); const k = name === 'lamp' ? 2 : 0; const c = Math.cos(ry), sn = Math.sin(ry); this.matrix(seg, x + sn * k, .05 + (x > 4.2 || x < -4.2 ? (Math.abs(x + sn * k) > 4.2 ? .16 : 0) : 0), s - c * k, 0, name === 'lamp' ? 11 : 6); this.glow.setMatrixAt(i, _m); this.glow.instanceMatrix.needsUpdate = true; h.glow = i; }
     return h;
   }
-  move(h, seg, x, y, s, ry = 0, sc = 1) { this.matrix(seg, x, y, s, ry, sc); for (const [b, id] of h.b) b.setMatrixAt(id, _m); }
+  move(h, seg, x, y, s, ry = 0, sc = 1, rx = 0) { this.matrix(seg, x, y, s, ry, sc, rx); for (const [b, id] of h.b) b.setMatrixAt(id, _m); }
   /** swap a placed model to its near / middle / far version */
   lod(h, lv) { if (!h || h.dead || h.lv === lv) return; h.lv = lv; for (const [b, id, p] of h.b) { const gi = p.ids[lv]; b.setVisibleAt(id, gi >= 0); if (gi >= 0) b.setGeometryIdAt(id, gi); } }
   lodAt(d) { const k = this.gfx.Q.lod * (this.lodBoost || 1); return d < 34 * k ? 0 : d < 92 * k ? 1 : 2; }
@@ -125,9 +130,12 @@ export class World {
     for (let i = g.obs.length - 1; i >= 0; i--) { const o = g.obs[i];
       o.ps = o.s; o.px = o.x; if (o.v && !o.fly) { if (o.s - s < 95) this.drive(g, o, s, dt); } else if (o.sw && !o.fly && o.s - s < 90) this.swing(g, o, dt);
       if (o.fly) { o.fly.t += dt; const t = o.fly.t; o.s += o.fly.vs * dt; if (o.h) this.move(o.h, g, o.x + o.fly.vx * t, Math.max(0, o.fly.vy * t - 14 * t * t), o.s, o.ry + t * o.fly.w, 1); if (t > 1.6) { this.delOb(o); g.obs.splice(i, 1); continue; } }
+      if (o.tv && o.go0 - s < 55) { o.s += o.tv * dt; this.move(o.h, g, o.x, 0, o.s, o.ry); }                        // the train you can climb
+      if (o.pull && !o.fly) { const q = o.pull; if (!q.on && o.s - o.d - s < Math.max(30, this.speed * 2.5)) { q.on = 1; o.sig = -q.side; this.onHorn?.(); } if (q.on && q.t < 1) { q.t = Math.min(1, q.t + dt / 1.15); const k = q.t * q.t * (3 - 2 * q.t); o.x = q.side * (5.7 - 3.3 * k); this.move(o.h, g, o.x, .12 * (1 - k), o.s, o.ry + q.side * .16 * Math.sin(Math.PI * k)); if (q.t >= 1) o.sig = 0; } }   // a bus leaving its bay
+      if (o.wv) { o.wv.t += dt; const e = Math.sin(o.wv.t * 1.15); o.x = -9 + 6.7 * Math.max(-.2, e); o.up = e > .1; this.move(o.h, g, o.x, 0, o.s, 0); }
       if (o.ani) { o.ani.update(dt, o, s); }
       if (o.s + (o.d || 1) < s - 9) { this.delOb(o); g.obs.splice(i, 1); } }
-    for (let i = g.items.length - 1; i >= 0; i--) { const it = g.items[i]; if (it.s < s - 7) { this.freeItem(it); g.items.splice(i, 1); } }
+    for (let i = g.items.length - 1; i >= 0; i--) { const it = g.items[i]; if (it.tv) { const car = it.tv; if (car.go0 - s < 55) { it.s += car.tv * dt; this.placeItem(g, it); } } if (it.s < s - 7) { this.freeItem(it); g.items.splice(i, 1); } }
     // trains on the MG Road viaduct, and on the tracks beside you
     if (g.zone === 'mg' || g.zone === 'indira') { g.trainT -= dt; if (g.trainT < 0) { g.trainT = 13 + this.rnd() * 8; const dir = this.rnd() < .5 ? 1 : -1; for (let k = 0; k < 4; k++) { const h = this.add(null, g, k === 0 ? 'metro_front' : 'metro_mid', 0, -60, 0); g.dyn.push({ h, s: s + (dir > 0 ? 190 + k * 12.3 : -70 - k * 12.3), v: dir > 0 ? -16 : speed + 17, x: dir > 0 ? -13.7 : -10.5, y: 9.3, ry: dir > 0 ? 0 : Math.PI, ttl: 22 }); } } }
     for (let i = g.dyn.length - 1; i >= 0; i--) { const d = g.dyn[i]; d.s += d.v * dt; d.ttl -= dt; this.move(d.h, g, d.x, d.y, d.s, d.ry); if (d.ttl < 0 || d.s > g.L - 20 || d.s < s - 90) { this.del(d.h); g.dyn.splice(i, 1); } }
@@ -138,13 +146,15 @@ export class World {
     const free = (l) => { const x = l * LANE; return !g.obs.some((q) => q !== o && q.t !== 'none' && (q.t === 'pit' || Math.abs(q.x - x) < 1.5 || q.sw) && (dir > 0 ? q.s < o.s + 6 && q.s > o.s - 24 : q.s > o.s - 6 && q.s < o.s + 24)); }; const near = o.s - s;
     if (o.turn === undefined && o.kind !== 'rail' && near > 13) { const want = best && gap < 9 ? 1 : o.cut && near < 46 ? 2 : 0; if (want) { const c = [-1, 1].map((k) => o.lane + k).filter((l) => Math.abs(l) < 2 && free(l) && (dir < 0 || !g.obs.some((q) => q !== o && q.t === 'block' && Math.abs(q.s - o.s) < 9 && q.lane !== o.lane && q.lane !== l))); if (c.length) { o.to = c[Math.floor(this.rnd() * c.length)]; o.turn = 0; o.sig = Math.sign(o.to - o.lane); } o.cut = 0; } }
     if (o.turn !== undefined) { o.turn += dt; const k = Math.min(1, Math.max(0, (o.turn - .75) / .75)), e = k * k * (3 - 2 * k); if (k > 0 && o.lane !== o.to && e > .5) o.lane = o.to; o.x = (o.x0 ?? (o.x0 = o.x)) + (o.to * LANE - o.x0) * e; o.yw = Math.sin(Math.PI * k) * .3 * o.sig * dir; if (k >= 1) { o.x = o.to * LANE; o.turn = undefined; o.x0 = undefined; o.yw = 0; o.sig = 0; } }
-    const lim = Math.max(0, gap - 1.2) * 1.6; const tv = Math.min(Math.abs(o.v0), lim); o.sp = o.sp === undefined ? Math.abs(o.v0) : o.sp + Math.max(-16 * dt, Math.min(5 * dt, tv - o.sp)); o.s -= dir * o.sp * dt; this.move(o.h, g, o.x, 0, o.s, o.ry + (o.yw || 0));
+    const lim = Math.max(0, gap - 1.2) * 1.6; const tv = Math.min(Math.abs(o.v0), lim); o.sp = o.sp === undefined ? Math.abs(o.v0) : o.sp + Math.max(-16 * dt, Math.min(5 * dt, tv - o.sp)); o.s -= dir * o.sp * dt; this.move(o.h, g, o.x, o.roll ? 1 : 0, o.s, o.ry + (o.yw || 0), 1, o.roll ? o.s : 0);
   }
   /** Crane loads and rolling barriers: hold in a lane, warn, then move across. */
-  swing(g, o, dt) { const w = o.sw; w.t += dt; const P = w.hold + w.go, c = Math.floor(w.t / P), u = (w.t % P - w.hold) / w.go, k = Math.max(0, u), e = k * k * (3 - 2 * k), n = w.path.length, a = w.path[c % n], b = w.path[(c + 1) % n]; o.x = (a + (b - a) * e) * LANE; o.lane = Math.round(o.x / LANE); o.warn = w.t % P > w.hold - .5; this.move(o.h, g, o.x, 0, o.s, o.ry + (o.name === 'hookload' ? Math.sin(w.t * 1.7) * .18 : 0)); }
+  /** Where a swinging or crossing thing will be a moment from now. */
+  sway(o, ahead) { const w = o.sw, P = w.hold + w.go, T = w.t + ahead, c = Math.floor(T / P), k = Math.max(0, (T % P - w.hold) / w.go), n = w.path.length, a = w.path[c % n], b = w.path[(c + 1) % n]; return (a + (b - a) * k * k * (3 - 2 * k)) * LANE; }
+  swing(g, o, dt) { const w = o.sw; w.t += dt; const P = w.hold + w.go, c = Math.floor(w.t / P), u = (w.t % P - w.hold) / w.go, k = Math.max(0, u), e = k * k * (3 - 2 * k), n = w.path.length, a = w.path[c % n], b = w.path[(c + 1) % n]; o.x = (a + (b - a) * e) * LANE; o.lane = Math.round(o.x / LANE); o.warn = !w.turn && w.t % P > w.hold - .5; if (w.turn && k > 0 && b !== a) { const q = b > a ? 0 : Math.PI; o.ry += (q - o.ry) * Math.min(1, dt * 9); } this.move(o.h, g, o.x, 0, o.s, o.ry + (o.name === 'hookload' ? Math.sin(w.t * 1.7) * .18 : 0)); }
   // ---------------------------------------------------------------- scenery
   decor(g, i, l) {
-    const s0 = i * CH, lv0 = this.lodAt(1e3),  z = g.zone, R = () => this.rnd(), A = (n, x, y, s, ry, sc) => this.add(l, g, n, x, y, s, ry, sc, lv0), H = Math.PI / 2; const near = s0 < 60 && !g.first || s0 > g.L - 90; const face = (sd) => -sd * H;
+    const s0 = i * CH, lv0 = this.lodAt(1e3),  z = g.zone, R = () => this.rnd(), A = (n, x, y, s, ry, sc) => { const r = WIDE[n]; if (r && x) { const m = r * (sc?.[0] ?? sc ?? 1) + 6.6; if (Math.abs(x) < m) x = Math.sign(x) * m; } this.add(l, g, n, x, y, s, ry, sc, lv0); }, H = Math.PI / 2; const near = s0 < 60 && !g.first || s0 > g.L - 90; const face = (sd) => -sd * H;
     A(z === 'srp' && i >= 6 && i <= 9 ? 'g_bridge' : ZONES[z].ground, 0, -.02 * g.par, s0 + 10);
     const row = (sd, x, y, set, key) => { while (g[key] < s0 + CH) { const [n, w] = set[Math.floor(R() * set.length)]; if (n === g['l' + key]) continue; g['l' + key] = n; if (g[key] + w > g.L - 15) { g[key] = 1e9; break; } A(n, sd * x, y, g[key] + w / 2, face(sd)); g[key] += w + .3; } };
     const ppl = (n, x0, x1, y) => { for (let k = 0; k < n; k++) { const sd = R() < .5 ? 1 : -1; A('ppl' + (1 + Math.floor(R() * 14)), sd * (x0 + R() * (x1 - x0)), y, s0 + R() * 20, face(sd) + (R() - .5) * 1.6, .95 + R() * .12); } };
@@ -193,16 +203,17 @@ export class World {
   rowGen(g) {
     const s = g.row, R = () => this.rnd(), Z = ZOB[g.zone], v = Math.max(12, this.speed), lv = this.lv || 0, T = (g.first ? 0 : 1) + this.turns; const lanes = [-1, 0, 1].sort(() => R() - .5); let adv = v * (1.55 - Math.min(.34, T * .04 + lv * .09)); const r = R(), hard = Math.min(1, T * .07 + s / 1400 + lv * .22);
     const station = g.zone === 'metro' && [3, 4].includes(Math.floor(s / CH) % 6), bridge = g.zone === 'srp' && s > 110 && s < 205, q0 = R();
-    if (GATES.has(g.zone) && !g.gate && lv >= .3 && s > 150 && s < g.L - 130 && !station && !(g.zone === 'metro' && [3, 4].includes(Math.floor((s + 16) / CH) % 6)) && g.last !== 'move' && g.last !== 'works' && R() < .34) {   // a closing gate: one lane stays open longest
+    const learn = this.learn ?? 9, kind = SPECIAL[g.zone]; if (kind && learn >= 1 && s > 105 && s < g.L - (kind === 'roof' ? 210 : 150) && g.last !== 'special' && (g.spn || 0) < 3 && !station && !bridge && R() < .36) { const a = this.special(kind, g, s, lanes, v, R); if (a) { g.spn = (g.spn || 0) + 1; g.last = 'special'; g.batt -= a; g.food -= a; g.power -= a; g.row += a; return; } }
+    if (GATES.has(g.zone) && learn >= 4 && !g.gate && lv >= .3 && s > 150 && s < g.L - 130 && !station && !(g.zone === 'metro' && [3, 4].includes(Math.floor((s + 16) / CH) % 6)) && g.last !== 'move' && g.last !== 'works' && R() < .34) {   // a closing gate: one lane stays open longest
       const q = s + 14, open = lanes[0]; g.gate = 1; g.obs.push({ name: 'gateframe', t: 'none', lane: 9, x: 0, s: q, d: 1, h: this.add(null, g, 'gateframe', 0, 0, q) }); if (g.zone !== 'metro') g.obs.push({ name: 'railcross', t: 'none', lane: 9, x: 0, s: q + 4, d: 1, h: this.add(null, g, 'railcross', 0, 0, q + 4) });
       lanes.forEach((l, i) => { g.obs.push({ name: 'gatepanel', t: 'gate', gate: 1, open: i === 0, uc: i === 1 ? 1.7 : 1.05, lane: l, x: l * LANE, s: q, d: .12, hw: 1.16, ht: 3.4, b: 2.5, ry: 0, h: this.add(null, g, 'gatepanel', l * LANE, 2.5, q) }); g.obs.push({ name: 'gatesign', t: 'none', lane: 9, x: l * LANE, s: q, d: 1, h: this.add(null, g, i === 0 ? 'gateok' : 'gateno', l * LANE, 4.42, q - .36) }); }); this.coins(g, open, q - 9, 5); this.coins(g, open, q - .5, 3, .5, 1.7); adv = 26 + v * 1.7; g.last = 'gate';
     } else if (lv >= .5 && q0 < Math.min(.26, .1 + lv * .05) && g.last !== 'works' && s > 90) {   // works: a swinging load or a barrier on wheels
       const h = this.ob(g, R() < .55 && !station && !bridge ? 'hookload' : 'movebar', lanes[0], s + 4, { ry: 0 }) || { name: '' }; const wide = R() < .5; h.sw = { t: R() * 3, hold: Math.max(.75, 1.25 - lv * .1), go: .6, path: wide ? [-1, 0, 1, 0] : [lanes[0], lanes[0] ? 0 : lanes[1]] }; if (h.name === 'hookload') g.obs.push({ name: 'crane', t: 'none', lane: 9, x: 6.3, s: s + 4, d: 1, h: this.add(null, g, 'crane', 6.3, 0, s + 4, 0, [-1, 1, 1]) }); this.coins(g, lanes[2], s + 1, 5); adv += 5; g.last = 'works';
-    } else if (lv >= .4 && q0 > 1 - Math.min(.3, .1 + lv * .06) && s > 90 && !station) {   // set pieces that need a plan
+    } else if (learn >= 1 && lv >= .4 && q0 > 1 - Math.min(.3, .1 + lv * .06) && s > 90 && !station) {   // set pieces that need a plan
       const a = lanes[0], b = lanes[1], c = lanes[2], gap = v * Math.max(.82, 1.08 - lv * .05); if (R() < .5) { this.ob(g, this.pick(Z.jump), 0, s); this.ob(g, this.pick(Z.jump), -1, s) ; this.ob(g, this.pick(Z.jump), 1, s); for (const l of [-1, 0, 1]) this.ob(g, this.pick(Z.slide), l, s + gap); this.coins(g, 0, s + gap - 2.6, 4, .5, 1.7); adv = gap + v * 1.35; }
       else { const e = R() < .5 ? 1 : -1, st = (n, l, q) => this.ob(g, n, l, q, { v: 0 }) || this.ob(g, 'jersey', l, q); const B_ = Z.block.filter((n) => !n.startsWith('cow')); st(this.pick(B_), e, s); st(this.pick(B_), 0, s); st(this.pick(B_), -e, s + gap * 1.15); if (R() < .5) st(this.pick(B_), 0, s + gap * 1.15); this.coins(g, -e, s - 5, 6); this.coins(g, e, s + gap * 1.15 - 4, 6); adv = gap * 1.15 + v * 1.3; } g.last = 'plan'; void a; void b; void c;
-    } else if (r < .2 && s > 110 && g.last !== 'pit' && !station && !bridge) {   // flooded dig: grind or wall-run across
-      const o = { name: 'pit', t: 'pit', s: s + 9, d: 7, x: 0, h: this.add(null, g, 'pit', 0, 0, s + 9) }; g.obs.push(o); const w = R() < .55 ? (R() < .5 ? 1 : -1) : 0; const rails = w ? [R() < .6 ? -w : 0] : lanes.slice(0, R() < .5 ? 2 : 1);
+    } else if (learn >= 2 && r < .2 && s > 110 && g.last !== 'pit' && !station && !bridge) {   // flooded dig: grind or wall-run across
+      const o = { name: 'pit', t: 'pit', s: s + 9, d: 7, x: 0, h: this.add(null, g, 'pit', 0, 0, s + 9) }; g.obs.push(o); const w = learn >= 3 && R() < .55 ? (R() < .5 ? 1 : -1) : 0; const rails = w ? [R() < .6 ? -w : 0] : lanes.slice(0, R() < .5 ? 2 : 1);
       for (const l of rails) { g.obs.push({ name: 'rail', t: 'rail', lane: l, x: l * LANE, s: s + 9, d: 8.6, h: this.add(null, g, 'rail', l * LANE, 0, s + 9) }); this.coins(g, l, s + 2.5, 8, 1.75, 1.75); }
       if (w) { g.obs.push({ name: 'wallrun', t: 'wall', side: w, x: w * 4.0, s: s + 9, d: 9, h: this.add(null, g, 'wallrun', w * 4.0, 0, s + 9) }); for (let i = 0; i < 8; i++) this.item(g, 'coin', w * 3.1, 2.2, s + 2.4 + i * 1.75); } g.last = 'pit'; adv = 22 + v * 1.2;
     } else if (r < .42) {   // long vehicles in one or two lanes
@@ -215,9 +226,28 @@ export class World {
           if (o && o.t === 'jump' && R() < .5) this.coins(g, lanes[i], s - 4.2, 6, (t) => .9 + Math.sin(t * Math.PI) * 1.55, 1.7); if (o && o.t === 'slide' && R() < .4) this.coins(g, lanes[i], s - 2.6, 4, .5, 1.7); }
       if (c < 3 && R() < .65) this.coins(g, lanes[2], s - 5, 7); g.last = 'mix';
     }
-    const fl = lanes[2] * LANE, ms = s + adv * .62; if ((g.batt -= adv) < 0) { this.item(g, 'battery', fl, 1.0, ms); g.batt = 105 + R() * 45; } else if ((g.food -= adv) < 0) { this.item(g, this.pick(['dosa', 'idli', 'vada']), fl, 1.0, ms); g.food = 55 + R() * 40; } else if ((g.power -= adv) < 0) { this.item(g, this.pick(['coffee', 'autokey', 'jetpack', 'magnet', 'shield', 'double', 'magnet', 'shield']), fl, 1.1, ms); g.power = 170 + R() * 90; }
+    const fl = lanes[2] * LANE, ms = s + adv * .62; if ((g.batt -= adv) < 0) { this.item(g, 'battery', fl, 1.0, ms); g.batt = 105 + R() * 45; } else if ((g.food -= adv) < 0) { this.item(g, this.pick(['dosa', 'idli', 'vada']), fl, 1.0, ms); g.food = 55 + R() * 40; } else if ((g.power -= adv) < 0) { this.item(g, this.pick(learn < 1 ? ['magnet', 'shield'] : learn < 2 ? ['magnet', 'shield', 'double'] : learn < 3 ? ['coffee', 'autokey', 'magnet', 'shield', 'double'] : ['coffee', 'autokey', 'jetpack', 'magnet', 'shield', 'double', 'magnet', 'shield']), fl, 1.1, ms); g.power = 170 + R() * 90; }
     g.row += adv;
   }
+  /** The challenge that belongs to this place. Returns how much road it used. */
+  special(kind, g, s, lanes, v, R) {
+    const O = (n, l, q, x = {}) => this.ob(g, n, l, q, x), side = () => (R() < .5 ? 1 : -1);
+    if (kind === 'carts') { const two = R() < .4; for (let i = 0; i < (two ? 2 : 1); i++) { const o = O('handcart', -1, s + 6 + i * v * 1.15, { ry: 0 }); if (o) o.sw = { t: R() * 4, hold: .7, go: 1.25, path: [-1, 0, 1, 0], turn: 1 }; } this.coins(g, lanes[0], s + 1, 6); return v * (two ? 2.5 : 1.35) + 8; }
+    if (kind === 'roof') {   // a slow train with a ramp at the back: run up and along the roof
+      const l = lanes[0], cars = 2, r0 = s + 5, ramp = { name: 'rooframp', t: 'ramp', lane: l, x: l * LANE, s: r0, d: 4, ht: 3.62, hw: 1.05, ry: 0, tv: 4, go0: r0, h: this.add(null, g, 'rooframp', l * LANE, 0, r0) }; g.obs.push(ramp); for (let i = 0; i < cars; i++) { const q = r0 + 4 + 6.2 + i * 12.35; g.obs.push({ name: 'metro_mid', t: 'block', lane: l, x: l * LANE, s: q, d: 6.15, ht: 3.6, hw: 1.25, ry: 0, tv: 4, go0: r0, h: this.add(null, g, 'metro_mid', l * LANE, 0, q) }); }
+      for (let i = 0; i < 13; i++) { const it = this.item(g, 'token', l * LANE, 4.5, r0 + 6 + i * 1.8); if (it) it.tv = ramp; } O(this.pick(ZOB[g.zone].jump), lanes[1], s + 8); O(this.pick(ZOB[g.zone].slide), lanes[2], s + 20); return 40 + cars * 13 + v * .8; }
+    if (kind === 'bays') { let q = s + 8; const n = R() < .45 ? 2 : 1; let sd = side(); for (let i = 0; i < n; i++) { const o = O(R() < .5 ? 'bus' : 'bus2', sd, q, { v: 0, ry: Math.PI }); if (o) { o.pull = { side: sd, t: 0 }; o.x = sd * 5.7; this.move(o.h, g, o.x, .12, o.s, o.ry); this.clear(g, sd, q - 7, q + 7); } sd = -sd; q += v * 1.7 + 6; } this.coins(g, 0, s + 4, 8); return q - s + v * .4; }
+    if (kind === 'garden') { if (R() < .5) { for (const l of lanes.slice(0, R() < .4 ? 3 : 2)) O('sprinkler', l, s + 2); this.coins(g, lanes[0], s - .6, 4, .5, 1.7); return v * 1.5; } const n = R() < .5 ? 2 : 1; for (let i = 0; i < n; i++) { const sd = side(), q = s + 6 + i * v * .9, o = { name: 'jogger', t: 'block', lane: 9, x: sd * 6.2, s: q, d: .35, ht: 1.7, ry: 0, jog: sd }; o.ani = this.anim.get('jogger', 'jog', g, o); if (o.ani) g.obs.push(o); } this.coins(g, lanes[0], s + 1, 7); return v * (1.2 + n * .7); }
+    if (kind === 'jam') { let f = lanes[0], q = s; const N = ['auto', 'car', 'taxi', 'auto', 'car', 'scooter']; for (let k = 0; k < 3; k++) { for (const l of [-1, 0, 1]) if (l !== f) { let a = q; for (let i = 0; i < 2; i++) { const n = this.pick(N), o = O(n, l, a + (n === 'auto' ? 1.4 : 2), { v: 0, ry: Math.PI + (R() - .5) * .14 }); a += (o ? o.d * 2 : 4) + .7; } } this.coins(g, f, q, 5); q += 9.5 + v * 1.18; if (k < 2) f = f === 0 ? side() : 0; } return q - s + v * .25; }
+    if (kind === 'rocks') { const n = R() < .5 ? 3 : 2; let l = lanes[0], q = s + 4; for (let i = 0; i < n; i++) { const o = O('rockfall', l, q, { t: 'none' }); if (o) { o.fall = side(); this.move(o.h, g, o.x, -30, o.s); } l = this.pick([-1, 0, 1].filter((k) => k !== l)); q += v * .55; } this.coins(g, lanes[1], s + 2, 6); return q - s + v; }
+    if (kind === 'boulders') { for (let i = 0; i < 2; i++) { const o = O('rollstone', lanes[i], s + 30 + i * 16, { v: 7 + R() * 3, ry: 0 }); if (o) { o.kind = 'rail'; o.roll = 1; this.move(o.h, g, o.x, 1, o.s); } } this.coins(g, lanes[2], s, 9); return v * 1.6 + 12; }
+    if (kind === 'waves') { for (let i = 0; i < 2; i++) { const q = s + 7 + i * 21; g.obs.push({ name: 'wave', t: 'wave', lane: 9, x: -9, s: q, d: 6, ht: .1, hw: 3.5, ry: 0, wv: { t: R() * 6 }, h: this.add(null, g, 'wave', -9, 0, q) }); } this.coins(g, 1, s + 2, 10); O(this.pick(ZOB[g.zone].jump), 1, s + 30); return 44 + v * .3; }
+    return 0;
+  }
+  /** Clear small things off the footpath so that something bigger can stand there. */
+  clear(g, side, a, b) { for (const l of g.chunks.values()) for (let i = l.length - 1; i >= 0; i--) { const h = l[i]; if (h.x * side > 4.3 && h.x * side < 8 && h.s > a && h.s < b && /^(ppl|bench|bin|busstop|traffic|hedge|flowers|.*stall|.*cart)/.test(h.name)) { this.del(h); l.splice(i, 1); } } }
+  /** People on the footpath notice the runner: they turn to look, hop back when she is close, and some cheer. */
+  crowd(g, s, x, t) { for (let c = Math.floor((s - 4) / CH); c <= Math.floor((s + 24) / CH); c++) for (const h of g.chunks.get(c) || []) { if (h.dead || !h.name.startsWith('ppl')) continue; const d = h.s - s; if (d > 22 || d < -5) continue; const near = Math.max(0, 1 - Math.abs(d) / 5), sd = Math.sign(h.x) || 1, q = Math.atan2(x - h.x, d), k = Math.min(1, Math.max(0, (22 - d) / 9)); let a = q - h.ry; a = Math.atan2(Math.sin(a), Math.cos(a)); const id = (h.s * 7.3) % 3, hop = id < 1 ? Math.abs(Math.sin(t * 7 + h.s)) * .1 * k : id < 2 ? Math.sin(t * 3 + h.s) * .012 : 0; this.move(h, g, h.x + sd * near * near * .45, h.y + hop + near * .05, h.s, h.ry + a * k + (id >= 1 ? Math.sin(t * 2.2 + h.s) * .12 * k : 0), h.sc); } }
   low(g, lane, s, Z) { this.ob(g, this.pick(R2(this) ? Z.jump : Z.slide), lane, s) || this.ob(g, 'barricade', lane, s); }
   /** knock an obstacle flying (coffee / auto / shield). Animals simply trot aside. */
   knock(o, side) { if (o.fly || o.away) return; if (o.ani) { o.away = 1; o.ani.flee(side || (this.rnd() < .5 ? 1 : -1)); o.t = 'none'; return; } o.t = 'none'; o.fly = { t: 0, vx: (side || (this.rnd() < .5 ? 1 : -1)) * (5 + this.rnd() * 5), vy: 9 + this.rnd() * 3, vs: 14, w: (this.rnd() - .5) * 9 }; o.v = 0; }

@@ -189,6 +189,34 @@ def hazards():
     k = kit('parcelbox', 394); [(k.box((w, .62, h), (x, 0, z + h / 2), P('#c98f55', .85), b=.025), k.box((w + .01, .1, h + .01), (x, 0, z + h / 2), P('#ff7a1a', .5)), k.panel(min(w, .6) * .8, min(w, .6) * .4, (x, -.32, z + h * .5), sign('dabba'))) for x, z, w, h in ((-.45, 0, .85, .5), (.5, 0, .8, .42), (-.1, .46, .7, .32))]
 
 
+# ------------------------------------------------------------ one special thing for each area
+deg = lambda a: float(a) * 180 / pi
+def special():
+    # KR Market: a porter pushes a cart of marigolds across the road (it rolls towards +x)
+    k = kit('handcart', 420); WDK, SK, HR = P('#8a5a33', .75), P('#7a4c30', .6), P('#17110f', .5); g = k.rng
+    k.box((2.0, 1.1, .1), (.25, 0, .72), WDK, b=.02); [k.box((2.0, .06, .16), (.25, y, .8), P('#1f8f86', .5), b=.015) for y in (-.55, .55)]; [k.box((.06, 1.1, .16), (x, 0, .8), P('#1f8f86', .5), b=.015) for x in (-.75, 1.25)]
+    for y in (-.6, .6): k.torus(.33, .04, (.3, y, .36), RUB, 24, 8, (90, 0, 0)); [k.tube([(.3 - .31 * cos(a), y, .36 - .31 * sin(a)), (.3 + .31 * cos(a), y, .36 + .31 * sin(a))], .014, P('#e4572e'), 5) for a in np.arange(5) * pi / 5]
+    [k.tube([(-.72, y, .78), (-1.05, y, .98)], .03, WDK, 6) for y in (-.3, .3)]; k.tube([(-1.05, -.34, .98), (-1.05, .34, .98)], .03, WDK, 6)
+    for i in range(64): a, r = g.random() * 6.28, g.random() ** .5; x, y = .25 + .82 * r * cos(a), .42 * r * sin(a); k.sph(.12, (x, y, .86 + .42 * (1 - r * r) + g.random() * .05), P(['#ff8c1a', '#ffb800', '#ffd83b', '#f4f4ee'][int(g.random() * 3.4)], .85), 8, (1, 1, .75))
+    [k.torus(.3, .05, (.25 + dx, -.5, .84), P(c, .85), 16, 6, (78, 0, 0)) for dx, c in ((-.5, '#ff8c1a'), (.15, '#ffffff'), (.75, '#ffb800'))]
+    k.loft([(.1, .15, .15, -1.35, 0, 2.3), (.5, .17, .15, -1.33, 0, 2.3), (.9, .15, .13, -1.3, 0, 2.3)], P('#f4efe4', .75), 20, 3); [k.box((.24, .1, .08), (-1.32, y, .04), SK, b=.03) for y in (-.09, .09)]; k.loft([(.86, .13, .16, -1.3, 0, 2.4), (1.1, .13, .18, -1.26, 0, 2.4), (1.32, .1, .16, -1.22, 0, 2.4), (1.4, .05, .06, -1.2, 0, 2)], P('#c2185b', .75), 20, 3)
+    [k.tube([(-1.22, y * .19, 1.3), (-1.18, y * .27, 1.1), (-1.06, y * .24, 1.0)], [.052, .044, .034], SK, 10) for y in (-1, 1)]; k.sph(.125, (-1.17, 0, 1.55), SK, 18, (1, .92, 1.08)); k.lathe([(0, .13), (.1, .1), (.155, .03), (.15, -.03), (.1, -.05), (0, -.04)], (-1.18, 0, 1.63), P('#ffd98a', .8), 18); [k.sph(.013, (-1.055, y, 1.565), BLK, 8) for y in (-.045, .045)]
+    # Namma Metro: a service ramp up to the train roof
+    k = kit('rooframp', 421); H, L_ = 3.62, 8.0
+    k.box((2.1, L_ * 1.09, .13), (0, 0, H / 2 - .03), P('#ffc800', .5), (deg(np.arctan2(H, L_)), 0, 0)); [k.box((.09, L_ * 1.09, .16), (x, 0, H / 2 + .06), P('#22242a', .5), (deg(np.arctan2(H, L_)), 0, 0), b=.02) for x in (-1.05, 1.05)]
+    [k.box((1.9, .1, .05), (0, -L_ / 2 + .6 + i * .74, .02 + (.6 + i * .74) / L_ * H), P('#22242a', .6), (deg(np.arctan2(H, L_)), 0, 0)) for i in range(10)]; [k.box((.12, .12, z), (x, y, z / 2), P('#5b2a86', .5)) for x in (-.9, .9) for y, z in ((0, 1.6), (2, 2.5), (3.8, 3.3))]; [k.sph(.07, (x, -L_ / 2 + .3, .28), St('#39ff6a', e=5), 8) for x in (-1.0, 1.0)]
+    # Cubbon Park and Lalbagh: a garden sprinkler
+    k = kit('sprinkler', 422); WT = St('#c9ecff', .08); [(k.cyl(.05, 1.3, (x, 0, .65), P('#2f7d4a'), 10), k.sph(.08, (x, 0, 1.32), CHR, 10), k.cyl(.16, .05, (x, 0, .03), P('#2f7d4a'), 14)) for x in (-1.12, 1.12)]
+    for j, (h, r) in enumerate(((1.28, .03), (1.55, .035), (1.85, .03), (2.12, .024))): k.tube([(-1.12, 0, 1.3), (-.6, 0, (1.3 + h) / 2 + .08 + j * .05), (0, 0, h), (.6, 0, (1.3 + h) / 2 + .08 + j * .05), (1.12, 0, 1.3)], r, WT, 7); [k.sph(.035, (-.9 + i * .3, (-1) ** i * .05, h + .06 - abs(-.9 + i * .3) * (h - 1.3) * .75), WT, 6) for i in range(7)]
+    # Shiradi Ghat: rocks that have come down; Hampi: a boulder that has started to roll
+    k = kit('rockfall', 423); rocks(k, 5, .62, .42, ['#7a746a', '#8c8579', '#665f56'], 3)
+    k = kit('rollstone', 424); k.sph(1.0, (0, 0, 0), P('#b98a5e', .9, jit=.12), 26); [k.sph(.2 + .14 * g.random(), (Vector((g.normal(), g.normal(), g.normal())).normalized() * .84), P(['#a87848', '#c79a6b', '#96683c'][i % 3], .92), 10) for i in range(34)]; [k.tube([Vector((cos(a), sin(a) * .2, sin(a))) * 1.0 for a in np.linspace(b, b + 1.6, 7)], .025, P('#5a4028'), 5) for b in (.3, 2.6, 4.6)]
+    # Mangaluru: a wave that washes over the road (its front edge is at +x)
+    k = kit('wave', 425); WV, FO = St('#6fc6cf', .08), St('#f4fbfb', .5); n = 22; e = [3.5 + .34 * sin(i * .9) + .16 * sin(i * 2.3) for i in range(n + 1)]; ys = [-6 + 12 * i / n for i in range(n + 1)]
+    for a, b, z, m in ((-9, -.55, .045, WV), (-.55, 0, .075, FO)): v = [(x, y, z) for i, y in enumerate(ys) for x in ((a if m is WV else e[i] + a), e[i] + b)]; k.commit(v, [(i * 2, i * 2 + 1, i * 2 + 3, i * 2 + 2) for i in range(n)], m)
+    [k.tube([(e[i] - .1 - o, ys[i], .07) for i in range(n + 1)], r, FO, 6) for o, r in ((0, .085), (1.4, .03), (2.7, .025))]; [k.sph(.1 + .1 * g.random(), (e[i % n] - .2 - g.random() * .8, ys[i % n] + g.random() * .4, .06), FO, 7, (1, 1, .5)) for i in range(40)]
+
+
 # ------------------------------------------------------------ the set for the opening film, and the ticket gate
 def film():
     WL, WD, DK, WH, TE = P('#efe6d6', .85), P('#b98452', .6), P('#2a2f3a', .5), P('#f7f5ef', .6), P('#1f8f86', .6)
@@ -244,4 +272,4 @@ def ground2():
 def gantry2():
     for n in ('malles', 'basava', 'lalbagh', 'majestic', 'indira', 'koram', 'church', 'silk', 'hmys', 'htum', 'hhas', 'ram', 'cha', 'man', 'srp', 'nel', 'tum', 'chi', 'hos', 'has', 'skl', 'shi', 'train', 'rvc', 'rvs', 'hpt'): k = kit('sgn_' + n, 110); k.box((4.3, .12, 1.45), (0, 0, 0), St('#d9dde2', .4, .5), b=.05); k.panel(4.1, 1.31, (0, -.07, 0), sign('s_' + n)); k.box((3.9, .2, .05), (0, -.4, .8), LAMP)
     k = kit('bendboard', 395); [k.cyl(.1, 3, (x, 0, 1.5), STEEL, 10) for x in (-1.5, 1.5)]; k.box((4.2, .12, 1.15), (0, 0, 3.2), BLK, b=.04); k.panel(4.1, 1.05, (0, -.07, 3.2), sign('bend'))
-SETS2 = dict(oldtown=oldtown, majestic=majestic, newtown=newtown, highway=highway, hazards=hazards, film=film, ground2=ground2, gantry2=gantry2)
+SETS2 = dict(oldtown=oldtown, majestic=majestic, newtown=newtown, highway=highway, hazards=hazards, film=film, special=special, ground2=ground2, gantry2=gantry2)

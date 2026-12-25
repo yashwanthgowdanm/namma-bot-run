@@ -39,6 +39,8 @@ export const SKINS = {
     { id: 'monsoon', name: 'Monsoon Yellow', price: 900, shell: '#eef4f4', shell2: '#0f7c8a', silk: '#0f6b7a', cloth: '#ffc51f', glow: '#7df0ff', acc: ['jacket', 'sleeves', 'cap', 'braid', 'jhumka'] },
     { id: 'dasara', name: 'Dasara Gold', price: 2200, shell: '#f3b83f', sm: .85, sr: .24, shell2: '#8f1d1d', silk: '#8c0a26', glow: '#ff8a3c', acc: ['drape', 'skirt', 'braid', 'jasmine', 'jhumka'] },
     { id: 'neon', name: 'Koramangala Neon', price: 3500, shell: '#191425', sr: .2, shell2: '#ff2e88', silk: '#2a1060', cloth: '#1c1236', gold: '#7df9ff', glow: '#ff5ad9', dark: '#0c0a14', acc: ['jacket', 'headphones', 'glasses', 'braid', 'jhumka'] },
+    { id: 'morning', name: 'Malleshwaram Morning', price: 1400, shell: '#f6f3ea', shell2: '#2f7d5b', silk: '#2f7d5b', gold: '#e8b53a', glow: '#b6ff9c', acc: ['drape', 'skirt', 'braid', 'jasmine', 'jhumka'] },
+    { id: 'metro', name: 'Namma Metro Purple', price: 2600, shell: '#efeaf7', shell2: '#5b2a86', silk: '#2d1547', cloth: '#6a35a0', gold: '#c9c2da', glow: '#c79bff', acc: ['jacket', 'sleeves', 'cap', 'lanyard', 'braid'] },
   ],
   kiran: [
     { id: 'peta', name: 'Mysuru Peta', price: 0, shell: '#ece4d4', shell2: '#0d6b5e', silk: '#f0e2bd', cloth: '#0e5f56', glow: '#ffd27a', acc: ['turban', 'dhoti', 'jacket'] },
@@ -46,6 +48,8 @@ export const SKINS = {
     { id: 'cricket', name: 'Gully Cricket', price: 900, shell: '#f4f1ea', shell2: '#c81e2c', silk: '#141414', cloth: '#c81e2c', gold: '#f2b632', glow: '#ffe27a', acc: ['cap', 'pads', 'backpack'] },
     { id: 'raja', name: 'Dasara Raja', price: 2200, shell: '#f3b83f', sm: .85, sr: .24, shell2: '#5b1a8a', silk: '#5a1590', cloth: '#6b1b9a', glow: '#ffb03c', acc: ['turban', 'dhoti', 'drape', 'jacket'] },
     { id: 'neon', name: 'Indiranagar Neon', price: 3500, shell: '#12161f', sr: .2, shell2: '#00d5ff', silk: '#07304a', cloth: '#0b1c2c', gold: '#ff4fd8', glow: '#5effa1', dark: '#080a10', acc: ['jacket', 'sleeves', 'headphones', 'glasses', 'hair'] },
+    { id: 'coorg', name: 'Coorg Estate', price: 1400, shell: '#efe8da', shell2: '#5a3a22', silk: '#e9dfc8', cloth: '#23452f', gold: '#d9a441', glow: '#ffd27a', acc: ['turban', 'dhoti', 'jacket'] },
+    { id: 'metro', name: 'Namma Metro Purple', price: 2600, shell: '#efeaf7', shell2: '#5b2a86', silk: '#2d1547', cloth: '#6a35a0', gold: '#c9c2da', glow: '#c79bff', acc: ['jacket', 'sleeves', 'cap', 'lanyard', 'hair'] },
   ],
 };
 
@@ -59,17 +63,28 @@ export class Runner extends Actor {
   update(dt, wind) { this.mixer.update(dt); this.g.updateMatrixWorld(true); this.springs.update(dt, wind, this.g.getWorldPosition(v2).clone()); }
 }
 
+/** Paint jobs for Dabba: body, darker trim, lid. */
+export const PAINT = [
+  { name: 'Delivery Orange', price: 0, body: '#ff6a13', trim: '#c9430a', lid: '#fff1dc' }, { name: 'Auto Green', price: 300, body: '#12813f', trim: '#0a5a2a', lid: '#ffc800' }, { name: 'Raincoat Yellow', price: 500, body: '#ffc81f', trim: '#c98f00', lid: '#f4f7f7' },
+  { name: 'Mysuru Silk', price: 900, body: '#a3125c', trim: '#6d0a3c', lid: '#f0b53a' }, { name: 'Bus Blue', price: 700, body: '#1769aa', trim: '#0e4778', lid: '#eef3f7' }, { name: 'Dasara Gold', price: 2000, body: '#f0a81f', trim: '#8c0a26', lid: '#8c0a26' }, { name: 'Midnight', price: 1500, body: '#231a3a', trim: '#120c22', lid: '#ff4fa0' },
+];
 export class Dabba extends Actor {
+  /** Swap the three body colours in the model's vertex colours; everything else keeps its own. */
+  paint(i) {
+    const to = PAINT[i] || PAINT[0]; if (this.pt === i) return; this.pt = i; const from = PAINT[0], C = (h) => { const c = new THREE.Color(h); return [c.r, c.g, c.b]; }, keys = ['body', 'trim', 'lid'], F = keys.map((k) => C(from[k])), T = keys.map((k) => C(to[k])); const seen = new Set();
+    this.root.traverse((o) => { if (!o.isMesh || !o.geometry.attributes.color) return; for (const g of [o.geometry, o.geometry.userData.light, o.geometry.userData.full]) { if (!g || seen.has(g)) continue; seen.add(g); const src = g.userData.c0 || (g.userData.c0 = g.attributes.color); if (!g.userData.map) { const m = new Int8Array(src.count).fill(-1); for (let v = 0; v < src.count; v++) for (let k = 0; k < 3; k++) if (Math.abs(src.getX(v) - F[k][0]) + Math.abs(src.getY(v) - F[k][1]) + Math.abs(src.getZ(v) - F[k][2]) < .05) m[v] = k; g.userData.map = m; }
+      const n = src.count, z = src.itemSize, a = new Float32Array(n * z); for (let v = 0; v < n; v++) { const k = g.userData.map[v], c = k < 0 ? null : T[k]; a[v * z] = c ? c[0] : src.getX(v); a[v * z + 1] = c ? c[1] : src.getY(v); a[v * z + 2] = c ? c[2] : src.getZ(v); if (z > 3) a[v * z + 3] = src.getW(v); } g.setAttribute('color', new THREE.BufferAttribute(a, z)); } });
+  }
   constructor(gltf) { super(gltf); this.root.rotation.y = Math.PI; this.root.traverse((o) => { if (o.isMesh) o.material = o.material.name.startsWith('sign') ? M.sign : M.uber; }); this.wheels = ['wheel0L', 'wheel1L', 'wheel2L', 'wheel0R', 'wheel1R', 'wheel2R'].map((n) => this.root.getObjectByName(n)); this.wq = this.wheels.map((w) => w.quaternion.clone()); this.spin = 0; this.springs = new Springs(this.root, [[['flag1', 'flag2', 'flag3', 'flag4'], .22, 120, .3, .5]]); }
   update(dt, v, wind) { this.mixer.update(dt); this.spin += v * dt / .19; q1.setFromAxisAngle(v1.set(1, 0, 0), this.spin); this.wheels.forEach((w, i) => w.quaternion.copy(this.wq[i]).multiply(q1)); this.g.updateMatrixWorld(true); this.springs.update(dt, wind, this.g.getWorldPosition(v2).clone()); }
 }
 
 export class Animals {
-  constructor(scene, models) { this.pool = {}; for (const [k, n] of [['cow', 5], ['dog', 5], ['maker', 1]]) this.pool[k] = [...Array(n)].map(() => { const a = new Actor(models[k]); a.root.traverse((o) => { if (o.isMesh) o.material = M.uber; }); a.g.visible = false; a.detail(false); scene.add(a.g); a.kind = k; return a; }); }
+  constructor(scene, models) { this.pool = {}; for (const [k, n] of [['cow', 5], ['dog', 5], ['maker', 1], ['jogger', 3]]) this.pool[k] = [...Array(n)].map(() => { const a = new Actor(models[k]); a.root.traverse((o) => { if (o.isMesh) o.material = M.uber; }); a.g.visible = false; a.detail(false); scene.add(a.g); a.kind = k; return a; }); }
   get(kind, clip, seg, o) {
-    const a = this.pool[kind].find((x) => !x.used); if (!a) return null; a.used = true; a.g.visible = true; const cl = kind + '_' + clip; a.play(cl, 0, { restart: true, from: Math.random() * a.clips[cl].getClip().duration }); let yaw = clip === 'walk' ? 0 : Math.PI / 2 * (Math.random() < .5 ? 1 : -1) + (Math.random() - .5) * .5; if (kind === 'cow' && clip === 'stand') yaw = (Math.random() - .5) * .8 + (Math.random() < .5 ? Math.PI : 0); let fl = 0;
+    const a = this.pool[kind].find((x) => !x.used); if (!a) return null; a.used = true; a.g.visible = true; const cl = kind + '_' + clip; a.play(cl, 0, { restart: true, from: Math.random() * a.clips[cl].getClip().duration }); let yaw = kind === 'jogger' ? -o.jog * Math.PI / 2 : clip === 'walk' ? 0 : Math.PI / 2 * (Math.random() < .5 ? 1 : -1) + (Math.random() - .5) * .5; if (kind === 'cow' && clip === 'stand') yaw = (Math.random() - .5) * .8 + (Math.random() < .5 ? Math.PI : 0); let fl = 0;
     const sc = kind === 'dog' ? 1.15 : 1; a.g.scale.setScalar(sc); const place = (x, s) => { const f = seg.f, r = seg.r; a.g.position.set(seg.ox + f.x * s + r.x * x, 0, seg.oz + f.y * s + r.y * x); a.g.rotation.y = seg.yaw + yaw; }; place(o.x, o.s);
-    return { a, update: (dt, ob, ps) => { if (Math.abs(ob.s - ps) > 110) return; if (fl) { ob.x += fl * dt * (kind === 'dog' ? 7 : 4.5); if (Math.abs(ob.x) > 5.5) fl = 0; } a.mixer.update(dt); place(ob.x, ob.s); }, flee: (sd) => { fl = sd; yaw = sd * Math.PI / 2; a.play(kind + (kind === 'dog' ? '_run' : '_walk'), .15, { speed: 2.2 }); }, release: () => { a.used = false; a.g.visible = false; } };
+    return { a, update: (dt, ob, ps) => { if (Math.abs(ob.s - ps) > 110) return; if (ob.jog && !fl) { if (ob.s - ps < 34 && ob.x * ob.jog > -7.2) ob.x -= ob.jog * 3.9 * dt; } if (fl) { ob.x += fl * dt * (kind === 'dog' ? 7 : 4.5); if (Math.abs(ob.x) > 5.5) fl = 0; } a.mixer.update(dt); place(ob.x, ob.s); }, flee: (sd) => { fl = sd; yaw = sd * Math.PI / 2; a.play(kind + (kind === 'dog' ? '_run' : kind === 'jogger' ? '_jog' : '_walk'), .15, { speed: kind === 'jogger' ? 1.5 : 2.2 }); }, release: () => { a.used = false; a.g.visible = false; } };
   }
 }
 export { Actor, Springs };

@@ -377,7 +377,7 @@ def dog():
 # ---------------------------------------------------------------- the hungry passers-by of the closing scene
 def guest(name, kind):
     """kind: driver (khaki shirt, moustache), student (backpack, lanyard) or maker (the engineer who built the runner)"""
-    drv = kind == 'driver'; mk = kind == 'maker'; SK = St('#8d5a3a' if drv else '#a9714b', .6); HR = St('#17110f', .4); TOP = St('#c9a25e' if drv else '#e0a11b' if mk else '#2e9a8c', .75); BOT = St('#5b4a32' if drv else '#3b2a5c' if mk else '#2b3550', .75); SH = St('#3a241a' if drv else '#8a5a33' if mk else '#f3f3f3', .6)
+    drv = kind == 'driver'; mk = kind == 'maker'; jg = kind == 'jogger'; SK = St('#8d5a3a' if drv else '#a9714b', .6); HR = St('#17110f', .4); TOP = St('#c9a25e' if drv else '#e0a11b' if mk else '#e4482e' if jg else '#2e9a8c', .75); BOT = St('#5b4a32' if drv else '#3b2a5c' if mk else '#1d2028' if jg else '#2b3550', .75); SH = St('#3a241a' if drv else '#8a5a33' if mk else '#f3f3f3', .6)
     bones = [('root', (0, 0, 0), (0, 0, .1), None), ('body', (0, 0, .9), (0, 0, 1.3), 'root'), ('head', (0, 0, 1.4), (0, 0, 1.65), 'body')]
     for x, d in ((1, 'L'), (-1, 'R')):
         bones += [('arm.' + d, (x * .19, 0, 1.31), (x * .225, 0, 1.05), 'body'), ('arm2.' + d, (x * .225, 0, 1.05), (x * .225, -.02, .8), 'arm.' + d), ('leg.' + d, (x * .08, 0, .88), (x * .085, 0, .46), 'root'), ('leg2.' + d, (x * .085, 0, .46), (x * .085, 0, .06), 'leg.' + d)]
@@ -391,6 +391,8 @@ def guest(name, kind):
             k.tube([(-.05, -.09, 1.38), (0, -.13, 1.14), (.05, -.09, 1.38)], .005, St('#1746a2', .5), 5); k.box((.06, .01, .085), (0, -.135, 1.08), St('#ffffff', .4), b=.006); k.box((.03, .012, .03), (0, -.137, 1.09), St('#7df9ff', e=1.5))
         elif drv:
             [k.sph(.009, (0, -.122, z), St('#6d5228', .4), 6) for z in (1.0, 1.1, 1.2, 1.29)]; [k.box((.085, .014, .09), (x * .09, -.117, 1.19), St('#b8914e', .8), b=.01) for x in (1, -1)]; k.box((.06, .008, .022), (.09, -.127, 1.25), St('#f7f7f5', .4))
+        elif jg:
+            [k.box((.02, .012, .3), (x, -.118, 1.12), St('#ffffff', .6)) for x in (-.13, .13)]; k.box((.13, .012, .1), (0, -.125, 1.18), St('#ffffff', .6)); k.torus(.134, .02, (0, .002, 1.625), St('#ffd83b', .7), 26, 8, (-6, 0, 0))
         else:
             k.box((.28, .15, .4), (0, .19, 1.14), St('#ff7a1a', .8), b=.06, seg=2); k.box((.2, .05, .2), (0, .28, 1.05), St('#2b2f3a', .8), b=.03); [k.tube([(x * .1, .12, 1.36), (x * .125, -.06, 1.38), (x * .135, -.125, 1.2), (x * .14, .05, .98)], .018, St('#2b2f3a', .7), 6) for x in (1, -1)]
             k.tube([(-.05, -.09, 1.38), (0, -.13, 1.12), (.05, -.09, 1.38)], .005, St('#1746a2', .5), 5); k.box((.06, .01, .085), (0, -.135, 1.06), St('#ffffff', .4), b=.006)
@@ -403,7 +405,7 @@ def guest(name, kind):
         k.sph(.02, (0, -.13, 1.543), SK, 10, (.9, 1, 1)); k.tube([(-.035, -.117, 1.508), (0, -.124, 1.497), (.035, -.117, 1.508)], [.004, .007, .004], St('#a8483f', .5), 6)
         if mk: k.sph(.14, (0, .022, 1.585), HR, 24, (.96, .98, 1.04), lo=-24); k.tube([(0, .13, 1.62), (.01, .2, 1.52), (.015, .19, 1.34), (.01, .175, 1.2)], [.045, .055, .046, .012], HR, 12); k.torus(.046, .014, (0, .145, 1.605), St('#a3125c', .5), 14, 6, (60, 0, 0)); [k.torus(.031, .004, (x * .044, -.128, 1.576), St('#a3125c', .4), 16, 5, (90, 0, 0)) for x in (1, -1)]; k.tube([(-.016, -.131, 1.58), (.016, -.131, 1.58)], .004, BLK, 5); [k.sph(.014, (x * .114, -.005, 1.515), St('#e8b53a', .3, 1), 8) for x in (1, -1)]
         elif drv: k.tube([(-.055, -.116, 1.517), (-.02, -.13, 1.527), (0, -.129, 1.523), (.02, -.13, 1.527), (.055, -.116, 1.517)], [.004, .012, .009, .012, .004], HR, 8)
-        else: [k.torus(.03, .004, (x * .044, -.128, 1.576), BLK, 16, 5, (90, 0, 0)) for x in (1, -1)]; k.tube([(-.016, -.131, 1.58), (.016, -.131, 1.58)], .004, BLK, 5); [k.sph(.05, (.05 * cos(a), .01 + .05 * sin(a), 1.705), HR, 10, (1, 1, .75)) for a in np.arange(5) * 1.256]
+        elif not jg: [k.torus(.03, .004, (x * .044, -.128, 1.576), BLK, 16, 5, (90, 0, 0)) for x in (1, -1)]; k.tube([(-.016, -.131, 1.58), (.016, -.131, 1.58)], .004, BLK, 5); [k.sph(.05, (.05 * cos(a), .01 + .05 * sin(a), 1.705), HR, 10, (1, 1, .75)) for a in np.arange(5) * 1.256]
         for x, d in ((1, 'L'), (-1, 'R')):
             k.bone = 'arm.' + d; k.tube([(x * .165, 0, 1.325), (x * .2, 0, 1.24), (x * .225, 0, 1.08)], [.05, .06, .054], TOP, 14); k.sph(.044, (x * .225, 0, 1.05), SK, 12)
             k.bone = 'arm2.' + d; k.tube([(x * .225, 0, 1.06), (x * .225, -.01, .94), (x * .225, -.02, .83)], [.042, .037, .029], SK, 12); k.sph(.04, (x * .225, -.025, .775), SK, 12, (.62, .95, 1.15)); [k.tube([(x * .225, -.05 + i * .02, .75), (x * .222, -.055 + i * .02, .7)], .0105, SK, 6) for i in range(4)]; k.tube([(x * .215, -.055, .79), (x * .2, -.085, .755)], .012, SK, 6)
@@ -424,6 +426,8 @@ def guest(name, kind):
     wave = lambda t: {**idle(t), **hold, 'arm.R': (-20, 128, 0), 'arm2.R': (0, 26 + 22 * s(t, 3), 0), 'head': (-4, -5, 0)}
     phone = lambda t: {**idle(t), 'arm.L': (-34, 6, 0), 'arm2.L': (-88, 0, -26), 'arm.R': (-34, -8, 0), 'arm2.R': (-92 + 3 * max(0, s(t, 5)), 0, 34), 'head': (22, 0, 3 * s(t))}
     small = lambda t: {k_: tuple(v * (.5 if k_.startswith('leg') else .8) for v in q) for k_, q in walk(t).items()}
+    jog = lambda t: {**{k_: tuple(v * (1.55 if k_.startswith('leg') else 1) for v in q) for k_, q in walk(t).items()}, 'arm.L': (34 * s(t), 8, 0), 'arm.R': (-34 * s(t), -8, 0), 'arm2.L': (-88, 0, -10), 'arm2.R': (-88, 0, 10), 'body': (9, 0, 8 * s(t)), 'root_l': (0, 0, .03 * abs(s(t, 1, .1)))}
+    if jg: return rigged(name, bones, build, [('jog', 18, jog), ('stand', 60, idle)])
     if mk: return rigged(name, bones, build, [('walk', 24, small), ('stand', 60, idle), ('phone', 60, phone)])
     return rigged(name, bones, build, [('walk', 26, walk), ('stand', 60, idle), ('take', 34, take), ('eat', 72, eat), ('wave', 40, wave)])
 
@@ -506,11 +510,11 @@ def pickups():
 if __name__ == '__main__':
     what = sys.argv[1:] or ['all']; pv = 'preview' in what
     if 'guests' in what:
-        for n in ('driver', 'student', 'maker'):
+        for n in ('maker', 'jogger'):
             reset(); a, o = guest(n, n)
             if pv:
                 x = 0
-                for cn, fr in ((('stand', 0), ('walk', 7), ('phone', 10)) if n == 'maker' else (('stand', 0), ('walk', 7), ('take', 16), ('eat', 18), ('wave', 5))):
+                for cn, fr in ((('stand', 0), ('walk', 7), ('phone', 10)) if n == 'maker' else (('stand', 0), ('jog', 2), ('jog', 6))):
                     a.animation_data.action = bpy.data.actions[n + '_' + cn]; bpy.context.scene.frame_set(fr); preview(f'/tmp/g_{n}_{x}.png', (1.1, -2.9, 1.35), (0, 0, .85), (330, 560), 45, 14); x += 1
             else: bake_ao([o], dist=.6); export(n + '.glb', [a, o], True)
         reset(); G = [q.build() for q in gates()]
