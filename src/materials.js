@@ -177,13 +177,14 @@ export function buildMaterials(signs, silk, holo) {
 /** Material set for one runner skin. studio = showroom (no fog or weather). */
 export function skinMaterials(sk, studio) {
   const o = { world: studio ? false : undefined }, Ph = THREE.MeshPhysicalMaterial;
-  const mk = (p, extra = {}) => patch(new Ph(p), 'char', { ...o, ...extra });
+  const mk = (p, extra = {}) => patch(new Ph(p), 'char', { ...o, ...extra }), lift = (c, k) => new THREE.Color(c).lerp(new THREE.Color('#fff'), k);
+  const silk = (c) => mk({ emissive: sk.glow, emissiveIntensity: .8, color: c, map: M.silkTex, roughness: .42, sheen: .7, sheenRoughness: .35, sheenColor: lift(c, .35), side: THREE.DoubleSide }, { silk: true });
+  const cloth = (c) => mk({ color: c, roughness: .74, sheen: .5, sheenRoughness: .5, sheenColor: lift(c, .3), side: THREE.DoubleSide });
   return {
     c_shell: mk({ color: sk.shell, roughness: sk.sr ?? .34, metalness: sk.sm ?? 0, clearcoat: .9, clearcoatRoughness: .12, envMapIntensity: 1.1 }),
     c_shell2: mk({ color: sk.shell2, roughness: .36, metalness: sk.s2m ?? .05, clearcoat: .8, clearcoatRoughness: .15 }),
     c_dark: mk({ color: sk.dark ?? '#1d2028', roughness: .42, metalness: .55 }), c_gold: mk({ color: sk.gold ?? '#f0a62c', roughness: .22, metalness: 1, envMapIntensity: 1.5, emissive: new THREE.Color(sk.glow).lerp(new THREE.Color(sk.gold ?? '#f0a62c'), .35), emissiveIntensity: .55 }, { trim: true }),
-    silk: mk({ emissive: sk.glow, emissiveIntensity: .8, color: sk.silk, map: M.silkTex, roughness: .42, sheen: .7, sheenRoughness: .35, sheenColor: new THREE.Color(sk.silk).lerp(new THREE.Color('#fff'), .35), side: THREE.DoubleSide }, { silk: true }),
-    c_cloth: mk({ color: sk.cloth ?? '#2456c9', roughness: .72, sheen: .5, sheenRoughness: .5, sheenColor: new THREE.Color(sk.cloth ?? '#2456c9').lerp(new THREE.Color('#fff'), .3), side: THREE.DoubleSide }),
+    silk: silk(sk.silk), silk2: silk(sk.silk2 ?? sk.silk), c_cloth: cloth(sk.cloth ?? '#2456c9'), c_top: cloth(sk.top ?? '#f3ecdc'), c_low: cloth(sk.low ?? '#2a3040'),
     c_visor: mk({ color: '#04050a', roughness: .06, metalness: .2, clearcoat: 1, clearcoatRoughness: .02, envMapIntensity: 1.6 }),
     c_glow: mk({ color: '#000', emissive: sk.glow, emissiveIntensity: studio ? 2.2 : 2.8 }), c_hair: mk({ color: sk.hair ?? '#15101c', roughness: .28, metalness: .1, clearcoat: .7, clearcoatRoughness: .2 }), c_white: mk({ color: sk.white ?? '#fffaf0', roughness: .6 }),
   };

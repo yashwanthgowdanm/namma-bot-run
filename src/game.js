@@ -158,7 +158,7 @@ export class Game {
     this.stum = Math.max(0, this.stum - dt); p.inv = Math.max(0, p.inv - dt); p.coyote = Math.max(0, p.coyote - dt); p.buf = Math.max(0, (p.buf || 0) - dt); for (const k in pw) if (pw[k] > 0) { pw[k] -= dt; if (pw[k] <= 0) this.endPower(k); }
     this.near = Math.max(0, this.near - dt); this.cells(dt, g); if (this.goal && this.meet(dt)) return;
     // junction: one press while the arrows are lit is the whole turn. The runner drifts to the inside and runs round a short bend without changing speed.
-    const d2 = g.L - p.s; if (!p.arc) { const near = d2 < this.reach(), lit = d2 < this.lit(); this.ui.turnHint(d2 < 95 && d2 > -3 ? g : null, this.qturn, W.homeward, lit); if (near && !g.lit) { g.lit = 1; const q = this.lr; if (!this.qturn && q && this.time - q.t < .5 && g.opt?.[q.d < 0 ? 0 : 1]) this.steer(q.d); } if (this.qturn && p.lane !== this.qturn && p.st !== 'wall' && this.open(g, this.qturn)) { p.prev = p.lane; p.lane = this.qturn; }
+    const d2 = g.L - p.s; if (!p.arc) { const near = d2 < this.reach(), lit = d2 < this.lit(); this.ui.turnHint(d2 < 95 && d2 > -3 ? g : null, this.qturn, W.homeward, lit); if (near && !g.lit) { g.lit = 1; const q = this.lr; if (!this.qturn && q && this.time - q.t < .1 && g.opt?.[q.d < 0 ? 0 : 1]) this.steer(q.d); } if (this.qturn && p.lane !== this.qturn && p.st !== 'wall' && this.open(g, this.qturn)) { p.prev = p.lane; p.lane = this.qturn; }
       if (!this.qturn && d2 < Math.max(9, this.v * .55) && (this.busy() || pw.coffee > 0 || pw.sprint > 0 || this.bot)) this.steer(g.opt[0] && g.opt[1] ? (Math.random() < .5 ? -1 : 1) : g.opt[0] ? -1 : 1); if (this.qturn && d2 <= this.corner().M + LANE) { this.startTurn(this.qturn); g = W.seg; } else if (p.s > g.L + 4.2) { this.crash(null, false, 'turn'); return; } }
     if (p.arc) { const a = p.arc, nt = a.t < 0 ? 0 : a.t + dt / a.dur; a.t = Math.min(1, nt); const f = a.t * Math.PI / 2; p.s = a.s0 + a.R * (1 - Math.cos(f)); p.x = a.d * (a.d2 - a.R * Math.sin(f)); this.head = a.yaw - a.d * f; p.lean = damp(p.lean || 0, -a.d * (this.busy() ? .3 : .2) * Math.sin(Math.PI * Math.min(1, a.t + .12)), 14, dt); if (this.v > 16) this.skid(dt); if (a.t >= 1) { p.arc = null; this.head = this.yaw; p.lane = clamp(Math.round(p.x / LANE), -1, 1); p.ps = p.s; p.s += (nt - 1) * a.dur * this.v; } }
     else { // lateral
@@ -275,10 +275,9 @@ export class Game {
   }
   endAll() { for (const k in this.pw) if (this.pw[k] > 0) { this.pw[k] = 0; this.endPower(k); } }
   endPower(k) { if (k === 'auto' && this.autoH) { const a = this.autoH; this.autoH = null; const o = { name: 'auto', t: 'none', h: a, s: this.p.s, x: this.p.x, ry: Math.PI, d: 1, fly: { t: 0, vx: 7, vy: 8, vs: 9, w: 3 } }; this.world.seg.obs.push(o); this.p.st = 'air'; this.p.vy = 9; this.p.inv = 1.2; this.R.play('jump_flip', .1, { once: true, restart: true, speed: 1.2 }); } if (k === 'fly') { this.props.jetpack.visible = false; this.lift = 0; if (this.props.lift) this.props.lift.visible = false; } if (k === 'shield') { this.bubble.visible = false; this.fx.burst(this.R.g.position.clone().add(V(0, 1, 0)), 20, 4, { life: .5, size: .16, add: true, col: [.3, .9, 1.6] }); } }
-  /** How far before a corner a press counts as the turn. Earlier presses are remembered; that stretch is kept clear. */
-  reach() { return clamp(this.v * 2.1, 28, 46); }
-  /** The arrows light up here: from now on a press turns the runner at once. */
-  lit() { return clamp(this.v * .85, 10, 17); }
+  /** How far before a corner a press counts as the turn: about one second. The arrows light up at the same moment. Any earlier press only changes lanes. */
+  reach() { return clamp(this.v, 12, 26); }
+  lit() { return this.reach(); }
   /** Is lane l clear from here to the corner? */
   open(g, l) { const p = this.p; return !g.obs.some((o) => !['none', 'wall', 'rail'].includes(o.t) && (o.t === 'pit' || Math.abs(o.x - l * LANE) < 1.6) && o.s + o.d > p.s - 1.5 && o.s - o.d < p.s + 34); }
   /** the press itself: look that way at once and drift to the inside lane as soon as it is clear */

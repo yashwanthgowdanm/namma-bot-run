@@ -34,7 +34,7 @@ class St:
         s.r, s.m, s.e, s.night, s.mat, s.rect, s.jit = r, m, e, night, mat, rect, jit
 
     def uv(s):
-        if s.mat == 'silk': return (.25, .785)   # plain patch of the silk texture
+        if s.mat in ('silk', 'silk2'): return (.25, .785)   # plain patch of the silk texture
         if s.e is not None:
             return (.3 if getattr(s, 'mark', 0) else 1. if s.night else 0., 2. + s.e)
         return (s.r, s.m)
@@ -317,7 +317,7 @@ class Kit:
                     u = [(L[i] * urep, j / nw), (L[i] * urep, (j + 1) / nw), (L[i + 1] * urep, (j + 1) / nw), (L[i + 1] * urep, j / nw)]
                     if si == 1: ff, u = ff[::-1], u[::-1]
                     f.append(ff); uu.append(u)
-        k.commit(v, f, st, M, uvs=uu if st.mat in ('silk', 'sign') else None, weights=w if bones else None)
+        k.commit(v, f, st, M, uvs=uu if st.mat in ('silk', 'silk2', 'sign') else None, weights=w if bones else None)
 
     def leaves(k, c, rad3, n, size, cols, sway=.5, inner=.72, flat=0.):
         """Fluffy foliage clump: folded leaf quads whose normals follow the clump."""
@@ -346,7 +346,7 @@ class Kit:
         me.polygons.foreach_set('use_smooth', [True] * len(k.f))
         uv = me.uv_layers.new(name='UVMap')
         # glTF flips V, undo it for packed (non textured) data
-        packed = [k.mats[m] not in ('sign', 'silk', 'holo') for m in k.fm]
+        packed = [k.mats[m] not in ('sign', 'silk', 'silk2', 'holo') for m in k.fm]
         out = []; li = 0
         for fi, f in enumerate(k.f):
             for _ in f:
