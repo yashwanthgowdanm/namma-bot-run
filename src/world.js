@@ -21,7 +21,7 @@ const OB = {
 };
 const _m = new THREE.Matrix4(), _q = new THREE.Quaternion(), _e = new THREE.Euler(), _p = new THREE.Vector3(), _s = new THREE.Vector3();
 const _sph = new THREE.Sphere(), _box = new THREE.Box3();
-const HEAVY = new Set([...Object.values(BLD).flat().map((e) => e[0]), 'raintree', 'coffeebush', 'gopuram', 'coconutcart', 'flowerstall', 'fruitstall', 'nutstall']);   // detail is dropped sooner on these
+const HEAVY = new Set([...Object.values(BLD).flat().map((e) => e[0]), 'raintree', 'coffeebush', 'gopuram', 'coconutcart', 'flowerstall', 'fruitstall', 'nutstall', 'gt1', 'gt2', 'gt3', 'gt4', 'skybridge', 'skyisle']);   // detail is dropped sooner on these
 // one special challenge that belongs to each of these places
 // how far each hill or rock pile reaches from its centre, so none ever leans over the road
 const WIDE = { hillgreen: 40, hillrock: 19.5, hillfort: 25, boulders3: 10.6, boulders1: 5.4, boulders2: 3.3 };
