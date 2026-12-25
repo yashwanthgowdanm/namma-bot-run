@@ -134,3 +134,4 @@ input[type=range]{accent-color:var(--yellow);width:190px;height:34px}
 @media (max-width:360px){#menu .tr .btn{padding-left:11px;padding-right:11px;font-size:16px}.purse .led{padding-left:8px;padding-right:8px}}
 @media (max-width:520px){#menu .top{gap:6px}#menu .tr{gap:6px}#menu .tr .btn{font-size:15px;padding:6px 11px 2px;min-height:40px}#menu .purse{gap:5px}#menu .purse .led{font-size:15px;padding-left:8px;padding-right:9px}}
 @media (max-width:350px){#menu .tr{flex-direction:column-reverse}}
+@media (max-width:350px){.gtip{display:none!important}}
