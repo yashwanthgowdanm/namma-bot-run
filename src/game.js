@@ -4,7 +4,7 @@ import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.j
 import { U, M, buildMaterials } from './materials.js';
 import { Gfx, MOODS, TIERS } from './gfx.js';
 import { World, LANE, ZONES } from './world.js';
-import { Runner, Dabba, Animals, SKINS } from './actors.js';
+import { Runner, Dabba, Animals, lighten } from './actors.js';
 import { Particles, Weather } from './fx.js';
 import { Sound } from './audio.js';
 import { save, store, missionStat, settleMissions, achieve } from './save.js';
@@ -23,7 +23,7 @@ export class Game {
     if (!this.gfx.r.capabilities) throw new Error('no webgl');
     const base = 'assets/', L = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder), names = ['city', 'things', 'kavya', 'kiran', 'dabba', 'cow', 'dog']; let done = 0; const tick = () => progress(++done / (names.length + 3)); const tl = new THREE.TextureLoader();
     const snd = this.snd.load(base).then(tick); const [signs, silk] = await Promise.all(['signs.webp', 'silk.webp'].map((n) => tl.loadAsync(base + n + V_))); buildMaterials(signs, silk); tick();
-    const md = {}; await Promise.all(names.map(async (n) => { md[n] = await L.loadAsync(base + n + '.glb' + V_); tick(); })); await snd; this.md = md; const g = this.gfx, S = g.scene;
+    const md = {}; await Promise.all(names.map(async (n) => { md[n] = await L.loadAsync(base + n + '.glb' + V_); tick(); })); await snd; this.md = md; await Promise.all([lighten(md.kavya, .0035), lighten(md.kiran, .0035), lighten(md.dabba, .005), lighten(md.cow, .008), lighten(md.dog, .005)]); const g = this.gfx, S = g.scene;
     g.buildEnvs(); g.setQuality(save.set.q === 'auto' ? 'medium' : save.set.q); this.animals = new Animals(S, md); this.world = new World(g, { city: md.city, things: md.things, animals: this.animals }); this.fx = new Particles(S); this.weather = new Weather(S); this.weather.set(g.Q.parts); g.noReflect.push(this.fx.m, this.weather.splash, this.weather.motes);
     this.runners = { kavya: new Runner(md.kavya, 'kavya'), kiran: new Runner(md.kiran, 'kiran') }; for (const r of Object.values(this.runners)) { r.g.visible = false; S.add(r.g); } this.dabba = new Dabba(md.dabba); S.add(this.dabba.g); this.useRunner();
     this.props = {}; for (const n of ['plate', 'parcel', 'jetpack', 'coffee', 'shield']) { const o = md.things.scene.getObjectByName(n).clone(); o.position.set(0, 0, 0); o.traverse((m) => { if (m.isMesh) { m.material = m.material.name.startsWith('sign') ? M.sign : M.uber; m.castShadow = true; } }); o.visible = false; S.add(o); this.props[n] = o; }
@@ -39,10 +39,10 @@ export class Game {
   }
   /** Ladder of quality steps, best first. Auto walks it by measuring real frame time on this device. */
   async tune() {
-    const id = [this.gpuName(), Math.round(innerWidth * Math.min(devicePixelRatio, 2) / 200), Math.round(innerHeight * Math.min(devicePixelRatio, 2) / 200), 2].join('|'); this.gid = id; if (save.gpu?.id === id) { this.setStep(save.gpu.step); return; }
+    const id = [this.gpuName(), Math.round(innerWidth * Math.min(devicePixelRatio, 2) / 200), Math.round(innerHeight * Math.min(devicePixelRatio, 2) / 200), 3].join('|'); this.gid = id; if (save.gpu?.id === id) { this.setStep(save.gpu.step); return; }
     const n = this.gpuName(), soft = /swiftshader|llvmpipe|software|basic render/i.test(n), weak = /Radeon\(TM\) (Graphics|\d{3}M)|Radeon \d{3}M|Vega|UHD|HD Graphics|Iris|Mali|Adreno|PowerVR/i.test(n) || matchMedia('(pointer: coarse)').matches; if (soft) { this.setStep(LADDER.length - 1); return; }
-    const gl = this.gfx.r.getContext(), px = new Uint8Array(4), measure = () => { for (let i = 0; i < 2; i++) this.gfx.render(.001, {}); gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px); const t = performance.now(), n = 5; for (let i = 0; i < n; i++) { this.gfx.fc = i; this.gfx.render(.001, {}); gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px); } return (performance.now() - t) / n; };
-    let i = weak ? 4 : 1, best = LADDER.length - 1, up = false; for (let k = 0; k < 8; k++) { this.setStep(i); const ms = measure(); (this.tuneLog = this.tuneLog || []).push([i, +ms.toFixed(1)]); await new Promise((r) => setTimeout(r)); if (ms <= 10.5) { best = i; if (i === 0 || (k > 0 && !up)) break; up = true; i--; } else { if (up || i === LADDER.length - 1) break; i++; } }
+    const gl = this.gfx.r.getContext(), px = new Uint8Array(4); this.R.detail(false); this.dabba.detail(false); this.world.glow.visible = false; let idle = 9; for (let k = 0; k < 6; k++) { const t = performance.now(); gl.clear(gl.COLOR_BUFFER_BIT); gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px); idle = Math.min(idle, performance.now() - t); } const measure = () => { for (let i = 0; i < 2; i++) this.gfx.render(.001, {}); gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px); const t = performance.now(), n = 5; for (let i = 0; i < n; i++) { this.gfx.fc = i; this.gfx.render(.001, {}); gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px); } return (performance.now() - t) / n - idle; };
+    let i = weak ? 4 : 1, best = LADDER.length - 1, up = false; for (let k = 0; k < 8; k++) { this.setStep(i); const ms = measure(); (this.tuneLog = this.tuneLog || []).push([i, +ms.toFixed(1)]); await new Promise((r) => setTimeout(r)); if (ms <= 11.5) { best = i; if (i === 0 || (k > 0 && !up)) break; up = true; i--; } else { if (up || i === LADDER.length - 1) break; i++; } }
     this.setStep(best); save.gpu = { id, step: best }; store();
   }
   setStep(i) { this.step_ = i = clamp(i, 0, LADDER.length - 1); const [q, k] = LADDER[i]; const g = this.gfx; g.scale = k; if (g.q !== q) g.setQuality(q); else g.resize(); if (this.world) { this.world.view = 210 * g.Q.view; this.weather.set(g.Q.parts); } }
@@ -89,6 +89,7 @@ export class Game {
   frame(dt) {
     this.time += dt; const g = this.gfx; if (save.set.q === 'auto' && this.state === 'run' && !this.test) this.adapt(dt); let sdt = dt * this.slow; if (this.hold321 > 0) { this.hold321 -= dt; sdt = 0; }
     if (this.state === 'showroom') { U.uOrigin.value.set(0, 0); this.ui.studioTick(dt); g.render(dt, { studio: this.ui.studio }); return; }
+    const near = this.state !== 'run'; this.R.detail(near); this.dabba.detail(near); this.world.glow.visible = U.uNight.value > .36;
     if (this.state === 'run') this.step(sdt); else if (this.state === 'intro') this.intro(dt); else if (this.state === 'caught') this.caught(dt); else if (this.state === 'menu') this.menu(dt); else if (this.state === 'photo') this.photoCam(); const live = this.state !== 'pause' && this.state !== 'photo'; const ft = live ? sdt : 0;
     const seg = this.world.seg, p = this.p; const wp = this.world.toWorld(seg, p.s, p.x, 0, V()); U.uOrigin.value.set(wp.x, wp.z); U.uFwd.value.set(-Math.sin(this.camYaw), -Math.cos(this.camYaw)); if (live) { const bt = this.state === 'run' ? 1 : .35; U.uBend.value.x = damp(U.uBend.value.x, Math.sin(this.total * .0042) * .00055 * bt, 1, dt); } const f2 = new THREE.Vector2(-Math.sin(this.camYaw), -Math.cos(this.camYaw)); g.followSun(wp, f2);
     if (ft > 0 || this.state === 'photo') { const wind = V(-seg.f.x, 0, -seg.f.y).multiplyScalar(this.state === 'run' ? 1.5 + this.v * .28 : .5).add(V(.5 * U.uWind.value, 0, 0)); if (ft > 0) { this.R.update(ft, wind); this.dabba.update(ft, this.dabV || 0, wind.clone().multiplyScalar(1.4)); } }

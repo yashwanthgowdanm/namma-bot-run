@@ -15,10 +15,10 @@ for (const m of Object.values(MOODS)) for (const k of COLK) m[k] = C(m[k]);
 
 // lod = how far full-detail models reach; bdiv/bmips = glow resolution; shadowSkip = redraw shadows every n frames
 export const QUALITY = {
-  ultra: { dpr: 2, shadow: 4096, msaa: 4, refl: .6, view: 1, parts: 1, rays: 40, bdiv: 2, bmips: 7, lod: 1.6, lamps: 1, skip: 1 },
-  high: { dpr: 1.5, shadow: 2048, msaa: 4, refl: .4, view: 1, parts: .7, rays: 24, bdiv: 2, bmips: 6, lod: 1, lamps: 1, skip: 1 },
-  medium: { dpr: 1.25, shadow: 2048, msaa: 0, refl: .3, view: .85, parts: .5, rays: 12, bdiv: 4, bmips: 5, lod: .7, lamps: 0, skip: 1 },
-  low: { dpr: 1, shadow: 1024, msaa: 0, refl: 0, view: .68, parts: .3, rays: 0, bdiv: 4, bmips: 4, lod: .42, lamps: 0, skip: 2 },
+  ultra: { rfar: 140, dpr: 2, shadow: 4096, msaa: 4, refl: .6, view: 1, parts: 1, rays: 40, bdiv: 2, bmips: 7, lod: 1.6, lamps: 1, skip: 1 },
+  high: { rfar: 95, dpr: 1.5, shadow: 2048, msaa: 4, refl: .4, view: 1, parts: .7, rays: 24, bdiv: 2, bmips: 6, lod: 1, lamps: 1, skip: 1 },
+  medium: { rfar: 60, dpr: 1.25, shadow: 2048, msaa: 0, refl: .3, view: .85, parts: .5, rays: 12, bdiv: 4, bmips: 5, lod: .7, lamps: 0, skip: 1 },
+  low: { rfar: 1, dpr: 1, shadow: 1024, msaa: 0, refl: 0, view: .68, parts: .3, rays: 0, bdiv: 4, bmips: 4, lod: .42, lamps: 0, skip: 2 },
 };
 export const TIERS = ['low', 'medium', 'high', 'ultra'];
 

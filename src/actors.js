@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import * as SkeletonUtils from 'three/examples/jsm/utils/SkeletonUtils.js';
 import { M, patch, skinMaterials } from './materials.js';
+import { MeshoptSimplifier } from 'meshoptimizer/simplifier';
 
 const V = () => new THREE.Vector3(), Q = () => new THREE.Quaternion();
 const v1 = V(), v2 = V(), v3 = V(), q1 = Q(), q2 = Q(), UP = new THREE.Vector3(0, 1, 0);
@@ -19,7 +20,10 @@ class Springs {
   }
 }
 
+/** Lighter triangle lists for actors while they are small on screen (vertices are shared with the full model). */
+export async function lighten(gltf, err) { await MeshoptSimplifier.ready; const G = new Set(); gltf.scene.traverse((o) => o.isMesh && G.add(o.geometry)); for (const g of G) { const p = g.attributes.position, P = p.isInterleavedBufferAttribute ? Float32Array.from({ length: p.count * 3 }, (_, i) => p.getComponent(i / 3 | 0, i % 3)) : p.array; const [ix] = MeshoptSimplifier.simplify(new Uint32Array(g.index.array), P, 3, 0, err, ['Prune', 'ErrorAbsolute']); if (ix.length < 30) continue; const l = new THREE.BufferGeometry(); for (const a in g.attributes) l.setAttribute(a, g.attributes[a]); l.setIndex(new THREE.BufferAttribute(ix.slice(), 1)); l.boundingSphere = g.boundingSphere; g.userData.light = l; l.userData.full = g; } }
 class Actor {
+  detail(full) { if (this.full === full) return; this.full = full; this.root.traverse((o) => { if (o.isMesh) o.geometry = full ? o.geometry.userData.full || o.geometry : o.geometry.userData.light || o.geometry; }); }
   constructor(gltf) { this.root = SkeletonUtils.clone(gltf.scene); this.g = new THREE.Group(); this.g.add(this.root); this.mixer = new THREE.AnimationMixer(this.root); this.clips = {}; for (const c of gltf.animations) this.clips[c.name] = this.mixer.clipAction(c); this.cur = null; this.root.traverse((o) => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; o.frustumCulled = false; } }); }
   play(n, fade = .12, { once = false, speed = 1, restart = false, from = 0 } = {}) { const a = this.clips[n]; if (!a) return; if (this.cur === a && !restart) { a.timeScale = speed; return a; } a.reset(); a.time = from; a.timeScale = speed; a.setLoop(once ? THREE.LoopOnce : THREE.LoopRepeat, Infinity); a.clampWhenFinished = once; a.enabled = true; a.setEffectiveWeight(1); if (this.cur && this.cur !== a && fade > 0) { a.play(); this.cur.crossFadeTo(a, fade, false); } else { if (this.cur && this.cur !== a) this.cur.stop(); a.play(); } this.cur = a; this.name = n; return a; }
   get done() { return this.cur && !this.cur.isRunning(); }
@@ -58,7 +62,7 @@ export class Dabba extends Actor {
 }
 
 export class Animals {
-  constructor(scene, models) { this.pool = {}; for (const [k, n] of [['cow', 5], ['dog', 5]]) this.pool[k] = [...Array(n)].map(() => { const a = new Actor(models[k]); a.root.traverse((o) => { if (o.isMesh) o.material = M.uber; }); a.g.visible = false; scene.add(a.g); a.kind = k; return a; }); }
+  constructor(scene, models) { this.pool = {}; for (const [k, n] of [['cow', 5], ['dog', 5]]) this.pool[k] = [...Array(n)].map(() => { const a = new Actor(models[k]); a.root.traverse((o) => { if (o.isMesh) o.material = M.uber; }); a.g.visible = false; a.detail(false); scene.add(a.g); a.kind = k; return a; }); }
   get(kind, clip, seg, o) {
     const a = this.pool[kind].find((x) => !x.used); if (!a) return null; a.used = true; a.g.visible = true; const cl = kind + '_' + clip; a.play(cl, 0, { restart: true, from: Math.random() * a.clips[cl].getClip().duration }); let yaw = clip === 'walk' ? 0 : Math.PI / 2 * (Math.random() < .5 ? 1 : -1) + (Math.random() - .5) * .5; if (kind === 'cow' && clip === 'stand') yaw = (Math.random() - .5) * .8 + (Math.random() < .5 ? Math.PI : 0); let fl = 0;
     const sc = kind === 'dog' ? 1.15 : 1; a.g.scale.setScalar(sc); const place = (x, s) => { const f = seg.f, r = seg.r; a.g.position.set(seg.ox + f.x * s + r.x * x, 0, seg.oz + f.y * s + r.y * x); a.g.rotation.y = seg.yaw + yaw; }; place(o.x, o.s);

@@ -30,13 +30,13 @@ The `docs/` folder is the finished site. In the repository settings, open Pages,
 | Folder | What it does |
 |---|---|
 | `blender/nbk.py` | Modelling kit: lofts, bevelled boxes, cloth, foliage, baked ambient occlusion, glTF export |
-| `blender/runners.py`, `moves.py` | Kavya and Kiran: bodies, rigs, outfits and 35 animation clips |
+| `blender/runners.py`, `moves.py` | Kavya and Kiran: bodies, rigs, outfits and 34 animation clips |
 | `blender/cast.py` | Dabba, autos, buses, tanker, metro train, cow, dog, food and power-ups |
 | `blender/city.py` | Buildings, landmarks, trees, stalls, people, obstacles, roads |
 | `tools/signs.mjs` | Kannada and English sign sheet |
 | `audio/compose.py` | Soundtrack in raga Hamsadhwani (five layers) and 33 sound effects |
 | `src/` | The game itself, on three.js |
-| `tools/play.mjs` | Headless browser harness used for testing |
+| `tools/qa.mjs` | Automated check of every menu, move, obstacle, power-up and animation |
 
 ```
 npm run build     # bundle src/ into docs/game.js
