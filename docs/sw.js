@@ -1,0 +1,14 @@
+// Built by tools/build.mjs. Makes the game installable and playable without internet.
+const BUILD = "211f3ada", FILES = {"game.js":"9e182f7180","style.css":"755dd5d3ef","assets/audio.json":"8a25321f7c","assets/city.glb.gz":"771890f9d6","assets/cow.glb.gz":"50a01093c5","assets/dabba.glb.gz":"9fdbe70185","assets/dog.glb.gz":"26e48e31c5","assets/driver.glb.gz":"9507affb2a","assets/fonts/OFL.txt":"6734854e65","assets/fonts/kannada-500.woff2":"a50e11fdc5","assets/fonts/kannada-700.woff2":"88d64fbc26","assets/fonts/kannada-800.woff2":"ebe46085ac","assets/fonts/latin-500.woff2":"7ffad1c0fb","assets/fonts/latin-700.woff2":"bc0b1bf54e","assets/fonts/latin-800.woff2":"bce52decfe","assets/icon-180.png":"486e88f428","assets/icon-192.png":"f52bede2c0","assets/icon.svg":"3afac4e72a","assets/kavya.glb.gz":"b8a047b767","assets/kiran.glb.gz":"527682e5fe","assets/m_bass.mp3":"0dc54be459","assets/m_drone.mp3":"db11f7a0fd","assets/m_drums.mp3":"5b6b0905c2","assets/m_lead.mp3":"c135b81bda","assets/m_mridangam.mp3":"1774d8b322","assets/sfx.mp3":"f223431dcd","assets/signs.webp":"d06984b856","assets/silk.webp":"6813f6d1c0","assets/student.glb.gz":"3f7d02c2bc","assets/things.glb.gz":"3504d4b655"}, CACHE = 'namma-bot-run', PAGE = './';
+const base = self.registration.scope, key = (f) => new Request(base + f + '?h=' + FILES[f]);
+self.addEventListener('install', (e) => { self.skipWaiting(); e.waitUntil((async () => {
+  const c = await caches.open(CACHE); const page = await fetch(base, { cache: 'no-cache' }); if (page.ok) await c.put(base, page);
+  for (const f in FILES) if (!(await c.match(key(f)))) { const r = await fetch(base + f + '?v=' + BUILD); if (!r.ok) throw new Error(f); await c.put(key(f), r); }
+})()); });
+self.addEventListener('activate', (e) => e.waitUntil((async () => { const c = await caches.open(CACHE), keep = new Set([base, ...Object.keys(FILES).map((f) => key(f).url)]); for (const r of await c.keys()) if (!keep.has(r.url)) await c.delete(r); await self.clients.claim(); })()));
+self.addEventListener('fetch', (e) => {
+  const u = new URL(e.request.url); if (e.request.method !== 'GET' || !u.href.startsWith(base)) return; const f = u.href.slice(base.length).split(/[?#]/)[0];
+  if (e.request.mode === 'navigate') { e.respondWith((async () => { const c = await caches.open(CACHE); try { const r = await Promise.race([fetch(e.request), new Promise((_, no) => setTimeout(no, 5000))]); if (r.ok && !f) c.put(base, r.clone()); return r; } catch { return (await c.match(base)) || fetch(e.request); } })()); return; }   // the page itself: newest first
+  if (!(f in FILES)) return; const v = u.searchParams.get('v'); if (v && v !== BUILD) { e.respondWith(fetch(e.request).catch(async () => (await (await caches.open(CACHE)).match(key(f))) || Response.error())); return; }   // a newer page asks for newer files
+  e.respondWith((async () => (await (await caches.open(CACHE)).match(key(f))) || fetch(e.request))());
+});

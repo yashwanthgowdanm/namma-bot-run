@@ -22,10 +22,13 @@ class Springs {
 
 /** Lighter triangle lists for actors while they are small on screen (vertices are shared with the full model). */
 export async function lighten(gltf, err) { await MeshoptSimplifier.ready; const G = new Set(); gltf.scene.traverse((o) => o.isMesh && G.add(o.geometry)); for (const g of G) { const p = g.attributes.position, P = p.isInterleavedBufferAttribute ? Float32Array.from({ length: p.count * 3 }, (_, i) => p.getComponent(i / 3 | 0, i % 3)) : p.array; const [ix] = MeshoptSimplifier.simplify(new Uint32Array(g.index.array), P, 3, 0, err, ['Prune', 'ErrorAbsolute']); if (ix.length < 30) continue; const l = new THREE.BufferGeometry(); for (const a in g.attributes) l.setAttribute(a, g.attributes[a]); l.setIndex(new THREE.BufferAttribute(ix.slice(), 1)); l.boundingSphere = g.boundingSphere; g.userData.light = l; l.userData.full = g; } }
+const STRIDE = new Set(['run', 'sprint', 'run_tired', 'look_back', 'strafe_L', 'strafe_R', 'curve_L', 'curve_R']);
 class Actor {
   detail(full) { if (this.full === full) return; this.full = full; this.root.traverse((o) => { if (o.isMesh) o.geometry = full ? o.geometry.userData.full || o.geometry : o.geometry.userData.light || o.geometry; }); }
   constructor(gltf) { this.root = SkeletonUtils.clone(gltf.scene); this.g = new THREE.Group(); this.g.add(this.root); this.mixer = new THREE.AnimationMixer(this.root); this.clips = {}; for (const c of gltf.animations) this.clips[c.name] = this.mixer.clipAction(c); this.cur = null; this.root.traverse((o) => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; o.frustumCulled = false; } }); }
   play(n, fade = .12, { once = false, speed = 1, restart = false, from = 0 } = {}) { const a = this.clips[n]; if (!a) return; if (this.cur === a && !restart) { a.timeScale = speed; return a; } a.reset(); a.time = from; a.timeScale = speed; a.setLoop(once ? THREE.LoopOnce : THREE.LoopRepeat, Infinity); a.clampWhenFinished = once; a.enabled = true; a.setEffectiveWeight(1); if (this.cur && this.cur !== a && fade > 0) { a.play(); this.cur.crossFadeTo(a, fade, false); } else { if (this.cur && this.cur !== a) this.cur.stop(); a.play(); } this.cur = a; this.name = n; return a; }
+  /** Change between running clips without breaking stride: the new clip starts at the same point of the step. */
+  gait(n, fade, speed) { const c = this.cur, k = c && c.isRunning() ? c.time / c.getClip().duration : 0, a = this.clips[n]; if (c === a) { a.timeScale = speed; return a; } return this.play(n, fade, { speed, from: STRIDE.has(this.name) ? k * a.getClip().duration : 0 }); }
   get done() { return this.cur && !this.cur.isRunning(); }
 }
 

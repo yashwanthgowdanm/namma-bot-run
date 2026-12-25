@@ -1,7 +1,7 @@
 {
  "name": "Namma Bot Run",
  "short_name": "Bot Run",
- "description": "An endless runner through Bengaluru, Mysuru, Hampi and Mangaluru.",
+ "description": "An endless runner through real Bengaluru neighbourhoods, with highways to Mysuru, Hampi and Mangaluru.",
  "start_url": "./",
  "scope": "./",
  "display": "fullscreen",
@@ -19,6 +19,33 @@
    "sizes": "512x512",
    "type": "image/png",
    "purpose": "any"
+  },
+  {
+   "src": "assets/icon-mask.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ],
+ "id": "./",
+ "categories": [
+  "games"
+ ],
+ "lang": "en-IN",
+ "screenshots": [
+  {
+   "src": "shot-wide.jpg",
+   "sizes": "1280x720",
+   "type": "image/jpeg",
+   "form_factor": "wide",
+   "label": "Running through Bengaluru"
+  },
+  {
+   "src": "shot-tall.jpg",
+   "sizes": "720x1280",
+   "type": "image/jpeg",
+   "form_factor": "narrow",
+   "label": "Running through Bengaluru"
   }
  ]
 }

@@ -16,6 +16,7 @@ const KEYS = [[0, NIGHT], [4.8, NIGHT], [5.7, BLUE], [6.5, DAWN], [8.2, NOON], [
 export const ENV_KEYS = { night: NIGHT, dawn: DAWN, noon: NOON, dusk: DUSK, blue: BLUE, cloudD: CLOUD_D, rainD: RAIN_D, cloudN: CLOUD_N, rainN: RAIN_N };
 const nameOf = new Map(Object.entries(ENV_KEYS).map(([k, v]) => [v, k]));
 export const WEATHER = { sunny: 'Sunny', clear: 'Clear', cloudy: 'Cloudy', rainy: 'Rainy' };
+const LEAD = 1.3;             // seconds between the notice and the first change in the sky
 const DAY_SECONDS = 360;      // three minutes of day (6:00 to 18:00), three of night
 const smooth = (a, b, x) => { x = Math.min(1, Math.max(0, (x - a) / (b - a))); return x * x * (3 - 2 * x); };
 
@@ -25,12 +26,12 @@ export class DayNight {
   label() { return WEATHER[this.kind]; }
   clock() { const m = Math.floor(this.h * 60 / 5) * 5, H = Math.floor(m / 60) % 24, M = m % 60; return `${H % 12 || 12}:${String(M).padStart(2, '0')} ${H < 12 ? 'AM' : 'PM'}`; }
   options() { return this.isDay ? ['sunny', 'clear', 'cloudy', 'rainy'] : ['clear', 'cloudy', 'rainy']; }
-  setWeather(k, now) { if (k === 'sunny' && !this.isDay) k = 'clear'; const ch = k !== this.kind; this.kind = k; this.left = 34 + Math.random() * 34; if (now) { this.w = { cloudy: +(k === 'cloudy'), rainy: +(k === 'rainy'), sunny: +(k === 'sunny') }; this.wetT = +(k === 'rainy'); } return ch; }
-  next() { const o = this.options().filter((k) => k !== this.kind); return this.setWeather(o[Math.floor(Math.random() * o.length)]); }
-  /** returns true when the weather has just changed */
+  setWeather(k, now) { if (k === 'sunny' && !this.isDay) k = 'clear'; const ch = k !== this.kind; this.kind = k; this.soon = null; this.left = 34 + Math.random() * 34; if (now) { this.w = { cloudy: +(k === 'cloudy'), rainy: +(k === 'rainy'), sunny: +(k === 'sunny') }; this.wetT = +(k === 'rainy'); } return ch; }
+  next() { const o = this.options().filter((k) => k !== this.kind); return o[Math.floor(Math.random() * o.length)]; }
+  /** returns true a moment before the weather changes; `soon` says what is coming */
   update(dt) {
-    this.h = (this.h + dt * 24 / DAY_SECONDS ) % 24; let ch = false; this.left -= dt; if (this.left <= 0) ch = this.next(); if (this.kind === 'sunny' && !this.isDay) { this.kind = 'clear'; ch = true; }
-    for (const k in this.w) { const t = +(k === this.kind); const s = dt / 7; this.w[k] += Math.max(-s, Math.min(s, t - this.w[k])); } const R = this.w.rainy; this.wetT += (Math.max(R, 0) > this.wetT ? dt / 7 : -dt / 26); this.wetT = Math.min(1, Math.max(this.wetT, R));   // roads dry slowly
+    this.h = (this.h + dt * 24 / DAY_SECONDS ) % 24; let ch = false; this.left -= dt; if (this.left <= LEAD && !this.soon) { this.soon = this.next(); ch = true; } if (this.left <= 0) this.setWeather(this.soon); if (this.kind === 'sunny' && !this.isDay) this.kind = 'clear';
+    for (const k in this.w) { const t = +(k === this.kind); const s = dt / 5; this.w[k] += Math.max(-s, Math.min(s, t - this.w[k])); } const R = this.w.rainy; this.wetT += (Math.max(R, 0) > this.wetT ? dt / 7 : -dt / 26); this.wetT = Math.min(1, Math.max(this.wetT, R));   // roads dry slowly
     const h = this.h; let i = 0; while (KEYS[i + 1][0] < h) i++; const [h0, A] = KEYS[i], [h1, B] = KEYS[i + 1], t = smooth(h0, h1, h), c = this.cur; const day = smooth(5.4, 6.8, h) * (1 - smooth(17.5, 18.9, h)); const cw = smooth(0, 1, this.w.cloudy), rw = smooth(0, 1, this.w.rainy);
     const W = []; const put = (p, w) => { if (w > .001) { const e = W.find((q) => q[0] === p); if (e) e[1] += w; else W.push([p, w]); } }; const base = (1 - cw) * (1 - rw); put(A, base * (1 - t)); put(B, base * t); put(CLOUD_D, cw * (1 - rw) * day); put(CLOUD_N, cw * (1 - rw) * (1 - day)); put(RAIN_D, rw * day); put(RAIN_N, rw * (1 - day));
     let tot = 0; for (const e of W) tot += e[1]; for (const k in c) { if (c[k].isColor) { c[k].setRGB(0, 0, 0); for (const [p, w] of W) { c[k].r += p[k].r * w / tot; c[k].g += p[k].g * w / tot; c[k].b += p[k].b * w / tot; } } else { c[k] = 0; for (const [p, w] of W) c[k] += p[k] * w / tot; } }

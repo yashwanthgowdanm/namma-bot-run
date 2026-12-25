@@ -15,13 +15,14 @@ npm start
 
 | | Keyboard | Touch |
 |---|---|---|
-| Change lane, take a turn | Left, Right (A, D) | Swipe sideways |
+| Change lane | Left, Right (A, D) | Swipe sideways |
+| Take a turn, once, when the arrows light up | Left, Right (A, D) | Swipe sideways |
 | Jump | Up, W, Space | Swipe up |
 | Slide, drop fast | Down, S | Swipe down |
 | Steam Turbo | E, Shift | Double-tap |
 | Pause, Photo Mode | P | Pause button |
 
-Robots do not eat. Hot dosas, idlis and vadas give off steam, and a turbine in the runner's chest turns that heat into the Steam Turbo. At the end of a run the plate goes to a street dog, a hungry auto driver or student, or back into Dabba's hot box; sometimes Dabba finds he has the wrong address.
+Robots do not eat. Hot dosas, idlis and vadas give off steam, and a turbine in the runner's chest turns that heat into the Steam Turbo. At the end of a run the plate goes to a hungry auto driver or student, or stays with Dabba because he has the wrong address, needs an OTP, or has run out of battery himself.
 
 ## Ways to play
 
@@ -39,7 +40,11 @@ Auto starts at High and measures the device. If frames are late it lowers wet-ro
 
 ## The map
 
-Junctions lead only to areas that are truly next to each other. Namma Metro connects stations on its real Purple, Green and Yellow lines. Mysuru Road starts at KR Market and passes Ramanagara, Channapatna, Mandya and Srirangapatna. Tumakuru Road starts at Malleshwaram; at Nelamangala it divides into the road to Tumakuru, Chitradurga, Hosapete and Hampi, and the road to Hassan, Sakleshpur, Shiradi Ghat and Mangaluru. From each city you can run back or take the train to KSR Bengaluru.
+Junctions lead only to areas that are truly next to each other. Namma Metro connects stations on its real Purple and Green lines, and Silk Board by the Yellow Line with a change at RV Road. Mysuru Road starts at KR Market and passes Ramanagara, Channapatna, Mandya and Srirangapatna. Tumakuru Road starts at Malleshwaram; at Nelamangala it divides into the road to Tumakuru, Chitradurga, Hosapete and Hampi, and the road to Hassan, Sakleshpur, Shiradi Ghat and Mangaluru. From Mysuru and Mangaluru you can run back or take the train to KSR Bengaluru; Hampi has no station, so a bus takes you to Hosapete Junction first.
+
+## Install
+
+Chrome, Edge and Safari can install the game as an app (menu button, or Settings). A service worker, `docs/sw.js`, keeps a copy for playing offline and, after an update, downloads only the files that changed. Progress is stored in the browser on that device only.
 
 ## Days
 
@@ -56,7 +61,7 @@ The `docs/` folder is the finished site. In the repository settings, open Pages,
 | Folder | What it does |
 |---|---|
 | `blender/nbk.py` | Modelling kit: lofts, bevelled boxes, cloth, foliage, baked ambient occlusion, glTF export |
-| `blender/runners.py`, `moves.py` | Kavya and Kiran: bodies, rigs, outfits and 40 animation clips |
+| `blender/runners.py`, `moves.py` | Kavya and Kiran: bodies, rigs, outfits and 45 animation clips |
 | `blender/cast.py` | Dabba, autos, buses, tanker, metro train, closing gate, cow, dog, passers-by, food and power-ups |
 | `blender/city.py`, `city2.py` | All 27 areas: buildings, landmarks, trees, stalls, people, obstacles, roads |
 | `tools/signs.mjs` | Kannada and English sign sheet |

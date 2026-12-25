@@ -85,7 +85,7 @@ export class World {
   delOb(o) { if (o.h) this.del(o.h); if (o.ani) { o.ani.release(); o.ani = null; } }
   fill(g, s, view, decorOnly) {
     while (g.next <= g.n && g.next * CH < s + view) { const l = []; g.chunks.set(g.next, l); this.decor(g, g.next, l); g.next++; if (g.next > g.n) this.junction(g, l); }
-    if (!decorOnly) while (g.row < Math.min(s + view - 25, g.L - 62)) this.rowGen(g);
+    if (!decorOnly) while (g.row < Math.min(s + view - 25, g.L - 78)) this.rowGen(g);
   }
   /** One or two ways on from here, always real neighbours. A single way on is a sharp bend. */
   options(z) { const seen = this.seen || (this.seen = {}); const c = ways(z, this.prevZone, this.homeward).map((k) => [k, (seen[k] || 0) + (k === this.prevZone ? 1.5 : 0) + this.rnd() * .9]).sort((a, b) => a[1] - b[1]).map((e) => e[0]).slice(0, 2); for (const k of c) seen[k] = (seen[k] || 0) + (c.length > 1 ? .5 : 1); if (c.length === 1) return this.rnd() < .5 ? [c[0], null] : [null, c[0]]; return this.rnd() < .5 ? c : [c[1], c[0]]; }
@@ -108,7 +108,7 @@ export class World {
   }
   spawnArms() {
     const g = this.seg, C = this.toWorld(g, g.L, 0, 0, new THREE.Vector3()); this.arms = [1, -1].map((d, i) => { if (!g.opt[i]) return null; const a = this.newSeg(g.opt[i], C.x, C.z, g.yaw + d * Math.PI / 2, false); a.par = (g.par + 1 + i) % 3; return a; });
-    this.arms.forEach((a) => { if (!a) return; if (a.zone === 'metro') this.portal(a); const l = []; const train = ['mysuru', 'hampi', 'mlr'].includes(g.zone) && a.zone === 'majestic'; if (a.zone === 'mysuru') { a.chunks.set(0, l); this.add(l, a, 'mygate', 0, 0, 30); (a.over = a.over || []).push({ s: 30, h: 11 }); } if (train) { a.train = 1; a.chunks.set(0, l); this.add(l, a, 'footbridge', 0, 0, 27); this.add(l, a, 'citystation', -13, .1, 50, Math.PI / 2); a.bl = 69; (a.over = a.over || []).push({ s: 27, h: 9.2 }); } });
+    this.arms.forEach((a) => { if (!a) return; if (a.zone === 'metro') { this.portal(a); a.rv = g.zone === 'silk'; } const l = []; const train = ['mysuru', 'hampi', 'mlr'].includes(g.zone) && a.zone === 'majestic'; if (a.zone === 'mysuru') { a.chunks.set(0, l); this.add(l, a, 'mygate', 0, 0, 30); (a.over = a.over || []).push({ s: 30, h: 11 }); } if (train) { a.train = 1; a.chunks.set(0, l); this.add(l, a, 'footbridge', 0, 0, 27); this.add(l, a, 'citystation', -13, .1, 50, Math.PI / 2); a.bl = 69; (a.over = a.over || []).push({ s: 27, h: 9.2 }); } });
   }
   portal(a) { const l = a.chunks.get(0) || []; a.chunks.set(0, l); this.add(l, a, 'portal', 0, 0, 24); for (const s of [1, -1]) { this.add(l, a, 'mk' + (s > 0 ? 2 : 4), s * 13.4, 0, 23.5, 0); this.add(l, a, 'mg4', s * 24, 0, 24, 0); } }
   turn(dir) {   // dir: -1 left, 1 right
@@ -176,6 +176,7 @@ export class World {
       if (i % 2) A(this.pick(['boat1', 'boat2']), -17 - R() * 3, -.12, s0 + 4 + R() * 10, R() * 6); if (R() < .6) A('beachumbrella', -12.5 - R() * 3, -.12, s0 + R() * 18, R() * 6); if (i % 4 === 2) A('beachhut', -13, -.12, s0 + 10, H); if (i % 8 === 5 && !near) A('lighthouse', -20.5, -.1, s0 + 10, H); if (R() < .5) A(this.pick(['boat1', 'boat2']), -34 - R() * 40, -.42, s0 + R() * 20, R() * 6, 1.4); if (i % 4 === 0) A(this.pick(['coconutcart', 'fruitstall', 'coffeestall']), 6.9, .16, s0 + 9, -H); if (i % 5 === 1) A('bench', -5.8, .16, s0 + 9, H, 1); ppl(5, 5, 6.8, .16);
     } else {
       const st = i % 6 === 3 || i % 6 === 4; A('trackbed', 0, 0, s0 + 10); A('g_city', 0, 0, s0 + 10);
+      if (g.rv && i === 3) { A('gantry', 0, 0, s0 + 2); A('sgn_rvc', 0, 6.6, s0 + 1.5); (g.over = g.over || []).push({ s: s0 + 2, h: 7.6 }); }
       if (st) { A('station', 0, 0, s0 + 10); for (let k = 0; k < 7; k++) { const sd = R() < .5 ? 1 : -1; A('ppl' + (1 + Math.floor(R() * 14)), sd * (5 + R() * 2), 1.06, s0 + R() * 20, face(sd) + (R() - .5)); } } else { A('catenary', 0, 0, s0 + 10); if (i % 6 === 2 && i > 2) 0; }
       if (!near) for (const sd of [1, -1]) { if ((i + (sd > 0 ? 1 : 0)) % 2 === 0) A('skyblock1', sd * (24 + R() * 6), -11, s0 + (sd > 0 ? 12 : 4), sd > 0 ? -H * (R() < .5 ? 1 : 2) * 0 : 0); A(this.pick(['raintree', 'palm', 'gulmohar', 'neem']), sd * (12 + R() * 6), -11, s0 + R() * 20, R() * 6, 1.15 + R() * .4); A('raintree', sd * (38 + R() * 14), -11, s0 + R() * 20, R() * 6, 1.3); if (R() < .2) A(this.pick(['tc1', 'tc4', 'tc2']), sd * (58 + R() * 10), -11, s0 + 10, face(sd)); if (R() < .16) A('gopuram', sd * 20, -11, s0 + 6, face(sd), 1.2); }
     }

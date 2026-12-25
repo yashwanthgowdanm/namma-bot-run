@@ -1,6 +1,6 @@
 // Headless check: node tools/play.mjs <script.json-ish js file>  - steps the clock without drawing, then draws only the frames to look at.
 import puppeteer from 'puppeteer-core'; import http from 'http'; import fs from 'fs'; import path from 'path';
-const T = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.webmanifest': 'application/manifest+json', '.png': 'image/png', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.woff2': 'font/woff2', '.mp3': 'audio/mpeg', '.glb': 'model/gltf-binary' };
+const T = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.webmanifest': 'application/manifest+json', '.png': 'image/png', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.woff2': 'font/woff2', '.mp3': 'audio/mpeg', '.jpg': 'image/jpeg', '.glb': 'model/gltf-binary' };
 const srv = http.createServer((q, r) => { const f = path.join('docs', decodeURIComponent(q.url.split('?')[0]).replace(/\/$/, '/index.html')); if (!fs.existsSync(f)) { r.writeHead(404); r.end(); return; } r.writeHead(200, { 'content-type': T[path.extname(f)] || 'application/octet-stream' }); fs.createReadStream(f).pipe(r); }).listen(0); const port = srv.address().port;
 export async function open({ w = 960, h = 540, q = 'high', mobile = false } = {}) {
   const b = await puppeteer.launch({ executablePath: '/usr/bin/google-chrome', args: ['--no-sandbox', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--autoplay-policy=no-user-gesture-required'], protocolTimeout: 900000 });
@@ -9,5 +9,5 @@ export async function open({ w = 960, h = 540, q = 'high', mobile = false } = {}
   await p.goto(`http://localhost:${port}/`); await p.waitForFunction(() => (window.__game && window.__game.ui?.cur === 'menu') || /could not/.test(document.querySelector('#ltxt')?.textContent), { timeout: 240000 });
   await p.evaluate(() => { const G = window.__game; G.hold = true; G.test = true; const R = G.gfx.render.bind(G.gfx); G.adv = (n, dt = 1 / 30) => { G.gfx.render = () => {}; for (let i = 0; i < n; i++) G.frame(dt); G.gfx.render = R; }; G.draw = () => { G.frame(1 / 60); }; });
   const shot = async (f, n = 1) => { await p.evaluate((n) => { for (let i = 0; i < n; i++) window.__game.draw(); }, n); await p.screenshot({ path: f }); };
-  return { b, p, logs, shot, ev: (f, ...a) => p.evaluate(f, ...a), end: async () => { await b.close(); srv.close(); } };
+  return { b, p, logs, port, shot, ev: (f, ...a) => p.evaluate(f, ...a), end: async () => { await b.close(); srv.close(); } };
 }
