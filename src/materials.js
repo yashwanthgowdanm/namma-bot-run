@@ -8,7 +8,7 @@ export const U = {
   uFogCol: { value: new THREE.Color(0.7, 0.75, 0.8) }, uFogSun: { value: new THREE.Color(1, 0.8, 0.5) },
   uFog: { value: new THREE.Vector4(0.004, 1.0, 0.03, 20) }, // density, max, height falloff, start
   uSunDir: { value: new THREE.Vector3(0.3, 0.5, -1) }, uSunCol: { value: new THREE.Color(1, 1, 1) },
-  uRefl: { value: null }, uReflOn: { value: 0 }, uRes: { value: new THREE.Vector2(1, 1) }, uNoise: { value: null }, uFlash: { value: 0 }, uNeon: { value: 1 }, uGrid: { value: 1 }, uHead: { value: 0 },   // street power, and the runner's headlight
+  uRefl: { value: null }, uReflOn: { value: 0 }, uRes: { value: new THREE.Vector2(1, 1) }, uNoise: { value: null }, uFlash: { value: 0 }, uNeon: { value: 1 }, uFut: { value: 1 }, uGrid: { value: 1 }, uHead: { value: 0 },   // street power, and the runner's headlight
 };
 
 export const BEND = /* glsl */`
@@ -51,7 +51,7 @@ export function patch(mat, kind, opt = {}) {
   mat.onBeforeCompile = (s) => {
     for (const k in U) s.uniforms[k] = U[k];
     s.vertexShader = s.vertexShader.replace('#include <common>', `#include <common>
-      ${BEND} uniform float uTime, uWind; varying vec3 vWP; varying vec2 vPk; varying float vSeed; varying vec3 vWN; varying vec3 vBP;`)
+      ${BEND} uniform float uTime, uWind, uFut; varying vec3 vWP; varying vec2 vPk; varying float vSeed; varying vec3 vWN; varying vec3 vBP;`)
       .replace('#include <beginnormal_vertex>', `#include <beginnormal_vertex>
         ${opt.spin ? `float sa = uTime * 3.2 + instanceMatrix[3].z * .35 + instanceMatrix[3].x * .35; mat2 sm = mat2(cos(sa), -sin(sa), sin(sa), cos(sa)); objectNormal.xz = sm * objectNormal.xz;` : ''}`)
       .replace('#include <begin_vertex>', `#include <begin_vertex>
@@ -65,20 +65,21 @@ export function patch(mat, kind, opt = {}) {
           mvPosition = instanceMatrix * mvPosition;
         #endif
         mvPosition = modelMatrix * mvPosition; vWP = mvPosition.xyz;
+        ${kind === 'uber' ? 'if (uFut < .5 && uv.y > 2. && abs(uv.x - .3) < .06) mvPosition.xyz = vec3(0., -999., 0.);' : ''}
         ${kind === 'leaf' ? `float gust = sin(uTime * 1.3 + vWP.x * .16 + vWP.z * .13) * .6 + sin(uTime * 2.9 + vWP.x * .5 + uv.y * 6.28) * .4;
           mvPosition.xyz += vec3(gust, sin(uTime * 4.1 + uv.y * 20. + vWP.z) * .35, gust * .6) * uv.x * uWind * .2;` : ''}
         mvPosition.xyz = bendWorld(mvPosition.xyz); vBP = mvPosition.xyz;
         vWN = normalize((vec4(transformedNormal, 0.) * viewMatrix).xyz);
         mvPosition = viewMatrix * mvPosition; gl_Position = projectionMatrix * mvPosition;`);
     let f = s.fragmentShader.replace('#include <common>', `#include <common>
-      ${FOG}${HASH} uniform float uTime, uNight, uWet, uRain, uReflOn, uFlash, uFlip, uGrid, uHead, uNeon; uniform vec2 uOrigin, uFwd; uniform vec3 uSunCol; uniform sampler2D uRefl, uNoise; uniform vec2 uRes; varying vec3 vWP; varying vec2 vPk; varying float vSeed; varying vec3 vWN; varying vec3 vBP; float pkAO = 1.; vec3 pkRefl = vec3(0.); vec3 neonC(float h){ h = fract(h); return h < .34 ? vec3(.05, .85, 1.) : h < .62 ? vec3(1., .12, .62) : h < .82 ? vec3(1., .55, .08) : vec3(.55, .25, 1.); }`);
+      ${FOG}${HASH} uniform float uTime, uNight, uWet, uRain, uReflOn, uFlash, uFlip, uGrid, uHead, uNeon, uFut; uniform vec2 uOrigin, uFwd; uniform vec3 uSunCol; uniform sampler2D uRefl, uNoise; uniform vec2 uRes; varying vec3 vWP; varying vec2 vPk; varying float vSeed; varying vec3 vWN; varying vec3 vBP; float pkAO = 1.; vec3 pkRefl = vec3(0.); vec3 neonC(float h){ h = fract(h); return h < .3 ? vec3(1., .56, .1) : h < .55 ? vec3(.86, 1., .9) : h < .75 ? vec3(.52, .28, 1.) : h < .9 ? vec3(1., .16, .28) : vec3(.12, .85, .7); }`);
     if (opt.vc !== false) f = f.replace('#include <color_fragment>', 'diffuseColor.rgb *= vColor.rgb; pkAO = vColor.a;');
     const wet = `float up = smoothstep(.35, .9, vWN.y); float wt = uWet * up; diffuseColor.rgb *= 1. - .35 * wt; roughnessFactor = mix(roughnessFactor, .16, wt * .8);`;
     if (kind === 'uber') {
       f = f.replace('#include <roughnessmap_fragment>', `float bld = vPk.y < 1.5 ? floor(vPk.x / 4. + .02) : 0.; float roughnessFactor = clamp(vPk.x - bld * 4., .04, 1.); float grime = texture2D(uNoise, (vWP.xz + vWP.y) * .11).r;
           if (vPk.y > 1.5) roughnessFactor = .4; else { diffuseColor.rgb *= .9 + .2 * grime; roughnessFactor = clamp(roughnessFactor + (grime - .5) * .16, .04, 1.); } ${opt.world === false ? '' : wet}`)
         .replace('#include <metalnessmap_fragment>', 'float metalnessFactor = vPk.y < 1.5 ? vPk.y : 0.;')
-        .replace('#include <emissivemap_fragment>', 'if (vPk.y > 1.5) { totalEmissiveRadiance += diffuseColor.rgb * (vPk.y - 2.) * (vPk.x < .5 ? 1. : uNight * 1.6 * uGrid); }' + (opt.world === false ? '' : ` if (bld > .5 && uNeon > .01) { float wall = step(abs(vWN.y), .4), sd = floor(vSeed * 997.), nt = .1 + 1.9 * uNight; if (bld < 1.5) { float hh = h21(vec2(sd, 3.)), stp = 3.1 + 2.6 * h21(vec2(sd, 9.)), yy = mod(vWP.y - 2.6, stp), ln = smoothstep(.075, .03, abs(yy - .3)) + .16 * exp(-abs(yy - .3) * 2.6); ln *= step(.38, hh) * step(2.7, vWP.y) * wall; totalEmissiveRadiance += neonC(hh * 7.3) * ln * uNeon * uGrid * nt; }
+        .replace('#include <emissivemap_fragment>', 'if (vPk.y > 1.5) { totalEmissiveRadiance += diffuseColor.rgb * (vPk.y - 2.) * (vPk.x < .5 ? 1. : uNight * 1.6 * uGrid); }' + (opt.world === false ? '' : ` if (bld > .5 && uNeon > .01) { float wall = step(abs(vWN.y), .4), sd = floor(vSeed * 997.), nt = .1 + 1.9 * uNight; if (bld < 1.5) { float hh = h21(vec2(sd, 3.)), stp = 3.1 + 2.6 * h21(vec2(sd, 9.)), yy = mod(vWP.y - 2.6, stp), ln = smoothstep(.075, .03, abs(yy - .3)) + .16 * exp(-abs(yy - .3) * 2.6); ln *= .8 * step(.62, hh) * step(2.7, vWP.y) * wall; totalEmissiveRadiance += neonC(hh * 7.3) * ln * uNeon * uGrid * nt; }
           else totalEmissiveRadiance += diffuseColor.rgb * vec3(1.5, .82, .34) * uGrid * uNight * (.95 * exp(-max(vWP.y, 0.) * .13) + .12); }`));
     } else if (kind === 'sign') {
       f = f.replace('#include <roughnessmap_fragment>', 'float roughnessFactor = roughness;').replace('#include <emissivemap_fragment>', 'float sl = .82 + .18 * sin(vBP.y * 90. - uTime * 5.); totalEmissiveRadiance += diffuseColor.rgb * (.06 + uNight * .4 * uGrid) + pow(diffuseColor.rgb, vec3(.8)) * uNeon * sl * uGrid * (.18 + 1.25 * uNight);');
@@ -93,7 +94,7 @@ export function patch(mat, kind, opt = {}) {
           vec2 cs = vec2(2.3, 2.9); vec2 id = floor(vPk / cs); vec2 q = fract(vPk / cs) * cs; vec3 rd = vec3(dot(vd, tx), vd.y, -dot(vd, wn)); rd.z = max(rd.z, .02);
           vec3 tt = vec3((rd.x > 0. ? cs.x - q.x : -q.x) / (abs(rd.x) < 1e-3 ? 1e-3 : rd.x), (rd.y > 0. ? cs.y - q.y : -q.y) / (abs(rd.y) < 1e-3 ? 1e-3 : rd.y), 2.6 / rd.z);
           float tm = min(tt.x, min(tt.y, tt.z)); vec3 hp = vec3(q, 0.) + rd * tm; float sd = floor(vSeed * 997. + .5); float r1 = h21(id + sd * 3.), r2 = h21(id * 2. + 31. + sd * 7.);
-          vec3 wall = r2 < .62 ? mix(vec3(1., .62, .27), vec3(1., .8, .5), r1) : mix(vec3(.55, .78, 1.), vec3(.85, .92, 1.), r1); wall = mix(wall, neonC(r2 * 1.7 + sd * .01) * .9 + .12, uNeon * step(.45, r1)); bool bk = tt.z <= tt.x && tt.z <= tt.y; bool fy = !bk && tt.y < tt.x; float shade = fy ? (rd.y > 0. ? 1.25 : .5) : (bk ? .9 : .7);
+          vec3 wall = r2 < .62 ? mix(vec3(1., .62, .27), vec3(1., .8, .5), r1) : mix(vec3(.55, .78, 1.), vec3(.85, .92, 1.), r1); wall = mix(wall, neonC(r2 * 1.7 + sd * .01) * .9 + .12, uNeon * step(.8, r1)); bool bk = tt.z <= tt.x && tt.z <= tt.y; bool fy = !bk && tt.y < tt.x; float shade = fy ? (rd.y > 0. ? 1.25 : .5) : (bk ? .9 : .7);
           shade *= 1. - .45 * hp.z / 2.6; if (bk) { shade *= mix(1., .45, step(.35, fract(hp.x * 1.1 + r2)) * step(hp.y, .9 + r1)); }
           float cur = step(q.x, .5 * r2) + step(cs.x - .5 * r1, q.x); float lit = step(.42, r1) * (.55 + .45 * r2);
           vec3 room = wall * shade * mix(1., .75, cur); totalEmissiveRadiance += room * (lit * uGrid * uNight * .95 * smoothstep(.3, .8, uNight) + .16 * lit * uGrid * uNight + .055 * (1. - uNight)); diffuseColor.rgb *= .5;`);
@@ -101,7 +102,7 @@ export function patch(mat, kind, opt = {}) {
       f = f.replace('#include <roughnessmap_fragment>', `
           float ty = floor(vPk.x + .5); vec2 wp = vWP.xz; vec4 n1 = texture2D(uNoise, wp * .035), n2 = texture2D(uNoise, wp * .21), n3 = texture2D(uNoise, wp * .9);
           float roughnessFactor = .9, hgt = 0., gloss = 0.; vec3 dc = diffuseColor.rgb; float pud = smoothstep(.5, .62, n1.r + (n2.g - .5) * .16);
-          if (ty < .5) { dc *= .82 + .3 * n2.r + .22 * (n3.b - .5); hgt = n3.b * .5 + n2.g * .3; float ck = smoothstep(.018, .0, abs(n2.r - .5)) * step(.52, n1.g); dc *= 1. - .35 * ck; roughnessFactor = .88 - .12 * n2.g; }
+          if (ty < .5) { dc *= .82 + .3 * n2.r + .22 * (n3.b - .5); hgt = n3.b * .5 + n2.g * .3; float ck = smoothstep(.018, .0, abs(n2.r - .5)) * step(.52, n1.g); if (uFut > .5) { vec2 hp = wp * vec2(1., 1.1547) * .9; hp.x += .5 * mod(floor(hp.y), 2.); vec2 hf = abs(fract(hp) - .5); float hx = smoothstep(.5, .455, max(hf.x, hf.y)); dc *= vec3(.74, .84, .94) * (.86 + .14 * hx) * (.94 + .1 * h21(floor(hp))); ck = 0.; roughnessFactor = .5; } dc *= 1. - .35 * ck; roughnessFactor = .88 - .12 * n2.g; }
           else if (ty < 1.5) { vec2 p = wp * vec2(4.2, 2.1); p.x += step(1., mod(p.y, 2.)) * .5; vec2 c = floor(p), e = abs(fract(p) - .5); float j = smoothstep(.5, .44, max(e.x, e.y * 1.02)); float r = h21(c); dc *= (.72 + .28 * j) * (.82 + .36 * r); dc = mix(dc, dc * vec3(.8, .92, 1.12), step(.72, r)); hgt = j * .8 + n3.b * .25; roughnessFactor = .84; }
           else if (ty < 2.5) { vec2 p = wp * vec2(.9, .62); p.x += floor(p.y) * .37; vec2 c = floor(p), e = abs(fract(p) - .5); float j = smoothstep(.5, .485, max(e.x, e.y)); float r = h21(c + 7.); dc *= (.62 + .38 * j) * (.84 + .3 * r + .12 * (n3.b - .5)); hgt = j + n2.g * .3; roughnessFactor = .74 - .15 * r; }
           else if (ty < 3.5) { dc *= .62 + .7 * n2.r + .3 * (n3.g - .5); dc = mix(dc, dc * vec3(1.25, 1.12, .6), smoothstep(.45, .7, n1.g)); hgt = n3.b + n2.g; pud *= .25; roughnessFactor = .95; }
@@ -111,7 +112,8 @@ export function patch(mat, kind, opt = {}) {
           else if (ty > 6.5) { vec2 q = wp * .16; float t = uTime; float a = texture2D(uNoise, q * .5 + vec2(t * .018, t * .011)).r, b = texture2D(uNoise, q * 1.3 - vec2(t * .021, -t * .017)).g; hgt = (a + b) * 5.; float sh = -vPk.y - 22.; float wv = sin(sh * .42 + t * 1.1 + a * 5.) * .5 + .5; float fm = smoothstep(.86, .98, wv) * smoothstep(34., 0., sh) + smoothstep(3.4 + sin(t * .8 + wp.y * .05) * 1.6, .4, sh); dc = mix(dc * vec3(1.25, 1.2, 1.05), dc * .5, smoothstep(0., 60., sh)); dc = mix(dc, vec3(.92, .97, 1.), clamp(fm * (.55 + .6 * b), 0., .9)); roughnessFactor = mix(.12, .7, clamp(fm, 0., 1.)); pud = 0.; }
           else { dc *= .8 + .32 * n1.r + .14 * (n2.g - .5); hgt = n3.b * .25; roughnessFactor = .85; }
           float wt = uWet; pud *= smoothstep(.15, .75, wt); dc *= mix(1., .58, wt); dc = mix(dc, dc * .45, pud); roughnessFactor = mix(roughnessFactor, .32, wt * .75); roughnessFactor = mix(roughnessFactor, .05, smoothstep(.55, 1., pud)); diffuseColor.rgb = dc; gloss = max(gloss, max(pud, wt * .32)); gloss = max(gloss, uNeon * uNight * .22 * step(ty, .5));`)
-        .replace('#include <emissivemap_fragment>', `float lx = abs(vPk.y); if (uNeon > .01 && ty < 3.) { float e = smoothstep(.07, .03, abs(lx - 3.95)) + .22 * exp(-abs(lx - 3.95) * 3.); totalEmissiveRadiance += mix(vec3(.05, .85, 1.), vec3(1., .12, .62), step(0., vPk.y)) * e * uNeon * uGrid * (.1 + 1.5 * uNight); }`)
+        .replace('#include <emissivemap_fragment>', `float lx = abs(vPk.y); if (uNeon > .01 && ty < 3.) { float e = smoothstep(.07, .03, abs(lx - 3.95)) + .22 * exp(-abs(lx - 3.95) * 3.); totalEmissiveRadiance += mix(vec3(1., .56, .12), vec3(.8, 1., .88), step(0., vPk.y)) * e * uNeon * uGrid * (.12 + .85 * uNight); }
+          if (uFut > .5 && vPk.x < .1) { float al = dot(vWP.xz, uFwd), md = min(abs(lx), abs(lx - 2.4)), t = fract((al - uTime * 9.) / 22.); float ch = smoothstep(.05, .02, abs(mod(al + md * 1.1, 1.1) - .3)) * step(md, .42) * smoothstep(0., .02, t) * smoothstep(.17, .13, t); totalEmissiveRadiance += vec3(.3, .95, .8) * ch * uGrid * (.35 + .75 * uNight); }`)
         .replace('#include <normal_fragment_maps>', `
           { float dF = length(vBP - cameraPosition); float amp = ty > 6.5 && ty < 7.5 ? 1. : (1. - smoothstep(0., .45, pud)) * (1. - .55 * wt) * smoothstep(60., 8., dF) * .9; vec2 g = vec2(dFdx(hgt), dFdy(hgt)); vec3 dpx = dFdx(vBP), dpy = dFdy(vBP);
             vec3 N = normalize(vWN); vec3 R1 = cross(dpy, N), R2 = cross(N, dpx); float dt = dot(dpx, R1); vec3 gr = sign(dt) * (g.x * R1 + g.y * R2); vec3 wn = normalize(abs(dt) * N - gr * .012 * amp);
@@ -156,7 +158,7 @@ function holoMaterial(map) {
       vec2 dx = dFdx(vU), dy = dFdy(vU); vec3 t = textureGrad(uMap, u, dx, dy).rgb * vC; bool low = vU.y > .874 && vU.x > .2505, chev = vU.y > .874 && !low;
       if (chev) flick = .55 + .75 * step(.5, fract(uTime * 1.6 - vU.x * 11.)); else if (!scr && !low) { float sl = .8 + .2 * sin(vP.y * 70. - uTime * 6.); flick = sl * (1. - .35 * step(.985, h21(vec2(floor(uTime * 14.), vS * 90.)))); }
       float k = (scr ? mix(.8, 1.15, uNight) : low ? mix(.28, .95, uNight) : mix(.95, 1.7, uNight)) * flick * max(uGrid, .25) * uNeon; vec3 col = t * k; float tr = applyFog(vec3(1.), vP).r - applyFog(vec3(0.), vP).r; col *= tr;
-      float lum = max(t.r, max(t.g, t.b)); float a = scr ? 1. : low ? 0. : lum * (1. - uNight) * .75; gl_FragColor = vec4(col, a * tr);
+      float lum = max(t.r, max(t.g, t.b)); float a = scr ? 1. : low ? 0. : lum * (1. - uNight) * .75; gl_FragColor = vec4(col, a * tr * min(1., uNeon * 3.));
       #include <tonemapping_fragment>
       #include <colorspace_fragment>
     }` });

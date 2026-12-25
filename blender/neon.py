@@ -109,4 +109,4 @@ def dress():
     line(('barricade', 'trackbox', 'planter', 'log', 'crates', 'sacks', 'luggage', 'fishcrates', 'parcelbox'), AM, (.62,)); line(('boom', 'pipe', 'lintel', 'netrack'), CY, 1.34); line(('jersey', 'hoardblock', 'kiosk', 'foodtruck'), RD, (.55,))
 
 
-SETS3 = dict(corners=corners, holograms=holograms, screens=screens, sky=sky, dress=dress)
+SETS3 = dict(corners=corners)

@@ -36,7 +36,7 @@ class St:
     def uv(s):
         if s.mat == 'silk': return (.25, .785)   # plain patch of the silk texture
         if s.e is not None:
-            return (1. if s.night else 0., 2. + s.e)
+            return (.3 if getattr(s, 'mark', 0) else 1. if s.night else 0., 2. + s.e)
         return (s.r, s.m)
 
 

@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { save } from './save.js';
 /** Continuous clock plus random weather. Everything visual is a blend of these palettes.
  *  Day (6:00 to 18:00): sunny, clear, cloudy or rainy. Night: clear, cloudy or rainy. */
 const C = (h) => new THREE.Color(h);
@@ -12,15 +13,15 @@ const CLOUD_D = K({ top: '#7f93a8', mid: '#a9b8c4', hor: '#ccd5d8', gnd: '#7a7c7
 const RAIN_D = K({ top: '#465463', mid: '#77858f', hor: '#a9b5b8', gnd: '#4d5355', sun: '#cfdbe6', sunI: 1.1, hemi: '#c3d2dc', hemiG: '#565a58', hemiI: 1.15, env: .8, fog: '#8b9aa3', fogS: '#a8b6bd', fd: .0088, fm: .97, fh: .008, night: .55, wet: 1, rain: 1, wind: 1.7, exp: 1.0, cloud: 1, cloudC: '#95a2aa', cloudD: '#4a5560', star: 0, bloom: .45, ray: 0, sat: 1.04, tint: '#eef6ff' });
 const CLOUD_N = K({ ...NIGHT, top: C('#0d1024'), mid: C('#1d2138'), hor: C('#40364f'), sunI: .45, cloud: 1, cloudC: C('#4d4660'), cloudD: C('#1a1a2c'), star: .12, fog: C('#2c2840'), fogS: C('#3a3450'), fd: .0068, hemiI: 1.1, wind: .8 });
 const RAIN_N = K({ ...CLOUD_N, wet: 1, rain: 1, fd: .0095, fm: .96, wind: 1.6, fog: C('#262838'), hemi: C('#7080b8'), hemiI: 1.05, sunI: .4, bloom: .8 });
-// Bengaluru, 2050: violet nights with teal haze, pink sunsets, and clear bright days
-{
+// Bengaluru, 2050: clean air. Clear blue days with a hint of green, warm evenings, deep blue nights. Classic keeps the first palette.
+if (save.set.look !== 'classic') {
   const set = (o, v) => { for (const k in v) if (typeof v[k] === 'string') o[k] = C(v[k]); else o[k] = v[k]; };
-  set(NIGHT, { top: '#050418', mid: '#1c1046', hor: '#7a2a78', gnd: '#120c22', sun: '#7aa0ff', sunI: .8, hemi: '#6a68d8', hemiG: '#6a2c5c', hemiI: 1.35, fog: '#3a1a5e', fogS: '#0e6f92', fd: .0066, sat: 1.2, bloom: 1.0, tint: '#f2ecff', exp: 1.3 });
-  set(CLOUD_N, { top: '#0a0820', mid: '#25154a', hor: '#7a2f6e', fog: '#3a1d58', fogS: '#126080', cloudC: '#6a3a7e', cloudD: '#1c1236', bloom: 1.0, hemiI: 1.4 });
-  set(RAIN_N, { top: '#0a0820', mid: '#22164a', hor: '#6a2c6e', fog: '#2f1c52', fogS: '#0f5a7c', cloudC: '#5a3672', cloudD: '#181030', bloom: 1.05, hemiI: 1.35 });
-  set(NOON, { top: '#2f86c8', mid: '#8fd0dc', hor: '#ffe6cc', fog: '#bfe0e0', fogS: '#ffe9d2', fd: .0042, sun: '#fff0d8', bloom: .3 });
-  set(DUSK, { top: '#3a3f9a', mid: '#d96a9a', hor: '#ffb877', fog: '#c97a96', fogS: '#ffb07a', bloom: .55, night: .45 });
-  set(BLUE, { top: '#14104a', mid: '#6a2f8c', hor: '#ff6f8e', fog: '#6a3a86', fogS: '#e0688c', bloom: .85 });
+  set(NIGHT, { top: '#050d20', mid: '#12254a', hor: '#4a5680', gnd: '#10161f', sun: '#a9c4ff', sunI: 1.1, hemi: '#7186d8', hemiG: '#4c4a54', hemiI: 1.45, fog: '#1f3054', fogS: '#48658a', fd: .0056, sat: 1.16, bloom: .72, tint: '#f6f6ff', exp: 1.36 });
+  set(CLOUD_N, { top: '#0b1428', mid: '#1c2b48', hor: '#4a5270', fog: '#263550', fogS: '#435a78', cloudC: '#56607e', cloudD: '#18213a', hemiI: 1.45 });
+  set(RAIN_N, { top: '#0a1222', mid: '#1a2740', hor: '#42506a', fog: '#233146', fogS: '#3d5670', cloudC: '#4a566e', cloudD: '#151d30', hemiI: 1.4, bloom: .8 });
+  set(NOON, { top: '#1f86dc', mid: '#86cdf0', hor: '#e9f7ee', gnd: '#8f9a84', fog: '#cdeae6', fogS: '#f3faea', fd: .003, sun: '#fff5de', sunI: 4.45, sat: 1.16 });
+  set(DUSK, { top: '#3b68b4', mid: '#ef9c74', hor: '#ffdca0', fog: '#e6b496', fogS: '#ffcf92', bloom: .44, night: .36 });
+  set(BLUE, { top: '#1a2c62', mid: '#5a5c98', hor: '#e8967c', fog: '#68658e', fogS: '#dc9a84' });
 }
 const KEYS = [[0, NIGHT], [4.8, NIGHT], [5.7, BLUE], [6.5, DAWN], [8.2, NOON], [15.2, NOON], [16.9, DUSK], [17.9, DUSK], [18.6, BLUE], [19.4, NIGHT], [24, NIGHT]];
 export const ENV_KEYS = { night: NIGHT, dawn: DAWN, noon: NOON, dusk: DUSK, blue: BLUE, cloudD: CLOUD_D, rainD: RAIN_D, cloudN: CLOUD_N, rainN: RAIN_N };

@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { M } from './materials.js';
+import { M, U } from './materials.js';
 import { lampGlowMaterial } from './fx.js';
 
 import { ZONES, HOME, AWAY, ZOB, BLD, DECOR, AHEAD, isRoad, ways, signFor } from './areas.js';
@@ -15,6 +15,7 @@ const OB = {
   fallenpillar: { t: 'jump', h: .62, d: .35 }, lintel: { t: 'slide', b: 1.2, h: 2.44, d: .4 }, boulderblock: { t: 'block', h: 2.0, d: 1.0 }, bananacart: { t: 'block', h: 2.4, d: .6 },
   fishcrates: { t: 'jump', h: .85, d: .3 }, netrack: { t: 'slide', b: 1.12, h: 2.7, d: .1 }, boatblock: { t: 'block', h: 1.6, d: .7 },
   nutstall: { t: 'block', h: 2.3, d: .7 }, foodtruck: { t: 'block', h: 2.6, d: 2.7, veh: 1 }, parcelbox: { t: 'jump', h: .78, d: .3 }, hookload: { t: 'block', h: 3.2, d: .4 }, movebar: { t: 'block', h: 1.7, d: .35 },
+  hovertruck: { t: 'slide', b: 1.26, h: 3.0, d: 1.6 },
   handcart: { t: 'block', h: 1.4, d: .6 }, sprinkler: { t: 'slide', b: 1.15, h: 2.3, d: .12 }, rockfall: { t: 'jump', h: .85, d: .6 }, rollstone: { t: 'block', h: 2, d: 1, soft: 1 },
   cow: { t: 'block', h: 1.7, d: .95, ani: 'cow' }, cowlie: { t: 'block', h: 1.7, d: .8, ani: 'cow' }, dogsleep: { t: 'jump', h: .4, d: .3, ani: 'dog' },
 };
@@ -28,6 +29,7 @@ const WIDE = { hillgreen: 40, hillrock: 19.5, hillfort: 25, boulders3: 10.6, bou
 const LIT = /^(ma|ba|ch|mj|in|ko|mg|tc|mk|hw|ml|my)\d$|^(viaduct|flyover|doubledeck|footbridge|station|portal|skyblock1|toyshop|factory)$/, OLD = /^(vidhana|church|mysorepalace|krmarket|gopuram|hgopuram|citystation|redcourt|bandstand|fortwall|fortgate|mygate|hoysala|mantapa|glasshouse|chariot)$/;
 const HOLO = { mg: [11, 2, 4, 10], church: [9, 2, 10, 3], park: [6, 11], market: [6, 10, 1, 3], majestic: [4, 8, 12, 9, 1], malles: [5, 6, 2, 12], basava: [5, 1, 6, 2], lalbagh: [6, 11], koram: [2, 9, 8, 3, 7], indira: [9, 2, 3, 8, 12], silk: [12, 7, 8, 3], tech: [7, 3, 8, 4] };
 const FACE = { mg: [9, 0], market: [6.9, 6.9], majestic: [9, 9], malles: [8.1, 8.1], basava: [8.1, 8.1], koram: [8.1, 8.1], indira: [9, 0], church: [7.6, 7.6], tech: [12.2, 0], silk: [0, 0] };   // where the shopfronts stand, right and left
+const NEWER = /^(ho|nt|gt|hum|sky|police|bigscreen|sidescreen|drone|flykit|airtaxi)/;
 const COR = 10;   // metres from the corner building to the middle of the crossing: narrow streets, so a turn is short
 const SPECIAL = { market: 'carts', metro: 'roof', majestic: 'bays', park: 'garden', lalbagh: 'garden', silk: 'jam', skl: 'rocks', shi: 'rocks', hampi: 'boulders', mlr: 'waves' };
 const GATES = new Set(['metro', 'malles', 'ram', 'cha', 'man', 'nel', 'tum', 'has', 'hos']);   // real railway towns, and the metro tunnel
@@ -36,11 +38,11 @@ const ZERO = new THREE.Matrix4().makeScale(0, 0, 0);
 export class World {
   constructor(gfx, models) {
     this.gfx = gfx; this.scene = gfx.scene; this.pre = {}; const parts = [];
-    for (const g of [models.city, models.things]) for (const o of g.scene.children) { const l = []; o.traverse((c) => { if (c.isMesh) { c.updateMatrixWorld(); const ge = c.geometry; for (const n of Object.keys(ge.attributes)) if (!['position', 'normal', 'uv', 'color'].includes(n)) ge.deleteAttribute(n); l.push({ mat: c.material.name.replace(/\.\d+$/, ''), geo: ge }); } }); this.pre[o.name] = l; }
+    this.fut = !!models.future; U.uFut.value = this.fut ? 1 : 0; U.uNeon.value = 0; for (const g of [models.city, models.things, models.future].filter(Boolean)) for (const o of g.scene.children) { const l = []; o.traverse((c) => { if (c.isMesh) { c.updateMatrixWorld(); const ge = c.geometry; for (const n of Object.keys(ge.attributes)) if (!['position', 'normal', 'uv', 'color'].includes(n)) ge.deleteAttribute(n); l.push({ mat: c.material.name.replace(/\.\d+$/, ''), geo: ge }); } }); this.pre[o.name] = l; }
     { const seen = new Set(); for (const n in this.pre) { const b = n.split('@')[0], k = LIT.test(b) ? 4 : OLD.test(b) ? 8 : 0; if (k) for (const p of this.pre[n]) if (p.mat === 'uber' && !seen.has(p.geo.attributes.uv.array)) { const u = p.geo.attributes.uv, a = u.array; seen.add(a); for (let i = 0; i < u.count; i++) if (a[i * 2 + 1] < 1.5) a[i * 2] += k; } } }
     // fold "name@1" / "name@2" (distant versions) into the full model; most only need a shorter triangle list
     const lodName = (n, i) => this.pre[n + '@' + i]; for (const n of Object.keys(this.pre)) { if (n.includes('@')) continue; for (const p of this.pre[n]) { p.lods = [1, 2].map((i) => { const l = lodName(n, i); return l ? l.find((q) => q.mat === p.mat) || null : undefined; }); parts.push(p); } } for (const n of Object.keys(this.pre)) if (n.includes('@')) delete this.pre[n];
-    this.batch = {}; this.shapes(); const cap = { uber: 3800, sign: 1700, window: 900, leaf: 1700, road: 170, holo: 420 };
+    this.batch = {}; this.shapes(); const cap = this.fut ? { uber: 5600, sign: 2300, window: 1500, leaf: 3600, road: 170, holo: 700 } : { uber: 3800, sign: 1700, window: 900, leaf: 1700, road: 170 };
     for (const k in cap) { const ps = parts.filter((p) => p.mat === k); let v = 0, i = 0; for (const p of ps) { v += p.geo.attributes.position.count; i += p.geo.index.count; for (const q of p.lods) if (q) { i += q.geo.index.count; if (q.geo.attributes.position.array !== p.geo.attributes.position.array) v += q.geo.attributes.position.count; } }
       const b = new THREE.BatchedMesh(cap[k], v, i, M[k]); b.sortObjects = k === 'uber' || k === 'leaf'; b.renderOrder = { uber: 0, leaf: 1, window: 2, sign: 3, road: 5, holo: 9 }[k]; b.frustumCulled = false; b.castShadow = k === 'uber' || k === 'leaf'; b.receiveShadow = k !== 'holo';
       const obr = b.onBeforeRender, cc = this.cull || (this.cull = new THREE.PerspectiveCamera()); b.perObjectFrustumCulled = true;
@@ -62,7 +64,7 @@ export class World {
       O.zb = zb; O.hw = Math.min(1.32, hw); O.top = top; O.low = Math.min(...low); if (O.t !== 'slide') O.d = O.veh ? zb : Math.min(O.d + .15, zb); }
   }
   /** Highest point of obstacle o between a and b metres past its middle. */
-  topAt(o, a, b) { const O = OB[o.name] || OB.metro_front; if (!O.top || O.soft || o.name === 'metro_mid') return o.ht; const n = O.top.length, f = Math.cos(o.ry) >= 0 ? 1 : -1, ix = (u) => Math.floor((-u * f / O.zb + 1) / 2 * n); let c0 = ix(a), c1 = ix(b), m = -1; if (c0 > c1) [c0, c1] = [c1, c0]; for (let c = Math.max(0, c0); c <= Math.min(n - 1, c1); c++) m = Math.max(m, O.top[c]); return m; }
+  topAt(o, a, b) { const O = OB[o.name] || OB.metro_front; if (!O.top || O.soft || o.name === 'metro_mid' || o.name === 'skydeck') return o.ht; const n = O.top.length, f = Math.cos(o.ry) >= 0 ? 1 : -1, ix = (u) => Math.floor((-u * f / O.zb + 1) / 2 * n); let c0 = ix(a), c1 = ix(b), m = -1; if (c0 > c1) [c0, c1] = [c1, c0]; for (let c = Math.max(0, c0); c <= Math.min(n - 1, c1); c++) m = Math.max(m, O.top[c]); return m; }
   rnd() { this.seed = (this.seed * 16807) % 2147483647; return this.seed / 2147483647; }
   pick(a) { return a[Math.floor(this.rnd() * a.length)]; }
   /** light pools under street lamps after dark */
@@ -70,8 +72,10 @@ export class World {
     const g = new THREE.PlaneGeometry(1, 1).rotateX(-Math.PI / 2); const m = lampGlowMaterial(); this.glow = new THREE.InstancedMesh(g, m, 90); this.glow.frustumCulled = false; this.glow.userData.free = [...Array(90).keys()]; for (let i = 0; i < 90; i++) this.glow.setMatrixAt(i, ZERO); this.scene.add(this.glow);
   }
   matrix(seg, x, y, s, ry = 0, sc = 1, rx = 0) { _m.compose(_p.set(x, y, -s), _q.setFromEuler(_e.set(rx, ry, 0)), typeof sc === 'number' ? _s.set(sc, sc, sc) : _s.set(...sc)); return _m.premultiply(seg.M); }
+  /** Which model to draw for a name. In 2050, "f_name" takes its place and "x_name" is built onto it; one person in five is a humanoid. */
+  parts(name, s) { if (!this.fut) return this.pre[name]; const R_ = this.res || (this.res = {}); if (name.startsWith('ppl')) { const h = Math.abs(Math.sin(s * 12.9898) * 43758.5) % 1; if (h < .2) name = 'hum' + (1 + Math.floor(h * 20)); } if (R_[name]) return R_[name]; const a = this.pre['f_' + name] || this.pre[name], b = this.pre['x_' + name]; return (R_[name] = a && b ? [...a, ...b] : a); }
   add(list, seg, name, x, y, s, ry = 0, sc = 1, lv = 0) {
-    const ps = this.pre[name]; if (!ps) { console.warn('no prefab', name); return null; } const h = { b: [], name, lv, x, s, y, ry, sc }; this.matrix(seg, x, y, s, ry, sc);
+    const ps = this.parts(name, s); if (!ps) { if (this.fut || !NEWER.test(name)) console.warn('no prefab', name); return null; } const h = { b: [], name, lv, x, s, y, ry, sc }; this.matrix(seg, x, y, s, ry, sc);
     for (const p of ps) { const b = this.batch[p.mat]; try { const gi = p.ids[lv]; const id = b.addInstance(gi < 0 ? p.id : gi); if (gi < 0) b.setVisibleAt(id, false); b.setMatrixAt(id, _m); h.b.push([b, id, p]); } catch (e) { if (!this.warned) { this.warned = 1; console.warn('batch full', p.mat); } } }
     if (list) list.push(h); if ((name === 'lamp' || name === 'oldlamp' || name === 'flyover') && this.glow.userData.free.length) { const i = this.glow.userData.free.pop(); const k = name === 'lamp' ? 2 : 0; const c = Math.cos(ry), sn = Math.sin(ry); this.matrix(seg, x + sn * k, .05 + (x > 4.2 || x < -4.2 ? (Math.abs(x + sn * k) > 4.2 ? .16 : 0) : 0), s - c * k, 0, name === 'lamp' ? 11 : 6); this.glow.setMatrixAt(i, _m); this.glow.instanceMatrix.needsUpdate = true; h.glow = i; }
     return h;
@@ -103,7 +107,7 @@ export class World {
   junction(g, l) {
     const L = g.L, A = (...a) => this.add(l, g, ...a), rural = isRoad(g.zone), one = g.opt = this.options(g.zone); A(rural ? 'g_crossr' : 'g_cross', 0, 0, L); A('g_back', 0, 0, L + 12); void one;
     A('gantry', 0, 0, L - 21); (g.over = g.over || []).push({ s: L - 21, h: 7.6 }); g.opt.forEach((z, i) => { const x = i ? 2.75 : -2.75; if (z) { A('sgn_' + signFor(g.zone, z, this.homeward).key, x, 6.6, L - 21.5); A(i ? 'arrowR' : 'arrowL', x, 5.0, L - 21.5); } else A('bendboard', x, 3.45, L - 21.4, 0, .85); });
-    for (let i = -2; i <= 2; i++) A(i % 2 ? 'hoardblock' : 'jersey', i * 2.25, .12, L + 6.8); if (g.opt[0]) { A('arrowL', -5.4, 1.4, L + 6.8); A('hoL', -4.6, .5, L + 6.2); } if (g.opt[1]) { A('arrowR', 5.4, 1.4, L + 6.8); A('hoR', 4.6, .5, L + 6.2); } A('horing', 0, .02, L); g.opt.forEach((z, i) => { if (!z) for (let k = -2; k <= 2; k++) A(k % 2 ? 'hoardblock' : 'jersey', i ? 9 : -9, 0, L + k * 2.25, i ? -Math.PI / 2 : Math.PI / 2); });
+    for (let i = -2; i <= 2; i++) A(i % 2 ? 'hoardblock' : 'jersey', i * 2.25, .12, L + 6.8); if (g.opt[0]) { A('arrowL', -5.4, 1.4, L + 6.8); A('hoL', -4.6, .5, L + 6.2); } if (g.opt[1]) { A('arrowR', 5.4, 1.4, L + 6.8); A('hoR', 4.6, .5, L + 6.2); } A('horing', 0, .02, L); if (this.fut && !rural) { A('police', -6.4, .16, L - 6.2, .35); A('police', 6.6, .16, L + 5.6, -.2); } g.opt.forEach((z, i) => { if (!z) for (let k = -2; k <= 2; k++) A(k % 2 ? 'hoardblock' : 'jersey', i ? 9 : -9, 0, L + k * 2.25, i ? -Math.PI / 2 : Math.PI / 2); });
     const o = g.opt.filter(Boolean), pal = o.includes('mysuru') ? 'palace' : o.includes('hampi') ? 'hampi' : o.includes('lalbagh') && this.rnd() < .6 ? 'glass' : o.includes('majestic') && this.rnd() < .6 ? 'station' : o.includes('park') ? 'vidhana' : o.includes('market') ? 'temple' : AHEAD[o[0]] || AHEAD.mg;
     if (pal === 'palace') { A('mysorepalace', 0, .16, L + 25); for (const x of [-16, -11, 11, 16]) A('palm', x, .16, L + 16, x); for (const x of [-21, -6, 6, 21]) A('flowers', x, .16, L + 15); }
     else if (pal === 'hampi') { A('hgopuram', 0, .16, L + 17, 0, 1.3); A('mantapa', -14, .16, L + 16); A('mantapa', 14, .16, L + 16); A('boulders3', -25, .16, L + 25); A('hillrock', 12, .16, L + 47, 1, 1.4); A('hillrock', -16, .16, L + 51, 2, 1.5); A('chariot', 7.4, .16, L + 13.5, .4, .8); }
@@ -196,22 +200,33 @@ export class World {
       if (g.rv && i === 3) { A('gantry', 0, 0, s0 + 2); A('sgn_rvc', 0, 6.6, s0 + 1.5); (g.over = g.over || []).push({ s: s0 + 2, h: 7.6 }); }
       if (st) { A('station', 0, 0, s0 + 10); for (let k = 0; k < 7; k++) { const sd = R() < .5 ? 1 : -1; A('ppl' + (1 + Math.floor(R() * 14)), sd * (5 + R() * 2), 1.06, s0 + R() * 20, face(sd) + (R() - .5)); } } else { A('catenary', 0, 0, s0 + 10); if (i % 6 === 2 && i > 2) 0; }
       if (!near) for (const sd of [1, -1]) { if ((i + (sd > 0 ? 1 : 0)) % 2 === 0) A('skyblock1', sd * (24 + R() * 6), -11, s0 + (sd > 0 ? 12 : 4), sd > 0 ? -H * (R() < .5 ? 1 : 2) * 0 : 0); A(this.pick(['raintree', 'palm', 'gulmohar', 'neem']), sd * (12 + R() * 6), -11, s0 + R() * 20, R() * 6, 1.15 + R() * .4); A('raintree', sd * (38 + R() * 14), -11, s0 + R() * 20, R() * 6, 1.3); if (R() < .2) A(this.pick(['tc1', 'tc4', 'tc2']), sd * (58 + R() * 10), -11, s0 + 10, face(sd)); if (R() < .16) A('gopuram', sd * 20, -11, s0 + 6, face(sd), 1.2); }
-      if (!near && i % 2) A('nt' + (1 + Math.floor(R() * 3)), (R() < .5 ? 1 : -1) * (40 + R() * 24), -11, s0 + 8, (R() - .5) * 1.2, 1 + R() * .3); if (!near && i % 5 === 3) A('bigscreen', (R() < .5 ? 1 : -1) * 17, -6, s0 + 12, 0);
+      if (this.fut && !near) { if (i % 2) A('gt' + (1 + Math.floor(R() * 4)), (R() < .5 ? 1 : -1) * (32 + R() * 22), -11, s0 + 8, (R() - .5) * 1.2, .9 + R() * .3); if (i % 9 === 3) A('bigscreen', (R() < .5 ? 1 : -1) * 17, -6, s0 + 12, 0); if (i % 9 === 6) A('skyisle', (R() < .5 ? 1 : -1) * 40, 30, s0 + 10, R() * 6, .9); }
     }
     this.future(A, g, i, s0, z, near);
   }
-  /** What 2050 adds to a street: holograms on the footpath, screens on the walls and roofs, towers behind. */
+  /** What 2050 adds to a street: garden towers behind it, bridges and guide lights above it, holograms on it. */
   future(A, g, i, s0, z, near) {
-    const R = () => this.rnd(), H = Math.PI / 2, set = HOLO[z]; if (!set) return; const park = z === 'park' || z === 'lalbagh', sd = i % 2 ? 1 : -1, F = FACE[z] || [0, 0];
-    if (R() < (park ? .3 : .62) && s0 > 24 && s0 < g.L - 45) A('ho' + set[Math.floor(R() * set.length)], sd * (5.5 + R() * .5), .14, s0 + 5 + R() * 10, sd * -.22, .92);
-    if (!park && !near) { const f = F[sd > 0 ? 0 : 1]; if (f && i % 3 === (sd > 0 ? 0 : 1)) A('sidescreen', sd * f, -.6 + R() * 1.6, s0 + 6 + R() * 8, sd > 0 ? 0 : Math.PI); if (i % 6 === 4) A('bigscreen', (R() < .5 ? 1 : -1) * (15 + R() * 4), R() * 3, s0 + 14, 0); }
-    if (!near && i % 2 === 0) for (const q of [1, -1]) if (R() < (park ? .5 : .75) && !(g.first && q > 0 && s0 < 90)) A('nt' + (1 + Math.floor(R() * 3)), q * ((park ? 62 : 44) + R() * 26), -.2, s0 + R() * 16, q * -.55 + (R() - .5) * .3, .9 + R() * .45); void H;
+    if (!this.fut) return; const R = () => this.rnd(), set = HOLO[z]; if (!set) return; const park = z === 'park' || z === 'lalbagh', sd = i % 2 ? 1 : -1, F = FACE[z] || [0, 0], lab = g.first && s0 < 90;
+    if (R() < (park ? .2 : .36) && s0 > 24 && s0 < g.L - 45) A('ho' + set[Math.floor(R() * set.length)], sd * (5.5 + R() * .5), .14, s0 + 5 + R() * 10, sd * -.22, .92);
+    if (!park && !near) { const f = F[sd > 0 ? 0 : 1]; if (f && i % 5 === (sd > 0 ? 0 : 1)) A('sidescreen', sd * f, -.6 + R() * 1.6, s0 + 6 + R() * 8, sd > 0 ? 0 : Math.PI); if (i % 11 === 6) A('bigscreen', (R() < .5 ? 1 : -1) * (15 + R() * 4), R() * 3, s0 + 14, 0); }
+    if (!park && i % 2 === 0 && z !== 'market' && s0 > 0 && s0 < g.L - 30) { const q = i % 4 ? 1 : -1; A('arbour', q * 5.75, .14, s0 + 12.5, q > 0 ? 0 : Math.PI); }
+    if (i % 7 === 3 && !near && !lab && !park) A('skybridge', 0, 0, s0 + 12); if (i % 6 === 1 && s0 > 20 && s0 < g.L - 40) A('skygate', 0, 0, s0 + 4);
+    if (!near) for (const q of [1, -1]) if (R() < (park ? .85 : .6) && !(lab && q > 0)) A('gt' + (1 + Math.floor(R() * 4)), q * ((park ? 40 : 36) + R() * 24), -.2, s0 + R() * 16, q * -.5 + (R() - .5) * .3, (park ? 1 : .85) + R() * .4);
+    if (!near && i % 8 === 5) A('skyisle', (R() < .5 ? 1 : -1) * (30 + R() * 22), 42 + R() * 20, s0 + 10, R() * 6, .8 + R() * .4);
   }
-  /** Sky autos and delivery drones on their own lanes above the street. */
+  /** Air taxis and delivery drones on their own lanes above the street. */
   skyway(g, s, dt, speed) {
-    if ((g.skyT = (g.skyT ?? 2.5) - dt) > 0) return; g.skyT = 3.2 + this.rnd() * 4.5; const dir = this.rnd() < .6 ? 1 : -1, x = (this.rnd() < .5 ? -1 : 1) * (1.5 + this.rnd() * 4), far = this.view * .8, v = dir > 0 ? -(9 + this.rnd() * 6) : speed + 7 + this.rnd() * 5, s1 = dir > 0 ? s + far : s - 26; if (s1 > g.L - 30 && dir > 0) return;
-    if (this.rnd() < .55) { const y = 10.5 + this.rnd() * 4, ry = dir > 0 ? 0 : Math.PI; g.dyn.push({ h: this.add(null, g, 'auto', x, y, s1, ry), h2: this.add(null, g, 'flykit', x, y, s1, ry), s: s1, v, x, y, ry, bob: this.rnd() * 6, ttl: 16 }); }
-    else { const n = 1 + Math.floor(this.rnd() * 3), y = 8.6 + this.rnd() * 2; for (let k = 0; k < n; k++) g.dyn.push({ h: this.add(null, g, 'drone', x, y, s1, 0, 1.25), sc: 1.25, s: s1 + k * 4.5 * dir, v, x: x + (k % 2) * 1.1, y: y + k * .3, ry: dir > 0 ? 0 : Math.PI, bob: k * 2, ttl: 16 }); }
+    if (!this.fut || (g.skyT = (g.skyT ?? 2) - dt) > 0) return; g.skyT = 2.4 + this.rnd() * 3.6; const dir = this.rnd() < .6 ? 1 : -1, x = dir * -(2 + this.rnd() * 3), far = this.view * .8, v = dir > 0 ? -(9 + this.rnd() * 6) : speed + 7 + this.rnd() * 5, s1 = dir > 0 ? s + far : s - 26; if (s1 > g.L - 30 && dir > 0) return;
+    if (this.rnd() < .6) { const y = 10.6 + this.rnd() * 3, ry = dir > 0 ? 0 : Math.PI; g.dyn.push({ h: this.add(null, g, 'airtaxi', x, y, s1, ry), s: s1, v, x, y, ry, bob: this.rnd() * 6, ttl: 16 }); }
+    else { const n = 1 + Math.floor(this.rnd() * 3), y = 8.6 + this.rnd() * 1.6; for (let k = 0; k < n; k++) g.dyn.push({ h: this.add(null, g, 'drone', x, y, s1, 0, 1.25), sc: 1.25, s: s1 + k * 4.5 * dir, v, x: x + (k % 2) * 1.1, y: y + k * .3, ry: dir > 0 ? 0 : Math.PI, bob: k * 2, ttl: 16 }); }
+  }
+  /** Things the new city offers a runner: a moving walkway, a drone to hang from, a raised garden bridge, cargo lifters to slide under. */
+  gadget(kind, g, s, lanes, v, R) {
+    const Z = ZOB[g.zone], l = lanes[0];
+    if (kind === 'walk') { g.obs.push({ name: 'movewalk', t: 'belt', lane: 9, x: l * LANE, s: s + 8, d: 7, h: this.add(null, g, 'movewalk', l * LANE, 0, s + 8) }); this.coins(g, l, s + 2, 8); for (const q of lanes.slice(1)) this.ob(g, this.pick(Z.block.filter((n) => !n.startsWith('cow'))), q, s + 9 + R() * 3, { v: 0 }); return 16 + v * 1.25; }
+    if (kind === 'lift') { g.obs.push({ name: 'liftdrone', t: 'lift', lane: 9, x: l * LANE, s: s + 4, d: .6, y0: 2.25, h: this.add(null, g, 'liftdrone', l * LANE, 2.25, s + 4) }); this.coins(g, l, s - 5, 5, (t) => .85 + t * 1.1, 1.7); this.ob(g, this.pick(Z.jump), lanes[1], s + 5); return v * 1.5; }
+    if (kind === 'deck') { const r0 = s + 5, n = 3; g.obs.push({ name: 'rooframp', t: 'ramp', lane: l, x: l * LANE, s: r0, d: 4, ht: 3.62, hw: 1.05, ry: 0, deck: 1, h: this.add(null, g, 'rooframp', l * LANE, 0, r0) }); for (let i = 0; i < n; i++) { const q = r0 + 4 + 6.2 + i * 12.35; g.obs.push({ name: 'skydeck', t: 'block', lane: l, x: l * LANE, s: q, d: 6.15, ht: 3.6, hw: 1.2, ry: 0, h: this.add(null, g, 'skydeck', l * LANE, 0, q) }); } for (let i = 0; i < 15; i++) this.item(g, 'coin', l * LANE, 4.5, r0 + 6 + i * 2.1); this.ob(g, this.pick(Z.jump), lanes[1], s + 10); this.ob(g, this.pick(Z.slide), lanes[2], s + 24); this.ob(g, this.pick(Z.jump), lanes[2], s + 38); return 12 + n * 12.35 + v * 1.2; }
+    const n = R() < .35 ? 3 : R() < .6 ? 2 : 1; for (let i = 0; i < n; i++) this.ob(g, 'hovertruck', lanes[i], s + 3, { v: 0, ry: 0 }); this.coins(g, l, s + .2, 4, .5, 1.7); return v * 1.35;
   }
   // ---------------------------------------------------------------- gameplay rows
   ob(g, name, lane, s, extra = {}) {
@@ -226,6 +241,7 @@ export class World {
     const s = g.row, R = () => this.rnd(), Z = ZOB[g.zone], v = Math.max(12, this.speed), lv = this.lv || 0, T = (g.first ? 0 : 1) + this.turns; const lanes = [-1, 0, 1].sort(() => R() - .5); let adv = v * (1.55 - Math.min(.34, T * .04 + lv * .09)); const r = R(), hard = Math.min(1, T * .07 + s / 1400 + lv * .22);
     const station = g.zone === 'metro' && [3, 4].includes(Math.floor(s / CH) % 6), bridge = g.zone === 'srp' && s > 110 && s < 205, q0 = R();
     const learn = this.learn ?? 9, kind = SPECIAL[g.zone]; if (kind && learn >= 1 && s > 105 && s < g.L - (kind === 'roof' ? 210 : 150) && g.last !== 'special' && (g.spn || 0) < 3 && !station && !bridge && R() < .36) { const a = this.special(kind, g, s, lanes, v, R); if (a) { g.spn = (g.spn || 0) + 1; g.last = 'special'; g.batt -= a; g.food -= a; g.power -= a; g.row += a; return; } }
+    if (this.fut && learn >= 1 && HOME.includes(g.zone) && s > 95 && s < g.L - 165 && g.last !== 'gadget' && g.last !== 'special' && !station && R() < .2) { const K = g.zone === 'metro' ? ['lift', 'cargo'] : ['walk', 'lift', 'cargo', 'deck', 'cargo']; let k = this.pick(K); if (k === this.lastG) k = this.pick(K); this.lastG = k; const a = this.gadget(k, g, s, lanes, v, R); g.last = 'gadget'; g.batt -= a; g.food -= a; g.power -= a; g.row += a; return; }
     if (GATES.has(g.zone) && learn >= 4 && !g.gate && lv >= .3 && s > 150 && s < g.L - 130 && !station && !(g.zone === 'metro' && [3, 4].includes(Math.floor((s + 16) / CH) % 6)) && g.last !== 'move' && g.last !== 'works' && R() < .34) {   // a closing gate: one lane stays open longest
       const q = s + 14, open = lanes[0]; g.gate = 1; g.obs.push({ name: 'gateframe', t: 'none', lane: 9, x: 0, s: q, d: 1, h: this.add(null, g, 'gateframe', 0, 0, q) }); if (g.zone !== 'metro') g.obs.push({ name: 'railcross', t: 'none', lane: 9, x: 0, s: q + 4, d: 1, h: this.add(null, g, 'railcross', 0, 0, q + 4) });
       lanes.forEach((l, i) => { g.obs.push({ name: 'gatepanel', t: 'gate', gate: 1, open: i === 0, uc: i === 1 ? 1.7 : 1.05, lane: l, x: l * LANE, s: q, d: .12, hw: 1.16, ht: 3.4, b: 2.5, ry: 0, h: this.add(null, g, 'gatepanel', l * LANE, 2.5, q) }); g.obs.push({ name: 'gatesign', t: 'none', lane: 9, x: l * LANE, s: q, d: 1, h: this.add(null, g, i === 0 ? 'gateok' : 'gateno', l * LANE, 4.42, q - .36) }); }); this.coins(g, open, q - 9, 5); this.coins(g, open, q - .5, 3, .5, 1.7); adv = 26 + v * 1.7; g.last = 'gate';

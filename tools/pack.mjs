@@ -15,7 +15,7 @@ const only=process.argv.slice(2);
 for(const f of fs.readdirSync('build').filter(f=>f.endsWith('.glb')&&(!only.length||only.includes(f.slice(0,-4))))){
  const d=await io.read('build/'+f); const an=d.getRoot().listAnimations().length;
  for(const m of d.getRoot().listMaterials())m.setBaseColorFactor([1,1,1,1]);
- await d.transform(...(an?[resample({tolerance:2e-4})]:[]),weld(),prune({keepAttributes:true,keepLeaves:true}),reorder({encoder:MeshoptEncoder,target:'size'}),quantize({pattern:/^(NORMAL|COLOR|WEIGHTS)(_\d+)?$/,quantizeNormal:8,quantizeColor:8,quantizeWeight:8}),...(['city.glb','things.glb'].includes(f)?[(doc)=>addLods(doc)]:[]));
+ await d.transform(...(an?[resample({tolerance:2e-4})]:[]),weld(),prune({keepAttributes:true,keepLeaves:true}),reorder({encoder:MeshoptEncoder,target:'size'}),quantize({pattern:/^(NORMAL|COLOR|WEIGHTS)(_\d+)?$/,quantizeNormal:8,quantizeColor:8,quantizeWeight:8}),...(['city.glb','things.glb','future.glb'].includes(f)?[(doc)=>addLods(doc)]:[]));
  if(!an)for(const m of d.getRoot().listMeshes())for(const p of m.listPrimitives())for(const [k,q] of [['POSITION',512],['TEXCOORD_0',2048]]){const t=p.getAttribute(k);if(!t||t.done)continue;t.done=1;const A=t.getArray();if(A instanceof Float32Array){for(let i=0;i<A.length;i++)A[i]=Math.round(A[i]*q)/q;t.setArray(A)}}   // 2 mm grid: invisible, and it packs far smaller
  d.createExtension(EXTMeshoptCompression).setRequired(true).setEncoderOptions({method:EXTMeshoptCompression.EncoderMethod.QUANTIZE});
  await io.write('docs/assets/'+f,d); fs.writeFileSync('docs/assets/'+f+'.gz',gzipSync(fs.readFileSync('docs/assets/'+f),{level:9})); console.log(f,(fs.statSync('build/'+f).size/1e6).toFixed(2),'->',(fs.statSync('docs/assets/'+f).size/1e6).toFixed(2),'MB');
