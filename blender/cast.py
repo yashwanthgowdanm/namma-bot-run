@@ -374,6 +374,75 @@ def dog():
     return rigged('dog', bones, build, cl)
 
 
+# ---------------------------------------------------------------- the hungry passers-by of the closing scene
+def guest(name, kind):
+    """kind: driver (khaki shirt, moustache) or student (backpack, lanyard)"""
+    drv = kind == 'driver'; SK = St('#8d5a3a' if drv else '#a9714b', .6); HR = St('#17110f', .4); TOP = St('#c9a25e' if drv else '#2e9a8c', .75); BOT = St('#5b4a32' if drv else '#2b3550', .75); SH = St('#3a241a' if drv else '#f3f3f3', .6)
+    bones = [('root', (0, 0, 0), (0, 0, .1), None), ('body', (0, 0, .9), (0, 0, 1.3), 'root'), ('head', (0, 0, 1.4), (0, 0, 1.65), 'body')]
+    for x, d in ((1, 'L'), (-1, 'R')):
+        bones += [('arm.' + d, (x * .19, 0, 1.31), (x * .225, 0, 1.05), 'body'), ('arm2.' + d, (x * .225, 0, 1.05), (x * .225, -.02, .8), 'arm.' + d), ('leg.' + d, (x * .08, 0, .88), (x * .085, 0, .46), 'root'), ('leg2.' + d, (x * .085, 0, .46), (x * .085, 0, .06), 'leg.' + d)]
+    def build(k):
+        k.bone = 'body'
+        k.loft([(.76, .176, .138, 0, 0, 2.5), (.9, .17, .13, 0, 0, 2.5), (1.0, .168, .124, 0, 0, 2.5), (1.25, .2, .12, 0, 0, 2.5), (1.36, .14, .085, 0, 0, 2.4), (1.41, .055, .055, 0, 0, 2)], TOP, 26, 4)
+        k.loft([(.74, .13, .1, 0, 0, 2.5), (.9, .14, .1, 0, 0, 2.5)], BOT, 24, 1)
+        [k.box((.08, .02, .1), (x * .05, -.085, 1.36), TOP, (28, x * 18, 0), b=.012) for x in (1, -1)]
+        if drv:
+            [k.sph(.009, (0, -.122, z), St('#6d5228', .4), 6) for z in (1.0, 1.1, 1.2, 1.29)]; [k.box((.085, .014, .09), (x * .09, -.117, 1.19), St('#b8914e', .8), b=.01) for x in (1, -1)]; k.box((.06, .008, .022), (.09, -.127, 1.25), St('#f7f7f5', .4))
+        else:
+            k.box((.28, .15, .4), (0, .19, 1.14), St('#ff7a1a', .8), b=.06, seg=2); k.box((.2, .05, .2), (0, .28, 1.05), St('#2b2f3a', .8), b=.03); [k.tube([(x * .1, .12, 1.36), (x * .125, -.06, 1.38), (x * .135, -.125, 1.2), (x * .14, .05, .98)], .018, St('#2b2f3a', .7), 6) for x in (1, -1)]
+            k.tube([(-.05, -.09, 1.38), (0, -.13, 1.12), (.05, -.09, 1.38)], .005, St('#1746a2', .5), 5); k.box((.06, .01, .085), (0, -.135, 1.06), St('#ffffff', .4), b=.006)
+        k.lathe([(0, 0), (.05, .0), (.056, .08), (0, .09)], (0, 0, 1.36), SK, 14)
+        k.bone = 'head'
+        k.sph(.125, (0, -.005, 1.56), SK, 26, (.9, 1, 1.1)); k.sph(.134, (0, .02, 1.588), HR, 24, (.94, .98, 1.02), lo=-14); [k.sph(.05, (.105 * sin(a) * (1 if drv else 1.05), -.03 - .062 * cos(a), 1.668 + .012 * cos(a * 3)), HR, 12, (1.15, .8, .62 if drv else .85), (0, -a * 30, 0)) for a in np.linspace(-1.35, 1.35, 7)]; [k.sph(.045, (x * .11, .02, 1.6), HR, 10, (.45, .9, 1.2)) for x in (1, -1)]
+        for x in (1, -1):
+            k.sph(.021, (x * .044, -.112, 1.577), St('#ffffff', .3), 12, (1, .5, 1.05)); k.sph(.0125, (x * .044, -.1225, 1.577), St('#1a0f0a', .15), 10, (1, .5, 1)); k.sph(.0035, (x * .044 + .005, -.129, 1.582), St('#ffffff', e=.8), 6)
+            k.tube([(x * .022, -.121, 1.613), (x * .046, -.121, 1.62), (x * .068, -.108, 1.611)], [.004, .006, .003], HR, 6); k.sph(.028, (x * .112, .0, 1.555), SK, 10, (.4, .8, 1.15))
+        k.sph(.02, (0, -.13, 1.543), SK, 10, (.9, 1, 1)); k.tube([(-.035, -.117, 1.508), (0, -.124, 1.497), (.035, -.117, 1.508)], [.004, .007, .004], St('#a8483f', .5), 6)
+        if drv: k.tube([(-.055, -.116, 1.517), (-.02, -.13, 1.527), (0, -.129, 1.523), (.02, -.13, 1.527), (.055, -.116, 1.517)], [.004, .012, .009, .012, .004], HR, 8)
+        else: [k.torus(.03, .004, (x * .044, -.128, 1.576), BLK, 16, 5, (90, 0, 0)) for x in (1, -1)]; k.tube([(-.016, -.131, 1.58), (.016, -.131, 1.58)], .004, BLK, 5); [k.sph(.05, (.05 * cos(a), .01 + .05 * sin(a), 1.705), HR, 10, (1, 1, .75)) for a in np.arange(5) * 1.256]
+        for x, d in ((1, 'L'), (-1, 'R')):
+            k.bone = 'arm.' + d; k.tube([(x * .165, 0, 1.325), (x * .2, 0, 1.24), (x * .225, 0, 1.08)], [.05, .06, .054], TOP, 14); k.sph(.044, (x * .225, 0, 1.05), SK, 12)
+            k.bone = 'arm2.' + d; k.tube([(x * .225, 0, 1.06), (x * .225, -.01, .94), (x * .225, -.02, .83)], [.042, .037, .029], SK, 12); k.sph(.04, (x * .225, -.025, .775), SK, 12, (.62, .95, 1.15)); [k.tube([(x * .225, -.05 + i * .02, .75), (x * .222, -.055 + i * .02, .7)], .0105, SK, 6) for i in range(4)]; k.tube([(x * .215, -.055, .79), (x * .2, -.085, .755)], .012, SK, 6)
+            k.bone = 'leg.' + d; k.loft([(.44, .064, .072, x * .085, 0, 2.3), (.65, .071, .082, x * .08, 0, 2.3), (.82, .07, .084, x * .074, 0, 2.3), (.9, .05, .06, x * .068, 0, 2.3)], BOT, 18, 4)
+            k.bone = 'leg2.' + d; k.loft([(.05, .058, .064, x * .085, 0, 2.3), (.3, .06, .068, x * .085, 0, 2.3), (.47, .0645, .0725, x * .085, 0, 2.3)], BOT, 18, 3); k.box((.1, .27, .085), (x * .087, -.05, .043), SH, b=.036, seg=2)
+            if not drv: k.box((.104, .274, .02), (x * .087, -.05, .012), St('#2e9a8c', .6), b=.008)
+    s = lambda t, f=1, ph=0: sin(2 * pi * (f * t + ph)); e = lambda t, a, b: (lambda u: u * u * (3 - 2 * u))(min(1, max(0, (t - a) / (b - a))))
+    idle = lambda t: {'body_l': (0, 0, .004 * s(t)), 'arm.L': (-3, 4, 0), 'arm.R': (-3, -4, 0), 'arm2.L': (-12, 0, 0), 'arm2.R': (-12, 0, 0), 'head': (2 * s(t), 0, 7 * s(t, 1, .2))}
+    hold = {'arm.L': (-26, 5, 0), 'arm2.L': (-66, 0, -16)}
+    def take(t):
+        k = e(t, 0, .4); b = e(t, .55, 1); return {'arm.L': (-52 * k + 26 * b, 5, 0), 'arm.R': (-52 * k + 26 * b, -5, 0), 'arm2.L': (-34 * k - 32 * b, 0, -16 * k), 'arm2.R': (-34 * k - 32 * b, 0, 16 * k), 'body': (9 * k * (1 - b), 0, 0), 'head': (-8 * k * (1 - b) + 10 * b, 0, 0)}
+    def eat(t):
+        u = (t * 2) % 1; up = e(u, .1, .38) * (1 - e(u, .62, .95)); ch = max(0, up - .8) * 5
+        return {**hold, 'arm.R': (-26 - 32 * up, -5 + 4 * up, 0), 'arm2.R': (-66 - 62 * up, 0, 16 + 14 * up), 'head': (12 - 14 * up + 2.5 * s(t, 8) * (1 - up), 0, 4 * s(t)), 'body': (2 * s(t), 0, 0), 'body_l': (0, 0, .004 * s(t, 2) + .004 * ch)}
+    def walk(t):
+        L, Rr = s(t), -s(t); return {'leg.L': (-26 * L, 0, 0), 'leg.R': (-26 * Rr, 0, 0), 'leg2.L': (34 * max(0, s(t, 1, .3)) + 4, 0, 0), 'leg2.R': (34 * max(0, -s(t, 1, .3)) + 4, 0, 0), 'arm.L': (22 * L, 4, 0), 'arm.R': (22 * Rr, -4, 0), 'arm2.L': (-18, 0, 0), 'arm2.R': (-18, 0, 0), 'body': (3, 0, 5 * L), 'head': (-2, 0, -5 * L), 'root_l': (0, 0, -.018 + .018 * abs(s(t)))}
+    wave = lambda t: {**idle(t), **hold, 'arm.R': (-20, 128, 0), 'arm2.R': (0, 26 + 22 * s(t, 3), 0), 'head': (-4, -5, 0)}
+    return rigged(name, bones, build, [('walk', 26, walk), ('stand', 60, idle), ('take', 34, take), ('eat', 72, eat), ('wave', 40, wave)])
+
+
+# ---------------------------------------------------------------- the closing gate: a frame, a shutter for each lane, and its signals
+def gates():
+    ST, YL, RD, WH, DK = St('#5f6f80', .45, .6), St('#ffc800', .45), St('#d5202a', .45), St('#f4f2ea', .5), St('#2a323c', .5, .4)
+    k = Kit('gateframe')
+    for x in (1, -1): k.box((.34, .5, 5.0), (x * 4.0, 0, 2.5), ST, b=.04); k.box((.5, .7, .3), (x * 4.0, 0, .15), YL, b=.04); [k.box((.35, .51, .22), (x * 4.0, 0, .75 + i * .5), YL if i % 2 else BLK) for i in range(5)]
+    k.box((8.0, .1, 2.3), (0, .22, 3.8), DK, b=.02); k.box((8.36, .5, .24), (0, 0, 5.0), ST, b=.05); k.box((7.7, .14, .34), (0, -.2, 2.74), YL, b=.02); [k.prism([(-.16, -.17), (.0, -.17), (.16, .17), (0, .17)], .15, BLK, T(-3.6 + i * .6, -.2, 2.74)) for i in range(13)]
+    [k.box((.09, .3, 2.2), (x, .02, 3.85), ST, b=.015) for x in (-1.2, 1.2)]
+    for x in (-2.4, 0, 2.4): k.box((1.5, .16, .74), (x, -.24, 4.42), BLK, b=.05)
+    k.box((.5, .4, .5), (3.2, .1, 5.36), YL, b=.05); k.lathe([(0, 0), (.2, 0), (.17, .1), (.1, .24), (0, .27)], (-3.2, 0, 5.12), St('#d9a441', .25, 1), 20); k.sph(.05, (-3.2, 0, 5.12), BLK, 10)
+    f = k
+    k = Kit('gatepanel')
+    n = 14; h = 2.2 / n
+    for i in range(n): k.box((2.24, .07, h * .8), (0, 0, .12 + h * (i + .5)), (RD if i % 4 < 2 else WH), b=.018)
+    k.box((2.26, .12, .14), (0, 0, .07), BLK, b=.03); k.box((2.28, .03, 2.2), (0, .035, 1.2), DK); [k.box((.07, .11, 2.25), (x * 1.11, 0, 1.18), ST, b=.015) for x in (1, -1)]
+    [k.sph(.05, (x * .8, -.07, .07), St('#ff3a1a', e=4.5), 10) for x in (1, 0, -1)]
+    pn = k
+    G, X = St('#39ff6a', e=5), St('#ff3326', e=4.5)
+    k = Kit('gateok'); [k.prism([(-.3, .16), (0, -.12), (.3, .16), (.3, .02), (0, -.26), (-.3, .02)], .05, G, T(0, 0, z)) for z in (.2, -.04)]; ok = k
+    k = Kit('gateno'); [k.box((.62, .05, .11), (0, 0, 0), X, (0, a, 0), b=.02) for a in (45, -45)]; no = k
+    k = Kit('railcross'); [k.box((14, .09, .05), (0, y, .012), St('#9aa3ad', .3, .9)) for y in (-.84, .84)]; [k.box((8.4, w, .035), (0, y, .004), St('#5b4636', .85)) for y, w in ((0, 1.4), (-1.25, .6), (1.25, .6))]; [k.box((8.4, .03, .04), (0, y, .003), BLK) for y in (-.45, 0, .45)]
+    return [f, pn, ok, no, k]
+
+
 # ---------------------------------------------------------------- pickups
 def pickups():
     out = []
@@ -428,6 +497,17 @@ def pickups():
 
 if __name__ == '__main__':
     what = sys.argv[1:] or ['all']; pv = 'preview' in what
+    if 'guests' in what:
+        for n in ('driver', 'student'):
+            reset(); a, o = guest(n, n)
+            if pv:
+                x = 0
+                for cn, fr in (('stand', 0), ('walk', 7), ('take', 16), ('eat', 18), ('wave', 5)):
+                    a.animation_data.action = bpy.data.actions[n + '_' + cn]; bpy.context.scene.frame_set(fr); preview(f'/tmp/g_{n}_{x}.png', (1.1, -2.9, 1.35), (0, 0, .85), (330, 560), 45, 14); x += 1
+            else: bake_ao([o], dist=.6); export(n + '.glb', [a, o], True)
+        reset(); G = [q.build() for q in gates()]
+        if pv: G[0].location = (0, 0, 0); G[1].location = (-2.4, 0, .0); G[2].location = (0, -.36, 4.42); G[3].location = (-2.4, -.36, 4.42); preview('/tmp/g_gate.png', (2, -11, 2.4), (0, 0, 2.6), (900, 560), 45, 16)
+        sys.exit()
     reset(); arm, ob = dabba(); dabba_clips(arm)
     if pv:
         arm.animation_data.action = bpy.data.actions['chase']; bpy.context.scene.frame_set(4)
@@ -436,7 +516,7 @@ if __name__ == '__main__':
         preview('/tmp/c_dabba2.png', (2.6, -3.2, 1.7), (0, 0, .8), (560, 560), 50, 20)
     else: bake_ao([ob]); export('dabba.glb', [arm, ob], True)
     reset()
-    V = [auto(), bus(), bus('#c0392b', '#fdf1dc', 'busmkt'), car('taxi', '#f7f7f5', True), car('car', '#1f8f86'), scooter(), tanker(), metro(True), metro(False)]
+    V = [auto(), bus(), bus('#c0392b', '#fdf1dc', 'busmkt'), car('taxi', '#f7f7f5', True), car('car', '#1f8f86'), scooter(), tanker(), metro(True), metro(False)] + gates()
     P = pickups()
     if pv:
         x = 0

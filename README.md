@@ -21,7 +21,21 @@ npm start
 | Steam Turbo | E, Shift | Double-tap |
 | Pause, Photo Mode | P | Pause button |
 
-Robots do not eat. Hot dosas, idlis and vadas give off steam, and a turbine in the runner's chest turns that heat into the Steam Turbo. The plate itself goes to a street dog at the end of every run.
+Robots do not eat. Hot dosas, idlis and vadas give off steam, and a turbine in the runner's chest turns that heat into the Steam Turbo. At the end of a run the plate goes to a street dog, a hungry auto driver or student, or back into Dabba's hot box; sometimes Dabba finds he has the wrong address.
+
+## Ways to play
+
+- **Endless**: run as far as you can.
+- **Beat the Clock**: stay ahead until the two-minute order timer runs out and the order is cancelled.
+- **Day Challenge**: last one day, then three, then seven.
+
+After a win, bank the bonus or keep going for a bigger one. If Dabba catches you first, it is gone.
+
+Dabba stays out of sight until you get into trouble: a stumble, a splash into a dig, or brushing past a cow or a dog. He then stays close for eight seconds, and a stumble in that time ends the run. The battery never runs out: at Low you slow down and Dabba creeps closer, a Battery Cell turns up within about ten seconds, and missing them all for 45 seconds gets you caught. Other ways a run can end: a crash, a missed turn, a closed gate, or Accept the Delivery in the pause menu.
+
+## Graphics
+
+Auto starts at High and measures the device. If frames are late it lowers wet-road reflections and shadow detail first, then sharpness, and it steps back up when there is room. On Windows laptops with two graphics chips, Settings explains how to give the browser the stronger one.
 
 ## The map
 
@@ -29,7 +43,7 @@ Junctions lead only to areas that are truly next to each other. Namma Metro conn
 
 ## Days
 
-A day lasts three minutes and a night lasts three minutes. Days can be sunny, clear, cloudy or rainy, and nights clear, cloudy or rainy. The game gets harder at each sunrise and sunset, and harder still every 24 hours of game time: higher speed, tighter patterns, traffic that changes lanes, swinging crane loads, rolling barriers, power cuts, and a Dabba who throws parcels and blocks lanes.
+A day lasts three minutes and a night lasts three minutes. Days can be sunny, clear, cloudy or rainy, and nights clear, cloudy or rainy. The game gets harder at each sunrise and sunset, and harder still every 24 hours of game time: higher speed, tighter patterns, traffic that changes lanes, swinging crane loads, rolling barriers, power cuts, closing gates on the railway towns and in the metro, and, from Day 2, a Dabba who throws parcels and blocks lanes.
 
 If Dabba catches you, a quarter of your Metro Tokens buys an escape. The second escape costs half. The third catch ends the run. Cows and dogs are never hurt.
 
@@ -43,7 +57,7 @@ The `docs/` folder is the finished site. In the repository settings, open Pages,
 |---|---|
 | `blender/nbk.py` | Modelling kit: lofts, bevelled boxes, cloth, foliage, baked ambient occlusion, glTF export |
 | `blender/runners.py`, `moves.py` | Kavya and Kiran: bodies, rigs, outfits and 40 animation clips |
-| `blender/cast.py` | Dabba, autos, buses, tanker, metro train, cow, dog, food and power-ups |
+| `blender/cast.py` | Dabba, autos, buses, tanker, metro train, closing gate, cow, dog, passers-by, food and power-ups |
 | `blender/city.py`, `city2.py` | All 27 areas: buildings, landmarks, trees, stalls, people, obstacles, roads |
 | `tools/signs.mjs` | Kannada and English sign sheet |
 | `audio/compose.py` | Soundtrack in raga Hamsadhwani (five layers) and 34 sound effects |
