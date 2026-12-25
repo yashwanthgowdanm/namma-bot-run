@@ -1,6 +1,7 @@
+const V_ = typeof BUILD === 'string' ? '?v=' + BUILD : ''; // eslint-disable-line no-undef
 export class Sound {
   constructor() { this.on = false; this.vol = { music: .7, sfx: .9 }; this.stems = {}; this.g = {}; this.want = {}; }
-  async load(base) { this.base = base; try { this.meta = await (await fetch(base + 'audio.json')).json(); this.raw = await Promise.all(['drone', 'mridangam', 'bass', 'drums', 'lead', 'sfx'].map(async (n) => [n, await (await fetch(base + (n === 'sfx' ? 'sfx' : 'm_' + n) + '.mp3')).arrayBuffer()])); } catch (e) { console.warn('audio unavailable', e); } }
+  async load(base) { this.base = base; try { this.meta = await (await fetch(base + 'audio.json' + V_)).json(); this.raw = await Promise.all(['drone', 'mridangam', 'bass', 'drums', 'lead', 'sfx'].map(async (n) => [n, await (await fetch(base + (n === 'sfx' ? 'sfx' : 'm_' + n) + '.mp3' + V_)).arrayBuffer()])); } catch (e) { console.warn('audio unavailable', e); } }
   async start() {   // must follow a user gesture
     if (this.ctx) { this.ctx.resume(); return; } if (!this.raw) return; const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return; const c = this.ctx = new AC(); this.master = c.createDynamicsCompressor(); this.master.threshold.value = -12; this.master.ratio.value = 5; this.master.connect(c.destination);
     this.mus = c.createGain(); this.lp = c.createBiquadFilter(); this.lp.type = 'lowpass'; this.lp.frequency.value = 18000; this.mus.connect(this.lp).connect(this.master); this.sf = c.createGain(); this.sf.connect(this.master); this.setVol(); const bufs = await Promise.all(this.raw.map(async ([n, b]) => [n, await c.decodeAudioData(b)])); this.raw = null; const t0 = c.currentTime + .1;

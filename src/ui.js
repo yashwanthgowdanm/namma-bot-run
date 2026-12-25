@@ -19,7 +19,8 @@ export class UI {
     <div id="big"></div><div id="bon"></div><div id="zone"></div><div id="turn"><div class="l">${I.left}<span></span></div><div class="r">${I.right}<span></span></div></div><div id="say"></div><div id="tut"></div><div id="cine"><p>Tap or press space to skip</p></div><div id="cnt"></div>
     <div id="pause" class="scr sheet"></div><div id="settings" class="scr sheet"></div><div id="missions" class="scr sheet"></div><div id="help" class="scr sheet"></div><div id="showroom" class="scr"></div><div id="over" class="scr"></div><div id="photo" class="scr"></div><div id="toasts"></div>`;
     this.root.addEventListener('click', (e) => { const b = e.target.closest('[data-a]'); if (!b) return; this.G.snd.start(); this.G.snd.play('click', { vol: .6 }); this.click(b.dataset.a, b.dataset, b); b.blur(); }); this.root.addEventListener('input', (e) => this.input(e.target)); this.cells = [...this.root.querySelectorAll('.cells i')]; this.last = {}; }
-  progress(p) { $('#load .bar i').style.width = p * 100 + '%'; $('#ltxt').textContent = p < .35 ? 'Loading the city' : p < .75 ? 'Charging the robots' : p < 1 ? 'Packing your dosa' : 'Ready'; }
+  lost() { this.show('load'); $('#ltxt').innerHTML = 'The graphics driver restarted. <button class="btn" onclick="location.reload()">Reload the game</button>'; }
+  progress(p, t) { $('#load .bar i').style.width = p * 100 + '%'; $('#ltxt').textContent = t || (p < .35 ? 'Loading the city' : p < .75 ? 'Charging the robots' : p < 1 ? 'Packing your dosa' : 'Ready'); }
   fail(m) { $('#ltxt').textContent = m; }
   show(n, d) { for (const s of this.root.querySelectorAll('.scr')) s.classList.toggle('on', s.id === n); this.cur = n; if (['showroom', 'menu'].includes(n)) { this.sayT = 0; $('#say').style.display = 'none'; $('#toasts').innerHTML = ''; } if (n !== 'hud') { $('#turn').classList.remove('on'); $('#tut').classList.remove('on'); $('#zone').classList.remove('on'); } this['r_' + n]?.(d); }
   click(a, d, b) {

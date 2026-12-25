@@ -24,22 +24,27 @@ const ZOB = {
 };
 const BLD = { mg: [['mg1', 12.4], ['mg2', 11.6], ['mg3', 13.6], ['mg4', 12.6], ['mg5', 11.6]], market: [['mk1', 10], ['mk2', 8.4], ['mk3', 11], ['mk4', 8.9], ['mk5', 9.4]], tech: [['tc1', 17], ['tc2', 15.5], ['tc3', 18.5], ['tc4', 15.5]] };
 const _m = new THREE.Matrix4(), _q = new THREE.Quaternion(), _e = new THREE.Euler(), _p = new THREE.Vector3(), _s = new THREE.Vector3();
+const _sph = new THREE.Sphere(), _box = new THREE.Box3();
 const ZERO = new THREE.Matrix4().makeScale(0, 0, 0);
 
 export class World {
   constructor(gfx, models) {
     this.gfx = gfx; this.scene = gfx.scene; this.pre = {}; const parts = [];
-    for (const g of [models.city, models.things]) for (const o of g.scene.children) { const l = []; o.traverse((c) => { if (c.isMesh) { c.updateMatrixWorld(); const ge = c.geometry; for (const n of Object.keys(ge.attributes)) if (!['position', 'normal', 'uv', 'color'].includes(n)) ge.deleteAttribute(n); l.push({ mat: c.material.name.replace(/\.\d+$/, ''), geo: ge }); } }); this.pre[o.name] = l; parts.push(...l); }
+    for (const g of [models.city, models.things]) for (const o of g.scene.children) { const l = []; o.traverse((c) => { if (c.isMesh) { c.updateMatrixWorld(); const ge = c.geometry; for (const n of Object.keys(ge.attributes)) if (!['position', 'normal', 'uv', 'color'].includes(n)) ge.deleteAttribute(n); l.push({ mat: c.material.name.replace(/\.\d+$/, ''), geo: ge }); } }); this.pre[o.name] = l; }
+    // fold "name@1" / "name@2" (distant versions) into the full model; most only need a shorter triangle list
+    const lodName = (n, i) => this.pre[n + '@' + i]; for (const n of Object.keys(this.pre)) { if (n.includes('@')) continue; for (const p of this.pre[n]) { p.lods = [1, 2].map((i) => { const l = lodName(n, i); return l ? l.find((q) => q.mat === p.mat) || null : undefined; }); parts.push(p); } } for (const n of Object.keys(this.pre)) if (n.includes('@')) delete this.pre[n];
     this.batch = {}; const cap = { uber: 3400, sign: 1500, window: 900, leaf: 1500, road: 160 };
-    for (const k in cap) { const ps = parts.filter((p) => p.mat === k); let v = 0, i = 0; for (const p of ps) { v += p.geo.attributes.position.count; i += p.geo.index.count; }
-      const b = new THREE.BatchedMesh(cap[k], v, i, M[k]); b.sortObjects = false; b.frustumCulled = false; b.castShadow = k !== 'road'; b.receiveShadow = true;
+    for (const k in cap) { const ps = parts.filter((p) => p.mat === k); let v = 0, i = 0; for (const p of ps) { v += p.geo.attributes.position.count; i += p.geo.index.count; for (const q of p.lods) if (q) { i += q.geo.index.count; if (q.geo.attributes.position.array !== p.geo.attributes.position.array) v += q.geo.attributes.position.count; } }
+      const b = new THREE.BatchedMesh(cap[k], v, i, M[k]); b.sortObjects = k === 'uber' || k === 'leaf'; b.renderOrder = { uber: 0, leaf: 1, window: 2, sign: 3, road: 5 }[k]; b.frustumCulled = false; b.castShadow = k === 'uber' || k === 'leaf'; b.receiveShadow = true;
       const obr = b.onBeforeRender, cc = this.cull || (this.cull = new THREE.PerspectiveCamera()); b.perObjectFrustumCulled = true;
       b.onBeforeRender = (r, s, c, g, m) => { cc.fov = Math.min(140, c.fov * 1.28); cc.aspect = gfx.cam.aspect * 1.12; cc.near = .1; cc.far = c.isMirror ? 95 : 420; cc.updateProjectionMatrix(); cc.matrixWorld.copy(c.matrixWorld); cc.matrixWorldInverse.copy(c.matrixWorldInverse); b._visibilityChanged = true; obr.call(b, r, s, cc, g, m); }; b.onBeforeShadow = (r, o, c, sc, g, m) => { b._visibilityChanged = true; obr.call(b, r, null, sc, g, m); };
-      for (const p of ps) { p.id = b.addGeometry(p.geo); } this.batch[k] = b; this.scene.add(b); }
+      for (const p of ps) { const same = p.lods.map((q) => q && q.geo.attributes.position.array === p.geo.attributes.position.array); const lists = [p.geo.index.array, ...p.lods.filter((q, j) => same[j]).map((q) => q.geo.index.array)]; const all = new Uint32Array(lists.reduce((a, x) => a + x.length, 0)); let o = 0; const off = lists.map((x) => { all.set(x, o); o += x.length; return o - x.length; });
+        const g = new THREE.BufferGeometry(); for (const a in p.geo.attributes) g.setAttribute(a, p.geo.attributes[a]); g.setIndex(new THREE.BufferAttribute(all, 1)); const id = b.addGeometry(g), info = b._geometryInfo[id]; b.getBoundingSphereAt(id, _sph); b.getBoundingBoxAt(id, _box); const base = info.indexStart; info.indexCount = info.count = lists[0].length; p.ids = [id]; let li = 1;
+        p.lods.forEach((q, j) => { if (!q) { p.ids.push(q === undefined ? id : -1); return; } if (same[j]) { const c = { ...info, indexStart: base + off[li], start: base + off[li], indexCount: lists[li].length, count: lists[li].length }; li++; b._geometryInfo.push(c); p.ids.push(b._geometryCount++); } else p.ids.push(b.addGeometry(q.geo)); }); p.id = id; } this.batch[k] = b; this.scene.add(b); }
     gfx.noReflect.push(this.batch.road);
     // spinning pickups
     this.pool = {}; for (const n of ['coin', 'token', 'battery', 'dosa', 'idli', 'vada', 'coffee', 'magnet', 'shield', 'double', 'jetpack', 'autokey']) {
-      const cnt = n === 'coin' || n === 'token' ? 260 : 10; const ms = this.pre[n].map((p) => { const im = new THREE.InstancedMesh(p.geo, p.mat === 'sign' ? M.signSpin : M.uberSpin, cnt); im.frustumCulled = false; im.castShadow = cnt < 20; for (let i = 0; i < cnt; i++) im.setMatrixAt(i, ZERO); this.scene.add(im); return im; }); this.pool[n] = { ms, free: [...Array(cnt).keys()] }; }
+      const cnt = n === 'coin' || n === 'token' ? 260 : 10; const ms = this.pre[n].map((p) => { const im = new THREE.InstancedMesh(p.geo, p.mat === 'sign' ? M.signSpin : M.uberSpin, cnt); im.frustumCulled = false; im.castShadow = cnt < 20; for (let i = 0; i < cnt; i++) im.setMatrixAt(i, ZERO); im.count = 0; this.scene.add(im); return im; }); this.pool[n] = { ms, top: 0, free: [...Array(cnt).keys()] }; }
     this.glowDecals(); this.seed = 1; this.anim = models.animals; this.O = new THREE.Matrix4();
   }
   rnd() { this.seed = (this.seed * 16807) % 2147483647; return this.seed / 2147483647; }
@@ -49,13 +54,16 @@ export class World {
     const g = new THREE.PlaneGeometry(1, 1).rotateX(-Math.PI / 2); const m = lampGlowMaterial(); this.glow = new THREE.InstancedMesh(g, m, 90); this.glow.frustumCulled = false; this.glow.userData.free = [...Array(90).keys()]; for (let i = 0; i < 90; i++) this.glow.setMatrixAt(i, ZERO); this.scene.add(this.glow);
   }
   matrix(seg, x, y, s, ry = 0, sc = 1) { _m.compose(_p.set(x, y, -s), _q.setFromEuler(_e.set(0, ry, 0)), typeof sc === 'number' ? _s.set(sc, sc, sc) : _s.set(...sc)); return _m.premultiply(seg.M); }
-  add(list, seg, name, x, y, s, ry = 0, sc = 1) {
-    const ps = this.pre[name]; if (!ps) { console.warn('no prefab', name); return null; } const h = { b: [], name }; this.matrix(seg, x, y, s, ry, sc);
-    for (const p of ps) { const b = this.batch[p.mat]; try { const id = b.addInstance(p.id); b.setMatrixAt(id, _m); h.b.push([b, id]); } catch (e) { if (!this.warned) { this.warned = 1; console.warn('batch full', p.mat); } } }
+  add(list, seg, name, x, y, s, ry = 0, sc = 1, lv = 0) {
+    const ps = this.pre[name]; if (!ps) { console.warn('no prefab', name); return null; } const h = { b: [], name, lv }; this.matrix(seg, x, y, s, ry, sc);
+    for (const p of ps) { const b = this.batch[p.mat]; try { const gi = p.ids[lv]; const id = b.addInstance(gi < 0 ? p.id : gi); if (gi < 0) b.setVisibleAt(id, false); b.setMatrixAt(id, _m); h.b.push([b, id, p]); } catch (e) { if (!this.warned) { this.warned = 1; console.warn('batch full', p.mat); } } }
     if (list) list.push(h); if ((name === 'lamp' || name === 'oldlamp' || name === 'flyover') && this.glow.userData.free.length) { const i = this.glow.userData.free.pop(); const k = name === 'lamp' ? 2 : 0; const c = Math.cos(ry), sn = Math.sin(ry); this.matrix(seg, x + sn * k, .05 + (x > 4.2 || x < -4.2 ? (Math.abs(x + sn * k) > 4.2 ? .16 : 0) : 0), s - c * k, 0, name === 'lamp' ? 11 : 6); this.glow.setMatrixAt(i, _m); this.glow.instanceMatrix.needsUpdate = true; h.glow = i; }
     return h;
   }
   move(h, seg, x, y, s, ry = 0, sc = 1) { this.matrix(seg, x, y, s, ry, sc); for (const [b, id] of h.b) b.setMatrixAt(id, _m); }
+  /** swap a placed model to its near / middle / far version */
+  lod(h, lv) { if (!h || h.dead || h.lv === lv) return; h.lv = lv; for (const [b, id, p] of h.b) { const gi = p.ids[lv]; b.setVisibleAt(id, gi >= 0); if (gi >= 0) b.setGeometryIdAt(id, gi); } }
+  lodAt(d) { const k = this.gfx.Q.lod * (this.lodBoost || 1); return d < 34 * k ? 0 : d < 92 * k ? 1 : 2; }
   del(h) { if (!h || h.dead) return; h.dead = 1; for (const [b, id] of h.b) b.deleteInstance(id); if (h.glow !== undefined) { this.glow.setMatrixAt(h.glow, ZERO); this.glow.instanceMatrix.needsUpdate = true; this.glow.userData.free.push(h.glow); } }
 
   // ---------------------------------------------------------------- segments
@@ -95,6 +103,9 @@ export class World {
   update(s, dt, speed) {
     const g = this.seg; this.speed = speed; this.fill(g, s, this.view);
     if (!this.keep) for (const [i, l] of g.chunks) if ((i + 1) * CH < s - 16 && i !== g.n) { l.forEach((h) => this.del(h)); g.chunks.delete(i); }
+    for (const [i, l] of g.chunks) { const d = i === g.n + 0 && i * CH < s ? 0 : Math.max(0, i * CH - s, s - (i + 1) * CH), lv = this.lodAt(d); if (l.lv !== lv || l.n !== l.length) { l.lv = lv; l.n = l.length; for (const h of l) this.lod(h, h.name[1] === '_' ? 0 : h.big ? Math.min(lv, 1) : lv); } }
+    if (this.arms) for (const a of this.arms) for (const [i, l] of a.chunks) { const lv = this.lodAt(Math.hypot(g.L - s, i * CH)); if (l.lv !== lv || l.n !== l.length) { l.lv = lv; l.n = l.length; for (const h of l) this.lod(h, h.name[1] === '_' ? 0 : lv); } }
+    for (const o of g.obs) if (o.h) this.lod(o.h, this.lodAt(Math.max(0, o.s - (o.d || 1) - s - 8)));
     if (g.L - s < this.view * .95 && !this.arms) this.spawnArms(); if (this.arms) for (const a of this.arms) if (a.next < 1 + (this.view * .62) / CH) { this.fill(a, 0, Math.min(a.next * CH + 1, this.view * .62), true); break; }
     if (this.old && s > 42) { this.killSeg(this.old); this.old = null; }
     for (let i = g.obs.length - 1; i >= 0; i--) { const o = g.obs[i];
@@ -109,7 +120,7 @@ export class World {
   }
   // ---------------------------------------------------------------- scenery
   decor(g, i, l) {
-    const s0 = i * CH, z = g.zone, R = () => this.rnd(), A = (n, x, y, s, ry, sc) => this.add(l, g, n, x, y, s, ry, sc), H = Math.PI / 2; const near = s0 < 60 && !g.first || s0 > g.L - 90; const face = (sd) => -sd * H;
+    const s0 = i * CH, lv0 = this.lodAt(1e3),  z = g.zone, R = () => this.rnd(), A = (n, x, y, s, ry, sc) => this.add(l, g, n, x, y, s, ry, sc, n[1] === '_' ? 0 : lv0), H = Math.PI / 2; const near = s0 < 60 && !g.first || s0 > g.L - 90; const face = (sd) => -sd * H;
     A(ZONES[z].ground, 0, -.02 * g.par, s0 + 10);
     const row = (sd, x, y, set, key) => { while (g[key] < s0 + CH) { const [n, w] = set[Math.floor(R() * set.length)]; if (n === g['l' + key]) continue; g['l' + key] = n; if (g[key] + w > g.L - 15) { g[key] = 1e9; break; } A(n, sd * x, y, g[key] + w / 2, face(sd)); g[key] += w + .3; } };
     const ppl = (n, x0, x1, y) => { for (let k = 0; k < n; k++) { const sd = R() < .5 ? 1 : -1; A('ppl' + (1 + Math.floor(R() * 8)), sd * (x0 + R() * (x1 - x0)), y, s0 + R() * 20, face(sd) + (R() - .5) * 1.6, .95 + R() * .12); } };
@@ -140,9 +151,9 @@ export class World {
     const { h: ht, ...d } = OB[name]; const o = { name, ...d, ht, lane, x: lane * LANE, s, ry: 0, ...extra }; if (d.ani) { o.ani = this.anim.get(d.ani, name === 'cowlie' ? 'lie' : name === 'dogsleep' ? 'sleep' : this.rnd() < .25 && d.ani === 'cow' ? 'walk' : 'stand', g, o); if (!o.ani) return null; } else { if (o.v === undefined && d.veh && this.rnd() < .5) o.ry = Math.PI; if (g.zone !== 'metro' && d.veh && !o.v && d.d < 3) o.ry += (this.rnd() - .5) * .16; o.h = this.add(null, g, name === 'dosacart' ? name : name, o.x, 0, s, o.ry); }
     g.obs.push(o); return o;
   }
-  item(g, type, x, y, s) { const p = this.pool[type]; if (!p.free.length) return; const i = p.free.pop(); const it = { type, x, y, s, i }; this.placeItem(g, it); g.items.push(it); return it; }
+  item(g, type, x, y, s) { const p = this.pool[type]; if (!p.free.length) return; let mi = 0; for (let j = 1; j < p.free.length; j++) if (p.free[j] < p.free[mi]) mi = j; const i = p.free[mi]; p.free[mi] = p.free[p.free.length - 1]; p.free.pop(); if (i >= p.top) { p.top = i + 1; for (const m of p.ms) { m.count = p.top; m.visible = true; } } const it = { type, x, y, s, i }; this.placeItem(g, it); g.items.push(it); return it; }
   placeItem(g, it) { this.matrix(g, it.x, it.y, it.s, 0, it.type === 'coin' || it.type === 'token' ? 1.05 : 1.45); for (const m of this.pool[it.type].ms) { m.setMatrixAt(it.i, _m); m.instanceMatrix.needsUpdate = true; } }
-  freeItem(it) { if (it.gone) return; it.gone = 1; const p = this.pool[it.type]; for (const m of p.ms) { m.setMatrixAt(it.i, ZERO); m.instanceMatrix.needsUpdate = true; } p.free.push(it.i); }
+  freeItem(it) { if (it.gone) return; it.gone = 1; const p = this.pool[it.type]; for (const m of p.ms) { m.setMatrixAt(it.i, ZERO); m.instanceMatrix.needsUpdate = true; } p.free.push(it.i); while (p.top > 0 && p.free.includes(p.top - 1)) p.top--; for (const m of p.ms) { m.count = p.top; m.visible = p.top > 0; } }
   coins(g, lane, s, n, y = .85, gap = 1.7) { const t = g.zone === 'metro' && this.rnd() < .5 ? 'token' : 'coin'; for (let i = 0; i < n; i++) this.item(g, t, lane * LANE, typeof y === 'function' ? y(i / (n - 1)) : y, s + i * gap); }
   rowGen(g) {
     const s = g.row, R = () => this.rnd(), Z = ZOB[g.zone], v = Math.max(12, this.speed), T = (g.first ? 0 : 1) + this.turns; const lanes = [-1, 0, 1].sort(() => R() - .5); let adv = v * (1.55 - Math.min(.5, T * .06)); const r = R(), hard = Math.min(1, T * .16 + s / 900);

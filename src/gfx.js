@@ -1,8 +1,5 @@
 import * as THREE from 'three';
-import { EffectComposer } from 'three/examples/jsm/postprocessing/EffectComposer.js';
-import { RenderPass } from 'three/examples/jsm/postprocessing/RenderPass.js';
-import { ShaderPass } from 'three/examples/jsm/postprocessing/ShaderPass.js';
-import { UnrealBloomPass } from 'three/examples/jsm/postprocessing/UnrealBloomPass.js';
+import { Post } from './post.js';
 import { U, BEND } from './materials.js';
 
 const C = (h) => new THREE.Color(h);
@@ -16,11 +13,12 @@ export const MOODS = {
 const COLK = ['top', 'mid', 'hor', 'gnd', 'sun', 'hemi', 'hemiG', 'fog', 'fogS', 'cloudC', 'cloudD', 'tint'];
 for (const m of Object.values(MOODS)) for (const k of COLK) m[k] = C(m[k]);
 
+// lod = how far full-detail models reach; bdiv/bmips = glow resolution; shadowSkip = redraw shadows every n frames
 export const QUALITY = {
-  ultra: { dpr: 2, shadow: 4096, bloom: 1, msaa: 4, refl: .6, view: 1, parts: 1, rays: 40 },
-  high: { dpr: 1.5, shadow: 2048, bloom: 1, msaa: 4, refl: .4, view: 1, parts: .7, rays: 24 },
-  medium: { dpr: 1.25, shadow: 2048, bloom: .5, msaa: 2, refl: 0, view: .75, parts: .45, rays: 0 },
-  low: { dpr: 1, shadow: 1024, bloom: 0, msaa: 0, refl: 0, view: .58, parts: .2, rays: 0 },
+  ultra: { dpr: 2, shadow: 4096, msaa: 4, refl: .6, view: 1, parts: 1, rays: 40, bdiv: 2, bmips: 7, lod: 1.6, lamps: 1, skip: 1 },
+  high: { dpr: 1.5, shadow: 2048, msaa: 4, refl: .4, view: 1, parts: .7, rays: 24, bdiv: 2, bmips: 6, lod: 1, lamps: 1, skip: 1 },
+  medium: { dpr: 1.25, shadow: 2048, msaa: 0, refl: .3, view: .85, parts: .5, rays: 12, bdiv: 4, bmips: 5, lod: .7, lamps: 0, skip: 1 },
+  low: { dpr: 1, shadow: 1024, msaa: 0, refl: 0, view: .68, parts: .3, rays: 0, bdiv: 4, bmips: 4, lod: .42, lamps: 0, skip: 2 },
 };
 export const TIERS = ['low', 'medium', 'high', 'ultra'];
 
@@ -47,8 +45,8 @@ export class Gfx {
     this.lamps = [0, 1].map(() => { const p = new THREE.PointLight('#ffc37a', 0, 15, 1.6); this.scene.add(p); return p; });
     this.head = new THREE.SpotLight('#ffe2b0', 0, 30, .55, .6, 1.4); this.scene.add(this.head, this.head.target);
     this.su = { top: { value: C('#fff') }, mid: { value: C('#fff') }, hor: { value: C('#fff') }, gnd: { value: C('#fff') }, sun: { value: C('#fff') }, cloudC: { value: C('#fff') }, cloudD: { value: C('#fff') }, uSunDir: { value: new THREE.Vector3(0, 1, 0) }, cloud: { value: 0 }, star: { value: 0 }, uTime: U.uTime, flash: U.uFlash, uNoise: U.uNoise, envPass: { value: 0 } };
-    const sm = new THREE.ShaderMaterial({ uniforms: this.su, side: THREE.BackSide, depthWrite: false, depthTest: false, vertexShader: 'varying vec3 vD; void main(){ vD = position; vec4 p = projectionMatrix * mat4(mat3(modelViewMatrix)) * vec4(position, 1.); gl_Position = p.xyww; }', fragmentShader: SKY_FS });
-    this.sky = new THREE.Mesh(new THREE.SphereGeometry(100, 32, 20), sm); this.sky.renderOrder = -100; this.sky.frustumCulled = false; this.scene.add(this.sky);
+    const sm = new THREE.ShaderMaterial({ uniforms: this.su, side: THREE.BackSide, depthWrite: false, depthTest: true, vertexShader: 'varying vec3 vD; void main(){ vD = position; vec4 p = projectionMatrix * mat4(mat3(modelViewMatrix)) * vec4(position, 1.); gl_Position = p.xyww; }', fragmentShader: SKY_FS });
+    this.sky = new THREE.Mesh(new THREE.SphereGeometry(100, 32, 20), sm); this.sky.renderOrder = 40; this.sky.frustumCulled = false; this.scene.add(this.sky);
     this.moodEnv = {}; this.cur = {}; this.from = null; this.t = 1; this.noReflect = []; this.fx = { blur: 0, ca: 0, hurt: 0, glow: 0, fade: 0, boost: 0 };
     this.buildPost(); this.studio = null;
   }
@@ -74,37 +72,15 @@ export class Gfx {
     this.sun.color.copy(c.sun); this.sun.intensity = c.sunI; this.hemi.color.copy(c.hemi); this.hemi.groundColor.copy(c.hemiG); this.hemi.intensity = c.hemiI; this.scene.environment = this.moodEnv[e > .5 || !this.lastEnv ? this.mood : this.lastEnv]; if (t >= 1) this.lastEnv = this.mood;
     this.scene.environmentIntensity = c.env * (t < 1 ? .55 + .45 * Math.abs(e * 2 - 1) : 1);
   }
-  buildPost() {
-    this.final = new ShaderPass({
-      uniforms: { tDiffuse: { value: null }, uExp: { value: 1 }, uSat: { value: 1 }, uTint: { value: C('#fff') }, uTime: U.uTime, uBlur: { value: 0 }, uCA: { value: 0 }, uHurt: { value: 0 }, uRay: { value: 0 }, uSunS: { value: new THREE.Vector3() }, uSunC: { value: C('#fff') }, uFade: { value: 0 }, uBoost: { value: 0 }, uRainL: { value: 0 }, uNoise: U.uNoise, uAsp: { value: 1 }, uVig: { value: 1 } },
-      defines: { RAYS: 24 },
-      vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }',
-      fragmentShader: /* glsl */`
-        varying vec2 vUv; uniform sampler2D tDiffuse, uNoise; uniform float uExp, uSat, uTime, uBlur, uCA, uHurt, uRay, uFade, uBoost, uRainL, uAsp, uVig; uniform vec3 uTint, uSunS, uSunC;
-        vec3 aces(vec3 v){ const mat3 a = mat3(.59719, .076, .0284, .35458, .90834, .13383, .04823, .01566, .83777); const mat3 b = mat3(1.60475, -.10208, -.00327, -.53108, 1.10813, -.07276, -.07367, -.00605, 1.07602); v = a * v; v = (v * (v + .0245786) - .000090537) / (v * (.983729 * v + .4329510) + .238081); return clamp(b * v, 0., 1.); }
-        vec3 tap(vec2 u){ return min(texture2D(tDiffuse, u).rgb, vec3(24.)); }
-        void main(){
-          vec2 u = vUv; vec2 c = u - vec2(.5, .46);
-          if (uRainL > .01) { for (int i = 0; i < 2; i++) { vec2 g = vec2(uAsp, 1.) * u * (5. + float(i) * 4.); vec2 id = floor(g); float r = fract(sin(dot(id + float(i) * 5., vec2(12.98, 78.23))) * 43758.5); float t = fract(uTime * .22 + r * 7.); vec2 o = fract(g) - vec2(.25 + .5 * fract(r * 31.), .8 - t * .55); o.y *= .8; float l = length(o); float m = smoothstep(.075, .03, l) * step(.8, r) * smoothstep(1., .5, t); u -= o * m * 1.1 * uRainL; } }
-          vec3 col;
-          if (uBlur > .003 || uCA > .0005) { vec3 a = vec3(0.); float w = 0.; float j = fract(sin(dot(gl_FragCoord.xy, vec2(12.9898, 78.233))) * 43758.5453); float e = smoothstep(.12, .75, length(c)); for (int i = 0; i < 9; i++) { float t = (float(i) + j) / 9.; vec2 s = u - c * t * uBlur * e; vec2 q = c * uCA * e; a += vec3(tap(s - q).r, tap(s).g, tap(s + q).b); w += 1.; } col = a / w; } else col = tap(u);
-          if (uRay > .01) { vec2 dl = (uSunS.xy - u) / float(RAYS) * .85; vec2 p = u + dl * fract(sin(dot(gl_FragCoord.xy, vec2(39.34, 11.13))) * 4371.5); float dc = 1.; vec3 a = vec3(0.); for (int i = 0; i < RAYS; i++) { vec3 s = tap(clamp(p, .001, .999)); a += max(s - .85, 0.) * dc / (1. + s); dc *= .955; p += dl; } col += a * uSunC * uRay / float(RAYS) * 2.6; }
-          col *= uExp * uTint; float l = dot(col, vec3(.2126, .7152, .0722)); col = mix(vec3(l), col, uSat); col = aces(col * 1.32); col = pow(col, vec3(1. / 2.2)); col = mix(col, col * col * (3. - 2. * col), .22);
-          float v = smoothstep(1.05, .35, length(c * vec2(1.05, 1.1))); col *= mix(1., mix(.62, 1., v), uVig); col = mix(col, col * vec3(1.05, .35, .3), uHurt * smoothstep(.2, .85, length(c)));
-          col += uBoost * vec3(1., .62, .2) * smoothstep(.3, .9, length(c)) * .32; col += (fract(sin(dot(gl_FragCoord.xy + fract(uTime) * 61., vec2(12.9898, 78.233))) * 43758.5453) - .5) * .014; col = mix(col, vec3(.02, .012, .03), uFade); gl_FragColor = vec4(col, 1.); }` });
-  }
+  buildPost() { this.post = new Post(this.r); this.scale = 1; }
   setQuality(q) {
-    this.q = q; const Q = this.Q = QUALITY[q], r = this.r; r.setPixelRatio(Math.min(window.devicePixelRatio || 1, Q.dpr));
-    const s = this.sun.shadow; if (s.mapSize.x !== Q.shadow) { s.mapSize.set(Q.shadow, Q.shadow); s.map?.dispose(); s.map = null; }
-    this.final.material.defines.RAYS = Q.rays || 8; this.final.material.needsUpdate = true;
-    this.comp?.dispose(); this.comp?.renderTarget1.dispose(); this.comp?.renderTarget2.dispose(); const sz = r.getDrawingBufferSize(new THREE.Vector2());
-    this.comp = new EffectComposer(r, new THREE.WebGLRenderTarget(sz.x, sz.y, { type: THREE.HalfFloatType, samples: Q.msaa })); this.rp = new RenderPass(this.scene, this.cam); this.comp.addPass(this.rp);
-    this.bloom = null; if (Q.bloom) { this.bloom = new UnrealBloomPass(new THREE.Vector2(256, 256), .5, .72, .92); this.comp.addPass(this.bloom); }
-    this.final.renderToScreen = true; this.comp.addPass(this.final); this.refl?.dispose(); this.refl = Q.refl ? new THREE.WebGLRenderTarget(4, 4, { type: THREE.HalfFloatType }) : null; U.uRefl.value = this.refl?.texture || null; this.resize();
+    this.q = q; const Q = this.Q = QUALITY[q], s = this.sun.shadow; if (s.mapSize.x !== Q.shadow) { s.mapSize.set(Q.shadow, Q.shadow); s.map?.dispose(); s.map = null; } this.lamps.forEach((l) => (l.visible = !!Q.lamps)); this.head.visible = !!Q.lamps;
+    this.refl?.dispose(); this.refl = Q.refl ? this.post.target(4, 4, 0, true) : null; U.uRefl.value = this.refl?.texture || null; this.resize(); if (this.cur.fd !== undefined) this.applyMood(this.t);
   }
+  setScale(k) { this.scale = k; this.resize(); }
   resize() {
-    const w = window.innerWidth, h = window.innerHeight, r = this.r; r.setSize(w, h, false); this.comp.setPixelRatio(r.getPixelRatio()); this.comp.setSize(w, h); this.cam.aspect = w / h; this.cam.updateProjectionMatrix(); r.getDrawingBufferSize(U.uRes.value);
-    if (this.bloom && this.Q.bloom < 1) this.bloom.setSize(U.uRes.value.x * .5, U.uRes.value.y * .5); this.refl?.setSize(Math.max(4, U.uRes.value.x * this.Q.refl | 0), Math.max(4, U.uRes.value.y * this.Q.refl | 0)); this.final.uniforms.uAsp.value = w / h;
+    const w = Math.max(2, window.innerWidth), h = Math.max(2, window.innerHeight), r = this.r; r.setPixelRatio(Math.min(window.devicePixelRatio || 1, this.Q.dpr) * this.scale); r.setSize(w, h, false); this.cam.aspect = w / h; this.cam.updateProjectionMatrix(); r.getDrawingBufferSize(U.uRes.value); this.post.setup(U.uRes.value.x, U.uRes.value.y, this.Q);
+    this.refl?.setSize(Math.max(4, U.uRes.value.x * this.Q.refl | 0), Math.max(4, U.uRes.value.y * this.Q.refl | 0)); this.fresh = 2;
   }
   /** Mirror the scene in the road plane (with the world bend flipped so curved roads still line up). */
   reflect(polish) {
@@ -112,7 +88,7 @@ export class Gfx {
     const c = this.cam; this.mc = this.mc || new THREE.PerspectiveCamera(); const m = this.mc; m.fov = c.fov; m.projectionMatrix.copy(c.projectionMatrix); m.isMirror = true; m.projectionMatrixInverse.copy(c.projectionMatrixInverse); c.updateMatrixWorld();
     m.matrixAutoUpdate = false; const F = new THREE.Matrix4().makeScale(1, -1, 1); m.matrixWorld.copy(F).multiply(c.matrixWorld); m.matrixWorldInverse.copy(m.matrixWorld).invert(); m.matrixWorldAutoUpdate = false;
     U.uFlip.value = -1; U.uReflOn.value = 0; const hid = this.noReflect.filter((o) => o.visible); hid.forEach((o) => (o.visible = false)); const r = this.r, au = r.shadowMap.autoUpdate; r.shadowMap.autoUpdate = false;
-    r.setRenderTarget(this.refl); this.winding(true); r.clear(); r.render(this.scene, m); this.winding(false); r.setRenderTarget(null); r.shadowMap.autoUpdate = au; U.uFlip.value = 1; hid.forEach((o) => (o.visible = true)); U.uReflOn.value = 1;
+    r.setRenderTarget(this.refl); this.winding(true); r.autoClear = true; r.render(this.scene, m); this.winding(false); r.setRenderTarget(null); r.shadowMap.autoUpdate = au; U.uFlip.value = 1; hid.forEach((o) => (o.visible = true)); U.uReflOn.value = 1;
   }
   winding(inv) {   // mirrored view flips triangle winding; swap it at the GL level
     if (!this._ff) { const gl = this.r.getContext(), o = gl.frontFace.bind(gl); let v = false, last = gl.CCW; const set = (m) => { last = m; o(v ? (m === gl.CW ? gl.CCW : gl.CW) : m); }; gl.frontFace = set; this._ff = (i) => { v = i; set(last); }; }
@@ -123,11 +99,11 @@ export class Gfx {
   }
   render(dt, opt = {}) {
     U.uTime.value += dt; if (this.t < 1) { this.t = Math.min(1, this.t + dt / 1.6); this.applyMood(this.t); }
-    const c = this.cur, F = this.final.uniforms, fx = this.fx, st = opt.studio; this.r.info.reset();
+    const c = this.cur, F = this.post.u, fx = this.fx, st = opt.studio; this.r.info.reset();
     F.uExp.value = st ? 1.05 : c.exp; F.uSat.value = st ? 1.08 : c.sat; F.uTint.value.copy(st ? C('#fff') : c.tint); F.uBlur.value = fx.blur; F.uCA.value = fx.ca; F.uHurt.value = fx.hurt; F.uFade.value = fx.fade; F.uBoost.value = fx.boost; F.uRainL.value = st || opt.photo ? 0 : c.rain * (this.Q.parts > .4 ? 1 : 0);
     if (!st && this.dir) { const v = this._v || (this._v = new THREE.Vector3()); v.copy(this.cam.position).addScaledVector(this.dir, 200).project(this.cam); const on = v.z < 1 && Math.abs(v.x) < 1.5 && Math.abs(v.y) < 1.6; F.uSunS.value.set(v.x * .5 + .5, v.y * .5 + .5, 0); F.uSunC.value.copy(c.sun); F.uRay.value = on && this.Q.rays ? c.ray * (1 - Math.max(0, Math.max(Math.abs(v.x), Math.abs(v.y)) - .9) / .7) : 0; } else F.uRay.value = 0;
-    if (this.bloom) { this.bloom.strength = st ? .5 : c.bloom + fx.glow; this.bloom.threshold = st ? .9 : .95; }
-    if (!st) this.reflect(opt.polish); this.rp.scene = st ? opt.studio.scene : this.scene; this.rp.camera = st ? opt.studio.cam : this.cam; this.comp.render(dt);
+    F.uBloom.value = st ? .22 : (c.bloom + fx.glow) * (.55 + .4 * c.night * c.night); this.post.down.uniforms.th.value = st ? .9 : .95;
+    if (!st) this.reflect(opt.polish); this.fc = (this.fc || 0) + 1; const sm = this.r.shadowMap; sm.autoUpdate = st || this.fresh > 0 || this.fc % this.Q.skip === 0; if (this.fresh > 0) this.fresh--; this.post.render(st ? opt.studio.scene : this.scene, st ? opt.studio.cam : this.cam); sm.autoUpdate = true;
   }
 }
 export { C, BEND };

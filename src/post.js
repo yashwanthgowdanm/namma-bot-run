@@ -1,0 +1,57 @@
+import * as THREE from 'three';
+import { FullScreenQuad } from 'three/examples/jsm/postprocessing/Pass.js';
+import { U } from './materials.js';
+
+const VS = 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0., 1.); }';
+/** Compact HDR pipeline: scene target -> pyramid glow -> one grading pass (rays, blur, tone map, FXAA). */
+export class Post {
+  constructor(r) {
+    this.r = r; this.type = this.pickType();
+    const mk = (fs, u, o = {}) => new THREE.ShaderMaterial({ uniforms: u, vertexShader: VS, fragmentShader: fs, depthTest: false, depthWrite: false, ...o });
+    this.down = mk(`varying vec2 vUv; uniform sampler2D t; uniform vec2 px; uniform float first, th;
+      vec3 s(vec2 o){ return min(texture2D(t, vUv + o * px).rgb, vec3(30.)); }
+      void main(){ vec3 c = s(vec2(0.)) * .25 + (s(vec2(-1., -1.)) + s(vec2(1., -1.)) + s(vec2(-1., 1.)) + s(vec2(1., 1.))) * .125 + (s(vec2(-2., 0.)) + s(vec2(2., 0.)) + s(vec2(0., -2.)) + s(vec2(0., 2.))) * .0625;
+        if (first > .5) { float b = max(c.r, max(c.g, c.b)); float k = clamp(b - th + .25, 0., .5); k = k * k * 2.; c *= max(k, b - th) / max(b, 1e-4); c = min(c, vec3(9.)); } gl_FragColor = vec4(c, 1.); }`, { t: { value: null }, px: { value: new THREE.Vector2() }, first: { value: 0 }, th: { value: .95 } });
+    this.up = mk(`varying vec2 vUv; uniform sampler2D t; uniform vec2 px; uniform float k; vec3 s(vec2 o){ return texture2D(t, vUv + o * px).rgb; }
+      void main(){ vec3 c = s(vec2(0.)) * .25 + (s(vec2(-1., 0.)) + s(vec2(1., 0.)) + s(vec2(0., -1.)) + s(vec2(0., 1.))) * .125 + (s(vec2(-1., -1.)) + s(vec2(1., -1.)) + s(vec2(-1., 1.)) + s(vec2(1., 1.))) * .0625; gl_FragColor = vec4(c * k, 1.); }`, { t: { value: null }, px: { value: new THREE.Vector2() }, k: { value: .8 } }, { blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneFactor, transparent: true });
+    this.u = { tDiffuse: { value: null }, tBloom: { value: null }, uBloom: { value: .4 }, uPx: { value: new THREE.Vector2() }, uExp: { value: 1 }, uSat: { value: 1 }, uTint: { value: new THREE.Color('#fff') }, uTime: U.uTime, uBlur: { value: 0 }, uCA: { value: 0 }, uHurt: { value: 0 }, uRay: { value: 0 }, uSunS: { value: new THREE.Vector3() }, uSunC: { value: new THREE.Color('#fff') }, uFade: { value: 0 }, uBoost: { value: 0 }, uRainL: { value: 0 }, uAsp: { value: 1 } };
+    this.final = mk(/* glsl */`
+      varying vec2 vUv; uniform sampler2D tDiffuse, tBloom; uniform vec2 uPx; uniform float uBloom, uExp, uSat, uTime, uBlur, uCA, uHurt, uRay, uFade, uBoost, uRainL, uAsp; uniform vec3 uTint, uSunS, uSunC;
+      vec3 aces(vec3 v){ const mat3 a = mat3(.59719, .076, .0284, .35458, .90834, .13383, .04823, .01566, .83777); const mat3 b = mat3(1.60475, -.10208, -.00327, -.53108, 1.10813, -.07276, -.07367, -.00605, 1.07602); v = a * v; v = (v * (v + .0245786) - .000090537) / (v * (.983729 * v + .4329510) + .238081); return clamp(b * v, 0., 1.); }
+      vec3 tap(vec2 u){ return min(texture2D(tDiffuse, u).rgb, vec3(24.)); }
+      #ifdef FXAA
+      float lu(vec3 c){ float l = dot(c, vec3(.3, .59, .11)); return l / (1. + l); }
+      vec3 aa(vec2 u){ vec3 m = tap(u); float M = lu(m), a = lu(tap(u + vec2(-1., -1.) * uPx)), b = lu(tap(u + vec2(1., -1.) * uPx)), c = lu(tap(u + vec2(-1., 1.) * uPx)), d = lu(tap(u + vec2(1., 1.) * uPx)); float mn = min(M, min(min(a, b), min(c, d))), mx = max(M, max(max(a, b), max(c, d))); if (mx - mn < max(.018, mx * .11)) return m;
+        vec2 q = vec2(-((a + b) - (c + d)), (a + c) - (b + d)); float rd = max((a + b + c + d) * .03, .008); q = clamp(q / (min(abs(q.x), abs(q.y)) + rd), -7., 7.) * uPx; vec3 A = .5 * (tap(u + q * -.1667) + tap(u + q * .1667)); vec3 B = A * .5 + .25 * (tap(u - q * .5) + tap(u + q * .5)); float l = lu(B); return l < mn || l > mx ? A : B; }
+      #else
+      #define aa tap
+      #endif
+      void main(){
+        vec2 u = vUv; vec2 c = u - vec2(.5, .46); float jit = fract(sin(dot(gl_FragCoord.xy, vec2(12.9898, 78.233))) * 43758.5453);
+        if (uRainL > .01) { for (int i = 0; i < 2; i++) { vec2 g = vec2(uAsp, 1.) * u * (5. + float(i) * 4.); vec2 id = floor(g); float r = fract(sin(dot(id + float(i) * 5., vec2(12.98, 78.23))) * 43758.5); if (r > .8) { float t = fract(uTime * .22 + r * 7.); vec2 o = fract(g) - vec2(.25 + .5 * fract(r * 31.), .8 - t * .55); o.y *= .8; u -= o * smoothstep(.075, .03, length(o)) * smoothstep(1., .5, t) * 1.1 * uRainL; } } }
+        vec3 col; float e = smoothstep(.12, .75, length(c));
+        if (e > .001 && (uBlur > .003 || uCA > .0005)) { vec3 a = vec3(0.); for (int i = 0; i < 7; i++) { float t = (float(i) + jit) / 7.; vec2 s = u - c * t * uBlur * e; vec2 q = c * uCA * e; a += vec3(tap(s - q).r, tap(s).g, tap(s + q).b); } col = a / 7.; } else col = aa(u);
+        col += texture2D(tBloom, u).rgb * uBloom;
+        #if RAYS > 0
+        if (uRay > .01) { vec2 dl = (uSunS.xy - u) / float(RAYS) * .85; vec2 p = u + dl * jit; float dc = 1.; vec3 a = vec3(0.); for (int i = 0; i < RAYS; i++) { vec3 s = texture2D(tBloom, clamp(p, .002, .998)).rgb; a += s * dc / (1. + s); dc *= RDECAY; p += dl; } col += a * uSunC * uRay / float(RAYS) * 1.5; }
+        #endif
+        col *= uExp * uTint; float l = dot(col, vec3(.2126, .7152, .0722)); col = mix(vec3(l), col, uSat); col = aces(col * 1.32); col = pow(col, vec3(1. / 2.2)); col = mix(col, col * col * (3. - 2. * col), .22);
+        col *= mix(.62, 1., smoothstep(1.05, .35, length(c * vec2(1.05, 1.1)))); col = mix(col, col * vec3(1.05, .35, .3), uHurt * smoothstep(.2, .85, length(c)));
+        col += uBoost * vec3(1., .62, .2) * smoothstep(.3, .9, length(c)) * .32; col += (jit - .5) * .012; col = mix(col, vec3(.02, .012, .03), uFade); gl_FragColor = vec4(col, 1.); }`, this.u);
+    this.fs = new FullScreenQuad(this.final); this.mips = [];
+  }
+  /** 11-11-10 float halves the memory traffic of half float; fall back if the driver refuses it. */
+  pickType() { const gl = this.r.getContext(); try { if (!gl.getExtension('EXT_color_buffer_float')) return THREE.HalfFloatType; const t = gl.createTexture(), f = gl.createFramebuffer(); gl.bindTexture(gl.TEXTURE_2D, t); gl.texImage2D(gl.TEXTURE_2D, 0, gl.R11F_G11F_B10F, 4, 4, 0, gl.RGB, gl.UNSIGNED_INT_10F_11F_11F_REV, null); gl.bindFramebuffer(gl.FRAMEBUFFER, f); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, t, 0); const ok = gl.checkFramebufferStatus(gl.FRAMEBUFFER) === gl.FRAMEBUFFER_COMPLETE; gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.deleteTexture(t); gl.deleteFramebuffer(f); this.r.resetState(); return ok ? THREE.UnsignedInt101111Type : THREE.HalfFloatType; } catch { return THREE.HalfFloatType; } }
+  target(w, h, samples = 0, depth = false) { const packed = this.type === THREE.UnsignedInt101111Type; return new THREE.WebGLRenderTarget(w, h, { type: this.type, format: packed ? THREE.RGBFormat : THREE.RGBAFormat, samples, depthBuffer: depth, stencilBuffer: false, generateMipmaps: false }); }
+  setup(w, h, Q) {
+    this.main?.dispose(); this.mips.forEach((m) => m.dispose()); this.main = this.target(w, h, Q.msaa, true); this.mips = []; let a = Math.max(2, Math.ceil(w / Q.bdiv)), b = Math.max(2, Math.ceil(h / Q.bdiv)); for (let i = 0; i < Q.bmips && a > 3 && b > 3; i++) { this.mips.push(this.target(a, b)); a = Math.ceil(a / 2); b = Math.ceil(b / 2); }
+    const d = { RAYS: Q.rays, RDECAY: Q.rays > 20 ? '.955' : '.9' }; if (!Q.msaa) d.FXAA = 1; const key = JSON.stringify(d); if (key !== this.dk) { this.dk = key; this.final.defines = d; this.final.needsUpdate = true; } this.u.uPx.value.set(1 / w, 1 / h); this.u.uAsp.value = w / h; this.px = Q.bdiv;
+  }
+  pass(mat, target, clear) { this.fs.material = mat; this.r.setRenderTarget(target); if (clear) this.r.clear(true, false, false); this.fs.render(this.r); }
+  render(scene, cam) {
+    const r = this.r, au = r.autoClear; r.setRenderTarget(this.main); r.autoClear = true; r.render(scene, cam); r.autoClear = false; let src = this.main; const D = this.down.uniforms, P = this.up.uniforms;
+    for (let i = 0; i < this.mips.length; i++) { D.t.value = src.texture; D.px.value.set((i ? 1 : this.px * .5) / src.width, (i ? 1 : this.px * .5) / src.height); D.first.value = i ? 0 : 1; this.pass(this.down, this.mips[i]); src = this.mips[i]; }
+    for (let i = this.mips.length - 1; i > 0; i--) { P.t.value = this.mips[i].texture; P.px.value.set(1 / this.mips[i].width, 1 / this.mips[i].height); this.pass(this.up, this.mips[i - 1]); }
+    this.u.tDiffuse.value = this.main.texture; this.u.tBloom.value = this.mips[0]?.texture || null; this.pass(this.final, null); r.autoClear = au;
+  }
+}
