@@ -187,7 +187,7 @@ def clips(g):
     sit = P(pitch=-20, llf=68, lkn=8, llo=14, lrf=84, lro=16, rkn=66, alf=-38, arf=-44, alo=28, aro=28, all=16, arl=16, hdp=6, hdr=10, cp=8, y=.34)
     C['sit_dizzy'] = ([(0, sit), (12, add(sit, P(hdr=-14, hdp=12, cr=5, eye=.35))), (24, add(sit, P(hdr=14, hdp=-2, cr=-5, eye=.8))), (36, sit)], 36, True, 'frame')
     # sitting up with a dosa plate, delighted
-    ea = P(pitch=-4, llf=84, lkn=88, llo=26, llt=26, lrf=84, lro=26, lrt=26, rkn=88, alf=46, alo=10, all=62, ahl=10, arf=44, aro=12, arl=70, hdp=14, y=.2)
+    ea = P(pitch=-6, llf=80, lkn=8, llo=14, llt=10, lft=10, lrf=112, lro=10, lrt=6, rkn=60, alf=46, alo=10, all=62, ahl=10, arf=44, aro=12, arl=70, hdp=14, y=.2)
     C['eat'] = ([(0, ea), (8, add(ea, P(arf=66, arl=126, hdp=2, eye=1.2))), (13, add(ea, P(arf=64, arl=124, hdp=4, eye=.25))), (22, add(ea, P(arf=40, arl=72, hdr=10, eye=.25, eyew=1.2))), (30, add(ea, P(arf=44, arl=70, hdr=-10, eye=.25, eyew=1.2))), (40, ea)], 40, True, 'frame')
     # ---- vehicle and flight
     st = P(llf=84, lkn=84, llo=10, lrf=84, lro=10, rkn=84, alf=52, alo=6, all=34, arf=52, aro=6, arl=34, cp=6, hdp=-4)

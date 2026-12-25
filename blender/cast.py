@@ -340,7 +340,7 @@ def _saddle(w=.0, o=1.0):
     v, f = [], []; n = 14
     ys = (-.12, .38) if not w else (.33, .39)
     for y in ys:
-        for i in range(n + 1): a = rad(8 + 164 * i / n); v.append((.405 * o * cos(a), y, .97 + .47 * o * sin(a)))
+        for i in range(n + 1): a = rad(8 + 164 * i / n); v.append((.425 * o * cos(a), y, .965 + .5 * o * sin(a)))
     q = n + 1
     for i in range(n): f.append((i, i + 1, q + i + 1, q + i)); f.append((q + i, q + i + 1, i + 1, i))
     return v, f
