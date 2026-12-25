@@ -556,7 +556,7 @@ def hampi():
     k.sph(.12, (.3, 0, 1.5), P('#8e2f4a'), 10, (1, 1, 1.6)); [k.sph(.05, (.28 + .09 * cos(b_), .09 * sin(b_), 1.75 + .08 * (j % 3)), P('#d9c21a'), 6, (1, 1, 1.8)) for j, b_ in enumerate(np.arange(12) * .55)]
     k = kit('bananacart', 231); cartbase(k, '#7a4a1e', '#f2c21a'); [k.sph(.055, (-.75 + (i % 11) * .15, -.3 + (i // 11) * .2, 1.1 + .05 * ((i * 7) % 3)), P(['#f2d21a', '#d9b81a', '#9fbf2f'][i % 3], .5), 7, (.8, 1.1, 2.3), (20, 0, i * 9)) for i in range(44)]; umbrella(k, .7, .4, 2.1, 1.3, '#f2c21a', '#fff6d6'); k.panel(1.5, .5, (0, -.575, .75), sign('banana'))
     k = kit('fallenpillar', 232); k.tube([(-1.1, 0, .3), (-.3, .04, .3), (.5, -.02, .3), (1.1, 0, .3)], .29, P(S1), 8); k.box((.5, .72, .62), (-1.0, 0, .32), P(S2), (0, 0, 6), b=.05); k.box((.3, .66, .6), (.9, 0, .31), P(S3), (0, 0, -5), b=.05)
-    k = kit('lintel', 233); [pillar(k, x, 0, 1.12, S1, S2) for x in (-1.12, 1.12)]; k.box((3.0, .8, .5), (0, 0, 1.42), P(S2), b=.06); k.box((2.6, .6, .36), (0, 0, 1.84), P(S1), b=.06); [k.box((.4, .3, .3), (x, 0, 2.15), P(S3), b=.05) for x in (-.8, 0, .8)]
+    k = kit('lintel', 233); [pillar(k, x, 0, 1.26, S1, S2) for x in (-1.24, 1.24)]; k.box((3.1, .8, .5), (0, 0, 1.56), P(S2), b=.06); k.box((2.7, .6, .36), (0, 0, 1.98), P(S1), b=.06); [k.box((.4, .3, .3), (x, 0, 2.29), P(S3), b=.05) for x in (-.8, 0, .8)]
     k = kit('boulderblock', 234); rocks(k, 1, 0, 1.35, RK); k.v = [(x * .82, y * .8, z) for x, y, z in k.v]; k.leaves((.75, -.5, .2), (.35, .3, .25), 40, .1, ['#6b8f4a', '#8aa85a'], .4)
 
 
@@ -587,16 +587,18 @@ def coast():
 
 # ------------------------------------------------------------ ground (material "road": uv.x = surface type, uv.y = tint noise)
 SURF = dict(asphalt=0, paver=1, slab=2, grass=3, polish=4, ballast=5, concrete=6, water=7, sand=8)
+def g(k, x0, x1, y0, y1, z, surf, col, h=0, sub=2):
+    st = St(col, mat='road'); st.r, st.m = SURF[surf], 0; ny = max(1, int((y1 - y0) / 5))
+    v = [(x0 + (x1 - x0) * i / sub, y0 + (y1 - y0) * j / ny, z) for j in range(ny + 1) for i in range(sub + 1)]; f = [(j * (sub + 1) + i, j * (sub + 1) + i + 1, (j + 1) * (sub + 1) + i + 1, (j + 1) * (sub + 1) + i) for j in range(ny) for i in range(sub)]
+    k.commit(v, f, st, uvs=[[(SURF[surf], v[q][0]) for q in ff] for ff in f])   # second value = distance across the road
+def kerb(k, x, L, c1, c2, z=.16, sides=(1, -1)):
+    n = int(L / 1.0)
+    for s in sides: [k.box((.24, L / n - .02, z + .06), (s * x, -L / 2 + (i + .5) * L / n, z / 2), P([c1, c2][i % 2], .8), b=.025) for i in range(n)]
+def dashes(k, L, xs=(-1.2, 1.2), c='#f4f2ea'): [k.commit([(x - .06, y, .008), (x + .06, y, .008), (x + .06, y + 1.8, .008), (x - .06, y + 1.8, .008)], [(0, 1, 2, 3)], P(c, .6)) for x in xs for y in np.arange(-L / 2 + .6, L / 2 - 1, 4)]
+def edge(k, L, x, c='#ffcf3a'): [k.commit([(s * x - .06, -L / 2, .008), (s * x + .06, -L / 2, .008), (s * x + .06, L / 2, .008), (s * x - .06, L / 2, .008)], [(0, 1, 2, 3)], P(c, .6)) for s in (1, -1)]
+GR, KB, DS, ED = g, kerb, dashes, edge
 def ground():
-    def g(k, x0, x1, y0, y1, z, surf, col, h=0, sub=2):
-        st = St(col, mat='road'); st.r, st.m = SURF[surf], 0; ny = max(1, int((y1 - y0) / 5))
-        v = [(x0 + (x1 - x0) * i / sub, y0 + (y1 - y0) * j / ny, z) for j in range(ny + 1) for i in range(sub + 1)]; f = [(j * (sub + 1) + i, j * (sub + 1) + i + 1, (j + 1) * (sub + 1) + i + 1, (j + 1) * (sub + 1) + i) for j in range(ny) for i in range(sub)]
-        k.commit(v, f, st, uvs=[[(SURF[surf], v[q][0]) for q in ff] for ff in f])   # second value = distance across the road
-    def kerb(k, x, L, c1, c2, z=.16, sides=(1, -1)):
-        n = int(L / 1.0)
-        for s in sides: [k.box((.24, L / n - .02, z + .06), (s * x, -L / 2 + (i + .5) * L / n, z / 2), P([c1, c2][i % 2], .8), b=.025) for i in range(n)]
-    def dashes(k, L, xs=(-1.2, 1.2), c='#f4f2ea'): [k.commit([(x - .06, y, .008), (x + .06, y, .008), (x + .06, y + 1.8, .008), (x - .06, y + 1.8, .008)], [(0, 1, 2, 3)], P(c, .6)) for x in xs for y in np.arange(-L / 2 + .6, L / 2 - 1, 4)]
-    def edge(k, L, x, c='#ffcf3a'): [k.commit([(s * x - .06, -L / 2, .008), (s * x + .06, -L / 2, .008), (s * x + .06, L / 2, .008), (s * x - .06, L / 2, .008)], [(0, 1, 2, 3)], P(c, .6)) for s in (1, -1)]
+    g, kerb, dashes, edge = GR, KB, DS, ED
     L = 20
     k = kit('g_mg'); g(k, -4.2, 4.2, -10, 10, 0, 'asphalt', '#73757b', sub=4); [g(k, a, b_, -10, 10, .16, 'paver', '#b98a72') for a, b_ in ((-15, -4.2), (4.2, 9.2))]; g(k, 9.2, 40, -10, 10, 0, 'concrete', '#a39c90'); g(k, -45, -15, -10, 10, 0, 'grass', '#5c9444'); kerb(k, 4.2, L, '#1c1d20', '#ffcf3a'); dashes(k, L); edge(k, L, 3.85)
     k = kit('g_park'); g(k, -4.2, 4.2, -10, 10, 0, 'asphalt', '#7a5148', sub=4); [g(k, s * 4.2 if s > 0 else -7, 7 if s > 0 else -4.2, -10, 10, .12, 'slab', '#c9b79c') for s in (1, -1)]; [g(k, 7 if s > 0 else -45, 45 if s > 0 else -7, -10, 10, .1, 'grass', '#57a043', sub=6) for s in (1, -1)]; kerb(k, 4.2, L, '#e9e2d2', '#e9e2d2', .12); dashes(k, L, c='#f1e6cf')
@@ -615,6 +617,7 @@ def ground():
 
 SETS = dict(mysuru=mysuru, hampi=hampi, coast=coast, mg=mg_buildings, market=market_buildings, tech=tech_buildings, land=landmarks, metro=metro_parts, trees=trees, people=people, stalls=stalls, furn=furniture, obst=obstacles, ground=ground)
 if __name__ == '__main__':
+    sys.modules['city'] = sys.modules['__main__']; import city2; SETS.update(city2.SETS2)
     import time
     args = sys.argv[1:]; pv = 'preview' in args; pick = [a for a in args if a in SETS] or list(SETS)
     reset(); t0 = time.time()

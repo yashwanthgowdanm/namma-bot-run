@@ -8,7 +8,7 @@ export const U = {
   uFogCol: { value: new THREE.Color(0.7, 0.75, 0.8) }, uFogSun: { value: new THREE.Color(1, 0.8, 0.5) },
   uFog: { value: new THREE.Vector4(0.004, 1.0, 0.03, 20) }, // density, max, height falloff, start
   uSunDir: { value: new THREE.Vector3(0.3, 0.5, -1) }, uSunCol: { value: new THREE.Color(1, 1, 1) },
-  uRefl: { value: null }, uReflOn: { value: 0 }, uRes: { value: new THREE.Vector2(1, 1) }, uNoise: { value: null }, uFlash: { value: 0 },
+  uRefl: { value: null }, uReflOn: { value: 0 }, uRes: { value: new THREE.Vector2(1, 1) }, uNoise: { value: null }, uFlash: { value: 0 }, uGrid: { value: 1 }, uHead: { value: 0 },   // street power, and the runner's headlight
 };
 
 export const BEND = /* glsl */`
@@ -71,16 +71,16 @@ export function patch(mat, kind, opt = {}) {
         vWN = normalize((vec4(transformedNormal, 0.) * viewMatrix).xyz);
         mvPosition = viewMatrix * mvPosition; gl_Position = projectionMatrix * mvPosition;`);
     let f = s.fragmentShader.replace('#include <common>', `#include <common>
-      ${FOG}${HASH} uniform float uTime, uNight, uWet, uRain, uReflOn, uFlash, uFlip; uniform vec3 uSunCol; uniform sampler2D uRefl, uNoise; uniform vec2 uRes; varying vec3 vWP; varying vec2 vPk; varying float vSeed; varying vec3 vWN; varying vec3 vBP; float pkAO = 1.; vec3 pkRefl = vec3(0.);`);
+      ${FOG}${HASH} uniform float uTime, uNight, uWet, uRain, uReflOn, uFlash, uFlip, uGrid, uHead; uniform vec2 uOrigin, uFwd; uniform vec3 uSunCol; uniform sampler2D uRefl, uNoise; uniform vec2 uRes; varying vec3 vWP; varying vec2 vPk; varying float vSeed; varying vec3 vWN; varying vec3 vBP; float pkAO = 1.; vec3 pkRefl = vec3(0.);`);
     if (opt.vc !== false) f = f.replace('#include <color_fragment>', 'diffuseColor.rgb *= vColor.rgb; pkAO = vColor.a;');
     const wet = `float up = smoothstep(.35, .9, vWN.y); float wt = uWet * up; diffuseColor.rgb *= 1. - .35 * wt; roughnessFactor = mix(roughnessFactor, .16, wt * .8);`;
     if (kind === 'uber') {
       f = f.replace('#include <roughnessmap_fragment>', `float roughnessFactor = clamp(vPk.x, .04, 1.); float grime = texture2D(uNoise, (vWP.xz + vWP.y) * .11).r;
           if (vPk.y > 1.5) roughnessFactor = .4; else { diffuseColor.rgb *= .9 + .2 * grime; roughnessFactor = clamp(roughnessFactor + (grime - .5) * .16, .04, 1.); } ${opt.world === false ? '' : wet}`)
         .replace('#include <metalnessmap_fragment>', 'float metalnessFactor = vPk.y < 1.5 ? vPk.y : 0.;')
-        .replace('#include <emissivemap_fragment>', 'if (vPk.y > 1.5) { totalEmissiveRadiance += diffuseColor.rgb * (vPk.y - 2.) * (vPk.x < .5 ? 1. : uNight * 1.6); }');
+        .replace('#include <emissivemap_fragment>', 'if (vPk.y > 1.5) { totalEmissiveRadiance += diffuseColor.rgb * (vPk.y - 2.) * (vPk.x < .5 ? 1. : uNight * 1.6 * uGrid); }');
     } else if (kind === 'sign') {
-      f = f.replace('#include <roughnessmap_fragment>', 'float roughnessFactor = roughness;').replace('#include <emissivemap_fragment>', 'totalEmissiveRadiance += diffuseColor.rgb * (.06 + uNight * .4);');
+      f = f.replace('#include <roughnessmap_fragment>', 'float roughnessFactor = roughness;').replace('#include <emissivemap_fragment>', 'totalEmissiveRadiance += diffuseColor.rgb * (.06 + uNight * .4 * uGrid);');
     } else if (kind === 'leaf') {
       f = f.replace('#include <normal_fragment_begin>', THREE.ShaderChunk.normal_fragment_begin.replace('gl_FrontFacing ? 1.0 : - 1.0', '1.0'))
         .replace('#include <roughnessmap_fragment>', 'float roughnessFactor = .62; roughnessFactor = mix(roughnessFactor, .3, uWet);').replace('#include <emissivemap_fragment>', `
@@ -95,7 +95,7 @@ export function patch(mat, kind, opt = {}) {
           vec3 wall = r2 < .62 ? mix(vec3(1., .62, .27), vec3(1., .8, .5), r1) : mix(vec3(.55, .78, 1.), vec3(.85, .92, 1.), r1); bool bk = tt.z <= tt.x && tt.z <= tt.y; bool fy = !bk && tt.y < tt.x; float shade = fy ? (rd.y > 0. ? 1.25 : .5) : (bk ? .9 : .7);
           shade *= 1. - .45 * hp.z / 2.6; if (bk) { shade *= mix(1., .45, step(.35, fract(hp.x * 1.1 + r2)) * step(hp.y, .9 + r1)); }
           float cur = step(q.x, .5 * r2) + step(cs.x - .5 * r1, q.x); float lit = step(.42, r1) * (.55 + .45 * r2);
-          vec3 room = wall * shade * mix(1., .75, cur); totalEmissiveRadiance += room * (lit * uNight * .95 * smoothstep(.3, .8, uNight) + .16 * lit * uNight + .055 * (1. - uNight)); diffuseColor.rgb *= .5;`);
+          vec3 room = wall * shade * mix(1., .75, cur); totalEmissiveRadiance += room * (lit * uGrid * uNight * .95 * smoothstep(.3, .8, uNight) + .16 * lit * uGrid * uNight + .055 * (1. - uNight)); diffuseColor.rgb *= .5;`);
     } else if (kind === 'road') {
       f = f.replace('#include <roughnessmap_fragment>', `
           float ty = floor(vPk.x + .5); vec2 wp = vWP.xz; vec4 n1 = texture2D(uNoise, wp * .035), n2 = texture2D(uNoise, wp * .21), n3 = texture2D(uNoise, wp * .9);
@@ -129,7 +129,7 @@ export function patch(mat, kind, opt = {}) {
         #ifdef USE_CLEARCOAT
           clearcoatSpecularIndirect *= smoothstep(.2, .9, pkAO);
         #endif`)
-      .replace('#include <opaque_fragment>', `outgoingLight += pkRefl; outgoingLight += diffuseColor.rgb * uFlash * .5 * pkAO;
+      .replace('#include <opaque_fragment>', `outgoingLight += pkRefl; outgoingLight += diffuseColor.rgb * uFlash * .5 * pkAO;${opt.world === false ? '' : ` if (uHead > .01) { vec2 hd = vBP.xz - uOrigin; float al = dot(hd, uFwd), sd = dot(hd, vec2(-uFwd.y, uFwd.x)); float wd = 1.1 + max(al, 0.) * .26; float cn = smoothstep(.2, 2.5, al) * exp(-sd * sd / (wd * wd)) * exp(-max(vBP.y - 1.4 - al * .12, 0.) * .5) / (1. + al * al * .0016); outgoingLight += diffuseColor.rgb * vec3(1., .95, .82) * cn * uHead * .95; }`}
         #include <opaque_fragment>`)
       .replace('#include <fog_fragment>', opt.world === false ? '' : 'gl_FragColor.rgb = applyFog(gl_FragColor.rgb, vBP);');
     s.fragmentShader = f;

@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 /** Continuous clock plus random weather. Everything visual is a blend of these palettes.
- *  Day (6:00 to 18:30): sunny, clear, cloudy or rainy. Night: clear, cloudy or rainy. */
+ *  Day (6:00 to 18:00): sunny, clear, cloudy or rainy. Night: clear, cloudy or rainy. */
 const C = (h) => new THREE.Color(h);
 const K = (o) => { for (const k in o) if (typeof o[k] === 'string') o[k] = C(o[k]); return o; };
 const NIGHT = K({ top: '#060a1e', mid: '#141b42', hor: '#3f3560', gnd: '#15131f', sun: '#8ea6ff', sunI: 1.0, hemi: '#5a6cc0', hemiG: '#4a3340', hemiI: 1.0, env: .8, fog: '#2a2450', fogS: '#45407c', fd: .0052, fm: .93, fh: .015, night: 1, wet: 0, rain: 0, wind: .4, exp: 1.32, cloud: .22, cloudC: '#3a3a68', cloudD: '#15183a', star: 1, bloom: .72, ray: 0, sat: 1.14, tint: '#f4f0ff' });
@@ -12,16 +12,16 @@ const CLOUD_D = K({ top: '#7f93a8', mid: '#a9b8c4', hor: '#ccd5d8', gnd: '#7a7c7
 const RAIN_D = K({ top: '#465463', mid: '#77858f', hor: '#a9b5b8', gnd: '#4d5355', sun: '#cfdbe6', sunI: 1.1, hemi: '#c3d2dc', hemiG: '#565a58', hemiI: 1.15, env: .8, fog: '#8b9aa3', fogS: '#a8b6bd', fd: .0088, fm: .97, fh: .008, night: .55, wet: 1, rain: 1, wind: 1.7, exp: 1.0, cloud: 1, cloudC: '#95a2aa', cloudD: '#4a5560', star: 0, bloom: .45, ray: 0, sat: 1.04, tint: '#eef6ff' });
 const CLOUD_N = K({ ...NIGHT, top: C('#0d1024'), mid: C('#1d2138'), hor: C('#40364f'), sunI: .45, cloud: 1, cloudC: C('#4d4660'), cloudD: C('#1a1a2c'), star: .12, fog: C('#2c2840'), fogS: C('#3a3450'), fd: .0068, hemiI: 1.1, wind: .8 });
 const RAIN_N = K({ ...CLOUD_N, wet: 1, rain: 1, fd: .0095, fm: .96, wind: 1.6, fog: C('#262838'), hemi: C('#7080b8'), hemiI: 1.05, sunI: .4, bloom: .8 });
-const KEYS = [[0, NIGHT], [4.6, NIGHT], [5.6, BLUE], [6.7, DAWN], [8.6, NOON], [15.4, NOON], [17.3, DUSK], [18.3, DUSK], [19.1, BLUE], [20.1, NIGHT], [24, NIGHT]];
+const KEYS = [[0, NIGHT], [4.8, NIGHT], [5.7, BLUE], [6.5, DAWN], [8.2, NOON], [15.2, NOON], [16.9, DUSK], [17.9, DUSK], [18.6, BLUE], [19.4, NIGHT], [24, NIGHT]];
 export const ENV_KEYS = { night: NIGHT, dawn: DAWN, noon: NOON, dusk: DUSK, blue: BLUE, cloudD: CLOUD_D, rainD: RAIN_D, cloudN: CLOUD_N, rainN: RAIN_N };
 const nameOf = new Map(Object.entries(ENV_KEYS).map(([k, v]) => [v, k]));
 export const WEATHER = { sunny: 'Sunny', clear: 'Clear', cloudy: 'Cloudy', rainy: 'Rainy' };
-const DAY_SECONDS = 260;      // one full day and night
+const DAY_SECONDS = 360;      // three minutes of day (6:00 to 18:00), three of night
 const smooth = (a, b, x) => { x = Math.min(1, Math.max(0, (x - a) / (b - a))); return x * x * (3 - 2 * x); };
 
 export class DayNight {
   constructor(hour = 16.8) { this.h = hour; this.w = { cloudy: 0, rainy: 0, sunny: 0 }; this.kind = 'clear'; this.left = 40; this.cur = {}; for (const k in NOON) this.cur[k] = NOON[k].isColor ? NOON[k].clone() : NOON[k]; this.dir = new THREE.Vector3(0, 1, 0); this.moon = false; this.envW = []; this.wetT = 0; this.update(0); }
-  get isDay() { return this.h >= 6 && this.h < 18.5; }
+  get isDay() { return this.h >= 6 && this.h < 18; }
   label() { return WEATHER[this.kind]; }
   clock() { const m = Math.floor(this.h * 60 / 5) * 5, H = Math.floor(m / 60) % 24, M = m % 60; return `${H % 12 || 12}:${String(M).padStart(2, '0')} ${H < 12 ? 'AM' : 'PM'}`; }
   options() { return this.isDay ? ['sunny', 'clear', 'cloudy', 'rainy'] : ['clear', 'cloudy', 'rainy']; }
@@ -29,14 +29,14 @@ export class DayNight {
   next() { const o = this.options().filter((k) => k !== this.kind); return this.setWeather(o[Math.floor(Math.random() * o.length)]); }
   /** returns true when the weather has just changed */
   update(dt) {
-    this.h = (this.h + dt * 24 / DAY_SECONDS * (this.h > 20.5 || this.h < 4.5 ? 1.25 : .92)) % 24; let ch = false; this.left -= dt; if (this.left <= 0) ch = this.next(); if (this.kind === 'sunny' && !this.isDay) { this.kind = 'clear'; ch = true; }
+    this.h = (this.h + dt * 24 / DAY_SECONDS ) % 24; let ch = false; this.left -= dt; if (this.left <= 0) ch = this.next(); if (this.kind === 'sunny' && !this.isDay) { this.kind = 'clear'; ch = true; }
     for (const k in this.w) { const t = +(k === this.kind); const s = dt / 7; this.w[k] += Math.max(-s, Math.min(s, t - this.w[k])); } const R = this.w.rainy; this.wetT += (Math.max(R, 0) > this.wetT ? dt / 7 : -dt / 26); this.wetT = Math.min(1, Math.max(this.wetT, R));   // roads dry slowly
-    const h = this.h; let i = 0; while (KEYS[i + 1][0] < h) i++; const [h0, A] = KEYS[i], [h1, B] = KEYS[i + 1], t = smooth(h0, h1, h), c = this.cur; const day = smooth(5.4, 6.8, h) * (1 - smooth(17.9, 19.4, h)); const cw = smooth(0, 1, this.w.cloudy), rw = smooth(0, 1, this.w.rainy);
+    const h = this.h; let i = 0; while (KEYS[i + 1][0] < h) i++; const [h0, A] = KEYS[i], [h1, B] = KEYS[i + 1], t = smooth(h0, h1, h), c = this.cur; const day = smooth(5.4, 6.8, h) * (1 - smooth(17.5, 18.9, h)); const cw = smooth(0, 1, this.w.cloudy), rw = smooth(0, 1, this.w.rainy);
     const W = []; const put = (p, w) => { if (w > .001) { const e = W.find((q) => q[0] === p); if (e) e[1] += w; else W.push([p, w]); } }; const base = (1 - cw) * (1 - rw); put(A, base * (1 - t)); put(B, base * t); put(CLOUD_D, cw * (1 - rw) * day); put(CLOUD_N, cw * (1 - rw) * (1 - day)); put(RAIN_D, rw * day); put(RAIN_N, rw * (1 - day));
     let tot = 0; for (const e of W) tot += e[1]; for (const k in c) { if (c[k].isColor) { c[k].setRGB(0, 0, 0); for (const [p, w] of W) { c[k].r += p[k].r * w / tot; c[k].g += p[k].g * w / tot; c[k].b += p[k].b * w / tot; } } else { c[k] = 0; for (const [p, w] of W) c[k] += p[k] * w / tot; } }
     c.wet = Math.max(c.wet * .4, this.wetT * .98, .3 * (1 - day) * (this.wetT > .05 ? 1 : .5)); const sn = smooth(0, 1, this.w.sunny) * day; c.sunI *= 1 + .16 * sn; c.cloud *= 1 - .9 * sn; c.sat += .05 * sn; c.exp += .03 * sn; if (rw > .3) c.wet = Math.max(c.wet, rw);
     // sun from east to west, then the moon; light fades out while they swap at the horizon
-    const sd = (h - 5.9) / (18.75 - 5.9), sun = sd > -.03 && sd < 1.03; const p = sun ? sd : ((h - 19.14 + 24) % 24) / 10.36; const el = (sun ? 62 : 48) * Math.sin(Math.PI * Math.min(1, Math.max(0, p))), az = (sun ? -78 + 156 * p : -60 + 120 * p) * Math.PI / 180, e = Math.max(sun ? 3 : 7, el) * Math.PI / 180;
+    const sd = (h - 5.9) / (18.2 - 5.9), sun = sd > -.03 && sd < 1.03; const p = sun ? sd : ((h - 18.57 + 24) % 24) / 10.96; const el = (sun ? 62 : 48) * Math.sin(Math.PI * Math.min(1, Math.max(0, p))), az = (sun ? -78 + 156 * p : -60 + 120 * p) * Math.PI / 180, e = Math.max(sun ? 3 : 7, el) * Math.PI / 180;
     this.dir.set(Math.sin(az) * Math.cos(e), Math.sin(e), -Math.cos(az) * Math.cos(e)); this.moon = !sun; const fade = sun ? smooth(-.03, .05, sd) * (1 - smooth(.95, 1.03, sd)) : smooth(0, .06, p) * (1 - smooth(.94, 1, p)); c.sunI *= fade; c.disc = sun ? smooth(-.03, .02, sd) * (1 - smooth(.985, 1.03, sd)) : fade; c.moon = this.moon ? 1 : 0;
     this.envW = W.map(([p, w]) => [nameOf.get(p), w / tot]).sort((a, b) => b[1] - a[1]).slice(0, 4); return ch;
   }

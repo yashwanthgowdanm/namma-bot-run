@@ -158,12 +158,12 @@ def clips(g):
     C['fall'] = ([(0, P(pitch=6, llf=44, lkn=50, lrf=8, rkn=56, alo=74, aro=66, alf=16, arf=10, all=26, arl=26)), (6, P(pitch=8, llf=30, lkn=60, lrf=22, rkn=44, alo=58, aro=80, alf=30, arf=-4, all=30, arl=22)), (12, P())], 12, True, None)
     C['fall'][0][2] = (12, C['fall'][0][0][1])
     C['land'] = ([(0, P(pitch=10, llf=36, lkn=30, lrf=4, rkn=40, alo=42, aro=42)), (3, P(pitch=22, llf=62, lkn=88, lft=26, lrf=30, rkn=84, rft=40, alf=-22, arf=26, alo=36, aro=36, all=54, arl=54, cp=10, hdp=-14)), (10, C['run'][0][0][1])], 10, False, 'frame')
-    C['roll'] = ([(0, P(pitch=14, llf=36, lkn=40, lrf=10, rkn=50)), (4, add(fl(62), P(z=-.36))), (8, fl(170, z=-.56)), (12, fl(280, z=-.5)), (16, P(pitch=374, llf=84, lkn=112, lrf=40, rkn=100, alf=30, arf=-10, z=-.4)), (20, P(pitch=370, llf=34, lkn=16, lrf=-24, rkn=58))], 20, False, None)
+    C['roll'] = ([(0, P(pitch=14, llf=36, lkn=40, lrf=10, rkn=50)), (4, add(fl(62), P(z=-.24))), (8, fl(170, z=-.3)), (12, fl(280, z=-.26)), (16, P(pitch=374, llf=84, lkn=112, lrf=40, rkn=100, alf=30, arf=-10, z=-.24)), (20, P(pitch=370, llf=34, lkn=16, lrf=-24, rkn=58))], 20, False, None)
     # ---- slide
-    sl = P(pitch=-52, llf=33, lkn=5, lft=6, lrf=58, rkn=122, rft=10, lro=10, alf=-34, alo=40, all=20, arf=58, aro=22, arl=48, cp=26, sp=14, hdp=26, cy=-10)
+    sl = P(pitch=-66, llf=22, lkn=5, lft=6, lrf=52, rkn=128, rft=10, lro=14, alf=-30, alo=44, all=20, arf=30, aro=40, arl=40, cp=24, sp=12, hdp=32, cy=-10)
     C['slide_in'] = ([(0, P(pitch=10, llf=34, lkn=20, lrf=-20, rkn=50)), (3, P(pitch=-22, llf=64, lkn=30, lrf=20, rkn=90, alf=-20, arf=30, alo=30, aro=30, cp=12)), (7, sl)], 7, False, 'frame')
-    C['slide'] = ([(0, sl), (5, add(sl, P(alo=48, arf=66, roll=2, hdr=4))), (10, add(sl, P(alo=36, arf=52, roll=-2, hdr=-3))), (15, sl)], 15, True, 'frame')
-    C['slide_knee'] = ([(0, P(pitch=-36, llf=8, lkn=128, lrf=14, rkn=132, llo=12, lro=12, lft=-34, rft=-34, alo=64, aro=64, alf=-10, arf=-10, all=22, arl=22, cp=10, hdp=20)), (7, P(pitch=-40, llf=8, lkn=128, lrf=14, rkn=132, llo=12, lro=12, lft=-34, rft=-34, alo=78, aro=78, alf=-14, arf=-14, all=12, arl=12, cp=6, hdp=22)), (14, P())], 14, True, 'frame')
+    C['slide'] = ([(0, sl), (5, add(sl, P(alo=52, arf=36, roll=2, hdr=4))), (10, add(sl, P(alo=38, arf=24, roll=-2, hdr=-3))), (15, sl)], 15, True, 'frame')
+    C['slide_knee'] = ([(0, P(pitch=-62, llf=-14, lkn=136, lrf=-8, rkn=140, llo=14, lro=14, lft=-34, rft=-34, alo=58, aro=58, alf=-24, arf=-24, all=22, arl=22, cp=14, hdp=34)), (7, P(pitch=-65, llf=-14, lkn=136, lrf=-8, rkn=140, llo=14, lro=14, lft=-34, rft=-34, alo=70, aro=70, alf=-28, arf=-28, all=12, arl=12, cp=10, hdp=36)), (14, P())], 14, True, 'frame')
     C['slide_knee'][0][2] = (14, C['slide_knee'][0][0][1])
     C['slide_out'] = ([(0, sl), (5, P(pitch=8, llf=70, lkn=92, lft=22, lrf=20, rkn=96, rft=20, alf=20, arf=-10, alo=26, aro=26, all=50, arl=50)), (10, C['run'][0][0][1])], 10, False, 'frame')
     # ---- lane change (additive-looking full pose)
@@ -194,12 +194,16 @@ def clips(g):
     C['shrug'] = ([(0, P(llo=5, lro=6, alo=10, aro=10, all=20, arl=20)), (7, sg), (16, add(sg, P(hdr=-10, shL=13, shR=13))), (25, add(sg, P(hdr=8))), (34, P(llo=5, lro=6, alo=10, aro=10, all=20, arl=20))], 34, False, 'frame')
     of = P(pitch=6, llf=88, lkn=96, lft=8, llo=8, lrf=2, rkn=96, rft=-52, rto=40, lro=6, alf=62, alo=2, all=22, ahl=20, arf=60, aro=4, arl=26, ahr=16, cp=12, sp=6, hdp=12, eye=1.05)
     C['offer'] = ([(0, of), (15, add(of, P(cp=15, hdr=7, eye=.35, eyew=1.15))), (30, add(of, P(cp=11, hdr=-6, alf=66, arf=64))), (45, of)], 45, True, 'frame')
-    # planted cut for a sharp corner: lean in, push off the outside leg, whip the arms round
+    # sharp corners. Pivot: the outside foot plants, hips whip round, push off. Skid: low slide on the outside leg, inside hand near the road.
     r0 = C['run'][0]; k0 = r0[0][1]
-    tl = [(0, k0), (3, P(pitch=16, roll=-30, yaw=14, z=-.12, lrf=22, lro=34, rkn=38, rft=14, llf=40, lkn=92, llo=6, alf=-52, alo=30, all=70, arf=60, aro=52, arl=58, cy=26, sy=14, hdy=34, hdr=20, cp=8)),
-          (7, P(pitch=18, roll=-36, yaw=10, z=-.16, lrf=-6, lro=40, rkn=20, rft=-14, llf=62, lkn=84, llo=10, alf=-30, alo=54, all=52, arf=74, aro=34, arl=84, cy=20, sy=10, hdy=26, hdr=24, cp=10)),
-          (11, P(pitch=14, roll=-18, yaw=4, z=-.06, lrf=-30, lro=18, rkn=44, rft=-26, llf=44, lkn=30, llo=6, alf=20, alo=28, all=70, arf=-20, aro=24, arl=80, cy=6, hdy=8, hdr=10)), (15, r0[4][1])]
-    C['turn_L'] = (tl, 15, False, None); C['turn_R'] = ([(t, mir(p)) for t, p in tl], 15, False, None)
+    tl = [(0, k0), (2, P(pitch=14, roll=-26, yaw=-18, lrf=30, lro=36, rkn=26, rft=16, llf=36, lkn=96, llo=4, alf=-56, alo=34, all=74, arf=72, aro=44, arl=70, cy=-26, sy=-14, hdy=38, hdr=18, cp=10)),
+          (5, P(pitch=20, roll=-34, yaw=12, lrf=2, lro=42, rkn=14, rft=-6, llf=66, lkn=92, llo=12, alf=-24, alo=58, all=48, arf=40, aro=62, arl=64, cy=26, sy=14, hdy=22, hdr=24, cp=12)),
+          (8, P(pitch=18, roll=-18, yaw=6, lrf=-34, lro=20, rkn=22, rft=-34, rto=28, llf=62, lkn=66, llo=6, alf=-46, alo=24, all=84, arf=56, aro=22, arl=84, cy=14, hdy=8, hdr=10, cp=8)), (12, r0[4][1])]
+    C['turn_L'] = (tl, 12, False, 'frame'); C['turn_R'] = ([(t, mir(p)) for t, p in tl], 12, False, 'frame')
+    sk = [(0, k0), (3, P(pitch=8, roll=-36, yaw=-26, lrf=34, lro=48, rkn=8, rft=20, llf=70, lkn=118, llo=8, alf=20, alo=44, all=8, arf=-30, aro=88, arl=26, cy=-14, cr=-10, hdy=44, hdr=26, cp=20, sp=8)),
+          (8, P(pitch=12, roll=-40, yaw=6, lrf=16, lro=54, rkn=6, rft=6, llf=74, lkn=122, llo=12, alf=12, alo=50, all=6, arf=-20, aro=96, arl=18, cy=10, cr=-12, hdy=26, hdr=28, cp=22, sp=8)),
+          (12, P(pitch=24, roll=-16, yaw=4, lrf=-30, lro=22, rkn=30, rft=-30, rto=24, llf=70, lkn=84, llo=6, alf=-40, alo=30, all=70, arf=52, aro=30, arl=80, cy=8, hdy=8, hdr=10, cp=14)), (16, r0[4][1])]
+    C['skid_L'] = (sk, 16, False, 'frame'); C['skid_R'] = ([(t, mir(p)) for t, p in sk], 16, False, 'frame')
     # ---- vehicle and flight
     st = P(llf=84, lkn=84, llo=10, lrf=84, lro=10, rkn=84, alf=52, alo=6, all=34, arf=52, aro=6, arl=34, cp=6, hdp=-4)
     C['drive'] = ([(0, st), (8, add(st, P(alf=60, arf=44, cr=5, hdr=-5))), (16, add(st, P(alf=44, arf=60, cr=-5, hdr=5))), (24, st)], 24, True, None)
