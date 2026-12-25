@@ -5,9 +5,10 @@ from nbk import *
 
 W = '#ffffff'
 SH, SH2, DK, GO = St(W, mat='c_shell'), St(W, mat='c_shell2'), St(W, mat='c_dark'), St(W, mat='c_gold')
+CL = St(W, mat='c_cloth')
 SI, VI, GL, HA, WH = St(W, mat='silk'), St(W, mat='c_visor'), St(W, mat='c_glow'), St(W, mat='c_hair'), St(W, mat='c_white')
 
-PREVIEW = {'c_shell': ('#f3efe6', .3, 0), 'c_shell2': ('#c2185b', .35, 0), 'c_dark': ('#24262e', .45, .5), 'c_gold': ('#e2a83a', .25, 1),
+PREVIEW = {'c_cloth': ('#0d6b5e', .7, 0), 'c_shell': ('#f3efe6', .3, 0), 'c_shell2': ('#c2185b', .35, 0), 'c_dark': ('#24262e', .45, .5), 'c_gold': ('#e2a83a', .25, 1),
            'silk': ('#8e1450', .4, 0), 'c_visor': ('#07080d', .08, 0), 'c_glow': ('#66f0ff', .5, 0), 'c_hair': ('#1a1420', .3, 0), 'c_white': ('#fffdf4', .6, 0)}
 
 
@@ -320,6 +321,89 @@ def accessories(g, d, arm, surf):
         for i in range(5):
             k.loft([(0, .012, .02, 0, 0, 2), (.05, .024, .032, 0, -.008, 2), (.1, .016, .02, 0, -.02, 2), (.125, .002, .002, 0, -.03, 2)], HA, 14, 4, T(-.066 + i * .033, -.052 + abs(i - 2) * .008, H + .095) @ R(38, (i - 2) * -10, 0))
         out.append(k.build(arm=arm))
+    # --- clothing -------------------------------------------------------
+    hw = .128 if f else .132
+    def torso(z, a, o):
+        """Garment surface: follows the chest, then falls straight to the hips."""
+        zc = 1.17
+        if z >= zc: p = surf(z, a, 1.); q = Vector((p.x, p.y, 0)); return Vector((p.x, p.y, z)) + q.normalized() * o
+        t = (zc - z) / (zc - .9); p = surf(zc, a, 1.); c_, e_ = cos(rad(a)), sin(rad(a)); h_ = Vector((hw * 1.12 * c_, .118 * e_ + .006, 0)); m = Vector((p.x, p.y, 0)).lerp(h_, t ** .8); return Vector((m.x, m.y, z)) + m.normalized() * o
+    def sheet(k, z0, z1, a0, a1, o, st, nz=10, na=36, flare=0., th=.012):
+        v, fc, wt, uu = [], [], [], []
+        for side in (0, 1):
+            for i in range(nz + 1):
+                z = z0 + (z1 - z0) * i / nz
+                for j in range(na + 1):
+                    a = a0 + (a1 - a0) * j / na; v.append(torso(z, a, o - side * th + flare * (1 - i / nz) ** 2 * (1 + .35 * sin(rad(a) * 9))))
+                    u_ = max(0, min(1, (z - 1.0) / .14)); wt.append({'chest': u_, 'spine': (1 - u_) * .5, 'hips': (1 - u_) * .5})
+        q = na + 1; n1 = (nz + 1) * q
+        for side in (0, 1):
+            for i in range(nz):
+                for j in range(na):
+                    b_ = side * n1 + i * q + j; r_ = (b_, b_ + 1, b_ + q + 1, b_ + q); fc.append(r_ if not side else r_[::-1]); w_ = [(j / na * 6, i / nz), ((j + 1) / na * 6, i / nz), ((j + 1) / na * 6, (i + 1) / nz), (j / na * 6, (i + 1) / nz)]; uu.append(w_ if not side else w_[::-1])
+        for i in range(nz):   # open edges
+            for j in (0, na): b_ = i * q + j; r_ = (b_, b_ + q, n1 + b_ + q, n1 + b_); fc.append(r_ if j == 0 else r_[::-1]); uu.append([(0, .5)] * 4)
+        for j in range(na):
+            for i in (0, nz): b_ = i * q + j; r_ = (b_ + 1, b_, n1 + b_, n1 + b_ + 1); fc.append(r_ if i == 0 else r_[::-1]); uu.append([(0, .5)] * 4)
+        k.commit(v, fc, st, weights=wt, uvs=uu if st.mat == 'silk' else None)
+    if f:   # pleated half-saree skirt with a zari border, follows the legs
+        k = Kit('acc_skirt'); n, m = 96, 14; v, fc, uu, wt = [], [], [], []
+        for side in (0, 1):
+            for i in range(m + 1):
+                t = i / m; z = 1.012 - .53 * t; rx = .116 + .14 * t ** .68; ry = .1 + .14 * t ** .62
+                for j in range(n):
+                    a = 2 * pi * j / n; pl = (.5 + .5 * cos(a * 24)) * .02 * t ** .7; o = pl - side * .008; c_, e_ = cos(a), sin(a); v.append(((rx + o) * c_, (ry + o) * e_ + .004, z)); sd = max(0, min(1, .5 + c_ * 1.7)); w_ = max(0, min(1, (t - .03) / .36)); w_ = .96 * w_ * w_ * (3 - 2 * w_); wt.append({'hips': 1 - w_, 'thigh.L': w_ * sd, 'thigh.R': w_ * (1 - sd)})
+        n1 = (m + 1) * n
+        for side in (0, 1):
+            for i in range(m):
+                for j in range(n):
+                    j2 = (j + 1) % n; b_ = side * n1 + i * n; r_ = (b_ + n + j, b_ + n + j2, b_ + j2, b_ + j); w_ = [(j / n * 9, 1 - (i + 1) / m), ((j + 1) / n * 9, 1 - (i + 1) / m), ((j + 1) / n * 9, 1 - i / m), (j / n * 9, 1 - i / m)]; w_ = [(p_, .06 + .74 * q_) for p_, q_ in w_]; w_ = [(p_, q_ - .06 if q_ < .13 else q_) for p_, q_ in w_]; fc.append(r_ if not side else r_[::-1]); uu.append(w_ if not side else w_[::-1])
+        for j in range(n): j2 = (j + 1) % n; b_ = m * n; fc.append((n1 + b_ + j, n1 + b_ + j2, b_ + j2, b_ + j)); uu.append([(0, .02)] * 4)
+        k.commit(v, fc, SI, weights=wt, uvs=uu); k.bone = 'hips'; k.loft([(.998, .124, .104, 0, .004, 2.3), (1.022, .121, .101, 0, .003, 2.3)], GO, 40, 2, cap=False)
+        [k.sph(.008, (.127 * cos(a), .107 * sin(a) + .004, 1.0), GO, 8) for a in np.arange(26) * 2 * pi / 26]; out.append(k.build(arm=arm))
+    else:   # panche (dhoti): draped legs to mid-calf, waist wrap and front pleats
+        k = Kit('acc_dhoti')
+        for x, s_ in ((1, 'L'), (-1, 'R')):
+            hx = d['hx'] * x; n, m = 40, 18; v, fc, uu, wt = [], [], [], []
+            for side in (0, 1):
+                for i in range(m + 1):
+                    t = i / m; z = .93 - .71 * t; r_ = np.interp(t, [0, .2, .55, .8, 1], [.088, .11, .1, .098, .088])
+                    for j in range(n):
+                        a = 2 * pi * j / n; o = .011 * sin(a * 7 + t * 5) * min(1, t * 3) - side * .008; v.append((hx + x * .008 + (r_ + o) * cos(a), .006 + (r_ * 1.06 + o) * sin(a), z)); kw = max(0, min(1, (.56 - z) / .15)); hw_ = max(0, min(1, (z - .84) / .09)); wt.append({'hips': hw_, 'thigh.' + s_: (1 - hw_) * (1 - kw), 'shin.' + s_: (1 - hw_) * kw})
+            n1 = (m + 1) * n
+            for side in (0, 1):
+                for i in range(m):
+                    for j in range(n):
+                        j2 = (j + 1) % n; b_ = side * n1 + i * n; q4 = (b_ + n + j, b_ + n + j2, b_ + j2, b_ + j); vv = lambda t: (.0 + .085 * (1 - t) / .1) if t > .9 else .2 + .0 * t; w_ = [(j / n * 4, vv((i + 1) / m)), ((j + 1) / n * 4, vv((i + 1) / m)), ((j + 1) / n * 4, vv(i / m)), (j / n * 4, vv(i / m))]; fc.append(q4 if not side else q4[::-1]); uu.append(w_ if not side else w_[::-1])
+            for j in range(n): j2 = (j + 1) % n; b_ = m * n; fc.append((n1 + b_ + j, n1 + b_ + j2, b_ + j2, b_ + j)); uu.append([(0, .02)] * 4)
+            k.commit(v, fc, SI, weights=wt, uvs=uu)
+        k.bone = 'hips'; k.loft([(.86, .142, .118, 0, .006, 2.5), (.92, .148, .124, 0, .007, 2.5), (1.0, .128, .106, 0, .004, 2.4), (1.018, .118, .098, 0, .002, 2.4)], SI, 36, 3, cap=False); k.loft([(.992, .134, .112, 0, .004, 2.4), (1.012, .13, .108, 0, .003, 2.4)], GO, 36, 2, cap=False)
+        for i in range(5):   # front pleats swing with the hips
+            xx = (i - 2) * .017; k.ribbon([(Vector((xx, -.13 - .004 * (i % 2) - .02 * t, 1.0 - .5 * t)), (1, .0, 0)) for t in np.linspace(0, 1, 8)], [.02 + .022 * t for t in np.linspace(0, 1, 8)], SI, thick=.006, nw=2, urep=0., bones=lambda t: {'hips': 1 - .35 * t, 'thigh.L': .175 * t, 'thigh.R': .175 * t})
+        out.append(k.build(arm=arm))
+    k = Kit('acc_jacket'); gap = 13 if f else 11   # open front, stand collar
+    sheet(k, .955 if f else .93, 1.355 if f else 1.41, -90 + gap, 270 - gap, .02, CL, 12, 40, .02)
+    k.bone = 'chest'; zc_ = 1.375 if f else 1.44; k.torus(.066 if f else .082, .011, (0, .008, zc_), CL, 30, 8, s=(1, .86, 1.7), arc=360)
+    for x in (1, -1):
+        for z in np.linspace(1.16, 1.32, 4): k.sph(.0065, torso(z, -90 + x * (gap + 3), .023), GO, 8)
+    k.box((.045, .006, .05), torso(1.26, -58, .026), CL, (0, 0, 24), b=.002); out.append(k.build(arm=arm))
+    k = Kit('acc_sleeves')
+    for x, s_ in ((1, 'L'), (-1, 'R')):
+        sx = d['sx'] * x; q = 1. if f else 1.2; k.bone = 'arm.' + s_
+        k.loft([(zsh + .062, .006, .006, sx + x * .006, 0, 2), (zsh + .055, .03 * q, .034 * q, sx + x * .006, 0, 2), (zsh + .01, .058 * q, .061 * q, sx + x * .008, 0, 2.2), (zsh - .08, .056 * q, .058 * q, sx + x * .006, 0, 2.3), (d['zel'] + .02, .046 * q, .05 * q, sx, 0, 2.3), (d['zel'] - .008, .04 * q, .044 * q, sx, 0, 2.2)], CL, 22, 4)
+        k.bone = 'fore.' + s_; k.loft([(d['zel'] + .012, .041 * q, .045 * q, sx, 0, 2.2), (d['zel'] - .03, .048 * q, .052 * q, sx, 0, 2.3), (d['zwr'] + .075, .041 * q, .045 * q, sx, 0, 2.4), (d['zwr'] + .06, .035 * q, .039 * q, sx, 0, 2.3)], CL, 22, 4); k.loft([(d['zwr'] + .085, .043 * q, .047 * q, sx, 0, 2.4), (d['zwr'] + .062, .041 * q, .045 * q, sx, 0, 2.4)], SH2, 22, 2)
+    k.bone = 'chest'; k.loft([(-.055, .05, .03, 0, 0, 2.2), (-.03, .088, .05, 0, 0, 2.4), (.02, .1, .056, 0, -.006, 2.4), (.05, .08, .04, 0, -.02, 2.2), (.06, .04, .02, 0, -.024, 2)], CL, 24, 4, T(0, .085 if f else .1, zsh + .035)); out.append(k.build(arm=arm))
+    k = Kit('acc_cap'); k.bone = 'head'
+    k.loft([(H + .045, .114, .122, 0, .01, 2.2), (H + .075, .113, .121, 0, .01, 2.2), (H + .12, .092, .1, 0, .008, 2.1), (H + .152, .05, .056, 0, .006, 2), (H + .162, .002, .002, 0, .006, 2)], CL, 32, 4); k.sph(.011, (0, .006, H + .163), GO, 10)
+    pts = [(cos(a) * .1, -.085 - sin(a) * .125) for a in np.linspace(.0, pi, 15)]; v = [(x, y, H + .062 - .1 * abs(x) ** 1.4 - .1 * (-.08 - y)) for x, y in pts] + [(x, y, H + .05 - .1 * abs(x) ** 1.4 - .1 * (-.08 - y)) for x, y in pts]; m = len(pts)
+    k.commit(v, [tuple(range(m))[::-1], tuple(range(m, 2 * m))] + [(i, i + 1, m + i + 1, m + i) for i in range(m - 1)], SH2); k.torus(.118, .006, (0, .01, H + .052), SH2, 32, 6, s=(1, 1.06, 1)); out.append(k.build(arm=arm))
+    if not f:   # cricket pads
+        k = Kit('acc_pads')
+        for x, s_ in ((1, 'L'), (-1, 'R')):
+            hx = d['hx'] * x; k.bone = 'shin.' + s_
+            for i in (-1, 0, 1): k.loft([(.13, .012, .014, 0, 0, 2.6), (.15, .02, .022, 0, 0, 2.6), (.44, .023, .024, 0, 0, 2.6), (.58, .021, .022, 0, 0, 2.6), (.6, .01, .012, 0, 0, 2.4)], WH, 14, 3, T(hx + i * .036, -.078 + abs(i) * .012, 0))
+            for z in (.2, .33, .5): k.torus(.062, .006, (hx, -.004, z), SH2, 24, 6, s=(1, 1.22, 2.2))
+        out.append(k.build(arm=arm))
     # --- shared tech accessories ---------------------------------------
     k = Kit('acc_lanyard'); k.bone = 'chest'
     zc = 1.2
@@ -398,7 +482,7 @@ if __name__ == '__main__':
         arm, d, obs = make(g)
         print(g, sum(len(o.data.polygons) for o in obs), 'faces', time.time() - t)
         preview_mats()
-        for o in obs: o.hide_render = o.name in ('acc_headphones', 'acc_glasses', 'acc_backpack', 'acc_hair')
+        for o in obs: o.hide_render = o.name in ('acc_headphones', 'acc_glasses', 'acc_backpack', 'acc_hair', 'acc_cap', 'acc_pads', 'acc_sleeves', 'acc_lanyard') + (('acc_jacket',) if g == 'f' else ())
         preview(f'/tmp/{g}_front.png', (.9, -3.4, 1.35), (0, 0, .9), (420, 760), 62, 16, sun=(50, 0, 30))
         preview(f'/tmp/{g}_back.png', (-1.2, 3.3, 1.5), (0, 0, .9), (420, 760), 62, 16, sun=(50, 0, 200))
         preview(f'/tmp/{g}_head.png', (.35, -1.0, d['head'] + .08), (0, 0, d['head'] - .06), (560, 760), 62, 16, sun=(50, 0, 30))

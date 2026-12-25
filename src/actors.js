@@ -31,18 +31,18 @@ class Actor {
 
 export const SKINS = {
   kavya: [
-    { id: 'silk', name: 'Mysuru Silk', price: 0, shell: '#f7f1e6', shell2: '#c2185b', silk: '#8a0f4e', glow: '#5ff0ff', acc: ['drape', 'braid', 'jasmine', 'jhumka'] },
-    { id: 'techie', name: 'Whitefield Techie', price: 400, shell: '#e8eef5', shell2: '#1f6feb', silk: '#1b2a4a', gold: '#b9c6d8', glow: '#8affc1', acc: ['lanyard', 'headphones', 'backpack', 'braid'] },
-    { id: 'monsoon', name: 'Monsoon Yellow', price: 900, shell: '#ffd12e', shell2: '#20303c', silk: '#0f6b7a', glow: '#ffffff', sr: .22, acc: ['drape', 'glasses', 'braid', 'jhumka'] },
-    { id: 'dasara', name: 'Dasara Gold', price: 2200, shell: '#f3b83f', sm: .85, sr: .24, shell2: '#8f1d1d', silk: '#7a0a22', glow: '#ff8a3c', acc: ['drape', 'braid', 'jasmine', 'jhumka'] },
-    { id: 'neon', name: 'Koramangala Neon', price: 3500, shell: '#191425', sr: .2, shell2: '#ff2e88', silk: '#2a1060', gold: '#7df9ff', glow: '#ff5ad9', dark: '#0c0a14', acc: ['headphones', 'glasses', 'braid', 'jhumka'] },
+    { id: 'silk', name: 'Mysuru Silk', price: 0, shell: '#f7f1e6', shell2: '#c2185b', silk: '#a3125c', glow: '#5ff0ff', acc: ['drape', 'skirt', 'braid', 'jasmine', 'jhumka'] },
+    { id: 'techie', name: 'Whitefield Techie', price: 400, shell: '#e8eef5', shell2: '#1f6feb', silk: '#1b2a4a', cloth: '#2456c9', gold: '#b9c6d8', glow: '#8affc1', acc: ['jacket', 'sleeves', 'lanyard', 'headphones', 'backpack', 'braid'] },
+    { id: 'monsoon', name: 'Monsoon Yellow', price: 900, shell: '#eef4f4', shell2: '#0f7c8a', silk: '#0f6b7a', cloth: '#ffc51f', glow: '#7df0ff', acc: ['jacket', 'sleeves', 'cap', 'braid', 'jhumka'] },
+    { id: 'dasara', name: 'Dasara Gold', price: 2200, shell: '#f3b83f', sm: .85, sr: .24, shell2: '#8f1d1d', silk: '#8c0a26', glow: '#ff8a3c', acc: ['drape', 'skirt', 'braid', 'jasmine', 'jhumka'] },
+    { id: 'neon', name: 'Koramangala Neon', price: 3500, shell: '#191425', sr: .2, shell2: '#ff2e88', silk: '#2a1060', cloth: '#1c1236', gold: '#7df9ff', glow: '#ff5ad9', dark: '#0c0a14', acc: ['jacket', 'headphones', 'glasses', 'braid', 'jhumka'] },
   ],
   kiran: [
-    { id: 'peta', name: 'Mysuru Peta', price: 0, shell: '#f5f0e4', shell2: '#0d6b5e', silk: '#0a5448', glow: '#6ff2ff', acc: ['drape', 'turban'] },
-    { id: 'techie', name: 'Standup Ready', price: 400, shell: '#e6ebf0', shell2: '#ff7a1a', silk: '#39404d', gold: '#c3ccd6', glow: '#8affc1', acc: ['lanyard', 'headphones', 'backpack', 'hair'] },
-    { id: 'cricket', name: 'Gully Cricket', price: 900, shell: '#d5222f', shell2: '#141414', silk: '#141414', gold: '#f2b632', glow: '#ffe27a', acc: ['glasses', 'hair', 'backpack'] },
-    { id: 'raja', name: 'Dasara Raja', price: 2200, shell: '#f3b83f', sm: .85, sr: .24, shell2: '#5b1a8a', silk: '#4a1272', glow: '#ffb03c', acc: ['drape', 'turban'] },
-    { id: 'neon', name: 'Indiranagar Neon', price: 3500, shell: '#12161f', sr: .2, shell2: '#00d5ff', silk: '#07304a', gold: '#ff4fd8', glow: '#5effa1', dark: '#080a10', acc: ['headphones', 'glasses', 'hair', 'drape'] },
+    { id: 'peta', name: 'Mysuru Peta', price: 0, shell: '#ece4d4', shell2: '#0d6b5e', silk: '#f0e2bd', cloth: '#0e5f56', glow: '#ffd27a', acc: ['turban', 'dhoti', 'jacket'] },
+    { id: 'techie', name: 'Stand-Up Ready', price: 400, shell: '#e6ebf0', shell2: '#ff7a1a', silk: '#39404d', cloth: '#3b4250', gold: '#c3ccd6', glow: '#8affc1', acc: ['jacket', 'sleeves', 'lanyard', 'headphones', 'backpack', 'hair'] },
+    { id: 'cricket', name: 'Gully Cricket', price: 900, shell: '#f4f1ea', shell2: '#c81e2c', silk: '#141414', cloth: '#c81e2c', gold: '#f2b632', glow: '#ffe27a', acc: ['cap', 'pads', 'backpack'] },
+    { id: 'raja', name: 'Dasara Raja', price: 2200, shell: '#f3b83f', sm: .85, sr: .24, shell2: '#5b1a8a', silk: '#5a1590', cloth: '#6b1b9a', glow: '#ffb03c', acc: ['turban', 'dhoti', 'drape', 'jacket'] },
+    { id: 'neon', name: 'Indiranagar Neon', price: 3500, shell: '#12161f', sr: .2, shell2: '#00d5ff', silk: '#07304a', cloth: '#0b1c2c', gold: '#ff4fd8', glow: '#5effa1', dark: '#080a10', acc: ['jacket', 'sleeves', 'headphones', 'glasses', 'hair'] },
   ],
 };
 

@@ -106,10 +106,12 @@ export function patch(mat, kind, opt = {}) {
           else if (ty < 3.5) { dc *= .62 + .7 * n2.r + .3 * (n3.g - .5); dc = mix(dc, dc * vec3(1.25, 1.12, .6), smoothstep(.45, .7, n1.g)); hgt = n3.b + n2.g; pud *= .25; roughnessFactor = .95; }
           else if (ty < 4.5) { vec2 e = abs(fract(wp * .8) - .5); float j = smoothstep(.5, .49, max(e.x, e.y)); dc *= .8 + .2 * j; gloss = .55; roughnessFactor = .16; }
           else if (ty < 5.5) { vec2 p = wp * 6.; float r = h21(floor(p * 2.2 + n3.gb * .9)); dc *= .5 + .75 * r; hgt = r * 1.6 + n3.b; roughnessFactor = .95; pud *= .3; }
+          else if (ty > 7.5) { dc *= .8 + .3 * n2.r + .16 * (n3.b - .5); hgt = n2.g * 1.4 + n3.b * .5; roughnessFactor = .95; pud *= .15; float wl = smoothstep(-19., -23.5, vPk.y); dc *= 1. - .4 * wl; roughnessFactor = mix(roughnessFactor, .3, wl); }
+          else if (ty > 6.5) { vec2 q = wp * .16; float t = uTime; float a = texture2D(uNoise, q * .5 + vec2(t * .018, t * .011)).r, b = texture2D(uNoise, q * 1.3 - vec2(t * .021, -t * .017)).g; hgt = (a + b) * 5.; float sh = -vPk.y - 22.; float wv = sin(sh * .42 + t * 1.1 + a * 5.) * .5 + .5; float fm = smoothstep(.86, .98, wv) * smoothstep(34., 0., sh) + smoothstep(3.4 + sin(t * .8 + wp.y * .05) * 1.6, .4, sh); dc = mix(dc * vec3(1.25, 1.2, 1.05), dc * .5, smoothstep(0., 60., sh)); dc = mix(dc, vec3(.92, .97, 1.), clamp(fm * (.55 + .6 * b), 0., .9)); roughnessFactor = mix(.12, .7, clamp(fm, 0., 1.)); pud = 0.; }
           else { dc *= .8 + .32 * n1.r + .14 * (n2.g - .5); hgt = n3.b * .25; roughnessFactor = .85; }
           float wt = uWet; pud *= smoothstep(.15, .75, wt); dc *= mix(1., .58, wt); dc = mix(dc, dc * .45, pud); roughnessFactor = mix(roughnessFactor, .32, wt * .75); roughnessFactor = mix(roughnessFactor, .05, smoothstep(.55, 1., pud)); diffuseColor.rgb = dc; gloss = max(gloss, max(pud, wt * .32));`)
         .replace('#include <normal_fragment_maps>', `
-          { float dF = length(vBP - cameraPosition); float amp = (1. - smoothstep(0., .45, pud)) * (1. - .55 * wt) * smoothstep(60., 8., dF) * .9; vec2 g = vec2(dFdx(hgt), dFdy(hgt)); vec3 dpx = dFdx(vBP), dpy = dFdy(vBP);
+          { float dF = length(vBP - cameraPosition); float amp = ty > 6.5 && ty < 7.5 ? 1. : (1. - smoothstep(0., .45, pud)) * (1. - .55 * wt) * smoothstep(60., 8., dF) * .9; vec2 g = vec2(dFdx(hgt), dFdy(hgt)); vec3 dpx = dFdx(vBP), dpy = dFdy(vBP);
             vec3 N = normalize(vWN); vec3 R1 = cross(dpy, N), R2 = cross(N, dpx); float dt = dot(dpx, R1); vec3 gr = sign(dt) * (g.x * R1 + g.y * R2); vec3 wn = normalize(abs(dt) * N - gr * .012 * amp);
             if (uRain > .01 && dF < 26.) { for (int i = 0; i < 3; i++) { vec2 p = vWP.xz * (1.1 + float(i) * .37) + float(i) * 7.3; vec2 c = floor(p); float r = h21(c + float(i)); float tt = fract(uTime * (1.1 + r * .5) + r * 9.); vec2 o = fract(p) - .5 - (vec2(r, fract(r * 17.)) - .5) * .5; float l = length(o); float w = sin((l - tt * .42) * 46.) * smoothstep(.07, .0, abs(l - tt * .42)) * (1. - tt); wn.xz += normalize(o + 1e-4) * w * .3 * uRain * max(pud, .35); } wn = normalize(wn); }
             normal = normalize((viewMatrix * vec4(wn, 0.)).xyz);
@@ -154,6 +156,7 @@ export function skinMaterials(sk, studio) {
     c_shell2: mk({ color: sk.shell2, roughness: .36, metalness: sk.s2m ?? .05, clearcoat: .8, clearcoatRoughness: .15 }),
     c_dark: mk({ color: sk.dark ?? '#1d2028', roughness: .42, metalness: .55 }), c_gold: mk({ color: sk.gold ?? '#f0a62c', roughness: .22, metalness: 1, envMapIntensity: 1.5 }),
     silk: mk({ color: sk.silk, map: M.silkTex, roughness: .42, sheen: .7, sheenRoughness: .35, sheenColor: new THREE.Color(sk.silk).lerp(new THREE.Color('#fff'), .35), side: THREE.DoubleSide }, { silk: true }),
+    c_cloth: mk({ color: sk.cloth ?? '#2456c9', roughness: .72, sheen: .5, sheenRoughness: .5, sheenColor: new THREE.Color(sk.cloth ?? '#2456c9').lerp(new THREE.Color('#fff'), .3), side: THREE.DoubleSide }),
     c_visor: mk({ color: '#04050a', roughness: .06, metalness: .2, clearcoat: 1, clearcoatRoughness: .02, envMapIntensity: 1.6 }),
     c_glow: mk({ color: '#000', emissive: sk.glow, emissiveIntensity: studio ? 2.2 : 2.8 }), c_hair: mk({ color: sk.hair ?? '#15101c', roughness: .28, metalness: .1, clearcoat: .7, clearcoatRoughness: .2 }), c_white: mk({ color: sk.white ?? '#fffaf0', roughness: .6 }),
   };

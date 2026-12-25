@@ -1,18 +1,10 @@
 import * as THREE from 'three';
 import { Post } from './post.js';
 import { U, BEND } from './materials.js';
+import { ENV_KEYS } from './daynight.js';
+import { FullScreenQuad } from 'three/examples/jsm/postprocessing/Pass.js';
 
 const C = (h) => new THREE.Color(h);
-// az = sun azimuth relative to world -Z (degrees, + = right), el = elevation
-export const MOODS = {
-  golden: { name: 'Golden hour', top: '#3f6fb5', mid: '#f3a672', hor: '#ffd9a0', gnd: '#8a6a55', sun: '#ffb869', sunI: 4.4, az: 28, el: 17, hemi: '#ffd9b8', hemiG: '#7a5a48', hemiI: 1.05, env: 1.0, fog: '#e9b48c', fogS: '#ffc987', fd: .0042, fm: .9, fh: .02, night: .3, wet: 0, rain: 0, wind: .5, exp: 1.02, cloud: .5, cloudC: '#ffd2b0', cloudD: '#b0707a', star: 0, bloom: .38, ray: .55, sat: 1.1, tint: '#fff4e6' },
-  rain: { name: 'Monsoon', top: '#465463', mid: '#77858f', hor: '#a9b5b8', gnd: '#4d5355', sun: '#cfdbe6', sunI: 1.15, az: -24, el: 48, hemi: '#c3d2dc', hemiG: '#565a58', hemiI: 1.15, env: .8, fog: '#8b9aa3', fogS: '#a8b6bd', fd: .0088, fm: .97, fh: .008, night: .55, wet: 1, rain: 1, wind: 1.7, exp: 1.0, cloud: 1, cloudC: '#95a2aa', cloudD: '#4a5560', star: 0, bloom: .45, ray: 0, sat: 1.04, tint: '#eef6ff' },
-  night: { name: 'Night lights', top: '#060a1e', mid: '#141b42', hor: '#4a3a66', gnd: '#15131f', sun: '#8ea6ff', sunI: 1.0, az: -32, el: 38, hemi: '#5a6cc0', hemiG: '#4a3340', hemiI: 1.0, env: .8, fog: '#2a2450', fogS: '#45407c', fd: .0052, fm: .93, fh: .015, night: 1, wet: .42, rain: 0, wind: .4, exp: 1.18, cloud: .32, cloudC: '#3a3a68', cloudD: '#15183a', star: 1, bloom: .72, ray: 0, sat: 1.14, tint: '#f4f0ff' },
-  mist: { name: 'Misty morning', top: '#8fb0cc', mid: '#d3dce0', hor: '#f3ead8', gnd: '#8f9488', sun: '#ffeccb', sunI: 2.1, az: -16, el: 24, hemi: '#dfeaf2', hemiG: '#8a8d78', hemiI: .95, env: .85, fog: '#d5dedf', fogS: '#fff0cd', fd: .0092, fm: .95, fh: .055, night: .12, wet: .22, rain: 0, wind: .25, exp: 1.0, cloud: .6, cloudC: '#ffffff', cloudD: '#c2ced6', star: 0, bloom: .26, ray: .42, sat: 1.0, tint: '#fbfff8' },
-};
-const COLK = ['top', 'mid', 'hor', 'gnd', 'sun', 'hemi', 'hemiG', 'fog', 'fogS', 'cloudC', 'cloudD', 'tint'];
-for (const m of Object.values(MOODS)) for (const k of COLK) m[k] = C(m[k]);
-
 // lod = how far full-detail models reach; bdiv/bmips = glow resolution; shadowSkip = redraw shadows every n frames
 export const QUALITY = {
   ultra: { rfar: 140, dpr: 2, shadow: 4096, msaa: 4, refl: .6, view: 1, parts: 1, rays: 40, bdiv: 2, bmips: 7, lod: 1.6, lamps: 1, skip: 1 },
@@ -23,13 +15,13 @@ export const QUALITY = {
 export const TIERS = ['low', 'medium', 'high', 'ultra'];
 
 const SKY_FS = /* glsl */`
-varying vec3 vD; uniform vec3 top, mid, hor, gnd, sun, cloudC, cloudD; uniform vec3 uSunDir; uniform float cloud, star, uTime, flash; uniform sampler2D uNoise; uniform float envPass;
+varying vec3 vD; uniform vec3 top, mid, hor, gnd, sun, cloudC, cloudD; uniform vec3 uSunDir; uniform float cloud, star, uTime, flash; uniform sampler2D uNoise; uniform float envPass, moon, disc;
 float h(vec3 p){ p = fract(p * .3183099 + .1); p *= 17.; return fract(p.x * p.y * p.z * (p.x + p.y + p.z)); }
 void main(){
   vec3 d = normalize(vD); float y = d.y; vec3 c = mix(hor, mid, smoothstep(0., .22, y)); c = mix(c, top, smoothstep(.12, .72, y));
-  float sd = max(dot(d, uSunDir), 0.); float day = 1. - star; c += sun * (pow(sd, 5.) * .16 + pow(sd, 48.) * .4) * day;
+  float sd = max(dot(d, uSunDir), 0.); float day = 1. - moon; c += sun * (pow(sd, 5.) * .16 + pow(sd, 48.) * .4) * day;
   if (star > .01 && y > 0.) { vec3 q = d * 190.; vec3 i = floor(q); float r = h(i); float s = step(.9955, r) * smoothstep(.5, .1, length(fract(q) - .5)); c += s * star * (.6 + .6 * sin(uTime * 3. + r * 900.)) * smoothstep(.02, .3, y) * 1.6; }
-  float disc = smoothstep(.99945, .9997, sd); if (star > .5) { disc = smoothstep(.9991, .9994, sd); float cr = texture2D(uNoise, d.xy * 9.).r; c += disc * vec3(1.6, 1.65, 1.9) * (.7 + .5 * cr) + pow(sd, 260.) * vec3(.3, .36, .6); } else c += disc * sun * 9. * (1. - cloud * .9) * (1. - envPass);
+  float dk = smoothstep(.99945, .9997, sd) * disc; if (moon > .5) { dk = smoothstep(.9991, .9994, sd) * disc; float cr = texture2D(uNoise, d.xy * 9.).r; c += dk * vec3(1.6, 1.65, 1.9) * (.7 + .5 * cr) + pow(sd, 260.) * vec3(.3, .36, .6) * disc; } else c += dk * sun * 9. * (1. - cloud * .9) * (1. - envPass);
   if (y > .015) { vec2 p = d.xz / (y + .16); vec2 w = vec2(uTime * .0035, uTime * .0016); float n = texture2D(uNoise, p * .055 + w).r * .62 + texture2D(uNoise, p * .15 + w * 1.7).g * .28 + texture2D(uNoise, p * .5 - w).b * .1;
     float n2 = texture2D(uNoise, p * .055 + w + uSunDir.xz * .035).r * .62 + texture2D(uNoise, p * .15 + w * 1.7 + uSunDir.xz * .05).g * .28 + .05; float k = smoothstep(.62 - cloud * .3, .86 - cloud * .24, n); float lit = clamp(.55 + (n - n2) * 5., 0., 1.);
     vec3 cc = mix(cloudD, cloudC, lit) + sun * pow(sd, 8.) * .45 * lit * day + flash * vec3(.8, .9, 1.2) * n; c = mix(c, cc, k * smoothstep(.015, .16, y) * .92); }
@@ -44,7 +36,7 @@ export class Gfx {
     this.hemi = new THREE.HemisphereLight('#fff', '#888', .6); this.scene.add(this.sun, this.sun.target, this.hemi);
     this.lamps = [0, 1].map(() => { const p = new THREE.PointLight('#ffc37a', 0, 15, 1.6); this.scene.add(p); return p; });
     this.head = new THREE.SpotLight('#ffe2b0', 0, 30, .55, .6, 1.4); this.scene.add(this.head, this.head.target);
-    this.su = { top: { value: C('#fff') }, mid: { value: C('#fff') }, hor: { value: C('#fff') }, gnd: { value: C('#fff') }, sun: { value: C('#fff') }, cloudC: { value: C('#fff') }, cloudD: { value: C('#fff') }, uSunDir: { value: new THREE.Vector3(0, 1, 0) }, cloud: { value: 0 }, star: { value: 0 }, uTime: U.uTime, flash: U.uFlash, uNoise: U.uNoise, envPass: { value: 0 } };
+    this.su = { top: { value: C('#fff') }, mid: { value: C('#fff') }, hor: { value: C('#fff') }, gnd: { value: C('#fff') }, sun: { value: C('#fff') }, cloudC: { value: C('#fff') }, cloudD: { value: C('#fff') }, uSunDir: { value: new THREE.Vector3(0, 1, 0) }, cloud: { value: 0 }, star: { value: 0 }, uTime: U.uTime, flash: U.uFlash, uNoise: U.uNoise, envPass: { value: 0 }, moon: { value: 0 }, disc: { value: 1 } };
     const sm = new THREE.ShaderMaterial({ uniforms: this.su, side: THREE.BackSide, depthWrite: false, depthTest: true, vertexShader: 'varying vec3 vD; void main(){ vD = position; vec4 p = projectionMatrix * mat4(mat3(modelViewMatrix)) * vec4(position, 1.); gl_Position = p.xyww; }', fragmentShader: SKY_FS });
     this.sky = new THREE.Mesh(new THREE.SphereGeometry(100, 32, 20), sm); this.sky.renderOrder = 40; this.sky.frustumCulled = false; this.scene.add(this.sky);
     this.moodEnv = {}; this.cur = {}; this.from = null; this.t = 1; this.noReflect = []; this.fx = { blur: 0, ca: 0, hurt: 0, glow: 0, fade: 0, boost: 0 };
@@ -52,30 +44,29 @@ export class Gfx {
   }
   buildEnvs() {   // prefilter one environment per mood
     const pm = new THREE.PMREMGenerator(this.r); const s = new THREE.Scene(); const m = new THREE.Mesh(this.sky.geometry, this.sky.material); s.add(m); this.su.envPass.value = 1;
-    for (const k in MOODS) { this.applySky(MOODS[k]); this.moodEnv[k] = pm.fromScene(s, .02, .1, 200).texture; }
+    for (const k in ENV_KEYS) { this.applySky(ENV_KEYS[k], new THREE.Vector3(.35, .5, -.8).normalize(), k === 'night' || k.endsWith('N')); this.moodEnv[k] = pm.fromScene(s, .02, .1, 200).texture; }
+    this.envMix = pm.fromScene(s, .02, .1, 200);   // same layout: a cube whose mips hold rougher and rougher reflections
+    this.mixQ = new THREE.Mesh(new THREE.BoxGeometry(5, 5, 5), new THREE.ShaderMaterial({ side: THREE.BackSide, blending: THREE.NoBlending, depthTest: false, depthWrite: false, uniforms: { a: { value: null }, b: { value: null }, c: { value: null }, d: { value: null }, w: { value: new THREE.Vector4() }, lod: { value: 0 } }, vertexShader: THREE.ShaderChunk.cube_vert, fragmentShader: 'varying vec3 vWorldDirection; uniform samplerCube a, b, c, d; uniform vec4 w; uniform float lod; void main(){ vec3 u = vWorldDirection; gl_FragColor = vec4(textureLod(a, u, lod).rgb * w.x + textureLod(b, u, lod).rgb * w.y + textureLod(c, u, lod).rgb * w.z + textureLod(d, u, lod).rgb * w.w, 1.); }' })); this.mixQ.frustumCulled = false; this.mixC = new THREE.CubeCamera(1, 10, this.envMix);
     this.su.envPass.value = 0; const st = new THREE.Scene(); st.background = C('#0b0a14');
     const panel = (w, h, x, y, z, c, i) => { const q = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: C(c).multiplyScalar(i), side: 2 })); q.position.set(x, y, z); q.lookAt(0, 0, 0); st.add(q); };
     panel(6, 4, -5, 4, 5, '#ffe6c4', 7); panel(3, 7, 7, 2, 1, '#ff4fa0', 5); panel(3, 7, -7, 1, -3, '#32d6ff', 5); panel(8, 3, 0, 8, 0, '#ffffff', 3); panel(9, 3, 0, 3, -8, '#8a5cff', 3.5);
     this.studioEnv = pm.fromScene(st, .03).texture; pm.dispose();
   }
-  sunDir(m, out) { const a = m.az * Math.PI / 180, e = m.el * Math.PI / 180; return out.set(Math.sin(a) * Math.cos(e), Math.sin(e), -Math.cos(a) * Math.cos(e)); }
-  setMood(k, instant, yaw = 0) {
-    this.mood = k; this.from = { ...this.cur }; for (const c of COLK) this.from[c] = this.cur[c]?.clone(); this.to = MOODS[k]; this.fromDir = this.dir?.clone(); this.toDir = this.sunDir(MOODS[k], new THREE.Vector3()).applyAxisAngle(new THREE.Vector3(0, 1, 0), yaw);
-    this.t = instant || !this.dir ? 1 : 0; if (this.t === 1) this.applyMood(1);
+  applySky(m, dir, moon) { const s = this.su; for (const k of ['top', 'mid', 'hor', 'gnd', 'sun', 'cloudC', 'cloudD']) s[k].value.copy(m[k]); s.cloud.value = m.cloud; s.star.value = m.star; s.uSunDir.value.copy(dir); s.moon.value = moon ? 1 : 0; s.disc.value = m.disc ?? 1; }
+  /** Take the current time of day and weather, and light the world with it. */
+  applyDay(dn, dt = 0, force = false) {
+    const c = this.cur = dn.cur; this.dir = dn.dir; this.applySky(c, dn.dir, dn.moon); this.ld = this.ld || new THREE.Vector3(); this.ld.copy(dn.dir); this.ld.y = Math.max(this.ld.y, .26); this.ld.normalize();
+    U.uFogCol.value.copy(c.fog); U.uFogSun.value.copy(c.fogS); U.uFog.value.set(c.fd * (1 + (1 - (this.Q?.view ?? 1)) * 1.3), c.fm, c.fh, 16); U.uNight.value = c.night; U.uWet.value = c.wet; U.uRain.value = c.rain; U.uWind.value = c.wind; U.uSunDir.value.copy(dn.dir); U.uSunCol.value.copy(c.sun).multiplyScalar(c.sunI * .3);
+    this.sun.color.copy(c.sun); this.sun.intensity = c.sunI; this.hemi.color.copy(c.hemi); this.hemi.groundColor.copy(c.hemiG); this.hemi.intensity = c.hemiI; this.scene.environmentIntensity = c.env;
+    this.scene.environment = this.envMix.texture; const n = this.envMix.texture.mipmaps.length; if (force) { this.mixW(dn); for (let l = 0; l < n; l++) this.mixLod(l); this.envL = 0; } else if (dt > 0 && (this.envF = (this.envF || 0) + 1) % 3 === 0) { if (!this.envL) this.mixW(dn); this.mixLod(this.envL); this.envL = (this.envL + 1) % n; }   // one mip every third frame: no visible cost, no visible step
   }
-  applySky(m, dir) { const s = this.su; for (const k of ['top', 'mid', 'hor', 'gnd', 'sun', 'cloudC', 'cloudD']) s[k].value.copy(m[k]); s.cloud.value = m.cloud; s.star.value = m.star; if (dir) s.uSunDir.value.copy(dir); else this.sunDir(m, s.uSunDir.value); }
-  applyMood(t) {
-    const a = t >= 1 ? this.to : this.from, b = this.to, c = this.cur, e = t * t * (3 - 2 * t);
-    for (const k in b) { if (k === 'name') continue; if (b[k].isColor) { c[k] = c[k] || C('#000'); c[k].copy(a[k]).lerp(b[k], e); } else c[k] = a[k] + (b[k] - a[k]) * e; }
-    this.dir = this.dir || new THREE.Vector3(); this.dir.copy(t >= 1 ? this.toDir : this.fromDir).lerp(this.toDir, e).normalize(); this.applySky(c, this.dir);
-    U.uFogCol.value.copy(c.fog); U.uFogSun.value.copy(c.fogS); U.uFog.value.set(c.fd * (1 + (1 - (this.Q?.view ?? 1)) * 1.3), c.fm, c.fh, 16); U.uNight.value = c.night; U.uWet.value = c.wet; U.uRain.value = c.rain; U.uWind.value = c.wind; U.uSunDir.value.copy(this.dir); U.uSunCol.value.copy(c.sun).multiplyScalar(c.sunI * .3);
-    this.sun.color.copy(c.sun); this.sun.intensity = c.sunI; this.hemi.color.copy(c.hemi); this.hemi.groundColor.copy(c.hemiG); this.hemi.intensity = c.hemiI; this.scene.environment = this.moodEnv[e > .5 || !this.lastEnv ? this.mood : this.lastEnv]; if (t >= 1) this.lastEnv = this.mood;
-    this.scene.environmentIntensity = c.env * (t < 1 ? .55 + .45 * Math.abs(e * 2 - 1) : 1);
+  mixW(dn) { const E = dn.envW, u = this.mixQ.material.uniforms, n0 = this.moodEnv[E[0][0]]; ['a', 'b', 'c', 'd'].forEach((k, i) => (u[k].value = E[i] ? this.moodEnv[E[i][0]] : n0)); u.w.value.set(E[0]?.[1] || 0, E[1]?.[1] || 0, E[2]?.[1] || 0, E[3]?.[1] || 0); }
+  mixLod(l) { const t = this.envMix, z = t.width >> l, r = this.r, sh = r.shadowMap.enabled; this.mixQ.material.uniforms.lod.value = l; this.mixC.activeMipmapLevel = l; t.viewport.set(0, 0, z, z); r.shadowMap.enabled = false; this.mixC.update(r, this.mixQ); r.shadowMap.enabled = sh; t.viewport.set(0, 0, t.width, t.height);
   }
   buildPost() { this.post = new Post(this.r); this.scale = 1; }
   setQuality(q) {
     this.q = q; const Q = this.Q = QUALITY[q], s = this.sun.shadow; if (s.mapSize.x !== Q.shadow) { s.mapSize.set(Q.shadow, Q.shadow); s.map?.dispose(); s.map = null; } this.lamps.forEach((l) => (l.visible = !!Q.lamps)); this.head.visible = !!Q.lamps;
-    this.refl?.dispose(); this.refl = Q.refl ? this.post.target(4, 4, 0, true) : null; U.uRefl.value = this.refl?.texture || null; this.resize(); if (this.cur.fd !== undefined) this.applyMood(this.t);
+    this.refl?.dispose(); this.refl = Q.refl ? this.post.target(4, 4, 0, true) : null; U.uRefl.value = this.refl?.texture || null; this.resize();
   }
   setScale(k) { this.scale = k; this.resize(); }
   resize() {
@@ -95,13 +86,13 @@ export class Gfx {
     this._ff(inv);
   }
   followSun(p, f) {   // keep the shadow box ahead of the player, snapped to texels
-    const t = this.sun.target.position.set(p.x + f.x * 16, 0, p.z + f.y * 16), s = 86 / this.Q.shadow * 4; t.x = Math.round(t.x / s) * s; t.z = Math.round(t.z / s) * s; this.sun.position.copy(t).addScaledVector(this.dir, 85); this.sun.target.updateMatrixWorld();
+    const t = this.sun.target.position.set(p.x + f.x * 16, 0, p.z + f.y * 16), s = 86 / this.Q.shadow * 4; t.x = Math.round(t.x / s) * s; t.z = Math.round(t.z / s) * s; this.sun.position.copy(t).addScaledVector(this.ld, 85); this.sun.target.updateMatrixWorld();
   }
   render(dt, opt = {}) {
-    U.uTime.value += dt; if (this.t < 1) { this.t = Math.min(1, this.t + dt / 1.6); this.applyMood(this.t); }
+    U.uTime.value += dt;
     const c = this.cur, F = this.post.u, fx = this.fx, st = opt.studio; this.r.info.reset();
     F.uExp.value = st ? 1.05 : c.exp; F.uSat.value = st ? 1.08 : c.sat; F.uTint.value.copy(st ? C('#fff') : c.tint); F.uBlur.value = fx.blur; F.uCA.value = fx.ca; F.uHurt.value = fx.hurt; F.uFade.value = fx.fade; F.uBoost.value = fx.boost; F.uRainL.value = st || opt.photo ? 0 : c.rain * (this.Q.parts > .4 ? 1 : 0);
-    if (!st && this.dir) { const v = this._v || (this._v = new THREE.Vector3()); v.copy(this.cam.position).addScaledVector(this.dir, 200).project(this.cam); const on = v.z < 1 && Math.abs(v.x) < 1.5 && Math.abs(v.y) < 1.6; F.uSunS.value.set(v.x * .5 + .5, v.y * .5 + .5, 0); F.uSunC.value.copy(c.sun); F.uRay.value = on && this.Q.rays ? c.ray * (1 - Math.max(0, Math.max(Math.abs(v.x), Math.abs(v.y)) - .9) / .7) : 0; } else F.uRay.value = 0;
+    if (!st && this.dir) { const v = this._v || (this._v = new THREE.Vector3()); v.copy(this.cam.position).addScaledVector(this.dir, 200).project(this.cam); const on = v.z < 1 && Math.abs(v.x) < 1.5 && Math.abs(v.y) < 1.6; F.uSunS.value.set(v.x * .5 + .5, v.y * .5 + .5, 0); F.uSunC.value.copy(c.sun); F.uRay.value = on && this.Q.rays && !c.moon ? c.ray * c.disc * (1 - Math.max(0, Math.max(Math.abs(v.x), Math.abs(v.y)) - .9) / .7) : 0; } else F.uRay.value = 0;
     F.uBloom.value = st ? .22 : (c.bloom + fx.glow) * (.55 + .4 * c.night * c.night); this.post.down.uniforms.th.value = st ? .9 : .95;
     if (!st) this.reflect(opt.polish); this.fc = (this.fc || 0) + 1; const sm = this.r.shadowMap; sm.autoUpdate = st || this.fresh > 0 || this.fc % this.Q.skip === 0; if (this.fresh > 0) this.fresh--; this.post.render(st ? opt.studio.scene : this.scene, st ? opt.studio.cam : this.cam); sm.autoUpdate = true;
   }

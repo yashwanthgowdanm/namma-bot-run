@@ -189,6 +189,17 @@ def clips(g):
     # sitting up with a dosa plate, delighted
     ea = P(pitch=-6, llf=80, lkn=8, llo=14, llt=10, lft=10, lrf=112, lro=10, lrt=6, rkn=60, alf=46, alo=10, all=62, ahl=10, arf=44, aro=12, arl=70, hdp=14, y=.2)
     C['eat'] = ([(0, ea), (8, add(ea, P(arf=66, arl=126, hdp=2, eye=1.2))), (13, add(ea, P(arf=64, arl=124, hdp=4, eye=.25))), (22, add(ea, P(arf=40, arl=72, hdr=10, eye=.25, eyew=1.2))), (30, add(ea, P(arf=44, arl=70, hdr=-10, eye=.25, eyew=1.2))), (40, ea)], 40, True, 'frame')
+    # refuses the food politely, then holds the plate out to share it
+    sg = P(llf=6, lkn=10, lrf=2, rkn=6, llo=5, lro=6, alf=34, arf=34, alo=30, aro=30, all=96, arl=96, alt=-46, art=-46, shL=10, shR=10, hdr=12, eye=.7)
+    C['shrug'] = ([(0, P(llo=5, lro=6, alo=10, aro=10, all=20, arl=20)), (7, sg), (16, add(sg, P(hdr=-10, shL=13, shR=13))), (25, add(sg, P(hdr=8))), (34, P(llo=5, lro=6, alo=10, aro=10, all=20, arl=20))], 34, False, 'frame')
+    of = P(pitch=6, llf=88, lkn=96, lft=8, llo=8, lrf=2, rkn=96, rft=-52, rto=40, lro=6, alf=62, alo=2, all=22, ahl=20, arf=60, aro=4, arl=26, ahr=16, cp=12, sp=6, hdp=12, eye=1.05)
+    C['offer'] = ([(0, of), (15, add(of, P(cp=15, hdr=7, eye=.35, eyew=1.15))), (30, add(of, P(cp=11, hdr=-6, alf=66, arf=64))), (45, of)], 45, True, 'frame')
+    # planted cut for a sharp corner: lean in, push off the outside leg, whip the arms round
+    r0 = C['run'][0]; k0 = r0[0][1]
+    tl = [(0, k0), (3, P(pitch=16, roll=-30, yaw=14, z=-.12, lrf=22, lro=34, rkn=38, rft=14, llf=40, lkn=92, llo=6, alf=-52, alo=30, all=70, arf=60, aro=52, arl=58, cy=26, sy=14, hdy=34, hdr=20, cp=8)),
+          (7, P(pitch=18, roll=-36, yaw=10, z=-.16, lrf=-6, lro=40, rkn=20, rft=-14, llf=62, lkn=84, llo=10, alf=-30, alo=54, all=52, arf=74, aro=34, arl=84, cy=20, sy=10, hdy=26, hdr=24, cp=10)),
+          (11, P(pitch=14, roll=-18, yaw=4, z=-.06, lrf=-30, lro=18, rkn=44, rft=-26, llf=44, lkn=30, llo=6, alf=20, alo=28, all=70, arf=-20, aro=24, arl=80, cy=6, hdy=8, hdr=10)), (15, r0[4][1])]
+    C['turn_L'] = (tl, 15, False, None); C['turn_R'] = ([(t, mir(p)) for t, p in tl], 15, False, None)
     # ---- vehicle and flight
     st = P(llf=84, lkn=84, llo=10, lrf=84, lro=10, rkn=84, alf=52, alo=6, all=34, arf=52, aro=6, arl=34, cp=6, hdp=-4)
     C['drive'] = ([(0, st), (8, add(st, P(alf=60, arf=44, cr=5, hdr=-5))), (16, add(st, P(alf=44, arf=60, cr=-5, hdr=5))), (24, st)], 24, True, None)

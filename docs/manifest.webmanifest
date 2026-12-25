@@ -1,0 +1,24 @@
+{
+ "name": "Namma Bot Run",
+ "short_name": "Bot Run",
+ "description": "An endless runner through Bengaluru, Mysuru, Hampi and Mangaluru.",
+ "start_url": "./",
+ "scope": "./",
+ "display": "fullscreen",
+ "orientation": "any",
+ "background_color": "#0d7a3e",
+ "theme_color": "#0d7a3e",
+ "icons": [
+  {
+   "src": "assets/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "assets/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  }
+ ]
+}

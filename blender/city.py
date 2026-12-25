@@ -199,9 +199,11 @@ def market_buildings():
         z = 11.5 if x == 0 else 9.1; k.lathe([(r, 0), (r, .5), (r * .95, .6), (r * 1.04, r * .5), (r * .92, r * .95), (r * .55, r * 1.35), (r * .12, r * 1.6), (.06, r * 1.9), (0, r * 2.1)], (x, y, z), P('#a8452a'), 28); k.sph(.16, (x, y, z + r * 2.05), St('#e8b53a', .3, 1), 10)
     parapet(k, w, 10, 9, T_, bal=True)
     # Dravidian gopuram
-    k = kit('gopuram', 11); W0 = 9; k.box((W0, 5, 3.6), (-3.1, 2.5, 1.8), P('#b9a58a')) if False else None
+    gopuram('gopuram', ['#2e9c8f', '#e0693f', '#3b7fc4', '#e5b13a', '#c94f7c', '#6bb35a'])
+def gopuram(name, pal, plain=False):
+    k = kit(name, 11); W0 = 9; k.box((W0, 5, 3.6), (-3.1, 2.5, 1.8), P('#b9a58a')) if False else None
     for sx in (-1, 1): k.box((3.1, 5, 4.4), (sx * 3.05, 2.5, 2.2), P('#bfa98a', .9), b=.06); [k.box((.3, .3, 4), (sx * (1.75 + i * 1.3), -.05, 2), P('#d8c5a4'), b=.05) for i in range(3)]
-    k.box((W0 + .6, 5.4, .5), (0, 2.5, 4.6), P('#d8c5a4'), b=.08); k.box((3, 4.6, .5), (0, 2.5, 4.2), P('#8a7257')); k.box((2.8, .2, 4), (0, 2.4, 2), P('#3a1f12')); pal = ['#2e9c8f', '#e0693f', '#3b7fc4', '#e5b13a', '#c94f7c', '#6bb35a']
+    k.box((W0 + .6, 5.4, .5), (0, 2.5, 4.6), P('#d8c5a4'), b=.08); k.box((3, 4.6, .5), (0, 2.5, 4.2), P('#8a7257')); k.box((2.8, .2, 4), (0, 2.4, 2), P('#3a1f12'))
     z = 4.85
     for t in range(6):
         w = (W0 - .4) * (1 - t * .135); d = 4.8 * (1 - t * .13); h = 1.75 - t * .13; yb = 2.5
@@ -209,9 +211,9 @@ def market_buildings():
         for i in range(m):
             x = (i - (m - 1) / 2) * w / m * .98
             for y, ro in ((yb - d / 2 - .05, 0), (yb + d / 2 + .05, 180)):
-                k.box((w / m * .62, .3, h * .62), (x, y, z + h * .36), P(pal[(t + i + 2) % 6]), b=.03); k.sph(w / m * .3, (x, y, z + h * .7), P(pal[(t + i + 3) % 6]), 10, (1, .6, .9)); k.sph(.13, (x, y - .16 * (1 if ro == 0 else -1), z + h * .62), P('#f2c9a0'), 8); k.sph(.16, (x, y - .15 * (1 if ro == 0 else -1), z + h * .34), P(pal[(i + t) % 6]), 8, (1, .7, 1.4)); k.lathe([(.05, 0), (.02, .16), (0, .18)], (x, y, z + h + .1), St('#e8b53a', .3, 1), 6)
+                k.box((w / m * .62, .3, h * .62), (x, y, z + h * .36), P(pal[(t + i + 2) % 6]), b=.03); k.sph(w / m * .3, (x, y, z + h * .7), P(pal[(t + i + 3) % 6]), 10, (1, .6, .9)); (None if plain else k.lathe([(.05, 0), (.17, .1), (.12, .3), (.05, .5), (0, .62)], (x, y - .12 * (1 if ro == 0 else -1), z + h * .12), P(pal[(i + t) % 6]), 8)); k.lathe([(.05, 0), (.02, .16), (0, .18)], (x, y, z + h + .1), St('#e8b53a', .3, 1), 6)
         z += h + .08
-    k.loft([(0, 1.7, .9, 0, 0, 3), (.5, 1.75, .95, 0, 0, 2.6), (1.1, 1.5, .75, 0, 0, 2.2), (1.45, 1.1, .2, 0, 0, 2)], P('#e0693f'), 28, 4, T(0, 2.5, z)); [k.lathe([(.08, 0), (.16, .14), (.1, .3), (.03, .4), (.05, .5), (0, .66)], (x, 2.5, z + 1.35), St('#ffc93c', .2, 1), 10) for x in (-1, -.5, 0, .5, 1)]
+    k.loft([(0, 1.7, .9, 0, 0, 3), (.5, 1.75, .95, 0, 0, 2.6), (1.1, 1.5, .75, 0, 0, 2.2), (1.45, 1.1, .2, 0, 0, 2)], P(pal[1]), 28, 4, T(0, 2.5, z)); [k.lathe([(.08, 0), (.16, .14), (.1, .3), (.03, .4), (.05, .5), (0, .66)], (x, 2.5, z + 1.35), St('#ffc93c', .2, 1), 10) for x in (-1, -.5, 0, .5, 1)]
     for i in range(24): a = i / 23; k.sph(.1, (-1.6 + 3.2 * a, -.2, 4.05 - .55 * sin(pi * a)), P('#ff9d1e' if i % 2 else '#ffd83b'), 8)
 
 
@@ -272,7 +274,7 @@ def landmarks():
         k.cyl(r * .72, r * .9, (x, y, z + r * .5), P('#8f7d63'), 20); q = z + r * .95; k.lathe([(r * 1.2, 0), (r * 1.22, .16), (r * 1.02, .22), (r * 1.08, r * .35), (r * .98, r * .7), (r * .66, r * 1.05), (r * .2, r * 1.24), (r * .1, r * 1.4), (r * .15, r * 1.5), (.03, r * 1.75), (0, r * 1.9)], (x, y, q), P(G, .6), 32)
         k.lathe([(.08, 0), (.2, .16), (.08, .34), (.16, .5), (0, .95)], (x, y, q + r * 1.6), St('#ffc93c', .2, 1), 12)
     dome(0, 8, 16.3, 4.2, 16); [dome(x, y, 13, 1.7) for x in (-24, 24) for y in (4.4, 14)]; [dome(x, 5, 13, 1.2, 8) for x in (-9.5, 9.5)]
-    k.tube([(0, 8, 27), (0, 8, 33)], .06, STEEL, 8); [k.box((1.8, .03, .4), (.95, 8, 32.6 - i * .4), P(c, .8)) for i, c in enumerate(('#ff9933', '#ffffff', '#138808'))]
+    k.tube([(0, 8, 27), (0, 8, 33)], .06, STEEL, 8); [k.box((1.8, .03, .4), (.95, 8, 32.6 - i * .4), P(c, .8)) for i, c in enumerate(('#ff9933', '#ffffff', '#138808'))]; [k.torus(.13, .02, (.95, 8 + q, 32.2), P('#000080', .8), 14, 4, (90, 0, 0)) for q in (-.02, .02)]
     k = kit('redcourt', 42); C, T_ = '#b03a2e', '#fff1e0'; W_ = 34; body(k, W_, 10, 8.4, C, (4.2, 8.3), T_)        # red Gothic court / library
     for i in range(13):
         x = -15 + i * 2.5; [window(k, x, z, 1.1, 1.8, 0, T_, arch=True) for z in (2.0, 6.0) if abs(x) > 3]; k.box((.3, .3, 8), (x - 1.25, -.08, 4), P(T_), b=.04)
@@ -355,24 +357,31 @@ def trees():
 # ------------------------------------------------------------ people (stylised, stand on the pavement, never in the way)
 def people():
     skin = ['#8d5a3b', '#a56b46', '#6f452c', '#b97d55']; HR = P('#17110f', .4)
-    def person(name, seed, kind, top, bot, sk):
+    def person(name, seed, kind, top, bot, sk, tache=False, hair='#17110f', scarf=None):
         k = kit(name, seed); S_ = P(skin[sk], .6)
         k.lathe([(0, 0), (.05, .0), (.06, .06), (0, .07)], (0, 0, 1.36), S_, 12); k.sph(.125, (0, -.005, 1.56), S_, 20, (.9, 1, 1.08)); [k.sph(.013, (x * .045, -.118, 1.575), BLK, 8) for x in (1, -1)]; k.sph(.018, (0, -.13, 1.545), S_, 8); k.tube([(-.03, -.118, 1.51), (0, -.124, 1.502), (.03, -.118, 1.51)], .006, P('#a8483f'), 6)
-        if kind == 'saree':
+        HR = P(hair, .4)
+        if kind in ('salwar', 'hijab'):
+            [k.loft([(.06, .05, .055, x * .08, 0, 2.3), (.45, .07, .075, x * .08, 0, 2.3), (.7, .08, .09, x * .07, 0, 2.3)], P(bot, .7), 16, 3) for x in (1, -1)]; [k.box((.09, .24, .06), (x * .085, -.045, .03), P('#8a5a33', .6), b=.028, seg=2) for x in (1, -1)]
+            k.loft([(.42, .21, .17, 0, 0, 2.2), (.7, .185, .145, 0, 0, 2.2), (.98, .135, .105, 0, 0, 2.2), (1.2, .16, .115, 0, -.005, 2.3), (1.34, .15, .085, 0, 0, 2.3), (1.4, .05, .05, 0, 0, 2)], P(top, .65), 26, 4); k.loft([(.42, .216, .176, 0, 0, 2.2), (.47, .212, .172, 0, 0, 2.2)], St('#e8b53a', .4, .6), 26, 1, cap=False)
+            if kind == 'hijab': k.sph(.152, (0, .012, 1.565), P(scarf, .75), 20, (.93, .98, 1.08)); k.patch((0, .004, 1.555), (.145, .152, .16), 38, 42, S_, 22, 4, 1.03, 2.2); [k.sph(.013, (x * .045, -.158, 1.575), BLK, 8) for x in (1, -1)]; k.tube([(-.03, -.156, 1.505), (0, -.161, 1.497), (.03, -.156, 1.505)], .006, P('#a8483f'), 6); k.loft([(1.22, .16, .125, 0, 0, 2.2), (1.36, .14, .11, 0, 0, 2.2), (1.45, .1, .1, 0, .005, 2.1)], P(scarf, .75), 22, 3)
+            else: k.sph(.138, (0, .018, 1.585), HR, 18, (.95, .98, 1.02), lo=-12); k.tube([(0, .12, 1.56), (.02, .17, 1.4), (0, .16, 1.15)], [.05, .045, .02], HR, 10); k.ribbon([((-.13, .1, 1.0), (1, 0, 0)), ((-.13, .1, 1.25), (1, 0, 0)), ((-.1, 0, 1.4), (1, 0, .1)), ((0, -.1, 1.3), (0, 0, 1)), ((.1, 0, 1.4), (1, 0, -.1)), ((.13, .1, 1.25), (1, 0, 0)), ((.13, .1, .95), (1, 0, 0))], .1, P(scarf, .6), thick=.015)
+        elif kind == 'saree':
             k.loft([(.02, .2, .19, 0, 0, 2.2), (.5, .17, .15, 0, 0, 2.2), (.85, .165, .13, 0, 0, 2.2), (1.0, .125, .1, 0, 0, 2.2), (1.2, .155, .115, 0, -.005, 2.3), (1.34, .15, .085, 0, 0, 2.3), (1.4, .05, .05, 0, 0, 2)], P(bot, .5), 26, 4); k.loft([(.02, .206, .196, 0, 0, 2.2), (.12, .198, .186, 0, 0, 2.2)], St('#e8b53a', .35, .8), 26, 1, cap=False); [k.box((.022, .02, .8), (-.06 + i * .03, -.165, .42), P(bot, .45), b=.008) for i in range(5)]
             k.ribbon([((-.15, -.09, .98), (.2, 0, 1)), ((-.06, -.135, 1.12), (.2, 0, 1)), ((.07, -.13, 1.27), (.3, 0, 1)), ((.13, -.05, 1.4), (1, 0, .2)), ((.13, .06, 1.38), (1, 0, 0)), ((.14, .13, 1.1), (1, 0, 0)), ((.15, .15, .72), (1, 0, 0))], .17, P(top, .5), thick=.02); k.sph(.135, (0, .022, 1.585), HR, 18, (.95, .95, 1.02), lo=-20); k.sph(.07, (0, .13, 1.53), HR, 14); k.torus(.062, .018, (0, .135, 1.54), P('#ffffff', .8), 12, 6, (80, 0, 0)); k.sph(.01, (0, -.128, 1.615), P('#d5202a'), 8); [k.sph(.015, (x * .115, -.01, 1.51), St('#e8b53a', .3, 1), 8) for x in (1, -1)]
         else:
             if kind == 'lungi': k.loft([(.1, .17, .15, 0, 0, 2.3), (.5, .17, .14, 0, 0, 2.3), (.9, .16, .115, 0, 0, 2.3)], P(bot, .7), 24, 3); [k.loft([(0, .045, .1, x * .08, -.03, 2.4), (.06, .04, .06, x * .08, 0, 2.3), (.2, .04, .045, x * .08, 0, 2.2)], S_, 12, 2) for x in (1, -1)]
-            else: [k.loft([(.06, .055, .06, x * .085, 0, 2.3), (.45, .062, .07, x * .085, 0, 2.3), (.88, .085, .1, x * .07, 0, 2.3)], P(bot, .75), 16, 3) for x in (1, -1)]; [k.box((.1, .26, .08), (x * .088, -.045, .04), P('#f3f3f3' if kind == 'tech' else '#3a241a', .6), b=.035, seg=2) for x in (1, -1)]
+            else: [k.loft([(.06, .055, .06, x * .085, 0, 2.3), (.45, .062, .07, x * .085, 0, 2.3), (.88, .085, .1, x * .07, 0, 2.3)], P(bot, .75), 16, 3) for x in (1, -1)]; [k.box((.1, .26, .08), (x * .088, -.045, .04), P('#f3f3f3' if 'tech' in kind else '#3a241a', .6), b=.035, seg=2) for x in (1, -1)]
             k.loft([(.84, .16, .115, 0, 0, 2.5), (1.0, .165, .12, 0, 0, 2.5), (1.25, .2, .12, 0, 0, 2.5), (1.36, .14, .085, 0, 0, 2.4), (1.4, .055, .055, 0, 0, 2)], P(top, .75), 24, 4); k.sph(.136, (0, .015, 1.59), HR, 18, (.93, .98, 1.02), lo=-5)
-            if kind != 'tech': k.tube([(-.05, -.124, 1.525), (0, -.132, 1.533), (.05, -.124, 1.525)], [.008, .013, .008], HR, 6)
-            else: k.box((.15, .012, .045), (0, -.128, 1.575), BLK, b=.01); k.box((.05, .01, .07), (.0, -.13, 1.08), P('#ffffff'), b=.005); k.tube([(-.07, -.09, 1.36), (0, -.125, 1.12), (.07, -.09, 1.36)], .005, P('#1746a2'), 5); k.box((.24, .12, .34), (0, .16, 1.18), P('#2a3a55', .8), b=.05, seg=2)
+            if kind == 'womantech': k.sph(.142, (0, .02, 1.585), HR, 18, (.95, 1, 1.03), lo=-25); k.tube([(0, .12, 1.63), (0, .2, 1.58), (0, .19, 1.38)], [.045, .05, .018], HR, 10); k.box((.05, .01, .07), (.0, -.13, 1.08), P('#ffffff'), b=.005); k.tube([(-.07, -.09, 1.36), (0, -.125, 1.12), (.07, -.09, 1.36)], .005, P('#d81b60'), 5); k.box((.24, .12, .34), (0, .17, 1.16), P('#5a2a55', .8), b=.05, seg=2)
+            elif kind != 'tech' and tache: k.tube([(-.05, -.124, 1.525), (0, -.132, 1.533), (.05, -.124, 1.525)], [.008, .013, .008], HR, 6)
+            elif kind == 'tech': k.box((.15, .012, .045), (0, -.128, 1.575), BLK, b=.01); k.box((.05, .01, .07), (.0, -.13, 1.08), P('#ffffff'), b=.005); k.tube([(-.07, -.09, 1.36), (0, -.125, 1.12), (.07, -.09, 1.36)], .005, P('#1746a2'), 5); k.box((.24, .12, .34), (0, .16, 1.18), P('#2a3a55', .8), b=.05, seg=2)
         up = seed % 3
         for x in (1, -1):
             sh = Vector((x * .19, 0, 1.31)); A = {0: [(x * .24, -.02, 1.08), (x * .23, -.12, .88)], 1: [(x * .25, -.06, 1.1), (x * .14, -.26, 1.14)] if x > 0 else [(x * .24, 0, 1.08), (x * .22, -.08, .86)], 2: [(x * .3, -.03, 1.42), (x * .3, -.08, 1.68)] if x > 0 else [(x * .24, 0, 1.08), (x * .22, -.08, .86)]}[up]
             k.tube([sh, A[0]], [.056, .046], P(top, .75), 10); k.tube([A[0], A[1]], [.04, .03], S_, 10); k.sph(.043, A[1], S_, 10)
             if up == 1 and x > 0: k.box((.075, .012, .15), (A[1][0], A[1][1] - .02, A[1][2] + .06), BLK, (-20, 0, 0), b=.01)
-    person('ppl1', 1, 'saree', '#c2185b', '#0d6b5e', 0); person('ppl2', 2, 'saree', '#ffb703', '#8e1450', 1); person('ppl3', 3, 'shirt', '#f4efe4', '#3b4a5a', 2); person('ppl4', 4, 'tech', '#2e86ab', '#2b2f3a', 3); person('ppl5', 5, 'lungi', '#ffffff', '#e8e0d0', 0); person('ppl6', 6, 'saree', '#e4572e', '#3b2a8c', 3); person('ppl7', 7, 'tech', '#7ac74f', '#4b4f5a', 1); person('ppl8', 8, 'shirt', '#d9695a', '#20242c', 2)
+    person('ppl1', 1, 'saree', '#c2185b', '#0d6b5e', 0); person('ppl2', 2, 'saree', '#ffb703', '#8e1450', 1); person('ppl3', 3, 'shirt', '#f4efe4', '#3b4a5a', 2); person('ppl4', 4, 'tech', '#2e86ab', '#2b2f3a', 3); person('ppl5', 5, 'lungi', '#ffffff', '#e8e0d0', 0); person('ppl6', 6, 'saree', '#e4572e', '#3b2a8c', 3); person('ppl7', 7, 'tech', '#7ac74f', '#4b4f5a', 1); person('ppl8', 8, 'shirt', '#d9695a', '#20242c', 2, True); person('ppl9', 9, 'womantech', '#f2b632', '#2f4a78', 1); person('ppl10', 10, 'hijab', '#2a7f86', '#e9e2d2', 3, scarf='#d98aa6'); person('ppl11', 11, 'salwar', '#7a3fa0', '#f1e6cf', 0, scarf='#f2b632'); person('ppl12', 12, 'womantech', '#ff7a5a', '#20242c', 2); person('ppl13', 13, 'shirt', '#9db8d9', '#5a5346', 1, hair='#c9c5bd'); person('ppl14', 14, 'tech', '#e8edf2', '#3a3f4c', 0)
 
 
 # ------------------------------------------------------------ stalls and street furniture
@@ -425,7 +434,7 @@ def furniture():
     k = kit('marigoldarch', 106); [k.box((.22, .22, 5), (s * 5, 0, 2.5), WOOD, b=.03) for s in (1, -1)]; [[k.sph(.085, (s * 5 + .17 * cos(a * 1.9), .17 * sin(a * 1.9), .1 + a * .13), P(['#ff8c1a', '#ffd83b'][a % 2], .85), 6) for a in range(37)] for s in (1, -1)]
     for q in range(5): [k.sph(.1, (-5 + 2 * q + 2 * i / 10, 0, 5 - .55 * sin(pi * i / 10)), P(['#ff8c1a', '#ffd83b', '#ffffff'][(i + q) % 3], .85), 7) for i in range(11)]; [k.sph(.08, (-4 + 2 * q, 0, 4.4 - j * .13), P(['#ff8c1a', '#2f8f3a'][j % 2], .85), 6) for j in range(6)]
     k = kit('gantry', 107); [k.box((.3, .3, 7), (s * 5.3, 0, 3.5), STEEL, b=.04) for s in (1, -1)]; [k.box((10.9, .14, .14), (0, y, z), STEEL) for y in (-.2, .2) for z in (6.2, 7.0)]; [k.tube([(-5.2 + i * .8, 0, 6.2), (-4.8 + i * .8, 0, 7), (-4.4 + i * .8, 0, 6.2)], .035, STEEL, 5) for i in range(13)]
-    for n in ('mg', 'metro', 'park', 'market', 'tech'): k = kit('sgn_' + n, 110); k.box((4.3, .12, 1.45), (0, 0, 0), St('#d9dde2', .4, .5), b=.05); k.panel(4.1, 1.31, (0, -.07, 0), sign('s_' + n)); k.box((3.9, .2, .05), (0, -.4, .8), LAMP); 
+    for n in ('mg', 'metro', 'park', 'market', 'tech', 'mysuru', 'hampi', 'mlr'): k = kit('sgn_' + n, 110); k.box((4.3, .12, 1.45), (0, 0, 0), St('#d9dde2', .4, .5), b=.05); k.panel(4.1, 1.31, (0, -.07, 0), sign('s_' + n)); k.box((3.9, .2, .05), (0, -.4, .8), LAMP); 
     for n in ('arrowL', 'arrowR'): k = kit(n, 111); k.box((1.4, .1, 1.4), (0, 0, 0), BLK, b=.04); k.panel(1.3, 1.3, (0, -.06, 0), sign(n))
 
 
@@ -468,12 +477,121 @@ def obstacles():
     k = kit('ramp', 154); k.prism([(-1.05, 0), (1.05, 0), (1.05, .06), (-1.05, .06)], .1, STEEL)
 
 
+# ------------------------------------------------------------ Mysuru
+def onion(k, x, y, z, r, col, gold=True, rib=0):
+    k.lathe([(r * 1.02, 0), (r * 1.06, .12), (r * 1.0, .2), (r * 1.12, r * .5), (r * 1.02, r * .95), (r * .62, r * 1.4), (r * .16, r * 1.72), (.07, r * 2.0)], (x, y, z), P(col, .5), 24); k.lathe([(.06, 0), (r * .15, r * .12), (.05, r * .26), (r * .1, r * .38), (0, r * .75)], (x, y, z + r * 1.86), St('#ffc93c', .2, 1), 10)
+def arcade(k, x0, x1, y, z, h, n, col, trim, dark='#4a3a34', lit=True):
+    w = (x1 - x0) / n
+    k.box((x1 - x0, .12, h), ((x0 + x1) / 2, y + .75, z + h / 2), P(dark)); k.box((x1 - x0 - .4, .1, .1), ((x0 + x1) / 2, y + .5, z + h * .86), WARM)
+    for i in range(n + 1): k.lathe([(.2, 0), (.24, .12), (.14, .26), (.13, h * .55), (.21, h * .62)], (x0 + i * w, y, z), P(col), 10)
+    for i in range(n):
+        x = x0 + (i + .5) * w; m = 9; r = w * .5 - .13; pts = [(x + r * cos(pi * j / m), z + h * .6 + min(h * .3, r * 1.05) * sin(pi * j / m) * (1 + .12 * abs(sin(pi * j / m * 2.5)))) for j in range(m + 1)]
+        top = z + h; k.commit([(p, y - .1, q) for p, q in pts] + [(x + (w / 2) * (1 - 2 * j / m), y - .1, top) for j in range(m + 1)], [(j + 1, j, m + 1 + j, m + 2 + j) for j in range(m)], P(col)); k.tube([(p, y - .1, q) for p, q in pts], .05, P(trim), 5)
+    k.box((x1 - x0 + .5, .55, .26), ((x0 + x1) / 2, y, z + h), P(trim), b=.05)
+def bulbs(k, pts):   # the palace is famous for its lights: they come on after dark
+    for p in pts: k.box((.11, .11, .11), p, St('#ffca6a', e=6, night=True))
+def mysuru():
+    k = kit('mysorepalace', 201); G, T_, D = '#d8c9b4', '#f3e8d2', '#a63a4e'; W_ = 58
+    k.box((W_, 15, 1.0), (0, 8, .5), P('#b9a78e'), b=.06); k.box((W_ - 1.4, 12.6, 11.2), (0, 9.4, 6.6), P(G), b=.08)
+    for z, h in ((1.0, 4.4), (5.65, 3.7), (9.6, 2.9)): arcade(k, -28, -8.2, 2.3, z, h, 9, G, T_); arcade(k, 8.2, 28, 2.3, z, h, 9, G, T_)
+    k.box((16.4, 13.4, 12.4), (0, 8.6, 7.2), P(G), b=.08); arcade(k, -7.6, 7.6, 1.5, 1.0, 5.6, 5, G, T_); arcade(k, -7.6, 7.6, 1.5, 6.9, 5.2, 5, G, T_)
+    for i in range(7): k.box((16 - i * .3, .5, .16), (0, -1.6 + i * .5, .08 + i * .16), P(T_ if i % 2 else G)); 
+    for x in (-28.4, -8, 8, 28.4):   # corner towers
+        k.box((3.0, 3.0, 15.2), (x, 3.0, 7.6), P(T_), b=.1); [window(k, x, z, 1.0, 1.9, 1.48, '#ffffff', arch=True, mull=0, sill=False) for z in (3.4, 7.6, 11.4)]; k.box((3.6, 3.6, .35), (x, 3.0, 15.2), P(G), b=.06)
+        [k.lathe([(.13, 0), (.1, 1.9)], (x + a * 1.3, 3 + b_ * 1.3, 15.3), P(T_), 8) for a in (-1, 1) for b_ in (-1, 1)]; k.box((3.4, 3.4, .25), (x, 3, 17.2), P(G), b=.05); onion(k, x, 3, 17.3, 1.5, D)
+    for i, (w, h) in enumerate(((9, 4.2), (6.8, 4.0), (4.8, 3.6))):   # central five-storey tower
+        z = 13.2 + sum((4.2, 4.0, 3.6)[:i]); k.box((w, w * .85, h), (0, 7.4, z + h / 2), P([G, T_, G][i]), b=.08); k.box((w + .7, w * .85 + .7, .3), (0, 7.4, z + h), P(T_), b=.06); m = 4 - i; [window(k, (j - (m - 1) / 2) * w / m, z + h * .48, w / m * .5, h * .5, 7.4 - w * .425 - .02, '#ffffff', arch=True, mull=0, sill=False) for j in range(m)]; [onion(k, a * w * .46, 7.4 - w * .38, z + h + .15, .55, D) for a in (-1, 1)]
+    k.lathe([(2.6, 0), (2.6, .8), (2.9, 1.0), (2.5, 1.1)], (0, 7.4, 25.1), P(T_), 24); onion(k, 0, 7.4, 26.1, 2.4, '#e5b13a')
+    B_ = [(x, y, z) for z, y in ((5.45, 1.9), (9.4, 1.9), (12.6, 1.9)) for x in np.arange(-28, 28.1, .8) if abs(x) > 8.6] + [(x, 1.1, z) for z in (6.75, 12.25) for x in np.arange(-7.6, 7.7, .7)] + [(s * w / 2, 7.4 - w * .425 - .1, z + q) for w, z, h in ((9, 13.2, 4.2), (6.8, 17.4, 4.0), (4.8, 21.4, 3.6)) for s in (-1, 1) for q in np.arange(0, h, .6)] + [(x + s * 1.55, 1.44, z) for x in (-28.4, -8, 8, 28.4) for s in (-1, 1) for z in np.arange(1.2, 15, .8)] + [(2.6 * cos(a), 7.4 + 2.6 * sin(a) * -1, 26.1 + .2) for a in np.arange(0, pi, .25)]
+    bulbs(k, B_)
+    k = kit('mygate', 202)      # royal gateway you run through
+    for s in (1, -1):
+        k.box((3.6, 3.4, 9.4), (s * 6.9, 0, 4.7), P(T_), b=.1); [window(k, s * 6.9, z, 1.2, 2.0, -1.72, '#ffffff', arch=True, mull=0, sill=False) for z in (2.8, 6.6)]; k.box((4.1, 3.9, .35), (s * 6.9, 0, 9.4), P(G), b=.06); onion(k, s * 6.9, 0, 9.6, 1.5, D)
+        for z in (.6, 4.6): k.box((3.9, 3.7, .3), (s * 6.9, 0, z), P(G), b=.05)
+    m = 16; pts = [(5.1 * cos(pi * j / m), 5.2 + 3.0 * sin(pi * j / m)) for j in range(m + 1)]
+    for y, o in ((-1.2, 0), (1.2, 1)): f = [(j + 1, j, m + 1 + j, m + 2 + j) for j in range(m)]; k.commit([(x, y, z) for x, z in pts] + [(5.1 * (1 - 2 * j / m), y, 10.4) for j in range(m + 1)], f if not o else [q[::-1] for q in f], P(G))
+    k.commit([(x, -1.2, z) for x, z in pts] + [(x, 1.2, z) for x, z in pts], [(j, j + 1, m + 2 + j, m + 1 + j) for j in range(m)], P(T_)); k.box((10.6, 2.8, .4), (0, 0, 10.5), P(T_), b=.08); k.panel(4.6, 1.47, (0, -1.24, 9.35), sign('s_mysuru')); [onion(k, x, 0, 10.7, .6, D) for x in (-3.4, 3.4)]; onion(k, 0, 0, 10.7, 1.1, '#e5b13a'); bulbs(k, [(x, -1.3, z) for x, z in pts] + [(x, -1.5, 10.5) for x in np.arange(-5, 5.1, .7)])
+    k = kit('church', 203); C = '#cbbfa8'                                   # neo-Gothic twin spires, as at St Philomena's
+    k.box((13, 20, 11), (0, 11.5, 5.5), P(C), b=.06); k.prism([(-6.8, 0), (6.8, 0), (0, 5.2)], 20.4, P('#8a5a48'), T(0, 11.5, 11)); k.box((6, 1, 14), (0, 1.2, 7), P(C), b=.05); k.prism([(-3.2, 0), (3.2, 0), (0, 3)], 1.1, P('#e6dcc8'), T(0, 1.2, 14))
+    k.lathe([(0, 0), (1.5, 0), (1.5, .1), (0, .12)], (0, .66, 10.4), St('#7a9ad8', e=1.4, night=True), 24, (90, 0, 0)); k.torus(1.55, .16, (0, .66, 10.4), P('#e6dcc8'), 26, 8, (90, 0, 0)); [k.box((.08, .1, 3), (0, .58, 10.4), P('#e6dcc8'), (0, a, 0)) for a in (0, 45, 90, 135)]
+    for x, h in ((0, 4.6), (-1.0, 0), (1.0, 0)):
+        if h: k.box((2.0, .3, 3.4), (x, .6, 1.7), P('#5a3318'), b=.03); k.prism([(-1.2, 0), (1.2, 0), (0, 1.7)], .4, P('#5a3318'), T(0, .62, 3.4)); k.tube([(-1.3, .5, 0), (-1.3, .5, 3.4), (0, .5, 5.4), (1.3, .5, 3.4), (1.3, .5, 0)], .14, P('#e6dcc8'), 8)
+    for x in (-5, 5):
+        k.box((3.6, 3.6, 17), (x, 1.6, 8.5), P(C), b=.06); [(window(k, x, z, .9, 2.6, -.22, '#e6dcc8', arch=True, mull=0, sill=False)) for z in (4, 9, 14)]; [k.box((.4, .4, 17.6), (x + a * 1.8, 1.6 + b_ * 1.8, 8.8), P('#e6dcc8'), b=.05) for a in (-1, 1) for b_ in (-1, 1)]; [k.lathe([(.3, 0), (0, 2)], (x + a * 1.8, 1.6 + b_ * 1.8, 17.6), P('#e6dcc8'), 8) for a in (-1, 1) for b_ in (-1, 1)]
+        k.lathe([(2.1, 0), (.12, 11), (0, 11.2)], (x, 1.6, 17), P('#b7ab95'), 8); k.box((.1, .1, 1.5), (x, 1.6, 28.8), St('#ffc93c', .2, 1)); k.box((.8, .1, .1), (x, 1.6, 29.1), St('#ffc93c', .2, 1))
+    for n, (c, nm, nm2, dm) in enumerate((('#f3e2b0', 'mysilk', 'sandal', D), ('#efd3c2', 'sweets', 'coffee', '#5b8a72'))):   # heritage shop houses
+        k = kit(f'my{n+1}', 210 + n); w = 12; body(k, w, 8, 8.6, c, (3.8, 8.5), '#ffffff', True); shop(k, -3, 5.1, name=nm, aw=('#0c5a4a', '#ffe9b0'), kind='silk' if n == 0 else 'food'); shop(k, 3, 5.1, name=nm2, aw=('#8e2f1d', '#fff1c7'))
+        for i in range(5): window(k, -4.6 + i * 2.3, 6.1, 1.15, 2.2, 0, '#ffffff', arch=True, shut='#2f6f5e' if n else '#8a4b2a')
+        balcony(k, 0, 4.7, 4.8, 1.0, '#ffffff'); parapet(k, w, 8, 8.6, '#ffffff', bal=True); [onion(k, x, .5, 9.3, .75, dm) for x in (-5.4, 5.4)]; k.lathe([(1.5, 0), (1.5, 1.2), (1.7, 1.35)], (0, 1.8, 8.7), P('#ffffff'), 16); onion(k, 0, 1.8, 10.0, 1.35, dm); bulbs(k, [(x, -.2, 8.75) for x in np.arange(-5.8, 5.9, .65)])
+
+
+# ------------------------------------------------------------ Hampi
+def rocks(k, n, spread, size, cols, seedy=0):
+    g = k.rng
+    for i in range(n):
+        r = size * (.55 + g.random() * .75); a = g.random() * 6.28; d = spread * math.sqrt(g.random()); m, q = 11, 7; v, f = [], []; ph = g.random(3) * 6
+        for j in range(q + 1):
+            for l in range(m): b_, c_ = -pi / 2 + pi * j / q, 2 * pi * l / m; cb = cos(b_); s = 1 + .13 * cb * sin(c_ * 2 + ph[0]) + .1 * sin(b_ * 3 + ph[1]) + .08 * cb * sin(c_ * 3 + b_ * 2 + ph[2]); v.append((r * s * cos(b_) * cos(c_) * 1.12, r * s * cos(b_) * sin(c_), r * s * sin(b_) * .84))
+        f = [(j * m + l, j * m + (l + 1) % m, (j + 1) * m + (l + 1) % m, (j + 1) * m + l) for j in range(q) for l in range(m)]
+        z = r * .62 + (i // max(1, n // 2)) * size * 1.02 * (1 - d / (spread + .01) * .6); k.commit(v, f, P(cols[i % len(cols)], .92, jit=.1), T(d * cos(a), d * sin(a), z) @ R(g.random() * 30, g.random() * 30, g.random() * 360))
+def pillar(k, x, y, h, c, c2, z=0): k.box((.62, .62, .4), (x, y, z + .2), P(c2), b=.04); k.box((.42, .42, h * .28), (x, y, z + .4 + h * .14), P(c), b=.03); k.lathe([(.24, 0), (.27, .06), (.21, .12), (.21, h * .28), (.27, h * .32)], (x, y, z + .4 + h * .28), P(c2), 8); k.box((.42, .42, h * .2), (x, y, z + .4 + h * .7), P(c), b=.03); k.box((.95, .95, .22), (x, y, z + h - .05), P(c2), b=.05)
+def hampi():
+    S1, S2, S3 = '#c9a06c', '#dab888', '#a97f52'; RK = ['#c6946a', '#b98560', '#d3a67c', '#a87653']
+    for n, (c, sp, sz) in enumerate(((9, 3.2, 1.7), (6, 2.0, 1.2), (16, 7, 3.2))): k = kit(f'boulders{n+1}', 220 + n); rocks(k, c, sp, sz, RK)
+    k = kit('hillrock', 224); rocks(k, 26, 15, 5.2, RK)
+    k = kit('mantapa', 225); k.box((11, 6, .9), (0, 3, .45), P(S3), b=.06); k.box((11.4, 6.4, .2), (0, 3, .95), P(S2), b=.05); [pillar(k, -4.6 + i * 2.3, .6 + j * 2.3, 3.1, S1, S2, 1.0) for i in range(5) for j in range(3)]; k.box((11.8, 6.8, .5), (0, 3, 4.35), P(S2), b=.08); k.box((12.4, 7.4, .16), (0, 3, 4.15), P(S3), b=.04); k.box((10.6, 5.8, .4), (0, 3, 4.8), P(S1), b=.06); [k.box((.7, .5, .55), (-4.8 + i * 1.6, .4, 5.2), P(S2), b=.08) for i in range(7)]
+    k = kit('chariot', 226); k.box((5.2, 3.6, .7), (0, 0, .35), P(S3), b=.05)      # the stone chariot
+    for x in (-1.5, 1.5):
+        for y in (-1.5, 1.5): k.lathe([(0, -.16), (.75, -.16), (.82, -.1), (.82, .1), (.75, .16), (0, .16)], (x, y, 1.42), P(S2), 22, (90, 0, 0), cap=False); k.torus(.55, .06, (x, y + (.18 if y > 0 else -.18), 1.42), P(S3), 18, 6, (90, 0, 0)); [k.box((.07, .05, 1.0), (x, y + (.17 if y > 0 else -.17), 1.42), P(S3), (0, a, 0)) for a in (0, 45, 90, 135)]
+    k.box((4.2, 2.4, .5), (0, 0, 1.9), P(S1), b=.06); k.box((3.4, 2.2, 1.9), (0, 0, 3.0), P(S2), b=.06); [k.lathe([(.14, 0), (.1, .2), (.1, 1.6), (.16, 1.8)], (x, y, 2.1), P(S1), 8) for x in (-1.8, 1.8) for y in (-1.15, 1.15)]; [k.box((3.9 - i * .7, 2.8 - i * .5, .34), (0, 0, 4.1 + i * .36), P([S2, S1][i % 2]), b=.07) for i in range(4)]; [k.loft([(0, .28, .55, 0, 0, 2.4), (.7, .32, .6, 0, 0, 2.3), (1.1, .22, .3, 0, -.2, 2.2)], P(S2), 14, 3, T(3.0, y, .7)) for y in (-.7, .7)]
+    gopuram('hgopuram', ['#e3cfa4', '#d6bd8c', '#e8d8b4', '#cdb17e', '#dcc798', '#d2b888'], True)
+    k = kit('ruinwall', 228); g = k.rng; [k.box((.95, .8, .5), (-3.5 + i * 1.0 + (j % 2) * .4, 0, .25 + j * .52), P([S1, S2, S3][(i + j) % 3], jit=.1), (0, 0, g.random() * 6 - 3), b=.06) for j in range(4) for i in range(8 - j - (j > 2) * 2)]
+    k = kit('ruinpillars', 229); [pillar(k, x, 0, h, S1, S2) for x, h in ((-3, 3.4), (-1, 3.4), (1.2, 2.0), (3.2, 2.7))]; k.box((3.2, .8, .4), (-2, 0, 3.6), P(S2), b=.05); k.tube([(1.5, 1.2, .3), (3.6, 1.6, .32)], .26, P(S1), 8)
+    k = kit('bananaplant', 230); k.lathe([(.16, 0), (.12, 1.4), (.08, 2.1)], (0, 0, 0), P('#8fae5d', .7), 10)
+    for i in range(9):
+        a = i * 2.4; L_ = 1.7 + .4 * (i % 3); up = 1.5 - .16 * i; m = 7; st = St(['#5fae45', '#7cbf4d', '#4f9e42'][i % 3], mat='leaf'); st.r, st.m = .7, i / 9
+        c = [Vector((cos(a) * L_ * t, sin(a) * L_ * t, 2.0 + up * t - 1.7 * t * t)) for t in np.linspace(0, 1, m)]; sd = Vector((-sin(a), cos(a), 0)); w = [.34 * sin(min(1, .1 + t) * pi * .93) + .03 for t in np.linspace(0, 1, m)]
+        for j in range(m - 1):
+            for s in (1, -1): o = len(k.f); k.commit([c[j], c[j + 1], c[j + 1] + sd * s * w[j + 1] - Vector((0, 0, .1)), c[j] + sd * s * w[j] - Vector((0, 0, .1))], [(0, 1, 2, 3)], st); k.fn[o] = Vector((sd.x * s * .3, sd.y * s * .3, 1)).normalized()
+    k.sph(.12, (.3, 0, 1.5), P('#8e2f4a'), 10, (1, 1, 1.6)); [k.sph(.05, (.28 + .09 * cos(b_), .09 * sin(b_), 1.75 + .08 * (j % 3)), P('#d9c21a'), 6, (1, 1, 1.8)) for j, b_ in enumerate(np.arange(12) * .55)]
+    k = kit('bananacart', 231); cartbase(k, '#7a4a1e', '#f2c21a'); [k.sph(.055, (-.75 + (i % 11) * .15, -.3 + (i // 11) * .2, 1.1 + .05 * ((i * 7) % 3)), P(['#f2d21a', '#d9b81a', '#9fbf2f'][i % 3], .5), 7, (.8, 1.1, 2.3), (20, 0, i * 9)) for i in range(44)]; umbrella(k, .7, .4, 2.1, 1.3, '#f2c21a', '#fff6d6'); k.panel(1.5, .5, (0, -.575, .75), sign('banana'))
+    k = kit('fallenpillar', 232); k.tube([(-1.1, 0, .3), (-.3, .04, .3), (.5, -.02, .3), (1.1, 0, .3)], .29, P(S1), 8); k.box((.5, .72, .62), (-1.0, 0, .32), P(S2), (0, 0, 6), b=.05); k.box((.3, .66, .6), (.9, 0, .31), P(S3), (0, 0, -5), b=.05)
+    k = kit('lintel', 233); [pillar(k, x, 0, 1.12, S1, S2) for x in (-1.12, 1.12)]; k.box((3.0, .8, .5), (0, 0, 1.42), P(S2), b=.06); k.box((2.6, .6, .36), (0, 0, 1.84), P(S1), b=.06); [k.box((.4, .3, .3), (x, 0, 2.15), P(S3), b=.05) for x in (-.8, 0, .8)]
+    k = kit('boulderblock', 234); rocks(k, 1, 0, 1.35, RK); k.v = [(x * .82, y * .8, z) for x, y, z in k.v]; k.leaves((.75, -.5, .2), (.35, .3, .25), 40, .1, ['#6b8f4a', '#8aa85a'], .4)
+
+
+# ------------------------------------------------------------ Mangaluru coast
+def coast():
+    k = kit('lighthouse', 241); [k.lathe([(2.6 - .09 * i * 2, i * 2), (2.6 - .09 * (i + 1) * 2, i * 2 + 2)], (0, 0, 1), P(['#ffffff', '#d5302a'][i % 2], .5), 24, cap=False) for i in range(8)]; k.lathe([(4, 0), (4, 1)], (0, 0, 0), P('#cfc3ad'), 24); k.lathe([(1.9, 0), (1.9, .25)], (0, 0, 17), P('#2b3440'), 24); [k.box((.05, .05, .9), (1.8 * cos(a), 1.8 * sin(a), 17.7), P('#2b3440')) for a in np.arange(14) * 2 * pi / 14]; k.torus(1.8, .04, (0, 0, 18.15), P('#2b3440'), 24, 5); k.lathe([(.95, 0), (.95, 1.9)], (0, 0, 17.25), St('#fff1c0', e=5, night=True), 16); k.lathe([(1.25, 0), (.9, .5), (.2, 1.2), (.06, 1.9), (0, 2)], (0, 0, 19.1), P('#d5302a', .5), 18); k.box((1.2, .3, 2.3), (0, -2.55, 2.1), P('#5a3318'), b=.03)
+    def hull(k, c1, c2, M=Matrix.Identity(4), L=5.2, w=1.0):
+        n = 14; v, f = [], []; rows = [(0, 0.), (.55, .42), (.95, .85), (1.0, 1.15)]
+        for r_, z in rows:
+            for i in range(n + 1): t = i / n * 2 - 1; b_ = max(0, 1 - abs(t) ** 2.6) * w * r_; v.append((b_, t * L / 2 * (.8 + .2 * z), z + .5 * abs(t) ** 3))
+        q = n + 1; m = len(rows); v += [(-x, y, z) for x, y, z in v]; o = m * q
+        for j in range(m - 1):
+            for i in range(n): a = j * q + i; f.append((a, a + q, a + q + 1, a + 1)); f.append((a + 1, a + q + 1, a + q, a)); b_ = o + a; f.append((b_ + 1, b_ + q + 1, b_ + q, b_)); f.append((b_, b_ + q, b_ + q + 1, b_ + 1))
+        k.commit(v[:o] + v[o:], f, P(c1, .55), M); [k.tube([M @ Vector((s * max(0, 1 - abs(t) ** 2.6) * w, t * L / 2, 1.16 + .5 * abs(t) ** 3)) for t in np.linspace(-1, 1, 15)], .06, P(c2, .5), 6) for s in (1, -1)]; [k.box((w * 1.7, .3, .07), (0, y, .85), WOOD2, M=M, b=.02) for y in (-1.1, .2, 1.4)]
+    k = kit('boat1', 242); hull(k, '#1f77b4', '#ffd23f'); k.tube([(0, -.6, .8), (0, -.6, 3.4)], .05, WOOD, 8); k.commit([(0, -.6, 3.3), (0, 1.6, 1.4), (0, -.5, 1.2)], [(0, 1, 2), (2, 1, 0)], P('#fff3d6', .9))
+    k = kit('boat2', 243); hull(k, '#e4572e', '#ffffff'); [k.sph(.14, (.3 * cos(i), -1.8 + i * .35, 1.0), P('#ff9f1a'), 8) for i in range(5)]
+    k = kit('boatblock', 244); hull(k, '#1a936f', '#ffd23f', T(0, 0, .28) @ R(0, 0, 90), 2.2, .62); [k.box((.16, 1.0, .28), (x, 0, .14), WOOD, b=.02) for x in (-.6, .6)]; k.box((1.1, .06, .5), (0, -.68, 1.75), P('#ffffff'), b=.02); k.panel(1.05, .269, (0, -.72, 1.75), sign('boat')); [k.tube([(x, -.66, .5), (x, -.66, 1.9)], .035, WOOD, 6) for x in (-.5, .5)]
+    k = kit('beachhut', 245); [k.box((.12, .12, 2.6), (x, y, 1.3), WOOD) for x in (-1.9, 1.9) for y in (-1.3, 1.3)]; k.box((4.2, .5, 1.0), (0, -1.2, .5), P('#b98a55'), b=.03); k.box((4.3, .7, .07), (0, -1.2, 1.04), WOOD2, b=.02); g = k.rng
+    for s in (1, -1): [k.commit([(-2.6 + j * .4, 0, 3.9 - i * .0), (-2.2 + j * .4, 0, 3.9), (-2.2 + j * .4 + .03, s * (2.1), 2.4 - g.random() * .12), (-2.6 + j * .4 - .02, s * 2.1, 2.4 - g.random() * .12)], [(0, 1, 2, 3), (3, 2, 1, 0)], P(['#c9a25f', '#b98f4c', '#d8b574'][(i + j) % 3], .95)) for i in range(1) for j in range(13)]
+    k.panel(2.8, .717, (0, -2.0, 2.75), sign('coast')); [k.lathe([(0, 0), (.13, 0), (.14, .16), (0, .17)], (-1.5 + i * .5, -1.2, 1.08), P(['#6fae3a', '#e4572e', '#f2b632'][i % 3], .5), 10) for i in range(7)]; k.box((3, .1, .05), (0, -1.0, 2.5), LAMP)
+    k = kit('beachumbrella', 246); umbrella(k, 0, 0, 2.2, 1.6, '#e4572e', '#ffffff'); [k.box((.6, 1.7, .08), (x, -.2, .35), P('#ffffff', .7), (-8, 0, 0), b=.03) for x in (-.7, .7)]
+    for n, (c, nm, nm2) in enumerate((('#f7efe0', 'icecream', 'coast'), ('#cfe6e2', 'fruit', 'hotel'))):   # Mangalore-tiled houses
+        k = kit(f'ml{n+1}', 250 + n); w = 11; body(k, w, 8, 7.2, c, (3.8,), '#ffffff', True); shop(k, -2.75, 4.7, name=nm, aw=('#ff5f8f', '#ffffff') if n == 0 else ('#1f7a3d', '#fff6d6'), kind='food'); shop(k, 2.75, 4.7, name=nm2, aw=('#10506b', '#ffffff')); [window(k, -3.9 + i * 2.6, 5.6, 1.15, 1.6, 0, '#ffffff', shut='#1f6f8a' if n == 0 else '#8a4b2a') for i in range(4)]; balcony(k, 0, 4.6, 5.4, 1.0, '#ffffff'); tiled(k, w + 1.6, 9.6, 7.3, 2.9)
+    k = kit('fishcrates', 252); [k.box((.62, .5, .34), (x, 0, z), P(c, .6), b=.04) for x, z, c in ((-.66, .17, '#1f77b4'), (0, .17, '#e4572e'), (.66, .17, '#1a936f'), (-.32, .53, '#f2b632'), (.34, .53, '#1f77b4'))]; [k.sph(.06, (-.9 + (i % 9) * .22, -.14 + (i % 3) * .13, .36 if abs(-.9 + (i % 9) * .22) > .6 else .72), St('#d5e4ea', .25, .4), 7, (1.9, .7, .6), (0, 0, i * 40)) for i in range(18)]
+    k = kit('netrack', 253); [k.tube([(x, 0, 0), (x, 0, 2.7)], .055, WOOD2, 8) for x in (-1.15, 1.15)]; k.tube([(-1.2, 0, 2.6), (1.2, 0, 2.6)], .05, WOOD2, 8); st = P('#1a8a8a', .8); [k.tube([(-1.1 + i * .2, 0, 2.6), (-1.0 + i * .2 + .05 * (i % 2), .02, 1.9), (-1.1 + i * .2, 0, 1.2 + .1 * abs(i - 5.5) / 5.5)], .014, st, 4) for i in range(12)]; [k.tube([(x, 0, z - .1 * (1 - (x / 1.1) ** 2)) for x in np.linspace(-1.1, 1.1, 9)], .012, st, 4) for z in np.arange(1.35, 2.6, .2)]; [k.sph(.07, (-1.0 + i * .4, 0, 1.22 + .02 * (i % 2)), P('#ff9f1a', .6), 8) for i in range(6)]
+    k = kit('seawall', 254); k.box((8, .5, .8), (0, 0, .4), P('#e9dfcb'), b=.06); k.box((8.1, .7, .14), (0, 0, .84), P('#ffffff'), b=.04); [k.box((.34, .54, .5), (-3.6 + i * 1.03, 0, .42), P('#1f77b4' if i % 2 else '#ffffff')) for i in range(8)]
+
+
 # ------------------------------------------------------------ ground (material "road": uv.x = surface type, uv.y = tint noise)
-SURF = dict(asphalt=0, paver=1, slab=2, grass=3, polish=4, ballast=5, concrete=6)
+SURF = dict(asphalt=0, paver=1, slab=2, grass=3, polish=4, ballast=5, concrete=6, water=7, sand=8)
 def ground():
     def g(k, x0, x1, y0, y1, z, surf, col, h=0, sub=2):
         st = St(col, mat='road'); st.r, st.m = SURF[surf], 0; ny = max(1, int((y1 - y0) / 5))
-        k.quad([(x0, y0, z), (x1, y0, z), (x1, y1, z), (x0, y1, z)], st, sub=(sub, ny))
+        v = [(x0 + (x1 - x0) * i / sub, y0 + (y1 - y0) * j / ny, z) for j in range(ny + 1) for i in range(sub + 1)]; f = [(j * (sub + 1) + i, j * (sub + 1) + i + 1, (j + 1) * (sub + 1) + i + 1, (j + 1) * (sub + 1) + i) for j in range(ny) for i in range(sub)]
+        k.commit(v, f, st, uvs=[[(SURF[surf], v[q][0]) for q in ff] for ff in f])   # second value = distance across the road
     def kerb(k, x, L, c1, c2, z=.16, sides=(1, -1)):
         n = int(L / 1.0)
         for s in sides: [k.box((.24, L / n - .02, z + .06), (s * x, -L / 2 + (i + .5) * L / n, z / 2), P([c1, c2][i % 2], .8), b=.025) for i in range(n)]
@@ -485,6 +603,9 @@ def ground():
     k = kit('g_market'); g(k, -4.2, 4.2, -10, 10, 0, 'slab', '#8d8377', sub=4); [g(k, s * 4.2 if s > 0 else -7, 7 if s > 0 else -4.2, -10, 10, .14, 'paver', '#c49a6c') for s in (1, -1)]; [g(k, 7 if s > 0 else -40, 40 if s > 0 else -7, -10, 10, 0, 'concrete', '#9c8f7d') for s in (1, -1)]; kerb(k, 4.2, L, '#d9cbb0', '#c9b896', .14); [k.box((.3, 1.2, .03), (s * 3.9, -8 + i * 4, .005), P('#3a3632')) for s in (1, -1) for i in range(5)]
     k = kit('g_tech'); g(k, -4.2, 4.2, -10, 10, 0, 'asphalt', '#62666d', sub=4); [g(k, s * 4.2 if s > 0 else -8.5, 8.5 if s > 0 else -4.2, -10, 10, .16, 'concrete', '#c4c8ca') for s in (1, -1)]; [g(k, 8.5 if s > 0 else -45, 45 if s > 0 else -8.5, -10, 10, .05, 'slab', '#a9afb3') for s in (1, -1)]; kerb(k, 4.2, L, '#1c1d20', '#ffffff'); dashes(k, L); edge(k, L, 3.85)
     k = kit('g_metro'); g(k, -4.9, 4.9, -10, 10, 0, 'ballast', '#8f8a82', sub=4); k.box((10.4, L, 1.4), (0, 0, -.72), P('#c8c3b8'))
+    k = kit('g_mysuru'); g(k, -4.2, 4.2, -10, 10, 0, 'asphalt', '#6d6a6c', sub=4); [g(k, s * 4.2 if s > 0 else -8.4, 8.4 if s > 0 else -4.2, -10, 10, .14, 'paver', '#cf9f86') for s in (1, -1)]; [g(k, 8.4 if s > 0 else -45, 45 if s > 0 else -8.4, -10, 10, .08, 'grass' if s < 0 else 'slab', '#5f9a48' if s < 0 else '#d3c3a4', sub=4) for s in (1, -1)]; kerb(k, 4.2, L, '#8e2f3e', '#f3e8d2', .14); dashes(k, L, c='#fff3d6'); edge(k, L, 3.85, '#ffffff')
+    k = kit('g_hampi'); g(k, -4.2, 4.2, -10, 10, 0, 'slab', '#bd9a6e', sub=4); [g(k, s * 4.2 if s > 0 else -7.5, 7.5 if s > 0 else -4.2, -10, 10, .1, 'slab', '#cfae80') for s in (1, -1)]; [g(k, 7.5 if s > 0 else -45, 45 if s > 0 else -7.5, -10, 10, .02, 'sand', '#c9a877', sub=4) for s in (1, -1)]; [k.box((.34, 1.9, .3), (s * 4.25, -9 + i * 2, .1), P(['#c9a06c', '#dab888'][i % 2], jit=.1), b=.05) for s in (1, -1) for i in range(10)]
+    k = kit('g_mlr'); g(k, -4.2, 4.2, -10, 10, 0, 'asphalt', '#75777c', sub=4); g(k, 4.2, 9.4, -10, 10, .16, 'paver', '#c9a58a'); g(k, 9.4, 45, -10, 10, 0, 'grass', '#5c9a48', sub=4); g(k, -7.6, -4.2, -10, 10, .16, 'paver', '#d9c3a0'); g(k, -24, -7.6, -10, 10, -.12, 'sand', '#e8cf9c', sub=5); g(k, -170, -22, -10, 10, -.3, 'water', '#1f7f9a', sub=10); kerb(k, 4.2, L, '#1f5f8a', '#ffffff'); dashes(k, L); edge(k, L, 3.85, '#ffffff')
     k = kit('g_city'); g(k, -90, 90, -10, 10, -11, 'concrete', '#7f7a70', sub=2)
     k = kit('g_cross'); g(k, -45, 45, -14, 14, 0, 'asphalt', '#73757b', sub=8); [[k.commit([(-3.6 + i * .9, y, .009), (-3.1 + i * .9, y, .009), (-3.1 + i * .9, y + 2.4, .009), (-3.6 + i * .9, y + 2.4, .009)], [(0, 1, 2, 3)], P('#f4f2ea', .6)) for i in range(8)] for y in (-13,)]
     for s in (1, -1): [k.commit([(s * 6.2 - 1.2, -3.6 + i * .9, .009), (s * 6.2 + 1.2, -3.6 + i * .9, .009), (s * 6.2 + 1.2, -3.1 + i * .9, .009), (s * 6.2 - 1.2, -3.1 + i * .9, .009)], [(0, 1, 2, 3)], P('#f4f2ea', .6)) for i in range(8)]
@@ -492,7 +613,7 @@ def ground():
     k = kit('g_corner'); g(k, -20, 20, -20, 20, .16, 'paver', '#b98a72', sub=4)
 
 
-SETS = dict(mg=mg_buildings, market=market_buildings, tech=tech_buildings, land=landmarks, metro=metro_parts, trees=trees, people=people, stalls=stalls, furn=furniture, obst=obstacles, ground=ground)
+SETS = dict(mysuru=mysuru, hampi=hampi, coast=coast, mg=mg_buildings, market=market_buildings, tech=tech_buildings, land=landmarks, metro=metro_parts, trees=trees, people=people, stalls=stalls, furn=furniture, obst=obstacles, ground=ground)
 if __name__ == '__main__':
     import time
     args = sys.argv[1:]; pv = 'preview' in args; pick = [a for a in args if a in SETS] or list(SETS)
