@@ -42,6 +42,20 @@ Object.defineProperty(KM, 'coast', { value: ['mlr', 'udu', 'mur', 'gok', 'kar'] 
 const KM_ = new Set(['udu', 'mur', 'gok', 'kar', 'hub', 'dwd', 'bel', 'vij']);
 export const isEnd = (z) => !!ENDS[z];
 export const homing = (a, b) => !!KM[b] && !!KM[a] && KM[b] < KM[a];
+/** Road Trips: from the edge of Bengaluru to one destination, through the real towns in order. */
+const TO_HUB = ['malles', 'nel', 'tum', 'chi', 'dav', 'hub'], TO_MLR = ['malles', 'nel', 'has', 'skl', 'shi', 'mlr'];
+export const TRIPS = { mysuru: ['market', 'ram', 'cha', 'man', 'srp', 'mysuru'], hampi: ['malles', 'nel', 'tum', 'chi', 'hos', 'hampi'], mlr: TO_MLR, udu: [...TO_MLR, 'udu'], hub: TO_HUB, dwd: [...TO_HUB, 'dwd'], bel: [...TO_HUB, 'dwd', 'bel'], mur: [...TO_MLR, 'udu', 'mur'], gok: [...TO_HUB, 'yel', 'gok'], kar: [...TO_HUB, 'yel', 'kar'], vij: [...TO_HUB, 'kolh', 'vij'] };
+/** How long a trip should take, in minutes: Mysuru about two, Vijayapura and Karwar about five. */
+export const mins = (d) => 1.1 + .0065 * KM[d];
+export const reward = (d) => Math.round((KM[d] * .6 + 60) / 10) * 10;
+const ROOM = { srp: 13, kolh: 13, hub: 16, udu: 15, mur: 15, gok: 14, kar: 17, bel: 14 };   // blocks needed to show the bridge, beach, fort or platform
+/** The length of each leg in 20 m blocks. Long real distances get more road; the first and last legs are short. */
+export function legs(d, back) {
+  const R = TRIPS[d], km = (z) => KM[z] || 0, D = R.map((z, i) => i ? Math.abs(km(z) - km(R[i - 1])) : 0), mid = R.slice(1, -1), sum = mid.reduce((a, z, i) => a + D[i + 1], 0), want = mins(d) * 60 * (14.2 + .55 * mins(d)) / 20 - 9 - Math.max(12, ROOM[d] || 0) - R.length * 1.5;
+  const L = R.map((z, i) => i === 0 ? 9 : i === R.length - 1 ? Math.max(12, ROOM[z] || 0) : Math.max(ROOM[z] || 10, Math.round(want * (.5 / mid.length + .5 * D[i] / sum)))); return back ? L.reverse() : L;
+}
+/** What stands at the end of a trip: [model, metres past the end of the road, size]. The way home ends at the city's edge. */
+export const ARRIVE = { mysuru: ['mysorepalace', 13, 1], hampi: ['hgopuram', 9, 1.4], mlr: ['lighthouse', 13, 1.3], udu: ['udupimath', 7, 1.1], mur: ['murugopura', 10, 1], gok: ['omcliff', 24, 1], kar: ['warship', 12, 1], hub: ['hubstn', 8, 1], dwd: ['univ', 9, 1], bel: ['suvarna', 11, 1], vij: ['golgumbaz', 12, 1], market: ['krmarket', 8, 1], malles: ['bpalace', 9, 1] };
 /** Legal ways on from zone z. prev = where you came from, back = already heading home. */
 /** Normal runs stay in Bengaluru. Only a Road Trip takes the highways, crossing the city by the shortest way between them. */
 export function ways(z, prev, back, trip) {

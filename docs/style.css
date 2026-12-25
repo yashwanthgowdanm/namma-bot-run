@@ -168,3 +168,25 @@ input[type=range]{accent-color:var(--yellow);width:190px;height:34px}
 /* nine outfits: the list shrinks a little, then scrolls, so the buttons always stay on screen */
 @media (min-aspect-ratio:1/1){#showroom .side{max-height:100%}#showroom .skins{min-height:0;overflow-y:auto;pointer-events:auto;touch-action:pan-y;scrollbar-width:thin;align-content:start}}
 @media (min-aspect-ratio:1/1) and (min-height:601px) and (max-height:860px){#showroom .skins button{min-height:46px;padding:5px 14px 2px 9px;font-size:17px}#showroom .sw i{height:26px}#showroom .side{gap:10px}#showroom .skins{gap:6px}}
+
+.two{display:flex;flex-wrap:wrap;gap:0 7px}.modes .must{color:var(--yellow)}
+.dst{grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}.dst span{display:block}.dst em{font-style:normal;font-weight:400;font-size:14px;opacity:.9}.dst em:before{content:'✓ '}.via{font-size:15px;margin-top:10px}
+.stps{display:grid;grid-template-columns:repeat(auto-fill,minmax(124px,1fr));gap:12px 10px;margin:10px 0 6px}
+.stp{border:3px solid currentColor;border-radius:50%/42%;padding:12px 8px 9px;text-align:center;line-height:1.1;transform:rotate(var(--r));display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:86px}.stp i{font-style:normal;font-size:14px}.stp b{font-size:16px;font-weight:800}.stp small{font-size:13px}.stp.dest{border-radius:14px;outline:2px solid currentColor;outline-offset:-9px;min-height:94px;padding:14px 12px 11px}
+.stps .s0{color:#ff9ac4}.stps .s1{color:#ffd23f}.stps .s2{color:#8fe3b0}.stp.no{color:#b7a8c9;border-style:dashed;opacity:.75;transform:none}.stp.no.dest{outline:0}
+#goal .road{position:relative;width:min(300px,56vw);height:14px;margin:3px 7px 1px}#goal .road:before,#goal .road i{content:'';position:absolute;left:0;top:5px;height:4px;width:100%;border-radius:2px;background:rgba(255,255,255,.28)}#goal .road i{background:var(--yellow)}#goal .road i:after{content:none}#goal .road u{position:absolute;top:2px;width:10px;height:10px;margin-left:-5px;border-radius:50%;background:#3a2850;border:2px solid #fff}#goal .road u.f{background:var(--yellow);border-color:var(--yellow)}#goal .road u:last-of-type{width:14px;height:14px;top:0;margin-left:-7px}#goal small{font-size:14px;line-height:1.3;white-space:nowrap}
+#offer .arr{width:min(480px,100%)}#offer .arr .stp{float:right;margin:-4px 0 6px 14px;color:#a3154f;min-width:104px}#offer .arr small{margin:0}#offer .arr .foot{clear:both}
+@media (max-width:520px){.dst{grid-template-columns:1fr 1fr}.stps{grid-template-columns:repeat(auto-fill,minmax(98px,1fr))}.stp b{font-size:14px}}
+@media (max-width:360px){.dst{grid-template-columns:1fr}}
+@media (min-aspect-ratio:1/1){#offer:has(.arr){justify-content:flex-start;padding-left:4vw}#offer .arr{width:min(460px,52vw)}}
+.plc .dot{display:inline-block;vertical-align:-1px;margin:0 3px 0 0}.dst .dot{margin-left:5px}.modes .shut:not(.on){color:#b9aecb}
+@media (min-width:521px){.modes .seg{display:grid;grid-template-columns:repeat(3,auto);justify-content:start}}
+@media (max-width:520px){.modes .seg button:last-child:nth-child(odd){grid-column:1/-1}}
+#goal em{font-style:normal}
+@media (min-width:521px) and (max-width:1100px){#goal:has(.road) em{display:none}#goal .road{width:clamp(110px,18vw,190px)}#goal:has(.road){padding-left:12px;padding-right:12px}}
+@media (min-width:521px) and (max-width:640px){#goal:has(.road){left:42%}}
+@media (max-width:520px){.modes .seg{grid-template-columns:repeat(6,1fr)}.modes .seg button,.modes .seg button:last-child:nth-child(odd){grid-column:span 2}.modes .seg button:nth-child(-n+2){grid-column:span 3}#menu .modes .seg button{padding-left:3px;padding-right:3px;font-size:14px;text-align:center}}
+@media (max-width:350px){#menu .modes .seg button{font-size:13px}}
+@media (max-height:350px) and (min-aspect-ratio:1/1){#menu h1{font-size:10vh}.modes .seg button,#menu .modes .fromb{min-height:36px;padding-top:4px;padding-bottom:1px}#menu .modes{margin-top:4px}.modes .seg{gap:4px}#menu .modes .fromb{margin-top:4px}#menu .acts{margin-top:6px}#offer .arr{padding:12px 16px 14px 22px}#offer .arr h2{font-size:22px}#offer .arr p{font-size:14px;margin:3px 0 8px}#offer:has(.arr){padding-bottom:12px}#offer .arr .stp{min-width:88px;min-height:66px;padding:9px 8px 7px}}
+@media (max-width:350px){.two{flex-wrap:nowrap}.two .fromb{padding-left:10px;padding-right:10px}.two .fromb:has(+.fromb) span{display:none}}
+@media (max-width:350px) and (max-height:620px){#menu .mis{display:none}}

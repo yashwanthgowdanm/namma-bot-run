@@ -2,7 +2,7 @@ import * as THREE from 'three';
 import { M, U } from './materials.js';
 import { lampGlowMaterial } from './fx.js';
 
-import { ZONES, HOME, AWAY, ZOB, BLD, DECOR, AHEAD, VISTA, EXTRA, isRoad, isEnd, homing, stretch, ways, signFor } from './areas.js';
+import { ZONES, HOME, AWAY, ZOB, BLD, DECOR, AHEAD, VISTA, EXTRA, ARRIVE, isRoad, isEnd, homing, stretch, ways, signFor } from './areas.js';
 export { ZONES, HOME, AWAY };
 
 export const LANE = 2.4, CH = 20;
@@ -95,8 +95,8 @@ export class World {
   }
   toWorld(seg, s, x, y, out) { return out.set(seg.ox + seg.f.x * s + seg.r.x * x, y, seg.oz + seg.f.y * s + seg.r.y * x); }
   reset(zone = 'mg', seed = (Math.random() * 1e9) | 0) {
-    this.seed = seed % 2147483646 + 1; this.homeward = false; for (const g of [this.seg, this.old, ...(this.arms || [])]) if (g) this.killSeg(g); this.old = null; this.arms = null; this.par = 1; this.turns = 0; this.seen = { [zone]: 1 }; this.prevZone = null;
-    this.lv = 0; this.seg = this.newSeg(zone, 0, 0, 0, true, 17); this.junctionDone = false; this.speed = 12; this.view = 210 * this.gfx.Q.view; this.fill(this.seg, 0, this.view);
+    this.seed = seed % 2147483646 + 1; this.homeward = !!this.route && HOME.includes(this.route[this.route.length - 1]); for (const g of [this.seg, this.old, ...(this.arms || [])]) if (g) this.killSeg(g); this.old = null; this.arms = null; this.par = 1; this.turns = 0; this.seen = { [zone]: 1 }; this.prevZone = null;
+    this.lv = 0; this.seg = (this.ri = 0, this.newSeg(zone, 0, 0, 0, true, this.route ? this.legs[0] : 17)); this.junctionDone = false; this.speed = 12; this.view = 210 * this.gfx.Q.view; this.fill(this.seg, 0, this.view);
   }
   killSeg(g) { for (const c of g.chunks.values()) c.forEach((h) => this.del(h)); g.chunks.clear(); for (const o of g.obs) this.delOb(o); for (const it of g.items) this.freeItem(it); for (const d of g.dyn) { this.del(d.h); if (d.h2) this.del(d.h2); } g.obs = []; g.items = []; g.dyn = []; }
   delOb(o) { if (o.h) this.del(o.h); if (o.ani) { o.ani.release(); o.ani = null; } }
@@ -105,9 +105,13 @@ export class World {
     if (!decorOnly) while (g.row < Math.min(s + view - 25, g.L - 78)) this.rowGen(g);
   }
   /** One or two ways on from here, always real neighbours. A single way on is a sharp bend. */
-  options(z) { const seen = this.seen || (this.seen = {}); const c = ways(z, this.prevZone, this.homeward, this.trip).map((k) => [k, (seen[k] || 0) + (k === this.prevZone ? 1.5 : 0) + this.rnd() * .9]).sort((a, b) => a[1] - b[1]).map((e) => e[0]).slice(0, 2); for (const k of c) seen[k] = (seen[k] || 0) + (c.length > 1 ? .5 : 1); if (c.length === 1) return this.rnd() < .5 ? [c[0], null] : [null, c[0]]; return this.rnd() < .5 ? c : [c[1], c[0]]; }
+  options(z) { if (this.route) { const k = this.route[this.ri + 1] || null; return this.rnd() < .5 ? [k, null] : [null, k]; } const seen = this.seen || (this.seen = {}); const c = ways(z, this.prevZone, this.homeward, this.trip).map((k) => [k, (seen[k] || 0) + (k === this.prevZone ? 1.5 : 0) + this.rnd() * .9]).sort((a, b) => a[1] - b[1]).map((e) => e[0]).slice(0, 2); for (const k of c) seen[k] = (seen[k] || 0) + (c.length > 1 ? .5 : 1); if (c.length === 1) return this.rnd() < .5 ? [c[0], null] : [null, c[0]]; return this.rnd() < .5 ? c : [c[1], c[0]]; }
   junction(g, l) {
-    const L = g.L, A = (...a) => this.add(l, g, ...a), rural = isRoad(g.zone), one = g.opt = this.options(g.zone); A(rural ? 'g_crossr' : 'g_cross', 0, 0, L); A('g_back', 0, 0, L + 12); void one;
+    const L = g.L, A = (...a) => this.add(l, g, ...a), rural = isRoad(g.zone), one = g.opt = this.options(g.zone);
+    if (this.route && this.ri === this.route.length - 1) {   // journey's end: an arch of marigolds, a square, and the sight you came for
+      g.fin = 1; const [n, d, k] = ARRIVE[g.zone]; A('g_back', 0, -.02, L - 6); A(n, 0, .1, L + d, n === 'warship' ? .5 : 0, k); if (g.zone === 'mur') A('murushiva', 33, -.2, L + 22, -.35, 1.1); A('marigoldarch', 0, 0, L - 52); A('bunting', 0, .5, L - 44); A('stringlights', 0, .3, L - 30, 0, [1.05, 1, 1]); A('bunting', 0, .6, L - 22);
+      for (const x of [-14, -9, 9, 14]) A(g.zone === 'gok' || g.zone === 'mlr' || g.zone === 'udu' || g.zone === 'mur' || g.zone === 'kar' ? 'palm' : 'gulmohar', x * 1.5, .14, L - 3 + Math.abs(x % 3), x, .8); for (const x of [-12, -8, 8, 12]) A('flowers', x, .16, L - 6); for (const x of [-7, 7]) A('lamp', x, 0, L - 9, 0); for (let i = 0; i < 12; i++) A('ppl' + (1 + i % 14), (i % 2 ? 1 : -1) * (4.9 + this.rnd() * 2.4), .16, L - 40 + i * 2.6, (i % 2 ? -1 : 1) * 1.3); return;
+    } A(rural ? 'g_crossr' : 'g_cross', 0, 0, L); A('g_back', 0, 0, L + 12); void one;
     A('gantry', 0, 0, L - 21); (g.over = g.over || []).push({ s: L - 21, h: 7.6 }); g.opt.forEach((z, i) => { const x = i ? 2.75 : -2.75; if (z) { A('sgn_' + signFor(g.zone, z, this.homeward).key, x, 6.6, L - 21.5); A(i ? 'arrowR' : 'arrowL', x, 5.0, L - 21.5); } else A('bendboard', x, 3.45, L - 21.4, 0, .85); });
     for (let i = -2; i <= 2; i++) A(i % 2 ? 'hoardblock' : 'jersey', i * 2.25, .12, L + 6.8); if (g.opt[0]) { A('arrowL', -5.4, 1.4, L + 6.8); A('hoL', -4.6, .5, L + 6.2); } if (g.opt[1]) { A('arrowR', 5.4, 1.4, L + 6.8); A('hoR', 4.6, .5, L + 6.2); } A('horing', 0, .02, L); if (this.fut && !rural) { A('police', -6.4, .16, L - 6.2, .35); A('police', 6.6, .16, L + 5.6, -.2); } g.opt.forEach((z, i) => { if (!z) for (let k = -2; k <= 2; k++) A(k % 2 ? 'hoardblock' : 'jersey', i ? 9 : -9, 0, L + k * 2.25, i ? -Math.PI / 2 : Math.PI / 2); });
     const o = g.opt.filter(Boolean), vz = o.find((z) => VISTA[z]), pal = vz && this.rnd() < .75 ? 'vista' : o.includes('mysuru') ? 'palace' : o.includes('hampi') ? 'hampi' : o.includes('lalbagh') && this.rnd() < .6 ? 'glass' : o.includes('majestic') && this.rnd() < .6 ? 'station' : o.includes('park') ? 'vidhana' : o.includes('market') ? 'temple' : AHEAD[o[0]] || AHEAD.mg;
@@ -125,12 +129,12 @@ export class World {
     if (!rural) { for (const x of [-19, -9, 9, 19]) A('lamp', x, 0, L + 10, 0); for (let i = 0; i < 10; i++) A('ppl' + (1 + i % 14), -18 + i * 4 + this.rnd(), .16, L + 10.6 + this.rnd() * 1.6, this.rnd() - .5); } else for (const x of [-9, 9]) A('lamp', x, 0, L + 10, 0);
   }
   spawnArms() {
-    const g = this.seg, C = this.toWorld(g, g.L, 0, 0, new THREE.Vector3()); this.arms = [1, -1].map((d, i) => { if (!g.opt[i]) return null; const a = this.newSeg(g.opt[i], C.x, C.z, g.yaw + d * Math.PI / 2, false); a.par = (g.par + 1 + i) % 3; return a; });
-    this.arms.forEach((a) => { if (!a) return; if (a.zone === 'metro') { this.portal(a); a.rv = g.zone === 'silk'; } const l = []; const train = isEnd(g.zone) && a.zone === 'majestic'; if (a.zone === 'mysuru') { a.chunks.set(0, l); this.add(l, a, 'mygate', 0, 0, 30); (a.over = a.over || []).push({ s: 30, h: 11 }); } if (train) { a.train = 1; a.chunks.set(0, l); this.add(l, a, 'footbridge', 0, 0, 27); this.add(l, a, 'citystation', -13, .1, 50, Math.PI / 2); a.bl = 69; (a.over = a.over || []).push({ s: 27, h: 9.2 }); } });
+    const g = this.seg, C = this.toWorld(g, g.L, 0, 0, new THREE.Vector3()); this.arms = [1, -1].map((d, i) => { if (!g.opt[i]) return null; const a = this.newSeg(g.opt[i], C.x, C.z, g.yaw + d * Math.PI / 2, false, this.route ? this.legs[this.ri + 1] : undefined); a.par = (g.par + 1 + i) % 3; return a; });
+    this.arms.forEach((a) => { if (!a) return; if (a.zone === 'metro') { this.portal(a); a.rv = g.zone === 'silk'; } const l = []; const train = !this.route && isEnd(g.zone) && a.zone === 'majestic'; if (a.zone === 'mysuru') { a.chunks.set(0, l); this.add(l, a, 'mygate', 0, 0, 30); (a.over = a.over || []).push({ s: 30, h: 11 }); } if (train) { a.train = 1; a.chunks.set(0, l); this.add(l, a, 'footbridge', 0, 0, 27); this.add(l, a, 'citystation', -13, .1, 50, Math.PI / 2); a.bl = 69; (a.over = a.over || []).push({ s: 27, h: 9.2 }); } });
   }
   portal(a) { const l = a.chunks.get(0) || []; a.chunks.set(0, l); this.add(l, a, 'portal', 0, 0, 24); for (const s of [1, -1]) { this.add(l, a, 'mk' + (s > 0 ? 2 : 4), s * 13.4, 0, 23.5, 0); this.add(l, a, 'mg4', s * 24, 0, 24, 0); } }
   turn(dir) {   // dir: -1 left, 1 right
-    const g = this.seg; if (!this.arms) this.spawnArms(); const keep = dir < 0 ? 0 : 1; if (this.arms[1 - keep]) this.killSeg(this.arms[1 - keep]); if (this.old) this.killSeg(this.old); this.old = g; this.prevZone = g.zone; for (const o of g.obs) this.delOb(o); g.obs = []; this.seg = this.arms[keep]; this.arms = null; this.turns++; const a = g.zone, b = this.seg.zone; this.homeward = homing(a, b); return this.seg;
+    const g = this.seg; if (!this.arms) this.spawnArms(); const keep = dir < 0 ? 0 : 1; if (this.arms[1 - keep]) this.killSeg(this.arms[1 - keep]); if (this.old) this.killSeg(this.old); this.old = g; this.prevZone = g.zone; for (const o of g.obs) this.delOb(o); g.obs = []; this.seg = this.arms[keep]; this.arms = null; this.turns++; const a = g.zone, b = this.seg.zone; this.homeward = homing(a, b); this.ri++; return this.seg;
   }
   update(s, dt, speed) {
     const g = this.seg; this.speed = speed; this.fill(g, s, this.view);
