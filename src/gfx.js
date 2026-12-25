@@ -7,10 +7,12 @@ import { FullScreenQuad } from 'three/examples/jsm/postprocessing/Pass.js';
 const C = (h) => new THREE.Color(h);
 // lod = how far full-detail models reach; bdiv/bmips = glow resolution; shadowSkip = redraw shadows every n frames
 export const QUALITY = {
-  ultra: { rfar: 140, dpr: 2, shadow: 4096, msaa: 4, refl: .6, view: 1, parts: 1, rays: 40, bdiv: 2, bmips: 7, lod: 1.6, lamps: 1, skip: 1 },
-  high: { rfar: 95, dpr: 1.5, shadow: 2048, msaa: 4, refl: .4, view: 1, parts: .7, rays: 24, bdiv: 2, bmips: 6, lod: 1, lamps: 1, skip: 1 },
-  medium: { rfar: 60, dpr: 1.25, shadow: 2048, msaa: 0, refl: .3, view: .85, parts: .5, rays: 12, bdiv: 4, bmips: 5, lod: .7, lamps: 0, skip: 1 },
-  low: { rfar: 1, dpr: 1, shadow: 1024, msaa: 0, refl: 0, view: .68, parts: .3, rays: 0, bdiv: 4, bmips: 4, lod: .42, lamps: 0, skip: 2 },
+  ultra: { rfar: 140, dpr: 2, shadow: 4096, msaa: 4, refl: .6, view: 1, parts: 1, rays: 24, bdiv: 2, bmips: 7, lod: 1.6, lamps: 1, skip: 1, mp: 9 },
+  high: { rfar: 95, dpr: 1.5, shadow: 2048, msaa: 2, refl: .4, view: 1, parts: .7, rays: 16, bdiv: 2, bmips: 6, lod: 1, lamps: 1, skip: 1, mp: 3.4 },
+  // High for modest chips: same models, light and range; only reflections and shadows are trimmed
+  highlite: { rfar: 55, dpr: 1.5, shadow: 1536, msaa: 0, refl: .25, view: 1, parts: .6, rays: 12, bdiv: 4, bmips: 5, lod: .85, lamps: 0, skip: 1, mp: 2.4 },
+  medium: { rfar: 45, dpr: 1.25, shadow: 1024, msaa: 0, refl: .22, view: .85, parts: .5, rays: 10, bdiv: 4, bmips: 5, lod: .7, lamps: 0, skip: 1, mp: 1.8 },
+  low: { rfar: 1, dpr: 1, shadow: 1024, msaa: 0, refl: 0, view: .68, parts: .3, rays: 0, bdiv: 4, bmips: 4, lod: .42, lamps: 0, skip: 2, mp: 1.2 },
 };
 export const TIERS = ['low', 'medium', 'high', 'ultra'];
 
@@ -65,13 +67,15 @@ export class Gfx {
   }
   buildPost() { this.post = new Post(this.r); this.scale = 1; }
   setQuality(q) {
-    this.q = q; const Q = this.Q = QUALITY[q], s = this.sun.shadow; if (s.mapSize.x !== Q.shadow) { s.mapSize.set(Q.shadow, Q.shadow); s.map?.dispose(); s.map = null; } this.lamps.forEach((l) => (l.visible = !!Q.lamps)); this.head.visible = !!Q.lamps;
+    this.q = q; const Q = this.Q = QUALITY[q], s = this.sun.shadow; if (s.mapSize.x !== Q.shadow) { s.mapSize.set(Q.shadow, Q.shadow); s.map?.dispose(); s.map = null; } this.lit(false);
     this.refl?.dispose(); this.refl = Q.refl ? this.post.target(4, 4, 0, true) : null; U.uRefl.value = this.refl?.texture || null; this.resize();
   }
+  /** Street-lamp lights exist only after dark; in daylight they would cost time on every pixel for nothing. */
+  lit(on) { on = on && !!this.Q.lamps; if (this.lon === on) return; this.lon = on; this.lamps.forEach((l) => (l.visible = on)); this.head.visible = on; }
   setScale(k) { this.scale = k; this.resize(); }
   resize() {
-    const w = Math.max(2, window.innerWidth), h = Math.max(2, window.innerHeight), r = this.r; r.setPixelRatio(Math.min(window.devicePixelRatio || 1, this.Q.dpr) * this.scale); r.setSize(w, h, false); this.cam.aspect = w / h; this.cam.updateProjectionMatrix(); r.getDrawingBufferSize(U.uRes.value); this.post.setup(U.uRes.value.x, U.uRes.value.y, this.Q);
-    this.refl?.setSize(Math.max(4, U.uRes.value.x * this.Q.refl | 0), Math.max(4, U.uRes.value.y * this.Q.refl | 0)); this.fresh = 2;
+    const w = Math.max(2, window.innerWidth), h = Math.max(2, window.innerHeight), r = this.r, Q = this.Q; const out = Math.min(window.devicePixelRatio || 1, 2), W = Math.round(w * out), H = Math.round(h * out); r.setPixelRatio(out); r.setSize(w, h, false); this.cam.aspect = w / h; this.cam.updateProjectionMatrix();
+    let k = Math.min(1, Q.dpr / out) * this.scale; k = Math.min(k, Math.sqrt(Q.mp * 1e6 / (W * H))); const a = Math.max(2, Math.round(W * k)), b = Math.max(2, Math.round(H * k)); this.rs = k; U.uRes.value.set(a, b); this.post.setup(a, b, Q, W, H); this.refl?.setSize(Math.max(4, a * Q.refl | 0), Math.max(4, b * Q.refl | 0)); this.fresh = 2;
   }
   /** Mirror the scene in the road plane (with the world bend flipped so curved roads still line up). */
   reflect(polish) {
@@ -88,7 +92,11 @@ export class Gfx {
   followSun(p, f) {   // keep the shadow box ahead of the player, snapped to texels
     const t = this.sun.target.position.set(p.x + f.x * 16, 0, p.z + f.y * 16), s = 86 / this.Q.shadow * 4; t.x = Math.round(t.x / s) * s; t.z = Math.round(t.z / s) * s; this.sun.position.copy(t).addScaledVector(this.ld, 85); this.sun.target.updateMatrixWorld();
   }
-  render(dt, opt = {}) {
+  /** True drawing time in ms from the graphics chip, where the browser allows it. */
+  gpuMs() { const v = this.tq?.ms || 0; if (v) this.tq.ms = 0; return v; }
+  render(dt, opt = {}) { const T = this.tq || (this.tq = this.timer()); T.begin(); this.draw(dt, opt); T.end(); }
+  timer() { const gl = this.r.getContext(), x = gl.getExtension('EXT_disjoint_timer_query_webgl2'), q = []; let on = null, n = 0; const T = { ms: 0, begin() {}, end() {} }; if (!x) return T; T.begin = () => { if (++n % 4 || q.length > 5) return; on = gl.createQuery(); gl.beginQuery(x.TIME_ELAPSED_EXT, on); }; T.end = () => { if (on) { gl.endQuery(x.TIME_ELAPSED_EXT); q.push(on); on = null; } while (q.length && gl.getQueryParameter(q[0], gl.QUERY_RESULT_AVAILABLE)) { const a = q.shift(); if (!gl.getParameter(x.GPU_DISJOINT_EXT)) T.ms = gl.getQueryParameter(a, gl.QUERY_RESULT) / 1e6; gl.deleteQuery(a); } }; return T; }
+  draw(dt, opt = {}) {
     U.uTime.value += dt;
     const c = this.cur, F = this.post.u, fx = this.fx, st = opt.studio; this.r.info.reset();
     F.uExp.value = st ? 1.05 : c.exp; F.uSat.value = st ? 1.08 : c.sat; F.uTint.value.copy(st ? C('#fff') : c.tint); F.uBlur.value = fx.blur; F.uCA.value = fx.ca; F.uHurt.value = fx.hurt; F.uFade.value = fx.fade; F.uBoost.value = fx.boost; F.uRainL.value = st || opt.photo ? 0 : c.rain * (this.Q.parts > .4 ? 1 : 0);

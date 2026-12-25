@@ -36,10 +36,11 @@ export class World {
       for (const p of ps) { const same = p.lods.map((q) => q && q.geo.attributes.position.array === p.geo.attributes.position.array); const lists = [p.geo.index.array, ...p.lods.filter((q, j) => same[j]).map((q) => q.geo.index.array)]; const all = new Uint32Array(lists.reduce((a, x) => a + x.length, 0)); let o = 0; const off = lists.map((x) => { all.set(x, o); o += x.length; return o - x.length; });
         const g = new THREE.BufferGeometry(); for (const a in p.geo.attributes) g.setAttribute(a, p.geo.attributes[a]); g.setIndex(new THREE.BufferAttribute(all, 1)); const id = b.addGeometry(g), info = b._geometryInfo[id]; b.getBoundingSphereAt(id, _sph); b.getBoundingBoxAt(id, _box); const base = info.indexStart; info.indexCount = info.count = lists[0].length; p.ids = [id]; let li = 1;
         p.lods.forEach((q, j) => { if (!q) { p.ids.push(q === undefined ? id : -1); return; } if (same[j]) { const c = { ...info, indexStart: base + off[li], start: base + off[li], indexCount: lists[li].length, count: lists[li].length }; li++; b._geometryInfo.push(c); p.ids.push(b._geometryCount++); } else p.ids.push(b.addGeometry(q.geo)); }); p.id = id; } this.batch[k] = b; this.scene.add(b); }
-    gfx.noReflect.push(this.batch.road);
+    gfx.noReflect.push(this.batch.road); for (const k in this.batch) { const b = this.batch[k], G = b.geometry; for (let i = 0; i < b._geometryCount; i++) { b.getBoundingSphereAt(i, _sph); b.getBoundingBoxAt(i, _box); } for (const a of [...Object.values(G.attributes), G.index]) a.onUpload(function () { this.array = new this.array.constructor(0); }); }
     // spinning pickups
     this.pool = {}; for (const n of ['coin', 'token', 'battery', 'dosa', 'idli', 'vada', 'coffee', 'magnet', 'shield', 'double', 'jetpack', 'autokey']) {
       const cnt = n === 'coin' || n === 'token' ? 260 : 10; const ms = this.pre[n].map((p) => { const im = new THREE.InstancedMesh(p.geo, p.mat === 'sign' ? M.signSpin : M.uberSpin, cnt); im.frustumCulled = false; im.castShadow = cnt < 20; for (let i = 0; i < cnt; i++) im.setMatrixAt(i, ZERO); im.count = 0; this.scene.add(im); return im; }); this.pool[n] = { ms, top: 0, free: [...Array(cnt).keys()] }; }
+    for (const n in this.pre) if (!this.pool[n]) for (const p of this.pre[n]) { p.geo = null; for (const q of p.lods) if (q) q.geo = null; }
     this.glowDecals(); this.seed = 1; this.anim = models.animals; this.O = new THREE.Matrix4();
   }
   /** Measure every obstacle from its real mesh: half width, and the height of its top (or underside) along its length. */
