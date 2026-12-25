@@ -23,7 +23,7 @@ export class UI {
   lost() { this.show('load'); $('#ltxt').innerHTML = 'The graphics driver restarted. <button class="btn" onclick="location.reload()">Reload the Game</button>'; }
   progress(p, t) { $('#load .bar i').style.width = p * 100 + '%'; $('#ltxt').textContent = t || (p < .35 ? 'Loading the city' : p < .75 ? 'Charging the robots' : p < 1 ? 'Packing your order' : 'Ready'); }
   fail(m) { $('#ltxt').textContent = m; }
-  show(n, d) { this.root.classList.toggle('end', n === 'none' || n === 'over'); for (const s of this.root.querySelectorAll('.scr')) s.classList.toggle('on', s.id === n); this.cur = n; if (['showroom', 'menu'].includes(n)) { this.sayT = 0; $('#say').style.display = 'none'; $('#toasts').innerHTML = ''; } if (n !== 'hud') { $('#turn').classList.remove('on'); $('#tut').classList.remove('on'); $('#zone').classList.remove('on'); } this['r_' + n]?.(d); }
+  show(n, d) { if (n === 'hud' && this.cur !== 'pause') this.sayT = 0, $('#say').style.display = 'none'; this.root.classList.toggle('end', n === 'none' || n === 'over'); for (const s of this.root.querySelectorAll('.scr')) s.classList.toggle('on', s.id === n); this.cur = n; if (['showroom', 'menu'].includes(n)) { this.sayT = 0; $('#say').style.display = 'none'; $('#toasts').innerHTML = ''; } if (n !== 'hud') { $('#turn').classList.remove('on'); $('#tut').classList.remove('on'); $('#zone').classList.remove('on'); } this['r_' + n]?.(d); }
   click(a, d, b) {
     const G = this.G; ({
       play: () => G.start(), again: () => G.start(), menu: () => { if (this.back === 'pause') this.back = null; G.toMenu(); }, pause: () => G.pause(true), resume: () => G.pause(false), sprint: () => G.act('sprint'), photo: () => G.photo(true), photoback: () => G.photo(false), snap: () => G.snap(),
