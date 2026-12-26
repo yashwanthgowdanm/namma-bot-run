@@ -195,3 +195,10 @@ input[type=range]{accent-color:var(--yellow);width:190px;height:34px}
 #off{align-self:center;font-size:15px;color:var(--yellow);text-shadow:0 1px 5px rgba(0,0,0,.8);padding-top:3px}#menu .top .two{gap:4px 10px}#uprow{display:contents}#uprow b{text-align:right;line-height:1.2}#uprow .tick{color:#8fe3b0}#uprow .tick:before{content:'✓ '}#uprow button:disabled{opacity:.5}
 @media (max-height:480px) and (min-aspect-ratio:1/1){#upd .tk{padding:12px 20px 12px 26px}#upd h2{font-size:23px}#upd ul,#upd p{margin:4px 0 9px;font-size:15px}#upd small{margin-top:8px;font-size:13px}#upd .btn.go{min-height:46px;font-size:20px}}
 @media (max-width:520px){#upd .btn.go{font-size:19px;padding:8px 10px 3px}#upd .btn{font-size:17px;padding-left:14px;padding-right:14px}}
+
+#goal span b{margin-left:10px;font-weight:800;font-variant-numeric:tabular-nums;color:var(--yellow)}#goal span b.hot{color:#ff8f8f}.lvl{margin:4px 0 12px}
+@media (min-width:521px){.modes .seg{grid-template-columns:repeat(2,auto)}}
+@media (max-width:520px){.modes .seg button,#menu .modes .seg button,.modes .seg button:last-child:nth-child(odd),.modes .seg button:nth-child(-n+2){grid-column:span 3}}
+#offer .arr .foot{flex-wrap:wrap}#offer .arr .foot .btn{min-width:max-content}
+.lvl .seg{flex-wrap:nowrap}.lvl .seg button{padding-left:12px;padding-right:12px}
+@media (max-width:520px){.lvl{flex-direction:column;align-items:stretch;gap:6px}.lvl .seg button{flex:1;padding-left:4px;padding-right:4px}}

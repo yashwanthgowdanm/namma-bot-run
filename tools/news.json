@@ -1,15 +1,17 @@
 {
- "n": 14,
+ "n": 15,
  "date": "2026-12-25",
  "news": [
-  "A Road Trip reward is safe the moment you arrive.",
-  "The last stretch of a trip counts down the metres to the finish."
+  "Beat the Clock now has destinations: reach Mysuru, Karwar or nine other places before time runs out.",
+  "Endless: Karnataka is open to everyone.",
+  "Difficulty levels: Easy, Normal, Hard and Expert. Change them any time, even during a run."
  ],
  "before": {
   "13": [
-   "Road Trips now end at a famous sight, and your passport collects a stamp for every place.",
-   "Endless: Karnataka opens after your first finished trip.",
    "The game tells you when an update is ready and when it is safe to play offline."
+  ],
+  "14": [
+   "The last stretch of a trip counts down the metres to the finish."
   ]
  }
 }
