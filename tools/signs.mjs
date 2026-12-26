@@ -84,6 +84,27 @@ const S=[
 ['s_gok',512,160,'ಗೋಕರ್ಣ','GOKARNA','#0b57a4','#ffffff','road'],
 ['s_mur',512,160,'ಮುರುಡೇಶ್ವರ','MURUDESHWARA','#0b57a4','#ffffff','road'],
 ['s_udu',512,160,'ಉಡುಪಿ','UDUPI','#0b57a4','#ffffff','road'],
+['s_ulsoor',512,160,'ಹಲಸೂರು','ULSOOR','#0b7a3b','#ffffff','road'],
+['s_raja',512,160,'ರಾಜಾಜಿನಗರ','RAJAJINAGAR','#0b7a3b','#ffffff','road'],
+['s_bell',512,160,'ಬೆಳ್ಳಂದೂರು','BELLANDUR','#0b7a3b','#ffffff','road'],
+['s_jp',512,160,'ಜೆ.ಪಿ. ನಗರ','JP NAGAR','#0b7a3b','#ffffff','road'],
+['s_kush',512,160,'ಕುಶಾಲನಗರ','KUSHALNAGAR','#0b57a4','#ffffff','road'],
+['s_mad',512,160,'ಮಡಿಕೇರಿ, ಕೊಡಗು','MADIKERI, COORG','#0b57a4','#ffffff','road'],
+['s_blu',512,160,'ಬೇಲೂರು','BELUR','#0b57a4','#ffffff','road'],
+['s_ckm',512,160,'ಚಿಕ್ಕಮಗಳೂರು','CHIKKAMAGALURU','#0b57a4','#ffffff','road'],
+['s_smg',512,160,'ಶಿವಮೊಗ್ಗ','SHIVAMOGGA','#0b57a4','#ffffff','road'],
+['s_jog',512,160,'ಜೋಗ ಜಲಪಾತ','JOG FALLS','#0b57a4','#ffffff','road'],
+['s_kus',512,160,'ಕುಷ್ಟಗಿ','KUSHTAGI','#0b57a4','#ffffff','road'],
+['s_bad',512,160,'ಬಾದಾಮಿ','BADAMI','#0b57a4','#ffffff','road'],
+['s_jev',512,160,'ಜೇವರ್ಗಿ','JEVARGI','#0b57a4','#ffffff','road'],
+['s_klb',512,160,'ಕಲಬುರಗಿ','KALABURAGI','#0b57a4','#ffffff','road'],
+['s_hum',512,160,'ಹುಮನಾಬಾದ್','HUMNABAD','#0b57a4','#ffffff','road'],
+['s_bid',512,160,'ಬೀದರ್','BIDAR','#0b57a4','#ffffff','road'],
+['s_dvh',512,160,'ದೇವನಹಳ್ಳಿ','DEVANAHALLI','#0b57a4','#ffffff','road'],
+['s_nandi',512,160,'ನಂದಿ ಬೆಟ್ಟ','NANDI HILLS','#0b57a4','#ffffff','road'],
+['s_hsk',512,160,'ಹೊಸಕೋಟೆ','HOSKOTE','#0b57a4','#ffffff','road'],
+['s_kol',512,160,'ಕೋಲಾರ','KOLAR','#0b57a4','#ffffff','road'],
+['theatre',512,128,'ರಂಗಮಂದಿರ','JP NAGAR THEATRE','#1b1030','#ffd36b','shop'],
 ['benne',512,128,'ದಾವಣಗೆರೆ ಬೆಣ್ಣೆ ದೋಸೆ','DAVANAGERE BENNE DOSE','#f2b632','#6b1410','shop'],
 ['pedha',512,128,'ಧಾರವಾಡ ಪೇಡ','DHARWAD PEDHA','#6b3f1d','#ffe2b0','shop'],
 ['kunda',512,128,'ಬೆಳಗಾವಿ ಕುಂದಾ','BELAGAVI KUNDA','#7a0f45','#ffd98a','shop'],
@@ -135,7 +156,7 @@ const S=[
 ['chev',512,64,'','','#ffd500','#111','chev'],['chevb',512,64,'','','#1746a2','#fff','chev'],
 ];
 const W=2048; let x=0,y=0,rh=0; const rects={}; const P=5;
-const SMALL=new Set('medical robots fruit hotel cinema lodge campus icecream coast mysilk sandal startup beedi work citystn cafe benne pedha kunda ilkal jolada hubstn yeshstn jncom stad bfly bpark lib cowork ppark checkin ecexp water tender dosacart chai nuts truck banana boat oldbk music toys vada dhaba estate bend'.split(' '));for(const s of S){if(s[7]=='road'){s[1]=398;s[2]=125}else if(s[7]=='bill'&&s[1]==512){s[1]=398;s[2]=199}else if(s[1]==512&&SMALL.has(s[0])){s[1]=398;s[2]=100}else if(s[1]==512)s[1]=500}const list=[...S].sort((a,b)=>b[2]-a[2]||b[1]-a[1]); let html='';
+const SMALL=new Set('medical theatre robots fruit hotel cinema lodge campus icecream coast mysilk sandal startup beedi work citystn cafe benne pedha kunda ilkal jolada hubstn yeshstn jncom stad bfly bpark lib cowork ppark checkin ecexp water tender dosacart chai nuts truck banana boat oldbk music toys vada dhaba estate bend'.split(' '));for(const s of S){if(s[7]=='road'){s[1]=398;s[2]=125}else if(s[7]=='bill'&&s[1]==512){s[1]=398;s[2]=199}else if(s[1]==512&&SMALL.has(s[0])){s[1]=398;s[2]=100}else if(s[1]==512)s[1]=500}const list=[...S].sort((a,b)=>b[2]-a[2]||b[1]-a[1]); let html='';
 const sky=[[0,0,W]]; const place=(w,h)=>{let b=null;for(let i=0;i<sky.length;i++){const x0=sky[i][0];if(x0+w>W)break;let yy=0;for(let j=i;j<sky.length&&sky[j][0]<x0+w;j++)yy=Math.max(yy,sky[j][1]);if(!b||yy+h<b[1]+h&&yy<b[1])b=[x0,yy]}const [x0,y0]=b;const n=[];for(const [a,t,e] of sky){if(e<=x0||a>=x0+w){n.push([a,t,e]);continue}if(a<x0)n.push([a,t,x0]);if(e>x0+w)n.push([x0+w,t,e])}n.push([x0,y0+h,x0+w]);n.sort((p,q)=>p[0]-q[0]);sky.length=0;sky.push(...n);return b};
 for(const s of list){const [id,w,h,kn,en,bg,fg,st]=s; const [px,py]=place(w+P*2,h+P*2); const X=px+P,Y=py+P; y=Math.max(y,py+h+P*2);
  rects[id]=[X,Y,w,h];
@@ -154,7 +175,7 @@ for(const s of list){const [id,w,h,kn,en,bg,fg,st]=s; const [px,py]=place(w+P*2,
  if(st=='up')inner=svg(`<path d="M50 12L86 48H64V88H36V48H14Z" fill="${fg}"/>`);
  if(st=='chev')extra=`background:repeating-linear-gradient(115deg,${bg} 0 34px,${fg} 34px 68px)`;
  html+=`<div class=s style="left:${X}px;top:${Y}px;width:${w}px;height:${h}px;background:${bg};color:${fg};${extra}">${inner}</div>`;}
-const H=y; console.log('atlas height',H); const AH=4096; if(H>AH)throw 'too tall';
+const H=y; console.log('atlas height',H); const AH=4736; if(H>AH)throw 'too tall';
 const b=await puppeteer.launch({executablePath:'/usr/bin/google-chrome',args:['--no-sandbox']}); const p=await b.newPage(); await p.setViewport({width:W,height:AH});
 await p.setContent(`<style>${['kannada','latin'].flatMap(s=>[500,700,800].map(w=>face(s,w))).join('')}body{margin:0;background:#888;font-family:Baloo}.s{position:absolute;overflow:hidden;box-sizing:border-box}.fit{white-space:nowrap}</style>${html}`);
 await p.evaluate(async()=>{await document.fonts.ready;for(const s of document.querySelectorAll('.s'))for(const f of s.querySelectorAll('.fit')){const m=s.clientWidth*.9;if(f.scrollWidth>m)f.style.fontSize=parseFloat(f.style.fontSize)*m/f.scrollWidth+'px'}});

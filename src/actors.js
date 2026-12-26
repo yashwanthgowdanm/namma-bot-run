@@ -55,16 +55,36 @@ export const SKINS = {
     { id: 'coast', name: 'Karavali Coast', price: 1600, shell: '#f1ede2', shell2: '#8a4b20', silk: '#e8842c', silk2: '#d8432e', top: '#f7f4ea', low: '#1f6f8f', glow: '#7df0ff', acc: ['shirt', 'half', 'lungi', 'shorts', 'legs', 'knees', 'drape', 'hair'] },
     { id: 'kurta', name: 'Dharwad Kurta', price: 1200, shell: '#efe9dc', shell2: '#7a4a1e', silk: '#d9a03a', top: '#e39a2c', low: '#f6f1e4', glow: '#ffd27a', acc: ['kurta', 'long', 'trousers', 'hair'] },
   ],
+  tagadu: [
+    { id: 'tin', name: 'Toy Shop Blue', price: 0, shell: '#4f9fb4', sm: .55, sr: .34, shell2: '#d8412f', s2m: .35, dark: '#2b2d33', gold: '#e8b04a', silk: '#a3125c', cloth: '#b98a4a', glow: '#ffd75a', acc: ['antenna'] },
+    { id: 'driver', name: 'Auto Driver', price: 500, shell: '#e9b21d', sm: .45, sr: .36, shell2: '#1c7a43', s2m: .3, gold: '#d8dde2', silk: '#1c7a43', cloth: '#a98a55', glow: '#fff0a8', acc: ['cap', 'radio'] },
+    { id: 'post', name: 'Post Box Red', price: 700, shell: '#c8281f', sm: .4, sr: .34, shell2: '#23262d', s2m: .4, gold: '#e8b04a', silk: '#23262d', cloth: '#7a2018', glow: '#ffd27a', acc: ['antenna', 'bow'] },
+    { id: 'lamp', name: 'Brass Lamp', price: 1600, shell: '#d9a441', sm: .92, sr: .24, shell2: '#7a3d1c', s2m: .5, gold: '#fff0c4', silk: '#c2185b', silk2: '#ff8c1a', cloth: '#7a3d1c', glow: '#ffae4a', acc: ['antenna', 'garland'] },
+    { id: 'raja', name: 'Dasara Drum', price: 1400, shell: '#8d1f3a', sm: .4, sr: .32, shell2: '#e0a92a', s2m: .8, gold: '#f1c65a', silk: '#5a1590', silk2: '#e0a92a', cloth: '#5a1590', glow: '#ffd27a', acc: ['turban', 'scarf'] },
+    { id: 'space', name: 'Space Age Silver', price: 2400, shell: '#cfd6dc', sm: .9, sr: .22, shell2: '#2456c9', s2m: .5, gold: '#ffffff', silk: '#2456c9', cloth: '#2456c9', glow: '#7df0ff', acc: ['antenna', 'jet'] },
+    { id: 'metro', name: 'Namma Metro Purple', price: 2000, shell: '#6a35a0', sm: .5, sr: .3, shell2: '#e6e1f0', s2m: .2, gold: '#c9c2da', silk: '#2d1547', silk2: '#cdb4ea', cloth: '#4a2475', glow: '#d6b3ff', acc: ['cap', 'scarf', 'radio'] },
+  ],
+  gatti: [
+    { id: 'site', name: 'Site Boss', price: 0, shell: '#eea41c', sm: .12, sr: .42, shell2: '#3a4048', s2m: .4, gold: '#c9ced3', silk: '#a3125c', cloth: '#ff6a1a', top: '#7a4a26', glow: '#8fe9ff', acc: ['hat', 'vest', 'belt'] },
+    { id: 'metro', name: 'Metro Tunneller', price: 700, shell: '#6a35a0', sm: .2, sr: .38, shell2: '#d9d4e4', s2m: .3, gold: '#c9c2da', silk: '#2d1547', cloth: '#f4c21d', top: '#3a2160', glow: '#d6b3ff', acc: ['hat', 'belt', 'guards', 'pack'] },
+    { id: 'welder', name: 'Shivajinagar Welder', price: 900, shell: '#4d5a63', sm: .75, sr: .34, shell2: '#b5402a', s2m: .3, gold: '#e8b04a', silk: '#b5402a', cloth: '#b5402a', top: '#5a3a22', glow: '#ffb45a', acc: ['visor', 'belt', 'guards', 'pack'] },
+    { id: 'granite', name: 'Kolar Granite', price: 1300, shell: '#8d8f92', sm: .1, sr: .55, shell2: '#2d3035', s2m: .2, gold: '#e8b04a', silk: '#8c0a26', cloth: '#2d3035', top: '#2d3035', glow: '#ffd27a', acc: ['belt', 'guards'] },
+    { id: 'raja', name: 'Dasara Guard', price: 1800, shell: '#b9262f', sm: .25, sr: .34, shell2: '#e0a92a', s2m: .85, gold: '#f8dc8c', silk: '#e0a92a', silk2: '#1d3a78', cloth: '#1d3a78', top: '#5a1a12', glow: '#ffd27a', acc: ['turban', 'drape', 'belt'] },
+    { id: 'monsoon', name: 'Monsoon Crew', price: 1100, shell: '#1f8f86', sm: .15, sr: .36, shell2: '#f3f0e6', s2m: .1, gold: '#c9ced3', silk: '#0f6b7a', cloth: '#ffc51f', top: '#22414a', glow: '#b6ff9c', acc: ['hat', 'vest', 'guards'] },
+    { id: 'neon', name: 'Night Shift Neon', price: 3000, shell: '#14161f', sm: .3, sr: .22, shell2: '#00d5ff', s2m: .3, dark: '#0b0c12', gold: '#ff4fd8', silk: '#07304a', cloth: '#ff2e88', top: '#101a28', glow: '#5effa1', acc: ['visor', 'vest', 'pack'] },
+  ],
 };
 
+/** How tall each runner stands next to Kavya and Kiran. */
+const TALL = { tagadu: .95, gatti: 1.1 };
 export class Runner extends Actor {
   constructor(gltf, who) {
     super(gltf); this.who = who; this.root.rotation.y = Math.PI; this.tilt = new THREE.Group(); this.g.remove(this.root); this.tilt.add(this.root); this.g.add(this.tilt);
-    this.springs = new Springs(this.root, [[['tail1', 'tail2', 'tail3', 'tail4'], .13, 3.2, .14, 3.4], [['braid1', 'braid2', 'braid3', 'braid4'], .12, 3.2, .1, 3.6], [['card'], .12, 2.0, .06, 5], [['earL'], .05, 2.0, .05, 4], [['earR'], .05, 2.0, .05, 4]]);
+    this.root.scale.setScalar(TALL[who] || 1); this.key = who === 'tagadu' && this.root.getObjectByName('card'); if (this.key) this.keyq = this.key.quaternion.clone(); this.ks = 2; this.kt = 0; this.springs = new Springs(this.root, [[['tail1', 'tail2', 'tail3', 'tail4'], .13, 3.2, .14, 3.4], [['braid1', 'braid2', 'braid3', 'braid4'], .12, 3.2, .1, 3.6], ...(this.key ? [] : [[['card'], .12, 2.0, .06, 5]]), [['earL'], .05, 2.0, .05, 4], [['earR'], .05, 2.0, .05, 4]]);
     this.hand = this.root.getObjectByName('handR'); this.handL = this.root.getObjectByName('handL'); this.footL = this.root.getObjectByName('toeL'); this.footR = this.root.getObjectByName('toeR'); this.chest = this.root.getObjectByName('chest'); this.head = this.root.getObjectByName('head');
   }
   skin(i, studio) { const sk = this.sk = SKINS[this.who][i] || SKINS[this.who][0]; const ms = skinMaterials(sk, studio); this.mats = ms; this.root.traverse((o) => { if (!o.isMesh) return; const n = o.material.name || o.userData.mn; o.userData.mn = n.replace(/\.\d+$/, ''); o.material = ms[o.userData.mn] || ms.c_shell; }); this.root.traverse((o) => { if (o.name.startsWith('acc_') && !o.parent.name.startsWith('acc_')) o.visible = sk.acc.some((a) => o.name === 'acc_' + a); }); return sk; }
-  update(dt, wind) { this.mixer.update(dt); this.g.updateMatrixWorld(true); this.springs.update(dt, wind, this.g.getWorldPosition(v2).clone()); }
+  update(dt, wind) { this.mixer.update(dt); if (this.key) { this.kt += dt * this.ks; this.ks += (2 - this.ks) * Math.min(1, dt * 1.5); this.key.quaternion.copy(this.keyq).multiply(q1.setFromAxisAngle(UP, this.kt)); } this.g.updateMatrixWorld(true); this.springs.update(dt, wind, this.g.getWorldPosition(v2).clone()); }
 }
 
 /** Paint jobs for Dabba: body, darker trim, lid. */
