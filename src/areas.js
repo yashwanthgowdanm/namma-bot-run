@@ -35,6 +35,9 @@ const RV = ['lalbagh', 'basava', 'jaya'], YL = LINES.Yellow;
 const NET = { ram: ['cha'], cha: ['ram', 'man'], man: ['cha', 'srp'], srp: ['man', 'mysuru'], nel: ['tum', 'has'], tum: ['nel', 'chi'], chi: ['tum', 'hos', 'dav'], hos: ['chi', 'hampi'], has: ['nel', 'skl'], skl: ['has', 'shi'], shi: ['skl', 'mlr'],
   dav: ['chi', 'hub'], hub: ['dav', 'dwd', 'kolh', 'yel'], dwd: ['hub', 'bel'], kolh: ['hub', 'vij'], yel: ['hub', 'gok', 'kar'], gok: ['mur', 'kar', 'yel'], mur: ['udu', 'gok'], udu: ['mlr', 'mur'] };
 const CITY = { ram: 'market', nel: 'malles' };
+const pairs = (N, ok) => { const s = new Set(); for (const a in N) for (const b of N[a]) if (ok(a) && ok(b)) s.add([a, b].sort().join()); return [...s].map((e) => e.split(',')); };
+/** Roads to draw on the maps. */
+export const EDGES = [...pairs(NET, () => true), ['blr', 'ram'], ['blr', 'nel']], CITY_EDGES = pairs(NEAR, (z) => z !== 'metro' && HOME.includes(z));
 const ENDS = { mysuru: ['srp'], hampi: ['hos'], mlr: ['shi', 'udu'], bel: ['dwd'], vij: ['kolh'], kar: ['gok', 'yel'] };       // the roads on; the other choice is the train to KSR Bengaluru, at Majestic
 /** Kilometres to Bengaluru by road: a trip that gets nearer is heading home. */
 export const KM = { ram: 50, cha: 60, man: 100, srp: 130, mysuru: 145, nel: 28, tum: 70, chi: 200, hos: 330, hampi: 343, has: 185, skl: 220, shi: 250, mlr: 352, dav: 262, hub: 410, dwd: 430, bel: 505, kolh: 565, vij: 600, yel: 480, gok: 560, kar: 575, mur: 511, udu: 407 };

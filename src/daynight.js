@@ -33,12 +33,14 @@ const smooth = (a, b, x) => { x = Math.min(1, Math.max(0, (x - a) / (b - a))); r
 
 export class DayNight {
   constructor(hour = 16.8) { this.h = hour; this.w = { cloudy: 0, rainy: 0, sunny: 0 }; this.kind = 'clear'; this.left = 40; this.cur = {}; for (const k in NOON) this.cur[k] = NOON[k].isColor ? NOON[k].clone() : NOON[k]; this.dir = new THREE.Vector3(0, 1, 0); this.moon = false; this.envW = []; this.wetT = 0; this.update(0); }
+  /** The Daily Run gives everyone the same weather: a seed set from the date takes the place of chance. */
+  luck() { if (!this.seed) return Math.random(); this.seed = this.seed * 16807 % 2147483647; return this.seed / 2147483647; }
   get isDay() { return this.h >= 6 && this.h < 18; }
   label() { return WEATHER[this.kind]; }
   clock() { const m = Math.floor(this.h * 60 / 5) * 5, H = Math.floor(m / 60) % 24, M = m % 60; return `${H % 12 || 12}:${String(M).padStart(2, '0')} ${H < 12 ? 'AM' : 'PM'}`; }
   options() { return this.isDay ? ['sunny', 'clear', 'cloudy', 'rainy'] : ['clear', 'cloudy', 'rainy']; }
-  setWeather(k, now) { if (k === 'sunny' && !this.isDay) k = 'clear'; const ch = k !== this.kind; this.kind = k; this.soon = null; this.left = 34 + Math.random() * 34; if (now) { this.w = { cloudy: +(k === 'cloudy'), rainy: +(k === 'rainy'), sunny: +(k === 'sunny') }; this.wetT = +(k === 'rainy'); } return ch; }
-  next() { const o = this.options().filter((k) => k !== this.kind); return o[Math.floor(Math.random() * o.length)]; }
+  setWeather(k, now) { if (k === 'sunny' && !this.isDay) k = 'clear'; const ch = k !== this.kind; this.kind = k; this.soon = null; this.left = 34 + this.luck() * 34; if (now) { this.w = { cloudy: +(k === 'cloudy'), rainy: +(k === 'rainy'), sunny: +(k === 'sunny') }; this.wetT = +(k === 'rainy'); } return ch; }
+  next() { const o = this.options().filter((k) => k !== this.kind); return o[Math.floor(this.luck() * o.length)]; }
   /** returns true a moment before the weather changes; `soon` says what is coming */
   update(dt) {
     this.h = (this.h + dt * 24 / DAY_SECONDS ) % 24; let ch = false; this.left -= dt; if (this.left <= LEAD && !this.soon) { this.soon = this.next(); ch = true; } if (this.left <= 0) this.setWeather(this.soon); if (this.kind === 'sunny' && !this.isDay) this.kind = 'clear';

@@ -1,8 +1,13 @@
 const KEY = 'namma-bot-run-1';
-const DEF = { coins: 0, tokens: 0, best: 0, bestDist: 0, runs: 0, who: 'kavya', skin: { kavya: 0, kiran: 0 }, owned: { kavya: [0], kiran: [0] }, level: 1, missions: null, ach: {}, stats: {}, set: { q: 'auto', music: .7, sfx: .9, shake: true, film: 'short', look: 'future', diff: 'normal' }, seen: false, from: 'mg', reached: { mg: 1 }, stamps: {}, trips: {}, home: {}, dest: 'mysuru', times: {}, hwy: 'ram', bestK: 0, bestKD: 0, bestC: 0, bestCD: 0, bestD: 0, bestDD: 0, up: {}, tips: {}, ends: {}, dabba: 0, ownedD: [0], otp: null };
+const DEF = { coins: 0, tokens: 0, best: 0, bestDist: 0, runs: 0, who: 'kavya', skin: { kavya: 0, kiran: 0 }, owned: { kavya: [0], kiran: [0] }, level: 1, missions: null, ach: {}, stats: {}, set: { q: 'auto', music: .7, sfx: .9, shake: true, film: 'short', look: 'future', diff: 'normal', ghost: true }, seen: false, from: 'mg', reached: { mg: 1 }, stamps: {}, trips: {}, home: {}, dest: 'mysuru', times: {}, daily: null, hwy: 'ram', bestK: 0, bestKD: 0, bestC: 0, bestCD: 0, bestD: 0, bestDD: 0, up: {}, tips: {}, ends: {}, dabba: 0, ownedD: [0], otp: null };
 /** Difficulty: speed, how close together things come, a head start on trickier roads, extra time on the clock, and what points are worth. */
 export const DIFF = { easy: { n: 'Easy', v: .94, rows: .92, lv: -.3, time: 1.3, pts: .8 }, normal: { n: 'Normal', v: 1.04, rows: 1.1, lv: .12, time: 1.15, pts: 1 }, hard: { n: 'Hard', v: 1.12, rows: 1.2, lv: .7, time: 1.12, pts: 1.3 }, expert: { n: 'Expert', v: 1.2, rows: 1.3, lv: 1.3, time: 1.1, pts: 1.6 } };
-export const diff = () => DIFF[save.set.diff] || DIFF.normal;
+export const diff = () => save.mode === 'daily' ? DIFF.normal : DIFF[save.set.diff] || DIFF.normal;
+/** Daily Run: everyone gets the same road on the same date. */
+export const dayKey = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+export const hash = (...k) => { let h = 2166136261; for (const c of k.join('|')) h = Math.imul(h ^ c.charCodeAt(0), 16777619); h ^= h >>> 13; h = Math.imul(h, 1540483477); h ^= h >>> 15; return (h >>> 0) % 2147483645 + 1; };
+/** Streak shown today: it breaks after a day without a Daily Run. */
+export const streak = () => { const y = new Date(); y.setDate(y.getDate() - 1); const d = save.daily; return d && [dayKey(), dayKey(y)].includes(d.last) ? d.streak : 0; };
 /** Beat the Clock runs either stay in the city for two minutes or go to one destination before time runs out. */
 export const onTrip = () => save.mode === 'clock' && save.dest !== 'city';
 /** Workshop: name, starting value, gain per level, what it says. Five levels each. */
@@ -31,6 +36,7 @@ export const ACH = [
   ['pass', 'Full Passport', 'Collect all 25 passport stamps outside Bengaluru'],
   ['state', 'Karnataka Yatra', 'Reach any far city or the coast'],
   ['day2', 'Full Day Shift', 'Last 24 hours of game time in one run'], ['k1', 'Morning Walker', 'Run 1,000 m in one run'], ['k3', '10K Hopeful', 'Run 3,000 m in one run'], ['k6', 'Outer Ring Road Survivor', 'Run 6,000 m in one run'], ['c200', 'Golden Touch', 'Collect 200 Gold Coins in one run'], ['grind5', 'Rail Yatri', 'Grind 5 Rails in one run'], ['wall3', 'Hoarding Hero', 'Wall-run 3 times in one run'], ['coffee3', 'By-Two? By-Three!', 'Grab 3 Filter Coffees in one run'], ['rain', 'Malegaala Magic', 'Run 500 m in the rain'], ['otp', 'The Right Number', 'Guess the four-digit OTP'], ['roof', 'Roof Runner', 'Run along the top of a metro train'], ['ticket', 'Window Seat', 'Start a run with a ticket'], ['shop', 'Fully Tuned', 'Take one workshop upgrade to level 5'], ['skin', 'New Look', 'Unlock an outfit'], ['clean1', 'No Stumble, No Problem', 'Run 1,000 m without stumbling'], ['near10', 'Swalpa Adjust Maadi', 'Pull off 10 Close Shaves in one run'],
+  ['boss', 'Not Today, Dabba', 'Get through one of Dabba\'s big chases'], ['daily7', 'Seven in a Row', 'Finish the Daily Run seven days running'],
   ['gate', 'Mind the Gate', 'Slide under a closing gate'], ['cancel', 'Order Cancelled', 'Win Beat the Clock'], ['shift', 'Day Shift', 'Win the one-day Day Challenge'], ['long', 'Long Weekend', 'Last three days in the Day Challenge'], ['week', 'All Week Long', 'Last seven days in the Day Challenge'],
 ];
 export function achieve(id) { if (save.ach[id]) return null; save.ach[id] = Date.now(); store(); return ACH.find((a) => a[0] === id); }

@@ -5,6 +5,7 @@ import { lampGlowMaterial } from './fx.js';
 import { ZONES, HOME, AWAY, ZOB, BLD, DECOR, AHEAD, VISTA, EXTRA, ARRIVE, isRoad, isEnd, homing, stretch, ways, signFor } from './areas.js';
 export { ZONES, HOME, AWAY };
 
+import { hash } from './save.js';
 export const LANE = 2.4, CH = 20;
 // t: jump | slide | block; h top height, b clear height underneath, d half depth
 const OB = {
@@ -67,6 +68,8 @@ export class World {
   }
   /** Highest point of obstacle o between a and b metres past its middle. */
   topAt(o, a, b) { const O = OB[o.name] || OB.metro_front; if (!O.top || O.soft || o.name === 'metro_mid' || o.name === 'skydeck') return o.ht; const n = O.top.length, f = Math.cos(o.ry) >= 0 ? 1 : -1, ix = (u) => Math.floor((-u * f / O.zb + 1) / 2 * n); let c0 = ix(a), c1 = ix(b), m = -1; if (c0 > c1) [c0, c1] = [c1, c0]; for (let c = Math.max(0, c0); c <= Math.min(n - 1, c1); c++) m = Math.max(m, O.top[c]); return m; }
+  /** On a Daily Run every piece of road draws its luck from the date and its own place, so it is the same for everyone. */
+  fix(...k) { if (this.daily) this.seed = hash(this.daily, ...k); }
   rnd() { this.seed = (this.seed * 16807) % 2147483647; return this.seed / 2147483647; }
   pick(a) { return a[Math.floor(this.rnd() * a.length)]; }
   /** light pools under street lamps after dark */
@@ -90,7 +93,7 @@ export class World {
 
   // ---------------------------------------------------------------- segments
   newSeg(zone, ox, oz, yaw, first, len) {
-    const n = len ?? 22 + Math.floor(this.rnd() * 6); const g = { zone, ox, oz, yaw, chunks: new Map(), obs: [], items: [], n, L: (n + 1) * CH + COR, first, next: first ? -8 : 1, bl: first ? -150 : 21, br: first ? -150 : 21, row: first ? 62 : 54, par: this.par = 1 - (this.par || 0), dyn: [], trainT: 2, last: -1, batt: 120, food: 60, power: 150, sp: 0 };
+    const ix = first ? 0 : this.turns + 1; this.fix('s', ix, zone); const n = len ?? 22 + Math.floor(this.rnd() * 6); const g = { ix, k: ix + zone, zone, ox, oz, yaw, chunks: new Map(), obs: [], items: [], n, L: (n + 1) * CH + COR, first, next: first ? -8 : 1, bl: first ? -150 : 21, br: first ? -150 : 21, row: first ? 62 : 54, par: this.par = 1 - (this.par || 0), dyn: [], trainT: 2, last: -1, batt: 120, food: 60, power: 150, sp: 0 };
     g.M = new THREE.Matrix4().compose(new THREE.Vector3(ox, 0, oz), new THREE.Quaternion().setFromEuler(new THREE.Euler(0, yaw, 0)), new THREE.Vector3(1, 1, 1)); g.f = new THREE.Vector2(-Math.sin(yaw), -Math.cos(yaw)); g.r = new THREE.Vector2(Math.cos(yaw), -Math.sin(yaw)); return g;
   }
   toWorld(seg, s, x, y, out) { return out.set(seg.ox + seg.f.x * s + seg.r.x * x, y, seg.oz + seg.f.y * s + seg.r.y * x); }
@@ -101,11 +104,11 @@ export class World {
   killSeg(g) { for (const c of g.chunks.values()) c.forEach((h) => this.del(h)); g.chunks.clear(); for (const o of g.obs) this.delOb(o); for (const it of g.items) this.freeItem(it); for (const d of g.dyn) { this.del(d.h); if (d.h2) this.del(d.h2); } g.obs = []; g.items = []; g.dyn = []; }
   delOb(o) { if (o.h) this.del(o.h); if (o.ani) { o.ani.release(); o.ani = null; } }
   fill(g, s, view, decorOnly) {
-    while (g.next <= g.n && g.next * CH < s + view) { const l = []; g.chunks.set(g.next, l); this.decor(g, g.next, l); g.next++; if (g.next > g.n) this.junction(g, l); }
+    while (g.next <= g.n && g.next * CH < s + view) { const l = []; g.chunks.set(g.next, l); this.fix('d', g.k, g.next); this.decor(g, g.next, l); g.next++; if (g.next > g.n) this.junction(g, l); }
     if (!decorOnly) while (g.row < Math.min(s + view - 25, g.L - 78)) this.rowGen(g);
   }
   /** One or two ways on from here, always real neighbours. A single way on is a sharp bend. */
-  options(z) { if (this.route) { const k = this.route[this.ri + 1] || null; return this.rnd() < .5 ? [k, null] : [null, k]; } const seen = this.seen || (this.seen = {}); const c = ways(z, this.prevZone, this.homeward, this.trip).map((k) => [k, (seen[k] || 0) + (k === this.prevZone ? 1.5 : 0) + this.rnd() * .9]).sort((a, b) => a[1] - b[1]).map((e) => e[0]).slice(0, 2); for (const k of c) seen[k] = (seen[k] || 0) + (c.length > 1 ? .5 : 1); if (c.length === 1) return this.rnd() < .5 ? [c[0], null] : [null, c[0]]; return this.rnd() < .5 ? c : [c[1], c[0]]; }
+  options(z) { this.fix('o', this.turns, z); if (this.route) { const k = this.route[this.ri + 1] || null; return this.rnd() < .5 ? [k, null] : [null, k]; } const seen = this.seen || (this.seen = {}); const c = ways(z, this.prevZone, this.homeward, this.trip).map((k) => [k, (seen[k] || 0) + (k === this.prevZone ? 1.5 : 0) + this.rnd() * .9]).sort((a, b) => a[1] - b[1]).map((e) => e[0]).slice(0, 2); for (const k of c) seen[k] = (seen[k] || 0) + (c.length > 1 ? .5 : 1); if (c.length === 1) return this.rnd() < .5 ? [c[0], null] : [null, c[0]]; return this.rnd() < .5 ? c : [c[1], c[0]]; }
   junction(g, l) {
     const L = g.L, A = (...a) => this.add(l, g, ...a), rural = isRoad(g.zone), one = g.opt = this.options(g.zone);
     if (this.route && this.ri === this.route.length - 1) {   // journey's end: an arch of marigolds, a square, and the sight you came for
@@ -252,7 +255,8 @@ export class World {
   freeItem(it) { if (it.gone) return; it.gone = 1; const p = this.pool[it.type]; for (const m of p.ms) { m.setMatrixAt(it.i, ZERO); m.instanceMatrix.needsUpdate = true; } p.free.push(it.i); while (p.top > 0 && p.free.includes(p.top - 1)) p.top--; for (const m of p.ms) { m.count = p.top; m.visible = p.top > 0; } }
   coins(g, lane, s, n, y = .85, gap = 1.7) { const t = g.zone === 'metro' && this.rnd() < .5 ? 'token' : 'coin'; for (let i = 0; i < n; i++) this.item(g, t, lane * LANE, typeof y === 'function' ? y(i / (n - 1)) : y, s + i * gap); }
   rowGen(g) {
-    let Z = ZOB[g.zone]; const s = g.row, R = () => this.rnd(), v = Math.max(12, this.speed), lv = this.lv || 0, T = (g.first ? 0 : 1) + this.turns; const lanes = [-1, 0, 1].sort(() => R() - .5); let adv = v * (1.55 - Math.min(.34, T * .04 + lv * .09)) / (this.rows || 1); const r = R(), hard = Math.min(1, T * .07 + s / 1400 + lv * .22);
+    this.fix('r', g.k, g.rn = (g.rn || 0) + 1); if (g.boss && g.row < g.L - 90) { const l = this.pick([-1, 0, 1]); if (g.row > 80 && this.rnd() < .5) this.coins(g, l, g.row, 6); if (g.row > 200 && !g.bb) { g.bb = 1; this.item(g, 'battery', this.pick([-1, 0, 1]) * LANE, 1, g.row + 16); } g.row += 34; return; }   // Dabba clears the road before a chase
+    let Z = ZOB[g.zone]; const cn = this.daily && this.canon ? this.canon(g.ix * 490 + g.row) : null, s = g.row, R = () => this.rnd(), v = cn ? cn.v : Math.max(12, this.speed), lv = cn ? cn.lv : this.lv || 0, T = (g.first ? 0 : 1) + this.turns; const lanes = [-1, 0, 1].sort(() => R() - .5); let adv = v * (1.55 - Math.min(.34, T * .04 + lv * .09)) / (this.rows || 1); const r = R(), hard = Math.min(1, T * .07 + s / 1400 + lv * .22);
     const station = g.zone === 'metro' && [3, 4].includes(Math.floor(s / CH) % 6), kd = stretch(g, Math.floor((s + 6) / CH)), kd2 = stretch(g, Math.floor((s + v * 1.4) / CH)), bridge = !!(kd || kd2), q0 = R(); if (kd !== 'bridge' && ZOB[kd]) Z = ZOB[kd]; this.Z = Z;
     const learn = this.learn ?? 9, kind = SPECIAL[g.zone], need = NEEDS[kind], fit = need && g.zone !== 'mlr' ? kd === need && stretch(g, Math.floor((s + 64) / CH)) === need : !bridge; if (kind && fit && learn >= 1 && s > 105 && s < g.L - (kind === 'roof' ? 210 : 150) && g.last !== 'special' && (g.spn || 0) < 3 && !station && R() < .36) { const a = this.special(kind, g, s, lanes, v, R); if (a) { g.spn = (g.spn || 0) + 1; g.last = 'special'; g.batt -= a; g.food -= a; g.power -= a; g.row += a; return; } }
     if (this.fut && learn >= 1 && HOME.includes(g.zone) && s > 95 && s < g.L - 165 && g.last !== 'gadget' && g.last !== 'special' && !station && !bridge && R() < (g.zone === 'kia' ? .32 : .2)) { const K = g.zone === 'metro' ? ['lift', 'cargo'] : ['walk', 'lift', 'cargo', 'deck', 'cargo']; let k = this.pick(K); if (k === this.lastG) k = this.pick(K); this.lastG = k; const a = this.gadget(k, g, s, lanes, v, R); g.last = 'gadget'; g.batt -= a; g.food -= a; g.power -= a; g.row += a; return; }

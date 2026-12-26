@@ -29,7 +29,10 @@ Robots do not eat. Hot dosas, idlis and vadas give off steam, and a turbine in t
 - **Endless: Bengaluru**: run as far as you can, anywhere in the city.
 - **Endless: Karnataka**: start on the highway just outside Bengaluru and run through the whole state. It keeps its own best score.
 - **Beat the Clock**: pick one of eleven destinations and reach it before time runs out, along the real highway, through the real towns in order. Mysuru takes about two minutes, Karwar and Vijayapura nearly five. A bar shows the towns still to come and the time left. Arrive late and Dabba is right behind you, for half the reward. Every trip ends at a famous sight, and running back home in time pays double. Or stay in Bengaluru and outlast the order for two minutes. A passport keeps a stamp for each place outside the city.
+- **Daily Run**: the same road, start, hour and weather for everyone on the same date, always at Normal. The first one each day pays coins, and more for every day in a row.
 - **Difficulty**: Easy, Normal, Hard and Expert, in Settings and on the pause screen, also during a run. Harder levels are faster and busier, and points are worth more.
+
+Every few minutes Dabba races ahead for a chase of about twenty seconds: Parcel Storm, Laser Gates or Dabba Dash (`src/boss.js`). Stunts in a row build a combo worth up to double points. A see-through runner replays your best run of each kind (`src/ghost.js`, kept in the browser). Places are chosen on two maps (`src/atlas.js`): the outline of Karnataka comes from Natural Earth, which is in the public domain. After a run, Share makes a picture of the result (`src/share.js`).
 - **Day Challenge**: last one day, then three, then seven.
 
 After a win, bank the bonus or keep going for a bigger one. If Dabba catches you first, it is gone.

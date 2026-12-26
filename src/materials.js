@@ -189,3 +189,8 @@ export function skinMaterials(sk, studio) {
     c_glow: mk({ color: '#000', emissive: sk.glow, emissiveIntensity: studio ? 2.2 : 2.8 }), c_hair: mk({ color: sk.hair ?? '#15101c', roughness: .28, metalness: .1, clearcoat: .7, clearcoatRoughness: .2 }), c_white: mk({ color: sk.white ?? '#fffaf0', roughness: .6 }),
   };
 }
+/** Make a plain three.js material follow the bend of the road like everything else. */
+export function bent(mat) {
+  mat.onBeforeCompile = (s) => { for (const k of ['uBend', 'uFlip', 'uOrigin', 'uFwd']) s.uniforms[k] = U[k]; s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\n' + BEND).replace('#include <project_vertex>', 'vec4 wB = modelMatrix * vec4(transformed, 1.); wB.xyz = bendWorld(wB.xyz); vec4 mvPosition = viewMatrix * wB; gl_Position = projectionMatrix * mvPosition;'); };
+  mat.customProgramCacheKey = () => 'nbr-bent'; return mat;
+}

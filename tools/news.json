@@ -1,10 +1,12 @@
 {
- "n": 15,
+ "n": 16,
  "date": "2026-12-25",
  "news": [
-  "Beat the Clock now has destinations: reach Mysuru, Karwar or nine other places before time runs out.",
-  "Endless: Karnataka is open to everyone.",
-  "Difficulty levels: Easy, Normal, Hard and Expert. Change them any time, even during a run."
+  "Pick places on a map of Karnataka that lights up as you visit them.",
+  "Daily Run: one road for everyone, new every day, with a streak.",
+  "A see-through runner shows your best run.",
+  "Dabba chases: Parcel Storm, Laser Gates and Dabba Dash.",
+  "Combos multiply your points, and you can share your result."
  ],
  "before": {
   "13": [
@@ -12,6 +14,11 @@
   ],
   "14": [
    "The last stretch of a trip counts down the metres to the finish."
+  ],
+  "15": [
+   "Beat the Clock now has destinations: reach Mysuru, Karwar or nine other places before time runs out.",
+   "Endless: Karnataka is open to everyone.",
+   "Difficulty levels: Easy, Normal, Hard and Expert. Change them any time, even during a run."
   ]
  }
 }
