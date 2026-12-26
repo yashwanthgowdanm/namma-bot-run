@@ -1,1 +1,15 @@
-{ "n": 13, "date": "2026-12-25", "news": ["Road Trips now end at a famous sight, and your passport collects a stamp for every place.", "Endless: Karnataka opens after your first finished trip.", "The game tells you when an update is ready and when it is safe to play offline."] }
+{
+ "n": 14,
+ "date": "2026-12-25",
+ "news": [
+  "A Road Trip reward is safe the moment you arrive.",
+  "The last stretch of a trip counts down the metres to the finish."
+ ],
+ "before": {
+  "13": [
+   "Road Trips now end at a famous sight, and your passport collects a stamp for every place.",
+   "Endless: Karnataka opens after your first finished trip.",
+   "The game tells you when an update is ready and when it is safe to play offline."
+  ]
+ }
+}

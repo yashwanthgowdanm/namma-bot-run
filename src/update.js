@@ -12,6 +12,8 @@ export const up = {
   get checked() { return rec.checked || 0; }, get offline() { return !navigator.onLine || this.state === 'offline'; },
   /** What's New is for people who have played before; new players start with the newest version anyway. */
   fresh(played) { if (!played) { rec.seen = NEWS.n; keep(); } return (rec.seen || 0) < NEWS.n; }, seen() { rec.seen = NEWS.n; keep(); },
+  /** News since the version this player last saw: the latest first, five lines at most. */
+  list() { const L = [...NEWS.news]; for (const n of Object.keys(NEWS.before || {}).sort((a, b) => b - a)) if (+n > (rec.seen || 0)) L.push(...NEWS.before[n]); return L.slice(0, 5); },
   /** The menu has appeared, so this version works. Some browsers block offline play; the game promises nothing there. */
   async start() { if (!able) return; try { const g = await navigator.serviceWorker.register('sw.js'); g.update().catch(() => {}); await Promise.race([navigator.serviceWorker.ready, new Promise((_, no) => setTimeout(() => no(new Error('blocked')), 2e4))]); } catch { this.able = false; this.set('idle'); return; } try { await (await caches.open(CACHE)).delete(base + '?trying'); } catch { return; } addEventListener('online', () => this.check()); addEventListener('offline', () => this.set('offline')); document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && Date.now() - (this.last || 0) > 6e4) this.check(); }); await this.check(); this.tidy().catch(() => {}); },
   set(s) { this.state = s; this.on(s); },
