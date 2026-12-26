@@ -12,12 +12,12 @@ export const up = {
   get checked() { return rec.checked || 0; }, get offline() { return !navigator.onLine || this.state === 'offline'; },
   /** What's New is for people who have played before; new players start with the newest version anyway. */
   fresh(played) { if (!played) { rec.seen = NEWS.n; keep(); } return (rec.seen || 0) < NEWS.n; }, seen() { rec.seen = NEWS.n; keep(); },
-  /** The menu has appeared, so this version works. */
-  async start() { if (!able) return; navigator.serviceWorker.register('sw.js').catch(() => {}); try { await (await caches.open(CACHE)).delete(base + '?trying'); } catch { return; } addEventListener('online', () => this.check()); addEventListener('offline', () => this.set('offline')); document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && Date.now() - (this.last || 0) > 6e4) this.check(); }); await this.check(); this.tidy().catch(() => {}); },
+  /** The menu has appeared, so this version works. Some browsers block offline play; the game promises nothing there. */
+  async start() { if (!able) return; try { const g = await navigator.serviceWorker.register('sw.js'); g.update().catch(() => {}); await Promise.race([navigator.serviceWorker.ready, new Promise((_, no) => setTimeout(() => no(new Error('blocked')), 2e4))]); } catch { this.able = false; this.set('idle'); return; } try { await (await caches.open(CACHE)).delete(base + '?trying'); } catch { return; } addEventListener('online', () => this.check()); addEventListener('offline', () => this.set('offline')); document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && Date.now() - (this.last || 0) > 6e4) this.check(); }); await this.check(); this.tidy().catch(() => {}); },
   set(s) { this.state = s; this.on(s); },
   check(yes) { return this.busy || (this.busy = this.look(yes).catch(() => this.set(navigator.onLine ? 'failed' : 'offline')).finally(() => { this.busy = null; })); },
   async look(yes) {
-    if (!able) return; this.last = Date.now(); this.set('checking'); const c = await caches.open(CACHE), cur = await read(c, CUR), wait = await read(c, NEXT); this.saved = !!cur && !(await this.lack(c, cur)).length; let v;
+    if (!this.able) return; this.last = Date.now(); this.set('checking'); const c = await caches.open(CACHE), cur = await read(c, CUR), wait = await read(c, NEXT); this.saved = !!cur && !(await this.lack(c, cur)).length; let v;
     try { const r = await fetch(`${base}version.json?t=${Date.now()}`, { cache: 'no-store', signal: AbortSignal.timeout?.(8000) }); if (!r.ok) throw new Error(r.status); v = await r.json(); } catch { if (wait && wait.build !== MINE) { this.next = wait; this.set('ready'); } else this.set('offline'); return; }
     rec.checked = Date.now(); keep(); if (cur && v.t < cur.t) v = cur; if (wait && wait.t >= v.t) v = wait; const L = await this.lack(c, v); this.size = L.reduce((a, [, , b]) => a + b, 0); this.next = v;
     if (L.length && cur && this.size > BIG && this.metered() && !yes) { this.set('ask'); return; }
@@ -33,7 +33,7 @@ export const up = {
       if (!ok) throw new Error('changed ' + f); done += size; this.pct = Math.round(done / this.size * 100); this.on('saving'); } };
     await Promise.all([one(), one(), one()]);
   },
-  /** Drop files that belong to neither the saved version nor the next one. */
-  async tidy() { const c = await caches.open(CACHE), cur = await read(c, CUR), next = await read(c, NEXT); if (!cur || cur.build !== MINE) return; const ok = new Set([CUR, NEXT, base + '?trying']); for (const v of [cur, next]) if (v) for (const f in v.files) ok.add(new URL(key(f, v.files[f][0])).href); for (const r of await c.keys()) if (!ok.has(r.url)) await c.delete(r); },
+  /** Drop files that belong to neither the saved version nor the next one, once the worker that knows about versions is in charge. */
+  async tidy() { if (!navigator.serviceWorker.controller || !(await (await fetch(base + 'offline-check')).text()).includes(', version ')) return; const c = await caches.open(CACHE), cur = await read(c, CUR), next = await read(c, NEXT); if (!cur || cur.build !== MINE) return; const ok = new Set([CUR, NEXT, base + '?trying']); for (const v of [cur, next]) if (v) for (const f in v.files) ok.add(new URL(key(f, v.files[f][0])).href); for (const r of await c.keys()) if (!ok.has(r.url)) await c.delete(r); },
   use() { location.reload(); },
 };
