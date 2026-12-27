@@ -2,7 +2,7 @@
 // Parcel Storm (dodge or jump), Laser Gates (jump the low beam, slide under the high one) and Dabba Dash (leave the red lane).
 import * as THREE from 'three';
 import { bent } from './materials.js';
-const NAMES = { storm: ['Parcel Storm', 'ಪಾರ್ಸೆಲ್ ಮಳೆ!', 'Keep out of the marked lanes, or jump'], beams: ['Laser Gates', 'ಲೇಸರ್ ಗೇಟ್!', 'Jump the yellow beam, slide under the blue one'], dash: ['Dabba Dash', 'ಡಬ್ಬಾ ಡ್ಯಾಶ್!', 'Leave the red lane before he charges'] }, EVERY = { easy: 200, normal: 150, hard: 130, expert: 110 };
+const NAMES = { storm: ['Parcel Storm', 'ಪಾರ್ಸೆಲ್ ಮಳೆ!', 'Dodge the marked lanes'], beams: ['Laser Gates', 'ಲೇಸರ್ ಗೇಟ್!', 'Jump yellow, slide under blue'], dash: ['Dabba Dash', 'ಡಬ್ಬಾ ಡ್ಯಾಶ್!', 'Leave the red lane'] }, EVERY = { easy: 200, normal: 150, hard: 130, expert: 110 };
 const damp = (a, b, k, dt) => a + (b - a) * (1 - Math.exp(-k * dt));
 export class Boss {
   constructor(G, lane) {
@@ -14,7 +14,7 @@ export class Boss {
   reset() { this.on = null; this.next = 100; for (const b of this.beams) { b.on = 0; b.g.visible = false; } this.strip.visible = false; this.G.ui?.boss(null); }
   /** After a corner: is it time, and is this road long enough? Its road is then built without traffic. */
   plan(g) { const G = this.G, W = G.world, due = W.daily ? W.turns % 4 === 3 : G.el > this.next; if (!due || this.on || g.fin || g.zone === 'metro' || g.L < 340 || (W.learn ?? 9) < 3 || G.goal?.late) return; g.boss = 1; }
-  begin(g) { const G = this.G; g.boss = 2; const k = this.on = ['storm', 'beams', 'dash'][(W_(G) ? G.world.turns >> 2 : this.n++) % 3]; this.t = 0; this.beat = 3; this.rel = -Math.max(6, Math.min(12, G.chase)); this.x = G.p.x > 0 ? -3.4 : 3.4; this.ry = 0; this.g = g; this.hits = 0; this.ph = 0; G.endCameo(); G.dab.act = 0; const [n, kn, tip] = NAMES[k]; G.ui.big(n, kn, 'warn'); G.ui.tip(n, tip); G.snd.play('horn', { vol: .8 }); G.say('chase', ['ಈಗ ನೋಡಿ!', 'Now watch this!']); G.dabba.play('chase', .2); this.len = Math.min(20, (g.L - 120 - G.p.s) / Math.max(14, G.v)); G.ui.boss(n, 1); }
+  begin(g) { const G = this.G; g.boss = 2; const k = this.on = ['storm', 'beams', 'dash'][(W_(G) ? G.world.turns >> 2 : this.n++) % 3]; this.t = 0; this.beat = 3; this.rel = -Math.max(6, Math.min(12, G.chase)); this.x = G.p.x > 0 ? -3.4 : 3.4; this.ry = 0; this.g = g; this.hits = 0; this.ph = 0; G.endCameo(); G.dab.act = 0; const [n, , tip] = NAMES[k]; G.ui.line(n, tip, 1, 3400); G.snd.play('horn', { vol: .8 }); G.ui.speechOff(); G.dabba.play('chase', .2); this.len = Math.min(20, (g.L - 120 - G.p.s) / Math.max(14, G.v)); G.ui.boss(n, 1); }
   /** The runner was touched. A shield takes it, speed power-ups pass straight through. */
   hit() { const G = this.G, p = G.p, w = G.pw; if (p.inv > 0 || G.busy() || w.coffee > 0 || w.sprint > 0) return; if (w.shield > 0) { if (--G.hits > 0) G.ui.bonus('Shield Holds!'); else { w.shield = 0; G.endPower('shield'); } p.inv = 1.2; G.snd.play('clatter'); G.shake = .3; return; } this.hits++; G.stumble(); if (G.state === 'run') p.inv = 1; }
   step(dt) {

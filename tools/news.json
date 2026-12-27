@@ -1,11 +1,11 @@
 {
- "n": 17,
+ "n": 18,
  "date": "2026-12-26",
  "news": [
-  "Two new runners: Tagadu, a wind-up tin robot, and Gatti, a big builder.",
-  "Every runner has a strength, and the Workshop makes it stronger.",
-  "Eight new destinations: Nandi Hills, Kolar, Coorg, Chikkamagaluru, Jog Falls, Badami, Kalaburagi and Bidar.",
-  "Four new Bengaluru areas: Ulsoor, Rajajinagar, Bellandur and JP Nagar."
+  "The road ahead stays clear: messages are now one slim line in the sky.",
+  "New start places, stamps and badges wait for the results screen.",
+  "Famous buildings appear only after you turn into their street.",
+  "Phones: the results screen fits, and the game fills the whole iPhone screen."
  ],
  "before": {
   "13": [
@@ -25,6 +25,12 @@
    "A see-through runner shows your best run.",
    "Dabba chases: Parcel Storm, Laser Gates and Dabba Dash.",
    "Combos multiply your points, and you can share your result."
+  ],
+  "17": [
+   "Two new runners: Tagadu, a wind-up tin robot, and Gatti, a big builder.",
+   "Every runner has a strength, and the Workshop makes it stronger.",
+   "Eight new destinations: Nandi Hills, Kolar, Coorg, Chikkamagaluru, Jog Falls, Badami, Kalaburagi and Bidar.",
+   "Four new Bengaluru areas: Ulsoor, Rajajinagar, Bellandur and JP Nagar."
   ]
  }
 }

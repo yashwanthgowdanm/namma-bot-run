@@ -2,7 +2,7 @@ import * as THREE from 'three';
 import { M, U } from './materials.js';
 import { lampGlowMaterial } from './fx.js';
 
-import { ZONES, HOME, AWAY, ZOB, BLD, DECOR, AHEAD, VISTA, EXTRA, ARRIVE, isRoad, isEnd, homing, stretch, ways, signFor } from './areas.js';
+import { ZONES, HOME, AWAY, ZOB, BLD, DECOR, AHEAD, SIGHTS, EXTRA, ARRIVE, isRoad, isEnd, homing, stretch, ways, signFor } from './areas.js';
 export { ZONES, HOME, AWAY };
 
 import { hash } from './save.js';
@@ -117,14 +117,11 @@ export class World {
     } A(rural ? 'g_crossr' : 'g_cross', 0, 0, L); A('g_back', 0, 0, L + 12); void one;
     A('gantry', 0, 0, L - 21); (g.over = g.over || []).push({ s: L - 21, h: 7.6 }); g.opt.forEach((z, i) => { const x = i ? 2.75 : -2.75; if (z) { A('sgn_' + signFor(g.zone, z, this.homeward).key, x, 6.6, L - 21.5); A(i ? 'arrowR' : 'arrowL', x, 5.0, L - 21.5); } else A('bendboard', x, 3.45, L - 21.4, 0, .85); });
     for (let i = -2; i <= 2; i++) A(i % 2 ? 'hoardblock' : 'jersey', i * 2.25, .12, L + 6.8); if (g.opt[0]) { A('arrowL', -5.4, 1.4, L + 6.8); A('hoL', -4.6, .5, L + 6.2); } if (g.opt[1]) { A('arrowR', 5.4, 1.4, L + 6.8); A('hoR', 4.6, .5, L + 6.2); } A('horing', 0, .02, L); if (this.fut && !rural) { A('police', -6.4, .16, L - 6.2, .35); A('police', 6.6, .16, L + 5.6, -.2); } g.opt.forEach((z, i) => { if (!z) for (let k = -2; k <= 2; k++) A(k % 2 ? 'hoardblock' : 'jersey', i ? 9 : -9, 0, L + k * 2.25, i ? -Math.PI / 2 : Math.PI / 2); });
-    const o = g.opt.filter(Boolean), vz = o.find((z) => VISTA[z]), pal = vz && this.rnd() < .75 ? 'vista' : o.includes('mysuru') ? 'palace' : o.includes('hampi') ? 'hampi' : o.includes('lalbagh') && this.rnd() < .6 ? 'glass' : o.includes('majestic') && this.rnd() < .6 ? 'station' : o.includes('park') ? 'vidhana' : o.includes('market') ? 'temple' : AHEAD[o[0]] || AHEAD.mg;
-    if (pal === 'vista') { const [n, d] = VISTA[vz]; A(n, 0, .16, L + d); for (const x of [-20, 20]) A('palm', x, .16, L + 14, x); }
-    else if (pal === 'palace') { A('mysorepalace', 0, .16, L + 25); for (const x of [-16, -11, 11, 16]) A('palm', x, .16, L + 16, x); for (const x of [-21, -6, 6, 21]) A('flowers', x, .16, L + 15); }
-    else if (pal === 'hampi') { A('hgopuram', 0, .16, L + 17, 0, 1.3); A('mantapa', -14, .16, L + 16); A('mantapa', 14, .16, L + 16); A('boulders3', -25, .16, L + 25); A('hillrock', 12, .16, L + 47, 1, 1.4); A('hillrock', -16, .16, L + 51, 2, 1.5); A('chariot', 7.4, .16, L + 13.5, .4, .8); }
+    // Straight ahead at a corner stand ordinary buildings of this area. The next area's famous buildings wait until the runner has turned; three that stand far back from the road close the view of their own street.
+    const o = g.opt.filter(Boolean), pal = { park: 'vidhana', mysuru: 'palace', hampi: 'hampi' }[g.zone] || AHEAD[g.zone] || o.map((z) => AHEAD[z]).find((q) => Array.isArray(q)) || AHEAD.mg;
+    if (pal === 'palace') { A('mysorepalace', 0, .16, L + 25); for (const x of [-16, -11, 11, 16]) A('palm', x, .16, L + 16, x); for (const x of [-21, -6, 6, 21]) A('flowers', x, .16, L + 15); }
+    else if (pal === 'hampi') { A('hgopuram', 0, .16, L + 17, 0, 1.3); A('mantapa', -14, .16, L + 16); A('mantapa', 14, .16, L + 16); A('boulders3', -25, .16, L + 25); A('hillrock', 12, .16, L + 47, 1, 1.4); A('hillrock', -16, .16, L + 51, 2, 1.5); }
     else if (pal === 'vidhana') { A('vidhana', 0, .16, L + 25); for (const x of [-16, -12, 12, 16]) A('palm', x, .16, L + 16, x); A('fountain', -13, .16, L + 21, 0, .6); A('fountain', 13, .16, L + 21, 0, .6); }
-    else if (pal === 'glass') { A('glasshouse', 0, .16, L + 18); for (const x of [-20, 20]) A('raintree', x, .16, L + 17, x); for (const x of [-12, 12]) A('flowers', x, .16, L + 15); }
-    else if (pal === 'station') { A('citystation', 0, .16, L + 16); for (const x of [-20, 20]) A('palm', x, .16, L + 15, x); }
-    else if (pal === 'temple') { A('gopuram', 0, .16, L + 15, 0, 1.25); A('mk3', -13, .16, L + 15); A('mk4', 12.6, .16, L + 15); A('mk5', -23, .16, L + 15); A('mk2', 22, .16, L + 15); }
     else if (pal === 'fort') { A('fortwall', -11, .1, L + 15); A('fortwall', 9, .1, L + 15); A('gopuram', 3, .1, L + 29, 0, 1.4); for (const x of [-20, 20]) A('raintree', x, .1, L + 19, x); }
     else if (pal === 'rock') { A('hillrock', 0, -.5, L + 39, 1, 1.6); A('boulders1', -13, 0, L + 19, 1, 1.3); A('boulders3', 12, 0, L + 20, 2, 1.3); for (const x of [-21, -6, 6, 20]) A('neem', x, .1, L + 15 + (x & 3), x, .9); }
     else if (pal === 'green') { A('hillgreen', 0, -1, L + 51, 1, 1.4); A('hillgreen', -34, -1, L + 55, 3, 1.3); A('hillgreen', 36, -1, L + 55, 5, 1.3); for (const x of [-20, -12, -4, 4, 12, 20]) A(x % 3 ? 'raintree' : 'areca', x, .1, L + 15 + (x & 3), x, 1); }
@@ -135,9 +132,12 @@ export class World {
     const g = this.seg, C = this.toWorld(g, g.L, 0, 0, new THREE.Vector3()); this.arms = [1, -1].map((d, i) => { if (!g.opt[i]) return null; const a = this.newSeg(g.opt[i], C.x, C.z, g.yaw + d * Math.PI / 2, false, this.route ? this.legs[this.ri + 1] : undefined); a.par = (g.par + 1 + i) % 3; return a; });
     this.arms.forEach((a) => { if (!a) return; if (a.zone === 'metro') { this.portal(a); a.rv = g.zone === 'silk'; } const l = []; const train = !this.route && isEnd(g.zone) && a.zone === 'majestic'; if (a.zone === 'mysuru') { a.chunks.set(0, l); this.add(l, a, 'mygate', 0, 0, 30); (a.over = a.over || []).push({ s: 30, h: 11 }); } if (train) { a.train = 1; a.chunks.set(0, l); this.add(l, a, 'footbridge', 0, 0, 27); this.add(l, a, 'citystation', -13, .1, 50, Math.PI / 2); a.bl = 69; (a.over = a.over || []).push({ s: 27, h: 9.2 }); } });
   }
+  /** A famous building in a street nobody has turned into yet: in place, but not shown. */
+  veil(g, h) { (g.hid ||= []).push(h); this.move(h, g, h.x, h.y, h.s, h.ry, 0); }
+  reveal(g) { for (const h of g.hid || []) if (!h.dead) this.move(h, g, h.x, h.y, h.s, h.ry, h.sc); g.hid = null; }
   portal(a) { const l = a.chunks.get(0) || []; a.chunks.set(0, l); this.add(l, a, 'portal', 0, 0, 24); for (const s of [1, -1]) { this.add(l, a, 'mk' + (s > 0 ? 2 : 4), s * 13.4, 0, 23.5, 0); this.add(l, a, 'mg4', s * 24, 0, 24, 0); } }
   turn(dir) {   // dir: -1 left, 1 right
-    const g = this.seg; if (!this.arms) this.spawnArms(); const keep = dir < 0 ? 0 : 1; if (this.arms[1 - keep]) this.killSeg(this.arms[1 - keep]); if (this.old) this.killSeg(this.old); this.old = g; this.prevZone = g.zone; for (const o of g.obs) this.delOb(o); g.obs = []; this.seg = this.arms[keep]; this.arms = null; this.turns++; const a = g.zone, b = this.seg.zone; this.homeward = homing(a, b); this.ri++; return this.seg;
+    const g = this.seg; if (!this.arms) this.spawnArms(); const keep = dir < 0 ? 0 : 1; if (this.arms[1 - keep]) this.killSeg(this.arms[1 - keep]); if (this.old) this.killSeg(this.old); this.old = g; this.prevZone = g.zone; for (const o of g.obs) this.delOb(o); g.obs = []; this.seg = this.arms[keep]; this.arms = null; this.reveal(this.seg); this.turns++; const a = g.zone, b = this.seg.zone; this.homeward = homing(a, b); this.ri++; return this.seg;
   }
   update(s, dt, speed) {
     const g = this.seg; this.speed = speed; this.fill(g, s, this.view);
@@ -175,12 +175,12 @@ export class World {
   swing(g, o, dt) { const w = o.sw; w.t += dt; const P = w.hold + w.go, c = Math.floor(w.t / P), u = (w.t % P - w.hold) / w.go, k = Math.max(0, u), e = k * k * (3 - 2 * k), n = w.path.length, a = w.path[c % n], b = w.path[(c + 1) % n]; o.x = (a + (b - a) * e) * LANE; o.lane = Math.round(o.x / LANE); o.warn = !w.turn && w.t % P > w.hold - .5; if (w.turn && k > 0 && b !== a) { const q = b > a ? 0 : Math.PI; o.ry += (q - o.ry) * Math.min(1, dt * 9); } this.move(o.h, g, o.x, 0, o.s, o.ry + (o.name === 'hookload' ? Math.sin(w.t * 1.7) * .18 : 0)); }
   // ---------------------------------------------------------------- scenery
   decor(g, i, l) {
-    const s0 = i * CH, lv0 = this.lodAt(1e3),  z = g.zone, R = () => this.rnd(), A = (n, x, y, s, ry, sc) => { const r = WIDE[n]; if (r && x) { const m = r * (sc?.[0] ?? sc ?? 1) + 6.6; if (Math.abs(x) < m) x = Math.sign(x) * m; } this.add(l, g, n, x, y, s, ry, sc, lv0); }, H = Math.PI / 2; const near = s0 < 60 && !g.first || s0 > g.L - 90, kind = stretch(g, i); const face = (sd) => -sd * H;
+    const s0 = i * CH, lv0 = this.lodAt(1e3),  z = g.zone, R = () => this.rnd(), A = (n, x, y, s, ry, sc) => { const r = WIDE[n]; if (r && x) { const m = r * (sc?.[0] ?? sc ?? 1) + 6.6; if (Math.abs(x) < m) x = Math.sign(x) * m; } const k0 = l.length; this.add(l, g, n, x, y, s, ry, sc, lv0); if (veil && SIGHTS.has(n)) for (let k = k0; k < l.length; k++) this.veil(g, l[k]); }, veil = g !== this.seg, H = Math.PI / 2; const near = s0 < 60 && !g.first || s0 > g.L - 90, kind = stretch(g, i); const face = (sd) => -sd * H;
     A(kind ? 'g_' + kind : ZONES[z].ground, 0, -.02 * g.par, s0 + 10); if (kind) { g.br = Math.max(g.br, s0 + CH); g.bl = Math.max(g.bl, s0 + CH); }
     const row = (sd, x, y, set, key) => { while (g[key] < s0 + CH) { const [n, w] = set[Math.floor(R() * set.length)]; if (n === g['l' + key]) continue; g['l' + key] = n; if (g[key] + w > g.L - 15) { g[key] = 1e9; break; } A(n, sd * x, y, g[key] + w / 2, face(sd)); g[key] += w + .3; } };
     const ppl = (n, x0, x1, y) => { for (let k = 0; k < n; k++) { const sd = R() < .5 ? 1 : -1; A('ppl' + (1 + Math.floor(R() * 14)), sd * (x0 + R() * (x1 - x0)), y, s0 + R() * 20, face(sd) + (R() - .5) * 1.6, .95 + R() * .12); } };
     // something large gets its own stretch of the street front, and stays until it is well behind the runner
-    const hold = (n, x, y, s, ry, sc, w) => { const h = []; this.add(h, g, n, x, y, s, ry, sc, lv0); if (h[0]) { const k = (s + w / 2) / CH - 1 + .001 * (1 + (n.charCodeAt(0) + n.length) % 9) + .0001; g.chunks.set(g.chunks.has(k) ? k + .00005 : k, h); } };
+    const hold = (n, x, y, s, ry, sc, w) => { const h = []; this.add(h, g, n, x, y, s, ry, sc, lv0); if (veil && SIGHTS.has(n)) h.forEach((q) => this.veil(g, q)); if (h[0]) { const k = (s + w / 2) / CH - 1 + .001 * (1 + (n.charCodeAt(0) + n.length) % 9) + .0001; g.chunks.set(g.chunks.has(k) ? k + .00005 : k, h); } };
     const big = (sd, n, x, w, y = .1) => { const key = sd > 0 ? 'br' : 'bl', a = Math.max(g[key], s0); if (near || kind || a > s0 + 40 || a + w > g.L - 55 || g.first && s0 < 60 && n !== 'terminal2') return false; hold(n, sd * x, y, a + w / 2, face(sd), 1, w); g[key] = a + w + .5; return true; };
     // a street to look down, with its own houses on both sides
     const side = (sd, set, x = 8.4) => { const key = sd > 0 ? 'br' : 'bl', a = Math.max(g[key], s0), m = a + 6.4; if (near || kind || !set || a > s0 + 30 || a + 13 > g.L - 55 || g.first && s0 < 60) return; hold('g_side', sd * x, .02, m, face(sd), 1, 14); for (let k = 0; k < 2; k++) for (const q of [1, -1]) { const [n, w] = set[(i + k + (q > 0 ? 0 : 1)) % set.length]; hold(n, sd * (x + 10.6 + w / 2 + k * 13), .1, m + q * 6.3, q > 0 ? 0 : Math.PI, 1, 34); } hold('oldlamp', sd * (x + 9), .14, m + 4.4, H, 1, 10); hold(this.pick(['raintree', 'gulmohar', 'jacaranda']), sd * (x + 39), .1, m, 1, 1.25, 24); hold('ppl' + (1 + i % 14), sd * (x + 6), .17, m - 4, 0, 1, 10); hold('ppl' + (1 + (i * 5) % 14), sd * (x + 12), .17, m + 4.2, 2, 1, 10); hold(this.pick(['auto', 'scooter', 'car']), sd * (x + 17), .03, m - 1.5, H, 1, 10); g[key] = a + 13.2; };
