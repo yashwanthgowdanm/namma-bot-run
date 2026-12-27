@@ -1,11 +1,10 @@
 {
- "n": 24,
+ "n": 25,
  "date": "2026-12-27",
  "news": [
-  "Crashes have real weight: the robot is thrown back, falls and gets up. Crates and barriers tumble and bounce.",
-  "People leap back from the kerb with an Ayyo. Drivers brake, flash their lights and sound the horn.",
-  "The camera glides around your runner as you move through the menus.",
-  "High and Ultra graphics add contact shadows and a soft, film-like background."
+  "A Change Outfit button sits under your runner on the home page.",
+  "The arrows now show every runner. If one is locked, you see the price and can unlock them right there.",
+  "The blurred background on High and Ultra is smooth, without grain."
  ],
  "before": {
   "13": [
@@ -63,6 +62,12 @@
    "On the metro roof, slide under the striped low beams. They knock your head if you do not.",
    "Signs, arches and signals overhead are solid now, and every vehicle is hit at its real size.",
    "The metro outfit now follows a real Namma Metro operator, and shoes stay inside long sarees."
+  ],
+  "24": [
+   "Crashes have real weight: the robot is thrown back, falls and gets up. Crates and barriers tumble and bounce.",
+   "People leap back from the kerb with an Ayyo. Drivers brake, flash their lights and sound the horn.",
+   "The camera glides around your runner as you move through the menus.",
+   "High and Ultra graphics add contact shadows and a soft, film-like background."
   ]
  }
 }

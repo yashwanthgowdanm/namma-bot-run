@@ -38,7 +38,7 @@ export class Post {
         #ifdef DEPTH
         float z0 = zAt(u);
         if (uDof > .01) {   // a longer lens: whatever is away from the runner melts softly, and never bleeds over them
-          float cc = clamp((1. - uFoc / z0) * uDof, -.5, 1.), R = abs(cc); if (R > .03) { vec3 a = col; float w = 1.; float an = jit * 6.2832; for (int i = 0; i < 22; i++) { float r = sqrt((float(i) + .5) / 22.); an += 2.39996; vec2 q = u + vec2(cos(an) / uAsp, sin(an)) * r * R * .0125; float zs = zAt(q), cs = clamp((1. - uFoc / zs) * uDof, -.5, 1.); float k = zs > z0 - .4 ? smoothstep(0., .1, abs(cs) - r * R * .5 + .05) : smoothstep(0., .2, abs(cs)); vec3 t = tap(q); a += t * k * (1. + dot(t, vec3(.12))); w += k * (1. + dot(t, vec3(.12))); } col = a / w; } }
+          float cc = clamp((1. - uFoc / z0) * uDof, -.5, 1.), R = abs(cc); if (R > .03) { vec3 a = col; float w = 1.; float an = fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(.06711056, .00583715)))) * .5; for (int i = 0; i < 48; i++) { float r = sqrt((float(i) + .5) / 48.); an += 2.39996; vec2 q = u + vec2(cos(an) / uAsp, sin(an)) * r * R * .0125; float zs = zAt(q), cs = clamp((1. - uFoc / zs) * uDof, -.5, 1.); float k = zs > z0 - .4 ? smoothstep(0., .1, abs(cs) - r * R * .5 + .05) : smoothstep(0., .2, abs(cs)); vec3 t = tap(q); a += t * k * (1. + dot(t, vec3(.12))); w += k * (1. + dot(t, vec3(.12))); } col = a / w; } }
         if (uAO > .01) { float ao = texture2D(tAO, u).r; float lm = dot(col, vec3(.3, .59, .11)); col *= mix(1., mix(ao, 1., smoothstep(.9, 3.2, lm) * .75), uAO * smoothstep(75., 25., z0)); }
         #endif
         col += texture2D(tBloom, u).rgb * uBloom;
