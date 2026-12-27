@@ -47,9 +47,9 @@ export function noiseTexture() {
 /** Patch a standard/physical material with curved world, packed attributes, AO, wetness and fog. */
 export function patch(mat, kind, opt = {}) {
   mat.vertexColors = opt.vc !== false;
-  mat.customProgramCacheKey = () => 'nbr-' + kind + (opt.spin ? 's' : '') + (opt.vc === false ? 'n' : '') + (opt.world === false ? 'w' : '');
+  mat.customProgramCacheKey = () => 'nbr-' + kind + (opt.spin ? 's' : '') + (opt.vc === false ? 'n' : '') + (opt.world === false ? 'w' : '') + (opt.weave ? 'v' : '');
   mat.onBeforeCompile = (s) => {
-    for (const k in U) s.uniforms[k] = U[k];
+    for (const k in U) s.uniforms[k] = U[k]; if (opt.weave) { s.uniforms.uC2 = { value: new THREE.Color(opt.weave[0]) }; s.uniforms.uC3 = { value: new THREE.Color(opt.weave[1]) }; }
     s.vertexShader = s.vertexShader.replace('#include <common>', `#include <common>
       ${BEND} uniform float uTime, uWind, uFut; varying vec3 vWP; varying vec2 vPk; varying float vSeed; varying vec3 vWN; varying vec3 vBP;`)
       .replace('#include <beginnormal_vertex>', `#include <beginnormal_vertex>
@@ -72,6 +72,7 @@ export function patch(mat, kind, opt = {}) {
         vWN = normalize((vec4(transformedNormal, 0.) * viewMatrix).xyz);
         mvPosition = viewMatrix * mvPosition; gl_Position = projectionMatrix * mvPosition;`);
     let f = s.fragmentShader.replace('#include <common>', `#include <common>
+      ${opt.weave ? 'uniform vec3 uC2, uC3;' : ''}
       ${FOG}${HASH} uniform float uTime, uNight, uWet, uRain, uReflOn, uFlash, uFlip, uGrid, uHead, uNeon, uFut; uniform vec2 uOrigin, uFwd; uniform vec3 uSunCol; uniform sampler2D uRefl, uNoise; uniform vec2 uRes; varying vec3 vWP; varying vec2 vPk; varying float vSeed; varying vec3 vWN; varying vec3 vBP; float pkAO = 1.; vec3 pkRefl = vec3(0.); vec3 neonC(float h){ h = fract(h); return h < .3 ? vec3(1., .56, .1) : h < .55 ? vec3(.86, 1., .9) : h < .75 ? vec3(.52, .28, 1.) : h < .9 ? vec3(1., .16, .28) : vec3(.12, .85, .7); }`);
     if (opt.vc !== false) f = f.replace('#include <color_fragment>', 'diffuseColor.rgb *= vColor.rgb; pkAO = vColor.a;');
     const wet = `float up = smoothstep(.35, .9, vWN.y); float wt = uWet * up; diffuseColor.rgb *= 1. - .35 * wt; roughnessFactor = mix(roughnessFactor, .16, wt * .8);`;
@@ -124,7 +125,7 @@ export function patch(mat, kind, opt = {}) {
       f = f.replace('#include <roughnessmap_fragment>', `float roughnessFactor = roughness; ${opt.world === false ? '' : 'roughnessFactor = mix(roughnessFactor, .12, uWet * .4);'}`);
       if (opt.world !== false) f = f.replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>
         { vec3 rv = normalize(cameraPosition - vBP); float rm = pow(1. - max(dot(rv, normalize(vWN)), 0.), 2.6); totalEmissiveRadiance += diffuseColor.rgb * uNight * uNight * .13 * pkAO + mix(vec3(1., .72, .42), vec3(.45, .7, 1.), uNight) * rm * (.1 + .5 * uNight * uNight) * pkAO; }`);
-      if (opt.silk) f = f.replace('diffuseColor.rgb *= vColor.rgb; pkAO = vColor.a;', `pkAO = vColor.a; vec2 su = vPk; float ed = texture2D(map, su).r; vec3 gold = vec3(.95, .62, .16); diffuseColor.rgb = mix(diffuse * vColor.rgb, gold, ed); float silkG = ed;`)
+      if (opt.silk) f = f.replace('diffuseColor.rgb *= vColor.rgb; pkAO = vColor.a;', `pkAO = vColor.a; vec2 su = vPk; float ed = texture2D(map, su).r; vec3 gold = vec3(.95, .62, .16); ${opt.weave ? 'vec3 wv = texture2D(map, su).rgb; ed = wv.r; vec3 cl = mix(mix(diffuse, uC2, wv.g), uC3, wv.b) * vColor.rgb;' : 'vec3 cl = diffuse * vColor.rgb;'} diffuseColor.rgb = mix(cl, gold, ed); float silkG = ed;`)
         .replace('#include <map_fragment>', '').replace('#include <metalnessmap_fragment>', 'float metalnessFactor = mix(.12, .95, silkG); roughnessFactor = mix(roughnessFactor, .26, silkG);').replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n totalEmissiveRadiance = totalEmissiveRadiance - emissive * (1. - silkG * uNeon * (.06 + .8 * uNight * uNight));'); if (opt.trim) f = f.replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n totalEmissiveRadiance = totalEmissiveRadiance - emissive * (1. - uNeon * (.08 + uNight * uNight));');
     }
     f = f.replace('#include <logdepthbuf_fragment>', 'if (uFlip < 0. && vWP.y < -.03) discard;');
@@ -164,7 +165,7 @@ function holoMaterial(map) {
     }` });
 }
 export const M = {};
-export function buildMaterials(signs, silk, holo) {
+export function buildMaterials(signs, silk, holo, weave) {
   holo.colorSpace = THREE.SRGBColorSpace; holo.flipY = false; holo.anisotropy = 4; M.holo = holoMaterial(holo);
   U.uNoise.value = noiseTexture();
   signs.colorSpace = THREE.SRGBColorSpace; signs.anisotropy = 8; signs.flipY = false; silk.wrapS = silk.wrapT = THREE.RepeatWrapping; silk.flipY = false; silk.anisotropy = 8;
@@ -172,19 +173,26 @@ export function buildMaterials(signs, silk, holo) {
   M.uber = patch(new Std({ roughness: 1, metalness: 1 }), 'uber'); M.sign = patch(new Std({ map: signs, roughness: .42 }), 'sign');
   M.window = patch(new Std({ roughness: .06, envMapIntensity: 1.7 }), 'window'); M.leaf = patch(new Std({ side: THREE.DoubleSide, roughness: .6 }), 'leaf'); M.road = patch(new Std({ roughness: .9 }), 'road');
   M.uberSpin = patch(new Std({ roughness: 1, metalness: 1, envMapIntensity: 1.5 }), 'uber', { spin: true }); M.signSpin = patch(new Std({ map: signs, roughness: .4 }), 'sign', { spin: true });
-  M.silkTex = silk; M.signs = signs;
+  M.silkTex = silk; M.weave = weave.image; M.wv = {}; M.signs = signs;
 }
 /** Material set for one runner skin. studio = showroom (no fog or weather). */
+const WEAVES = ['mysuru', 'mysuruP', 'dasara', 'dasaraP', 'ilkal', 'ilkalP', 'udupi', 'lungi', 'panche', 'chele', 'kasuti', 'khana', 'jari', 'langa', 'achkan', 'towel', 'valli'];
+/** One tile cut from the sheet of handloom patterns (tools/weaves.mjs), made the first time an outfit needs it. */
+function weaveTex(k) {
+  if (M.wv[k]) return M.wv[k]; const c = document.createElement('canvas'); c.width = c.height = 512; c.getContext('2d').drawImage(M.weave, 0, WEAVES.indexOf(k) * 512, 512, 512, 0, 0, 512, 512);
+  const t = new THREE.CanvasTexture(c); t.wrapS = THREE.RepeatWrapping; t.anisotropy = 8; return M.wv[k] = t;
+}
 export function skinMaterials(sk, studio) {
   const o = { world: studio ? false : undefined }, Ph = THREE.MeshPhysicalMaterial;
   const mk = (p, extra = {}) => patch(new Ph(p), 'char', { ...o, ...extra }), lift = (c, k) => new THREE.Color(c).lerp(new THREE.Color('#fff'), k);
-  const silk = (c) => mk({ emissive: sk.glow, emissiveIntensity: .8, color: c, map: M.silkTex, roughness: .42, sheen: .7, sheenRoughness: .35, sheenColor: lift(c, .35), side: THREE.DoubleSide }, { silk: true });
+  // cloth is either a plain colour with the old silk print, or [weave, own colour, second colour, third colour, shine]
+  const silk = (c) => { const w = Array.isArray(c) ? c : null, col = w ? w[1] : c, sh = w ? w[4] ?? 1 : 1; return mk({ emissive: sk.glow, emissiveIntensity: .8, color: col, map: w ? weaveTex(w[0]) : M.silkTex, roughness: w ? .72 - .3 * sh : .42, sheen: w ? .2 + .2 * sh : .7, sheenRoughness: w ? .5 : .35, sheenColor: lift(col, w ? .12 : .35), side: THREE.DoubleSide, shadowSide: THREE.BackSide }, { silk: true, ...(w ? { weave: [w[2] || w[1], w[3] || '#fff'] } : {}) }); };
   const cloth = (c) => mk({ color: c, roughness: .74, sheen: .5, sheenRoughness: .5, sheenColor: lift(c, .3), side: THREE.DoubleSide });
   return {
     c_shell: mk({ color: sk.shell, roughness: sk.sr ?? .34, metalness: sk.sm ?? 0, clearcoat: .9, clearcoatRoughness: .12, envMapIntensity: 1.1 }),
     c_shell2: mk({ color: sk.shell2, roughness: .36, metalness: sk.s2m ?? .05, clearcoat: .8, clearcoatRoughness: .15 }),
     c_dark: mk({ color: sk.dark ?? '#1d2028', roughness: .42, metalness: .55 }), c_gold: mk({ color: sk.gold ?? '#f0a62c', roughness: .22, metalness: 1, envMapIntensity: 1.5, emissive: new THREE.Color(sk.glow).lerp(new THREE.Color(sk.gold ?? '#f0a62c'), .35), emissiveIntensity: .55 }, { trim: true }),
-    silk: silk(sk.silk), silk2: silk(sk.silk2 ?? sk.silk), c_cloth: cloth(sk.cloth ?? '#2456c9'), c_top: cloth(sk.top ?? '#f3ecdc'), c_low: cloth(sk.low ?? '#2a3040'),
+    silk: silk(sk.silk), silk2: silk(sk.silk2 ?? sk.silk), silk3: silk(sk.silk3 ?? sk.silk2 ?? sk.silk), c_cloth: cloth(sk.cloth ?? '#2456c9'), c_top: cloth(sk.top ?? '#f3ecdc'), c_low: cloth(sk.low ?? '#2a3040'),
     c_visor: mk({ color: '#04050a', roughness: .06, metalness: .2, clearcoat: 1, clearcoatRoughness: .02, envMapIntensity: 1.6 }),
     c_glow: mk({ color: '#000', emissive: sk.glow, emissiveIntensity: studio ? 2.2 : 2.8 }), c_hair: mk({ color: sk.hair ?? '#15101c', roughness: .28, metalness: .1, clearcoat: .7, clearcoatRoughness: .2 }), c_white: mk({ color: sk.white ?? '#fffaf0', roughness: .6 }),
   };

@@ -1,4 +1,4 @@
-"""Two more runners on the same rig, so every clip fits them: Tagadu, a 1980s wind-up tin robot, and Gatti, a big builder.
+"""Two more runners on the same rig, so every clip fits them: Buguri, a 1980s wind-up tin robot, and Bhadra, a big builder.
 python3 blender/robots.py [preview] [tagadu|gatti]"""
 import sys, os
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))

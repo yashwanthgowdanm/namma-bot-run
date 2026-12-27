@@ -45,8 +45,8 @@ Dabba stays out of sight until you get into trouble: a stumble, a splash into a 
 |---|---|
 | Kavya | Coin Reach: pulls in nearby coins |
 | Kiran | Long Combo: a combo stays alive for longer |
-| Tagadu, a wind-up tin robot (*tagadu* is Kannada for tin sheet) | Wind-Up Key: adds 30% when the battery is low, then needs time to rewind |
-| Gatti, a tall builder (*gatti* is Kannada for solid) | Strong Arms: pushes one obstacle aside, then needs a rest. Never an animal or a person |
+| Buguri, a wind-up tin robot (*buguri* is Kannada for a spinning top) | Wind-Up Key: adds 30% when the battery is low, then needs time to rewind |
+| Bhadra, a tall builder (*bhadra* is Kannada for firm) | Strong Arms: pushes one obstacle aside, then needs a rest. Never an animal or a person |
 
 The Workshop raises each strength in five steps. In the Daily Run every strength stays at its starting level.
 
@@ -71,7 +71,7 @@ The future is built, not just lit: garden towers, rain catchers, solar roofs, sk
 
 ## Coins
 
-Reach a place once and a ticket lets you start there: 50 Gold Coins in Bengaluru, 100 in the highway towns, 150 at the destinations. The Workshop has five levels for each power-up, the battery and each runner's strength. Tagadu is free and Gatti costs 1,000 coins. Kavya and Kiran have nine outfits each, Tagadu, Gatti and Dabba seven. After every run you get one guess at the four-digit OTP; colours show how close it was, and the right one wins 1,000 coins.
+Reach a place once and a ticket lets you start there: 50 Gold Coins in Bengaluru, 100 in the highway towns, 150 at the destinations. The Workshop has five levels for each power-up, the battery and each runner's strength. Buguri is free and Bhadra costs 1,000 coins. Kavya and Kiran have nine outfits each, Buguri, Bhadra and Dabba seven. After every run you get one guess at the four-digit OTP; colours show how close it was, and the right one wins 1,000 coins.
 
 ## Graphics
 
@@ -100,8 +100,9 @@ The `docs/` folder is the finished site. In the repository settings, open Pages,
 | Folder | What it does |
 |---|---|
 | `blender/nbk.py` | Modelling kit: lofts, bevelled boxes, cloth, foliage, baked ambient occlusion, glTF export |
-| `blender/runners.py`, `moves.py` | Kavya and Kiran: bodies, rigs, outfits and 47 animation clips |
-| `blender/robots.py` | Tagadu and Gatti, on the same rig and clips |
+| `blender/runners.py`, `moves.py` | Kavya and Kiran: bodies, rigs, modern outfits and 47 animation clips |
+| `blender/wear.py`, `tools/weaves.mjs` | Traditional dress of Karnataka: drapes, turbans and sashes, and the handloom patterns woven into them |
+| `blender/robots.py` | Buguri and Bhadra, on the same rig and clips |
 | `blender/cast.py` | Dabba, autos, buses, tanker, metro train, closing gate, cow, dog, the creator, food and power-ups |
 | `blender/city.py`, `city2.py` | The first 27 areas: buildings, landmarks, trees, stalls, people, obstacles, roads |
 | `blender/neon.py` | Street corners, holograms, screens, sky autos and drones |

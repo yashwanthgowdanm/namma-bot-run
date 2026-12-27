@@ -16,8 +16,8 @@ export const UPS = { magnet: ['Coin Magnet', 11, 2.5, (v) => `${v} seconds`], sh
 export const WHO = {
   kavya: { n: 'Kavya', price: 0, k: 's_reach', s: ['Coin Reach', 1.3, .26, (v) => `Pulls in coins up to ${v} m away`, 'Pulls in nearby coins', (v) => `${v} m away`] },
   kiran: { n: 'Kiran', price: 0, k: 's_combo', s: ['Long Combo', 8.5, 1.1, (v) => `Combos last ${v} seconds, not 7`, 'Keeps a combo alive for longer', (v) => `${v} seconds`] },
-  tagadu: { n: 'Tagadu', price: 0, k: 's_wind', s: ['Wind-Up Key', 80, -8, (v) => `Adds 30% when the battery is low, once every ${v} seconds`, 'Adds 30% when the battery is low', (v) => `once every ${v} seconds`] },
-  gatti: { n: 'Gatti', price: 1000, k: 's_arms', s: ['Strong Arms', 65, -7, (v) => `Pushes one obstacle aside, once every ${v} seconds`, 'Pushes one obstacle aside', (v) => `once every ${v} seconds`] },
+  tagadu: { n: 'Buguri', price: 0, k: 's_wind', s: ['Wind-Up Key', 80, -8, (v) => `Adds 30% when the battery is low, once every ${v} seconds`, 'Adds 30% when the battery is low', (v) => `once every ${v} seconds`] },
+  gatti: { n: 'Bhadra', price: 1000, k: 's_arms', s: ['Strong Arms', 65, -7, (v) => `Pushes one obstacle aside, once every ${v} seconds`, 'Pushes one obstacle aside', (v) => `once every ${v} seconds`] },
 };
 export const STR = Object.fromEntries(Object.values(WHO).map((w) => [w.k, w.s]));
 /** A runner's strength in this run. In the Daily Run everyone's stays at its starting level, so the day's road is the same test for all. */
