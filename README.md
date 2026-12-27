@@ -101,6 +101,7 @@ The `docs/` folder is the finished site. In the repository settings, open Pages,
 |---|---|
 | `blender/nbk.py` | Modelling kit: lofts, bevelled boxes, cloth, foliage, baked ambient occlusion, glTF export |
 | `blender/runners.py`, `moves.py` | Kavya and Kiran: bodies, rigs, modern outfits and 47 animation clips |
+| `src/body.js` | Movement with weight: springs, landings, feet that stay planted, and clips that melt into each other |
 | `blender/wear.py`, `tools/weaves.mjs` | Traditional dress of Karnataka: drapes, turbans and sashes, and the handloom patterns woven into them |
 | `blender/robots.py` | Buguri and Bhadra, on the same rig and clips |
 | `blender/cast.py` | Dabba, autos, buses, tanker, metro train, closing gate, cow, dog, the creator, food and power-ups |

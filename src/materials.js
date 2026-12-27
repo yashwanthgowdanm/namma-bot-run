@@ -8,7 +8,7 @@ export const U = {
   uFogCol: { value: new THREE.Color(0.7, 0.75, 0.8) }, uFogSun: { value: new THREE.Color(1, 0.8, 0.5) },
   uFog: { value: new THREE.Vector4(0.004, 1.0, 0.03, 20) }, // density, max, height falloff, start
   uSunDir: { value: new THREE.Vector3(0.3, 0.5, -1) }, uSunCol: { value: new THREE.Color(1, 1, 1) },
-  uRefl: { value: null }, uReflOn: { value: 0 }, uRes: { value: new THREE.Vector2(1, 1) }, uNoise: { value: null }, uFlash: { value: 0 }, uNeon: { value: 1 }, uFut: { value: 1 }, uGrid: { value: 1 }, uHead: { value: 0 },   // street power, and the runner's headlight
+  uRefl: { value: null }, uReflOn: { value: 0 }, uRes: { value: new THREE.Vector2(1, 1) }, uNoise: { value: null }, uFlash: { value: 0 }, uNeon: { value: 1 }, uFut: { value: 1 }, uGrid: { value: 1 }, uHead: { value: 0 }, uCloud: { value: 0 },   // street power, and the runner's headlight
 };
 
 export const BEND = /* glsl */`
@@ -73,7 +73,8 @@ export function patch(mat, kind, opt = {}) {
         mvPosition = viewMatrix * mvPosition; gl_Position = projectionMatrix * mvPosition;`);
     let f = s.fragmentShader.replace('#include <common>', `#include <common>
       ${opt.weave ? 'uniform vec3 uC2, uC3;' : ''}
-      ${FOG}${HASH} uniform float uTime, uNight, uWet, uRain, uReflOn, uFlash, uFlip, uGrid, uHead, uNeon, uFut; uniform vec2 uOrigin, uFwd; uniform vec3 uSunCol; uniform sampler2D uRefl, uNoise; uniform vec2 uRes; varying vec3 vWP; varying vec2 vPk; varying float vSeed; varying vec3 vWN; varying vec3 vBP; float pkAO = 1.; vec3 pkRefl = vec3(0.); vec3 neonC(float h){ h = fract(h); return h < .3 ? vec3(1., .56, .1) : h < .55 ? vec3(.86, 1., .9) : h < .75 ? vec3(.52, .28, 1.) : h < .9 ? vec3(1., .16, .28) : vec3(.12, .85, .7); }`);
+      ${FOG}${HASH} uniform float uTime, uNight, uWet, uRain, uReflOn, uFlash, uFlip, uGrid, uHead, uNeon, uFut, uCloud; uniform vec2 uOrigin, uFwd; uniform vec3 uSunCol; uniform sampler2D uRefl, uNoise; uniform vec2 uRes; varying vec3 vWP; varying vec2 vPk; varying float vSeed; varying vec3 vWN; varying vec3 vBP; float pkAO = 1.; vec3 pkRefl = vec3(0.); float cloudSh(vec3 p){ if (uCloud < .01) return 1.; vec2 q = (p.xz - uSunDir.xz / max(uSunDir.y, .25) * p.y) * .0043 + uTime * vec2(.0052, .0031); float n = texture2D(uNoise, q).r; return 1. - uCloud * (1. - smoothstep(.40, .55, n)); } vec3 neonC(float h){ h = fract(h); return h < .3 ? vec3(1., .56, .1) : h < .55 ? vec3(.86, 1., .9) : h < .75 ? vec3(.52, .28, 1.) : h < .9 ? vec3(1., .16, .28) : vec3(.12, .85, .7); }`);
+    if (opt.world !== false) f = f.replace('#include <lights_fragment_begin>', THREE.ShaderChunk.lights_fragment_begin.replace('getDirectionalLightInfo( directionalLight, directLight );', 'getDirectionalLightInfo( directionalLight, directLight ); directLight.color *= cloudSh(vWP);'));   // shadows of drifting clouds
     if (opt.vc !== false) f = f.replace('#include <color_fragment>', 'diffuseColor.rgb *= vColor.rgb; pkAO = vColor.a;');
     const wet = `float up = smoothstep(.35, .9, vWN.y); float wt = uWet * up; diffuseColor.rgb *= 1. - .35 * wt; roughnessFactor = mix(roughnessFactor, .16, wt * .8);`;
     if (kind === 'uber') {
@@ -125,7 +126,7 @@ export function patch(mat, kind, opt = {}) {
       f = f.replace('#include <roughnessmap_fragment>', `float roughnessFactor = roughness; ${opt.world === false ? '' : 'roughnessFactor = mix(roughnessFactor, .12, uWet * .4);'}`);
       if (opt.world !== false) f = f.replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>
         { vec3 rv = normalize(cameraPosition - vBP); float rm = pow(1. - max(dot(rv, normalize(vWN)), 0.), 2.6); totalEmissiveRadiance += diffuseColor.rgb * uNight * uNight * .13 * pkAO + mix(vec3(1., .72, .42), vec3(.45, .7, 1.), uNight) * rm * (.1 + .5 * uNight * uNight) * pkAO; }`);
-      if (opt.silk) f = f.replace('diffuseColor.rgb *= vColor.rgb; pkAO = vColor.a;', `pkAO = vColor.a; vec2 su = vPk; float ed = texture2D(map, su).r; vec3 gold = vec3(.95, .62, .16); ${opt.weave ? 'vec3 wv = texture2D(map, su).rgb; ed = wv.r; vec3 cl = mix(mix(diffuse, uC2, wv.g), uC3, wv.b) * vColor.rgb;' : 'vec3 cl = diffuse * vColor.rgb;'} diffuseColor.rgb = mix(cl, gold, ed); float silkG = ed;`)
+      if (opt.silk) f = f.replace('diffuseColor.rgb *= vColor.rgb; pkAO = vColor.a;', `pkAO = vColor.a; vec2 su = vPk; float ed = texture2D(map, su).r; vec3 gold = vec3(.95, .62, .16); ${opt.weave ? 'vec3 wv = texture2D(map, su).rgb; ed = wv.r; vec3 cl = mix(mix(diffuse, uC2, wv.g), uC3, wv.b) * vColor.rgb; { vec2 th = su * vec2(230., 205.); float fw = max(fwidth(th.x), fwidth(th.y)), k = smoothstep(.55, .12, fw); cl *= 1. + k * .16 * (sin(th.x * 6.283) * .6 + sin(th.y * 6.283) * .4); }' : 'vec3 cl = diffuse * vColor.rgb;'} diffuseColor.rgb = mix(cl, gold, ed); float silkG = ed;`)
         .replace('#include <map_fragment>', '').replace('#include <metalnessmap_fragment>', 'float metalnessFactor = mix(.12, .95, silkG); roughnessFactor = mix(roughnessFactor, .26, silkG);').replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n totalEmissiveRadiance = totalEmissiveRadiance - emissive * (1. - silkG * uNeon * (.06 + .8 * uNight * uNight));'); if (opt.trim) f = f.replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n totalEmissiveRadiance = totalEmissiveRadiance - emissive * (1. - uNeon * (.08 + uNight * uNight));');
     }
     f = f.replace('#include <logdepthbuf_fragment>', 'if (uFlip < 0. && vWP.y < -.03) discard;');
@@ -176,7 +177,7 @@ export function buildMaterials(signs, silk, holo, weave) {
   M.silkTex = silk; M.weave = weave.image; M.wv = {}; M.signs = signs;
 }
 /** Material set for one runner skin. studio = showroom (no fog or weather). */
-const WEAVES = ['mysuru', 'mysuruP', 'dasara', 'dasaraP', 'ilkal', 'ilkalP', 'udupi', 'lungi', 'panche', 'chele', 'kasuti', 'khana', 'jari', 'langa', 'achkan', 'towel', 'valli'];
+const WEAVES = ['mysuru', 'mysuruP', 'dasara', 'dasaraP', 'ilkal', 'ilkalP', 'udupi', 'lungi', 'panche', 'chele', 'kasuti', 'khana', 'jari', 'langa', 'achkan', 'towel', 'valli', 'jersey'];
 /** One tile cut from the sheet of handloom patterns (tools/weaves.mjs), made the first time an outfit needs it. */
 function weaveTex(k) {
   if (M.wv[k]) return M.wv[k]; const c = document.createElement('canvas'); c.width = c.height = 512; c.getContext('2d').drawImage(M.weave, 0, WEAVES.indexOf(k) * 512, 512, 512, 0, 0, 512, 512);
@@ -192,7 +193,7 @@ export function skinMaterials(sk, studio) {
     c_shell: mk({ color: sk.shell, roughness: sk.sr ?? .34, metalness: sk.sm ?? 0, clearcoat: .9, clearcoatRoughness: .12, envMapIntensity: 1.1 }),
     c_shell2: mk({ color: sk.shell2, roughness: .36, metalness: sk.s2m ?? .05, clearcoat: .8, clearcoatRoughness: .15 }),
     c_dark: mk({ color: sk.dark ?? '#1d2028', roughness: .42, metalness: .55 }), c_gold: mk({ color: sk.gold ?? '#f0a62c', roughness: .22, metalness: 1, envMapIntensity: 1.5, emissive: new THREE.Color(sk.glow).lerp(new THREE.Color(sk.gold ?? '#f0a62c'), .35), emissiveIntensity: .55 }, { trim: true }),
-    silk: silk(sk.silk), silk2: silk(sk.silk2 ?? sk.silk), silk3: silk(sk.silk3 ?? sk.silk2 ?? sk.silk), c_cloth: cloth(sk.cloth ?? '#2456c9'), c_top: cloth(sk.top ?? '#f3ecdc'), c_low: cloth(sk.low ?? '#2a3040'),
+    silk: silk(sk.silk), silk2: silk(sk.silk2 ?? sk.silk), silk3: silk(sk.silk3 ?? sk.silk2 ?? sk.silk), c_cloth: sk.slick ? mk({ color: sk.cloth, roughness: .3, clearcoat: .8, clearcoatRoughness: .25, side: THREE.DoubleSide }) : cloth(sk.cloth ?? '#2456c9'), c_top: cloth(sk.top ?? '#f3ecdc'), c_low: cloth(sk.low ?? '#2a3040'),
     c_visor: mk({ color: '#04050a', roughness: .06, metalness: .2, clearcoat: 1, clearcoatRoughness: .02, envMapIntensity: 1.6 }),
     c_glow: mk({ color: '#000', emissive: sk.glow, emissiveIntensity: studio ? 2.2 : 2.8 }), c_hair: mk({ color: sk.hair ?? '#15101c', roughness: .28, metalness: .1, clearcoat: .7, clearcoatRoughness: .2 }), c_white: mk({ color: sk.white ?? '#fffaf0', roughness: .6 }),
   };

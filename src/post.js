@@ -14,9 +14,9 @@ export class Post {
         if (first > .5) { float b = max(c.r, max(c.g, c.b)); float k = clamp(b - th + .25, 0., .5); k = k * k * 2.; c *= max(k, b - th) / max(b, 1e-4); c = min(c, vec3(9.)); } gl_FragColor = vec4(c, 1.); }`, { t: { value: null }, px: { value: new THREE.Vector2() }, first: { value: 0 }, th: { value: .95 } });
     this.up = mk(`varying vec2 vUv; uniform sampler2D t; uniform vec2 px; uniform float k; vec3 s(vec2 o){ return texture2D(t, vUv + o * px).rgb; }
       void main(){ vec3 c = s(vec2(0.)) * .25 + (s(vec2(-1., 0.)) + s(vec2(1., 0.)) + s(vec2(0., -1.)) + s(vec2(0., 1.))) * .125 + (s(vec2(-1., -1.)) + s(vec2(1., -1.)) + s(vec2(-1., 1.)) + s(vec2(1., 1.))) * .0625; gl_FragColor = vec4(c * k, 1.); }`, { t: { value: null }, px: { value: new THREE.Vector2() }, k: { value: .8 } }, { blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneFactor, transparent: true });
-    this.u = { tDiffuse: { value: null }, tBloom: { value: null }, tRay: { value: null }, uBloom: { value: .4 }, uPx: { value: new THREE.Vector2() }, uExp: { value: 1 }, uSat: { value: 1 }, uTint: { value: new THREE.Color('#fff') }, uTime: U.uTime, uBlur: { value: 0 }, uCA: { value: 0 }, uHurt: { value: 0 }, uRay: { value: 0 }, uSunS: { value: new THREE.Vector3() }, uSunC: { value: new THREE.Color('#fff') }, uFade: { value: 0 }, uBoost: { value: 0 }, uRainL: { value: 0 }, uAsp: { value: 1 } };
+    this.u = { tDiffuse: { value: null }, tBloom: { value: null }, tRay: { value: null }, uBloom: { value: .4 }, uPx: { value: new THREE.Vector2() }, uExp: { value: 1 }, uSat: { value: 1 }, uTint: { value: new THREE.Color('#fff') }, uShd: { value: new THREE.Vector3() }, uHil: { value: new THREE.Vector3() }, uTime: U.uTime, uBlur: { value: 0 }, uCA: { value: 0 }, uHurt: { value: 0 }, uRay: { value: 0 }, uSunS: { value: new THREE.Vector3() }, uSunC: { value: new THREE.Color('#fff') }, uFade: { value: 0 }, uBoost: { value: 0 }, uRainL: { value: 0 }, uAsp: { value: 1 } };
     this.final = mk(/* glsl */`
-      varying vec2 vUv; uniform sampler2D tDiffuse, tBloom, tRay; uniform vec2 uPx; uniform float uBloom, uExp, uSat, uTime, uBlur, uCA, uHurt, uRay, uFade, uBoost, uRainL, uAsp; uniform vec3 uTint, uSunS, uSunC;
+      varying vec2 vUv; uniform sampler2D tDiffuse, tBloom, tRay; uniform vec2 uPx; uniform float uBloom, uExp, uSat, uTime, uBlur, uCA, uHurt, uRay, uFade, uBoost, uRainL, uAsp; uniform vec3 uTint, uSunS, uSunC, uShd, uHil;
       vec3 aces(vec3 v){ const mat3 a = mat3(.59719, .076, .0284, .35458, .90834, .13383, .04823, .01566, .83777); const mat3 b = mat3(1.60475, -.10208, -.00327, -.53108, 1.10813, -.07276, -.07367, -.00605, 1.07602); v = a * v; v = (v * (v + .0245786) - .000090537) / (v * (.983729 * v + .4329510) + .238081); return clamp(b * v, 0., 1.); }
       vec3 tap(vec2 u){ return min(texture2D(tDiffuse, u).rgb, vec3(24.)); }
       #ifdef FXAA
@@ -35,7 +35,7 @@ export class Post {
         #if RAYS > 0
         if (uRay > .01) col += texture2D(tRay, u).rgb * uSunC * uRay * 1.5;
         #endif
-        col *= uExp * uTint; float l = dot(col, vec3(.2126, .7152, .0722)); col = mix(vec3(l), col, uSat); col = aces(col * 1.32); col = pow(col, vec3(1. / 2.2)); col = mix(col, col * col * (3. - 2. * col), .22);
+        col *= uExp * uTint; float l = dot(col, vec3(.2126, .7152, .0722)); col = mix(vec3(l), col, uSat); col = aces(col * 1.32); col = pow(col, vec3(1. / 2.2)); col = mix(col, col * col * (3. - 2. * col), .22); { float lm = dot(col, vec3(.3, .59, .11)); col = clamp(col + uShd * (1. - smoothstep(.0, .55, lm)) * smoothstep(0., .12, lm) + uHil * smoothstep(.45, .95, lm), 0., 1.); }
         col *= mix(.62, 1., smoothstep(1.05, .35, length(c * vec2(1.05, 1.1)))); col = mix(col, col * vec3(1.05, .35, .3), uHurt * smoothstep(.2, .85, length(c)));
         col += uBoost * vec3(1., .62, .2) * smoothstep(.3, .9, length(c)) * .32; col += (jit - .5) * .012; col = mix(col, vec3(.02, .012, .03), uFade); gl_FragColor = vec4(col, 1.); }`, this.u);
     // sun rays: drawn small and soft, then stretched; same look at a tenth of the cost

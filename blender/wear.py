@@ -39,7 +39,7 @@ def cloth(k, rows, st, uv=None, wt=None, loop=False, flip=False):
         for j in range(m):
             j2 = (j + 1) % n; q = [i * n + j, i * n + j2, (i + 1) * n + j2, (i + 1) * n + j]; f.append(q if not flip else q[::-1])
             if uv: u = [uv(i, j), uv(i, j + 1), uv(i + 1, j + 1), uv(i + 1, j)]; uu.append(u if not flip else u[::-1])
-    k.commit(v, f, st, uvs=uu if uv else None, weights=[w for r in wt for w in r] if wt else None)
+    k.commit(v, f, st, uvs=uu if uv else ([[(.3, .5)] * 4] * len(f) if st.mat.startswith('silk') else None), weights=[w for r in wt for w in r] if wt else None)
 
 
 def fold(x): return abs(((x % 1) * 2) - 1) * 2 - 1      # knife pleat, -1..1
@@ -50,6 +50,8 @@ class Wear:
         s.g, s.d, s.arm, s.surf, s.torso, s.arms, s.f = g, d, arm, surf, torso, arms, d['f']; s.out = []; s.r = ring(d)
 
     def done(s, k): s.out.append(k.build(arm=s.arm))
+
+    def box(s, k, *a, **q): n = len(k.luv); k.box(*a, **q); k.luv[n:] = [(.3, .5)] * (len(k.luv) - n)
 
     def up(s, z):   # weights above the hip line
         u = smooth((z - 1.0) / .14); h = smooth((z - .93) / .08); return {q: w for q, w in {'chest': u, 'spine': (1 - u) * h, 'hips': (1 - u) * (1 - h)}.items() if w > .004}
@@ -174,14 +176,14 @@ class Wear:
     # ------------------------------------------------------------------ him
     def upper(s, k, st, z0, o, uv=None, n=56, gap=None, off=None, hip=.02):
         """Coat or kurta: follows the body to the waist, hangs from the skirt ring below it. gap(z) = half opening at the front, in degrees."""
-        T_ = s.torso; top = 1.447; m = 32; Z = [z0 + (top - z0) * i / m for i in range(m + 1)]; rows, wt = [], []
+        T_ = s.torso; top = 1.4 if s.f else 1.447; m = 32 if z0 < .8 else 20; stiff = z0 > .8; Z = [z0 + (top - z0) * i / m for i in range(m + 1)]; rows, wt = [], []
         for z in Z:
             g = gap(z) if gap else 0; row, w = [], []
             for j in range(n + 1):
                 a = -90 + g + (360 - 2 * g) * j / n; ar = rad(a) % (2 * pi); q = o + (off(ar, z) if off else 0.)
                 if z > 1.09: p = T_(z, a, q)
                 else: h = smooth((1.09 - z) / .2); p = T_(max(z, .9), a, q).lerp(s.base(ar, z, q + hip + .05 * (.93 - min(z, .93))), h); p.z = z
-                row.append(p); w.append(s.up(z) if z > .96 else sway(s.d, ar, z))
+                row.append(p); w.append(s.up(z) if z > .96 or stiff else sway(s.d, ar, z))
             rows.append(row); wt.append(w)
         cloth(k, rows, st, uv and (lambda i, j: uv(j / n, i / m)), wt); return rows
 
@@ -316,6 +318,178 @@ class Wear:
             for i in range(cnt + 1): u = i / cnt * 2 - 1; z = 1.405 - ln * (1 - abs(u) ** 2.2); k.sph(r, s.torso(z, -90 + u * 44, .046), WH, 9)
         p = s.torso(1.165, -90, .052); k.lathe([(0, 0), (.02, 0), (.024, .005), (.016, .011), (0, .012)], p, GO, 20, (90, 0, 0)); k.sph(.009, (p.x, p.y - .011, p.z), SH2, 12); s.done(k)
 
+    # ------------------------------------------------------------------ today's clothes
+    def rib(s, k, st, z0, z1, o, n=60, puff=0., hip=.02):
+        """Ribbed knit band round the body."""
+        T_ = s.torso; rows = []
+        for i in range(4):
+            z = z0 + (z1 - z0) * i / 3; h = smooth((1.09 - z) / .2); rows.append([(lambda a, q: (T_(max(z, .9), a, q).lerp(s.base(rad(a) % (2 * pi), z, q + hip), h)))(360 * j / (n * 2), o + (.0022 if j % 2 else 0) + puff * sin(i / 3 * pi)) for j in range(n * 2)])
+            for p in rows[-1]: p.z = z
+        cloth(k, rows, st, None, [[s.up(z0)] * (n * 2)] * 4, True)
+
+    def cuffs(s, k, st, q=1.):
+        for x, sd in ((1, 'L'), (-1, 'R')):
+            sx = s.d['sx'] * x; zw = s.d['zwr']; n = 40; r = (.0375 if s.f else .046) * q; k_ = [[Vector((sx + (r + (.0016 if j % 2 else 0)) * cos(2 * pi * j / n), (r * 1.1 + (.0016 if j % 2 else 0)) * sin(2 * pi * j / n), z)) for j in range(n)] for z in (zw + .042, zw + .06, zw + .085)]; cloth(k, k_, st, None, [[{'fore.' + sd: 1.}] * n] * 3, True)
+
+    def hoodie(s):
+        """Zip hoodie: ribbed hem and cuffs, half-open zip, kangaroo pockets, soft hood and cords."""
+        f = s.f; k = Kit('acc_hoodie'); T_ = s.torso; top = 1.4 if f else 1.447; zz = 1.2 if f else 1.23; o = .024
+        gap = lambda z: 20 * smooth((z - zz) / (top - zz)) ** .8 + .6
+        r = s.upper(k, CL, .925, o, gap=gap, off=lambda a, z: .004 * sin(a * 6 + z * 30) + .005 * smooth((1.05 - z) / .1)); s.rib(k, S3, .872, .928, o + .001)
+        for e, sg in ((0, 1), (-1, -1)): k.ribbon([(q[e] + Vector((sg * .003, -.003, 0)), (1, 0, 0)) for q in r], .011, GO, thick=.003, nw=1, bones=lambda t: s.up(.925 + (top - .925) * t))
+        k.bone = 'chest'; p = T_(zz, -90, o + .008); k.box((.01, .005, .02), p, GO, b=.002); s.cuffs(k, S3)
+        for x in (1, -1):   # slanting pockets
+            rows = [[T_(z, -90 + x * (14 + 40 * v - 14 * u * (v > .5)), o + .0075 + .004 * sin(v * pi)) for v in np.linspace(0, 1, 7)] for u, z in zip(np.linspace(0, 1, 5), np.linspace(.965, 1.085, 5))]; cloth(k, rows, CL, None, [[s.up(q[0].z)] * 7 for q in rows], flip=x < 0)
+            k.tube([T_(1.085 - .12 * t, -90 + x * (54 - 14 * (1 - t)), o + .012) for t in np.linspace(0, 1, 5)], .0028, GO, 5)
+            a = -90 + x * 17; k.bone = 'chest'; pts = [T_(top - .02 - .035 * i, a + x * 1.2 * sin(i), o + .012) for i in range(5)]; k.tube(pts, .0032, WH, 6); k.sph(.0052, pts[-1], GO, 8)
+        # hood lying on the back
+        zc = top - .004; R = .068 if f else .083; rows = []
+        for i in range(9):
+            t = i / 8; rows.append([])
+            for j in range(33):
+                a = rad(-62 + 304 * j / 32); bk = smooth((sin(a) + .25) / 1.1); w = .016 + .03 * bk; ph = t * 1.5 * pi - .35 * pi; rr = R + w * (1 + cos(ph)) * .9; z = zc + .012 + w * .8 * sin(ph) - .035 * bk * (1 - cos(ph - .6)) * .7; rows[-1].append(Vector((rr * cos(a), .006 + rr * .92 * sin(a) + .012 * bk, z)))
+        cloth(k, rows, CL, None, [[{'chest': 1.}] * 33] * 9, flip=True); s.done(k)
+
+    def bomber(s):
+        """Short padded bomber: ribbed collar, cuffs and hem, zip, lit piping down the sleeves."""
+        f = s.f; k = Kit('acc_bomber'); T_ = s.torso; top = 1.4 if f else 1.447; o = .027
+        gap = lambda z: 9 * smooth((z - 1.12) / .26) + .5
+        r = s.upper(k, CL, .985, o, gap=gap, off=lambda a, z: .007 * abs(sin(z * 38)) + .008 * smooth((1.08 - z) / .08)); s.rib(k, S3, .93, .99, o - .002, hip=.012); s.cuffs(k, S3, 1.02)
+        for e, sg in ((0, 1), (-1, -1)): k.ribbon([(q[e] + Vector((sg * .003, -.004, 0)), (1, 0, 0)) for q in r], .013, GO, thick=.003, nw=1, bones=lambda t: s.up(.985 + (top - .985) * t))
+        R = .062 if f else .078; n = 72; A = [rad(-78 + 336 * j / n) for j in range(n + 1)]; cloth(k, [[Vector(((R + q + (.0018 if j % 2 else 0)) * cos(a), .005 + (R + q) * .92 * sin(a), top - .006 + z)) for j, a in enumerate(A)] for q, z in ((.012, 0), (.013, .014), (.009, .03), (.0, .036))], S3, None, [[{'chest': 1.}] * (n + 1)] * 4, flip=False)
+        k.bone = 'chest'
+        rows = [[T_(z, -90 + q, o + .0085) for q in (26, 32, 38, 44)] for z in (1.25, 1.262)]; cloth(k, rows, GL, None, [[{'chest': 1.}] * 4] * 2)
+        rows = [[T_(1.292 if f else 1.3, a, .0) for a in ()]]
+        for z in ((1.15, 1.185) if f else (1.15, 1.19)): cloth(k, [[T_(z + dz, 45 + 90 * j / 16, o + .0095) for j in range(17)] for dz in (0, .011)], GL, None, [[{'chest': 1.}] * 17] * 2)
+        q = 1. if f else 1.2
+        for x, sd in ((1, 'L'), (-1, 'R')):
+            sx = s.d['sx'] * x; ze = s.d['zel']; zs = s.d['zsh']; k.bone = 'arm.' + sd; k.tube([(sx + x * (.062 * q), .0, z) for z in np.linspace(zs - .01, ze + .035, 5)], .0036, GL, 6); k.bone = 'fore.' + sd; k.tube([(sx + x * .054 * q, 0, ze - .035), (sx + x * .05 * q, 0, s.d['zwr'] + .09)], .0036, GL, 6)
+        s.done(k)
+
+    def leg_at(s, x, z, a, o):
+        """A point on the trouser leg, for pockets and seams."""
+        kr = 1. if s.f else 1.08; Z = [.1, .2, .36, .5, .64, .79, .905]; rx = np.interp(z, Z, [.05, .051, .058, .057, .066, .0755, .066]) * kr + o; ry = np.interp(z, Z, [.058, .06, .07, .068, .077, .09, .084]) * kr + o; return Vector((s.d['hx'] * x + x * .003 + rx * cos(rad(a)), np.interp(z, [.1, .36, .5, .8, .9], [-.002, .009, -.004, .002, .004]) + ry * sin(rad(a)), z))
+
+    def legw(s, sd, z):
+        kn = smooth((.545 - z) / .12); h = smooth((z - .82) / .1) * .8; return {q: w for q, w in {'hips': h, 'thigh.' + sd: (1 - h) * (1 - kn), 'shin.' + sd: (1 - h) * kn}.items() if w > .004}
+
+    def denim(s):
+        """What makes trousers read as jeans: stitched side seams, back pockets and turn-ups."""
+        k = Kit('acc_denim')
+        for x, sd in ((1, 'L'), (-1, 'R')):
+            out = 0 if x > 0 else 180; Z = np.linspace(.88, .15, 16)
+            for da in (-5, 5): k.v0 = 0; cloth(k, [[s.leg_at(x, z, out + da + e, .002) for e in (-.7, .7)] for z in Z], WH, None, [[s.legw(sd, z)] * 2 for z in Z], flip=True)
+            c = 90 + x * 6; P = [[s.leg_at(x, z, c + x * -w * hw, .006) for hw in np.linspace(-1, 1, 6)] for z, w in ((.875, 27), (.83, 27), (.8, 25), (.782, 9))]; cloth(k, P, LO, None, [[s.legw(sd, q[0].z)] * 6 for q in P], flip=x > 0)
+            for i in (0, -1): k.bone = 'hips'; cloth(k, [[q[i] + Vector((0, .0015, 0)), q[i] + Vector((.003, .0015, 0))] for q in P[:3]], GO, None, [[s.legw(sd, q[0].z)] * 2 for q in P[:3]])
+            k.bone = 'shin.' + sd; hx = s.d['hx'] * x + x * .003; kr = 1. if s.f else 1.08; k.loft([(.108, .054 * kr, .062 * kr, hx, -.002, 2.2), (.112, .058 * kr, .066 * kr, hx, -.002, 2.2), (.15, .058 * kr, .066 * kr, hx, -.002, 2.2), (.155, .053 * kr, .061 * kr, hx, -.002, 2.2)], S3, 28, 2, cap=False)
+        s.done(k)
+
+    def cargo(s):
+        """Cargo joggers: thigh pockets with flaps, straps, gathered ankles."""
+        k = Kit('acc_cargo')
+        for x, sd in ((1, 'L'), (-1, 'R')):
+            out = 0 if x > 0 else 180
+            for (z0, z1, w, o) in ((.60, .735, 44, .016), (.715, .752, 47, .021)):
+                Z = [z0, z0 + .006, (z0 + z1) / 2, z1 - .006, z1]; O = [.002, o, o, o, .002]; P = [[s.leg_at(x, z, out + a, oo if abs(a) < w else .002) for a in np.linspace(-w - 3, w + 3, 9)] for z, oo in zip(Z, O)]; cloth(k, P, LO, None, [[s.legw(sd, q[0].z)] * 9 for q in P])
+            k.bone = 'thigh.' + sd; k.sph(.0065, s.leg_at(x, .728, out, .023), GO, 8); P = [[s.leg_at(x, z, out + a, .004) for a in np.linspace(0, 360, 25)[:-1]] for z in (.575, .59)]; cloth(k, P, DK, None, [[s.legw(sd, .58)] * 24] * 2, True)
+            P = [[s.leg_at(x, z, a, .003 + (.0016 if j % 2 else 0)) for j, a in enumerate(np.linspace(0, 360, 49)[:-1])] for z in (.105, .13, .165)]; cloth(k, P, S3, None, [[{'shin.' + sd: 1.}] * 48] * 3, True)
+            for z in (.4, .3): P = [[s.leg_at(x, z + dz, out + a, .003) for a in np.linspace(-60, 60, 9)] for dz in (0, .008)]; cloth(k, P, GL, None, [[s.legw(sd, z)] * 9] * 2)
+        s.done(k)
+
+    def rain(s):
+        """Hooded raincoat to the knee with a storm flap, snaps and flap pockets."""
+        f = s.f; k = Kit('acc_rain'); T_ = s.torso; top = 1.4 if f else 1.447; H = s.d['head']; o = .03
+        s.upper(k, CL, .5, o, hip=.03, off=lambda a, z: .006 * sin(a * 6 + .4) * max(0, .98 - z) / .4 + .026 * smooth((sin(a) - .55) / .35) * smooth((z - 1.02) / .12) * smooth((1.42 - z) / .06))
+        flap = lambda z, a: (T_(max(z, .9), a, o + .007).lerp(s.base(rad(a) % (2 * pi), z, o + .007 + .03 + .05 * (.93 - min(z, .93))), smooth((1.09 - z) / .2)))
+        rows, wt = [], []
+        for z in np.linspace(.503, top - .02, 26):
+            row = [flap(z, a) for a in (-97, -94, -90, -86, -83)]
+            for q in row: q.z = z
+            rows.append(row); wt.append([s.up(z) if z > .96 else sway(s.d, rad(270), z)] * 5)
+        cloth(k, rows, CL, None, wt)
+        for z in np.linspace(.62, top - .06, 6): v0 = len(k.v); k.sph(.008, flap(z, -90) + Vector((0, -.002, 0)) if z < 1.09 else T_(z, -90, o + .009), SH2, 10, (1, .6, 1)); k.vb[v0:] = [s.up(z) if z > .96 else sway(s.d, rad(270), z)] * (len(k.v) - v0)
+        for x in (1, -1):
+            for (z0, z1, e) in ((.80, .93, .004), (.905, .945, .01)):
+                P = []
+                for z in (z0, (z0 + z1) / 2, z1):
+                    row = [s.base(rad(270 + x * a), z, o + .037 + e + .05 * (.93 - min(z, .93))) for a in np.linspace(24, 58, 7)]; P.append(row)
+                cloth(k, P, CL, None, [[sway(s.d, rad(270 + x * 40) % (2 * pi), q[0].z)] * 7 for q in P], flip=x < 0)
+        # the hood, up
+        n = 30; rows = []
+        for i in range(13):
+            ph = rad(-26 + 116 * i / 12); row = []
+            for j in range(n + 1):
+                a = rad(-90 + 41 + 278 * j / n) if i < 10 else rad(-90 + 41 * (1 - (i - 9) / 3) ** .6 + (360 - 82 * (1 - (i - 9) / 3) ** .6) * j / n); c = cos(ph) ** .8; rx = (.139 if f else .146) * c; ry = (.146 if f else .152) * c; row.append(Vector((rx * cos(a), .014 + ry * sin(a) + .018 * max(0, sin(a)) * c, H + .012 + (.152 if f else .16) * sin(ph))))
+            rows.append(row)
+        cloth(k, rows, CL, None, [[{'head': 1.}] * (n + 1)] * 13)
+        rim = [r[0] for r in rows[:10]] + [r[-1] for r in rows[:10]][::-1]; k.bone = 'head'; fr = rows[9][0]; fl = rows[9][-1]; arch = [fr.lerp(fl, t) + Vector((0, -.022 * sin(t * pi), .034 * sin(t * pi))) for t in np.linspace(0, 1, 9)]
+        cloth(k, [arch, [p + Vector((0, .05, .012)) for p in arch], [Vector((p.x * .6, .03, H + .152 if f else H + .16)) for p in arch]], CL, None, [[{'head': 1.}] * 9] * 3, flip=True)
+        k.tube([r[0] for r in rows[:10]] + arch[1:-1] + [r[-1] for r in rows[:10]][::-1], .0055, SH2, 7)
+        n = 40; rows = []   # neck of the hood, down to the shoulders
+        for z, rx, ry, yy in ((H - .055, .126, .134, .02), (H - .085, .125, .134, .02), (H - .12, .117, .126, .018), (top + .022, .108, .108, .012), (top - .008, .113, .1, .008)): rows.append([Vector((rx * cos(rad(-90 + 44 + 272 * j / n)), yy + ry * sin(rad(-90 + 44 + 272 * j / n)), z)) for j in range(n + 1)])
+        cloth(k, rows, CL, None, [[{'head': 1.}] * (n + 1), [{'head': .85, 'chest': .15}] * (n + 1), [{'head': .5, 'chest': .5}] * (n + 1), [{'chest': 1.}] * (n + 1), [{'chest': 1.}] * (n + 1)], flip=True); s.cuffs(k, CL, 1.12); s.done(k)
+
+    def gumboots(s):
+        k = Kit('acc_gumboots'); q3 = 1. if s.f else 1.1
+        for x, sd in ((1, 'L'), (-1, 'R')):
+            hx = s.d['hx'] * x; k.bone = 'shin.' + sd; w = 1. if s.f else 1.1
+            k.loft([(.085, .056 * w, .067 * w, hx, .003, 2.2), (.13, .058 * w, .068 * w, hx, .003, 2.2), (.2, .061 * w, .068 * w, hx, .006, 2.2), (.3, .069 * w, .078 * w, hx, .01, 2.2), (.36, .074 * w, .083 * w, hx, .012, 2.2)], SH2, 28, 3, cap=False); k.loft([(.35, .0755 * w, .0845 * w, hx, .012, 2.2), (.372, .077 * w, .086 * w, hx, .012, 2.2)], GO, 28, 2, cap=False)
+            y2 = T(hx, 0, 0) @ Matrix(((1, 0, 0, 0), (0, 0, -1, 0), (0, 1, 0, 0), (0, 0, 0, 1))); toe = lambda t, sd=sd: {'toe.' + sd: 1.} if t > .74 else ({'foot.' + sd: 1.} if t < .6 else {'foot.' + sd: (.74 - t) / .14, 'toe.' + sd: (t - .6) / .14})
+            k.loft([(-.094, .012, .014, 0, .05, 2.2), (-.09, .036 * q3, .04, 0, .058, 2.4), (-.045, .049 * q3, .06, 0, .068, 2.5), (.0, .051 * q3, .064, 0, .071, 2.4), (.045, .052 * q3, .05, 0, .06, 2.4), (.1, .057 * q3, .038, 0, .05, 2.5), (.15, .054 * q3, .032, 0, .045, 2.5), (.186, .035 * q3, .023, 0, .04, 2.3), (.197, .008, .008, 0, .036, 2)], SH2, 24, 4, y2, bones=toe)
+            k.loft([(-.099, .02, .012, 0, .014, 3), (-.094, .04 * q3, .0155, 0, .016, 3.5), (-.045, .053 * q3, .017, 0, .016, 4), (.03, .054 * q3, .017, 0, .016, 4), (.1, .061 * q3, .016, 0, .016, 4), (.155, .057 * q3, .0155, 0, .0165, 3.6), (.194, .036 * q3, .013, 0, .02, 3), (.203, .012, .007, 0, .022, 2.4)], DK, 24, 3, y2, bones=toe)
+        s.done(k)
+
+    def uniform(s):
+        """Metro crew details on the shirt: tie, epaulettes, name plate, shoulder patch and a proper belt."""
+        f = s.f; k = Kit('acc_uniform'); T_ = s.torso; top = 1.396 if f else 1.446
+        rows = [[T_(z, -90 + a * w, .0265 + .003 * (1 - abs(a))) for a in np.linspace(-1, 1, 5)] for z, w in ((1.075, .5), (1.1, 9 if f else 7.4), (1.2, 8 if f else 6.6), (1.3, 6 if f else 5), (top - .028, 4 if f else 3.4))]; cloth(k, rows, S2, None, [[s.up(r[0].z)] * 5 for r in rows]); k.bone = 'chest'
+        p = T_(top - .02, -90, .029); s.box(k, (.026, .016, .022), p, S2, b=.004, taper=1.25); p = T_(1.19, -90, .0305); k.box((.034, .004, .006), p, GO, b=.0015)
+        p = T_(1.285 if f else 1.3, -90 - (36 if f else 30), .024); k.box((.052, .005, .016), p, GO, (0, 0, -30 if f else -20), b=.002)
+        q = 1. if f else 1.2
+        for x, sd in ((1, 'L'), (-1, 'R')):
+            sx = s.d['sx'] * x; zs = s.d['zsh']; k.bone = 'arm.' + sd; e = [[Vector((sx + x * (.004 + dx), dy, zs + (.0595 * q) * math.sqrt(max(.05, 1 - (dx / (.062 * q)) ** 2)))) for dy in (-.02, 0, .02)] for dx in np.linspace(-.03, .036, 6)]; cloth(k, e, S2, None, [[{'arm.' + sd: 1.}] * 3] * 6, flip=x < 0)
+            for dx in (.012, .022): z = zs + .0595 * q * math.sqrt(1 - (dx / (.062 * q)) ** 2) + .002; s.box(k, (.005, .04, .003), (sx + x * (.004 + dx), 0, z), GO, b=.001)
+            k.lathe([(0, 0), (.017, 0), (.0185, .003), (.0, .004)], (sx + x * .06 * q, 0, zs - .035), S2, 20, (0, 90 * x, 0)); k.torus(.013, .0018, (sx + x * (.06 * q + .004), 0, zs - .035), WH, 20, 5, (0, 90, 0))
+        hw = .128 if f else .132; k.bone = 'hips'; k.loft([(.972, hw * 1.1, .114, 0, .004, 2.6), (1.004, hw * 1.05, .108, 0, .003, 2.6)], DK, 44, 2, cap=False); k.box((.042, .008, .03), (0, -.113, .988), GO, b=.004)
+        for a in (-140, -115, -65, -40, 0, 60, 120, 180): c, e = cos(rad(a)), sin(rad(a)); k.box((.009, .005, .042), (hw * 1.09 * abs(c) ** .77 * (1 if c > 0 else -1), .004 + .113 * abs(e) ** .77 * (1 if e > 0 else -1), .988), LO, (0, 0, a + 90), b=.0015)
+        s.done(k)
+
+    def ushirt(s):
+        """Pressed uniform shirt, tucked in, with a stiff collar and pocket flaps."""
+        f = s.f; k = Kit('acc_ushirt'); T_ = s.torso; top = 1.396 if f else 1.446; s.upper(k, TP, .985, .015, hip=-.004, off=lambda a, z: .009 * smooth((1.1 - z) / .05) * smooth((z - .985) / .05) + .002 * sin(a * 9) * smooth((1.12 - z) / .08)); s.neckband(k, TP, .017, .016, top - .008)
+        k.bone = 'chest'
+        for x in (1, -1):
+            k.ribbon([(T_(top + .008 - .052 * t, -90 + x * (4 + 21 * (1 - t)), .023), (x * .9, -.1, .45)) for t in np.linspace(0, 1, 5)], [.036, .038, .034, .02, .005], TP, thick=.005, nw=2)
+            for z0, z1, e in ((1.215, 1.27, .004), (1.262, 1.28, .0075)): cloth(k, [[T_(z, -90 + x * a, .017 + e) for a in np.linspace(24, 50, 6)] for z in (z0, z1)], TP, None, [[{'chest': 1.}] * 6] * 2, flip=x < 0)
+            k.sph(.0045, T_(1.266, -90 + x * 37, .027), GO, 8)
+        k.ribbon([(T_(z, -90, .0195), (1, 0, 0)) for z in np.linspace(1.0, top - .012, 12)], .024, TP, thick=.004, nw=2, bones=lambda t: s.up(1.0 + (top - 1.01) * t))
+        for z in np.linspace(1.05, top - .05, 6): k.sph(.0045, T_(z, -90, .023), WH, 8)
+        s.done(k)
+
+    def peak(s):
+        """Peaked service cap."""
+        k = Kit('acc_peak'); k.bone = 'head'; H = s.d['head']; q = 1. if s.f else 1.02
+        k.loft([(H + .052, .113 * q, .124 * q, 0, .01, 2.1), (H + .092, .115 * q, .126 * q, 0, .01, 2.1)], DK, 44, 2, cap=False); k.loft([(H + .062, .1155 * q, .1265 * q, 0, .01, 2.1), (H + .08, .1165 * q, .1275 * q, 0, .01, 2.1)], S2, 44, 2, cap=False)
+        k.loft([(H + .09, .114 * q, .125 * q, 0, .01, 2.1), (H + .112, .138 * q, .146 * q, 0, .004, 2.1), (H + .126, .142 * q, .15 * q, 0, .002, 2.1), (H + .14, .126 * q, .135 * q, 0, .006, 2.1), (H + .148, .06, .07, 0, .01, 2), (H + .149, .002, .002, 0, .01, 2)], CL, 48, 3); k.torus(.141 * q, .0032, (0, .002, H + .126), S2, 48, 6, s=(1, 1.055, 1))
+        n = 21; A = np.linspace(rad(200), rad(340), n); inn = [Vector((.113 * q * cos(a), .01 + .124 * q * sin(a), H + .056)) for a in A]; ou = [p + Vector((.02 * cos(a), -.062 * (-sin(a)) ** 1.6, -.03 * (-sin(a)) ** 1.2)) for p, a in zip(inn, A)]; cloth(k, [inn, [p.lerp(o, .5) + Vector((0, 0, .006)) for p, o in zip(inn, ou)], ou], DK, None, [[{'head': 1.}] * n] * 3); k.tube(ou, .0026, GO, 6)
+        k.lathe([(0, 0), (.017, 0), (.019, .004), (.012, .009), (0, .01)], (0, .01 - .1265 * q, H + .098), GO, 20, (82, 0, 0)); k.sph(.006, (0, -.004 - .1265 * q, H + .099), GL, 10); s.done(k)
+
+    def jersey(s):
+        """Team shirt printed all over: city name in front, number behind."""
+        k = Kit('acc_jersey'); T_ = s.torso; s.upper(k, SI, .905, .017, uv=lambda u, v: (u, 1 - v), off=lambda a, z: .003 * sin(a * 7 + z * 20) * smooth((1.12 - z) / .15) + .034 * smooth((sin(a) - .5) / .4) * smooth((z - 1.05) / .12) * smooth((1.44 - z) / .05)); k.bone = 'chest'
+        s.neckband(k, S2, .02, .022, 1.44); s.sleeve(k, S2, .165, 1.2)
+        for x, sd in ((1, 'L'), (-1, 'R')):
+            sx = s.d['sx'] * x; k.bone = 'arm.' + sd
+            for dz in (.012, .026): k.torus(.0715, .0022, (sx + x * .006, 0, s.d['zsh'] - .165 + dz), GO, 30, 5, s=(1, 1.05, 1.6))
+        s.done(k)
+
+    def bat(s):
+        """Cricket bat slung across the back."""
+        k = Kit('acc_bat'); k.bone = 'chest'; M = T(-.03, .205, 1.2) @ R(0, 42, 0); s.box(k, (.082, .03, .44), (0, 0, -.12), S3, b=.012, seg=2, M=M); s.box(k, (.03, .018, .42), (0, .016, -.12), S3, b=.008, M=M); k.loft([(.09, .03, .014, 0, 0, 2.4), (.13, .015, .013, 0, 0, 2), (.36, .0145, .0135, 0, 0, 2), (.368, .012, .011, 0, 0, 2)], SH2, 16, 3, M)
+        for z in np.linspace(.15, .34, 7): k.torus(.0152, .0022, M @ Vector((0, 0, z)), WH, 14, 5, (0, 28, 0))
+        for z in (-.02, -.2): s.box(k, (.086, .034, .02), (0, 0, z), S2, b=.003, M=M)
+        pts = [s.torso(1.36, -125, .03), s.torso(1.27, -92, .032), s.torso(1.16, -60, .032), s.torso(1.1, -20, .036), s.torso(1.06, 30, .04), M @ Vector((.03, -.012, -.22))]; k.tube(pts, .007, DK, 7); k.tube([s.torso(1.36, -125, .03), Vector((-.2, .02, 1.45)), M @ Vector((-.02, -.01, .06))], .007, DK, 7); s.done(k)
+
     def petti(s):
         """Plain underskirt cloth on the legs in the saree's colour, so a lifted leg never shows as bare metal."""
         k = Kit('acc_petti'); d = s.d
@@ -329,6 +503,9 @@ class Wear:
     def all(s):
         if s.f: s.petti(); s.saree(); s.langa(); s.kachche(); s.pallu(); s.pallu('acc_davani', S2, S2); s.choli(); s.jewel()
         else: s.kachche(); s.kupya(); s.chele(); s.turban('acc_peta'); s.turban('acc_rajpeta', kalgi=True); s.turban('acc_mande', flat=True); s.shalya(); s.lungi(); s.muttale(); s.jubba(); s.achkan(); s.pearls()
+        s.hoodie(); s.bomber(); s.denim(); s.cargo(); s.uniform(); s.ushirt(); s.peak()
+        if s.f: s.rain(); s.gumboots()
+        else: s.jersey(); s.bat()
         return s.out
 
 

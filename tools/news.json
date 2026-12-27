@@ -1,10 +1,12 @@
 {
- "n": 19,
+ "n": 20,
  "date": "2026-12-27",
  "news": [
-  "Ten outfits from Karnataka are rebuilt after the real thing: Mysuru silk, Ilkal, langa, Kodava kupya, durbar coat and more.",
-  "Sarees reach the ankle, with real pleats and borders, and the cloth swings as they run.",
-  "The tin robot is now called Buguri, and the builder is Bhadra."
+  "Runners move with weight: knees bend on landing, every move flows into the next, and strides lengthen with speed.",
+  "The camera moves like a film camera, with slow motion on very close shaves. Turn it off in Settings.",
+  "Change runner from the menu: the camera flies up over the city and comes down to the next one.",
+  "Eight modern outfits rebuilt: hoodies and jeans, a hooded raincoat with gumboots, a metro uniform, a cricket jersey and bomber jackets.",
+  "Warmer sunsets, cooler shadows, and cloud shadows that drift across the streets."
  ],
  "before": {
   "13": [
@@ -36,6 +38,11 @@
    "New start places, stamps and badges wait for the results screen.",
    "Famous buildings appear only after you turn into their street.",
    "Phones: the results screen fits, and the game fills the whole iPhone screen."
+  ],
+  "19": [
+   "Ten outfits from Karnataka are rebuilt after the real thing: Mysuru silk, Ilkal, langa, Kodava kupya, durbar coat and more.",
+   "Sarees reach the ankle, with real pleats and borders, and the cloth swings as they run.",
+   "The tin robot is now called Buguri, and the builder is Bhadra."
   ]
  }
 }

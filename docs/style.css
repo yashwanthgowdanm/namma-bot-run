@@ -263,3 +263,21 @@ input[type=range]{accent-color:var(--yellow);width:190px;height:34px}
 .stps{padding:0 6px}@media (max-width:350px){.stps{padding:0 8px;gap:12px 6px;grid-template-columns:repeat(auto-fill,minmax(92px,1fr))}.stp{padding:10px 4px 8px}.stp b{font-size:13px}}
 @media (max-height:480px) and (min-aspect-ratio:1/1){#ui.goal{--slot:calc(94px + var(--sat))}}
 @media (max-width:520px) and (max-height:640px){#ui{--slot:calc(138px + var(--sat))}#ui.goal{--slot:calc(248px + var(--sat))}}
+
+/* screens arrive in a quick cascade, the highlight glides, buttons have give */
+.seg{position:relative}.seg button{position:relative;z-index:1;transition:color .18s}.seg .gl{position:absolute;z-index:0;border-radius:8px;background:var(--yellow);transform-origin:0 0;pointer-events:none}.seg button.on.off_{background:rgba(0,0,0,0)!important}
+@media (prefers-reduced-motion:no-preference){
+.scr.enter .panel,.scr.enter .side,.scr.enter .top,.scr.enter .logo,.scr.enter .modes,.scr.enter .acts,.scr.enter .mis{animation:arr .46s cubic-bezier(.18,.9,.28,1.06) both}
+.scr.enter .modes{animation-delay:.05s}.scr.enter .acts{animation-delay:.1s}.scr.enter .mis{animation-delay:.14s;--dx:36px;--dy:0px}.scr.enter .side{--dx:46px;--dy:0px}.scr.enter .top{--dy:-18px}.scr.enter .panel{--dy:26px}
+@keyframes arr{from{opacity:0;transform:translate(var(--dx,0),var(--dy,22px))}to{opacity:1;transform:none}}
+#menu.enter{--dy:22px}
+.btn,.fromb,.skins button,.seg button,.swr button{transition:transform .16s cubic-bezier(.3,1.5,.5,1),box-shadow .12s,filter .15s,color .18s}
+@media (hover:hover){.btn:not([disabled]):hover,.fromb:hover{transform:translateY(-2px);filter:brightness(1.07)}.skins button:hover{transform:translateX(4px)}.btn:not([disabled]):active{transform:translateY(4px)}}
+}
+/* the runner switch on the menu */
+.swr{display:flex;align-items:stretch;min-height:56px;border-radius:12px;background:var(--green);box-shadow:inset 0 0 0 3px var(--yellow),0 5px 0 var(--deep);color:var(--yellow);overflow:hidden}
+.swr button{display:grid;place-items:center;min-width:44px;color:inherit;font-weight:700}.swr button:nth-child(2){min-width:92px;padding:6px 2px 1px;line-height:1.02;font-size:20px;overflow:hidden}.swr small{display:block;font-size:12px;font-weight:500;color:#fff;opacity:.85}.swr b{display:block}.swr svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
+@media (hover:hover){.swr button:hover{background:rgba(255,255,255,.12)}}
+@media (max-width:520px){.swr button{min-width:42px}.swr button:nth-child(2){min-width:78px;font-size:18px}}
+@media (max-height:480px) and (min-aspect-ratio:1/1){.swr{min-height:44px}.swr button{min-width:36px}.swr button:nth-child(2){min-width:70px;font-size:16px;padding-top:4px}.swr small{display:none}}
+@media (max-height:480px) and (min-aspect-ratio:1/1) and (max-width:740px){#menu .acts{gap:6px}#menu .acts .btn:not(.go){padding-left:9px;padding-right:9px;font-size:16px}.swr button{min-width:37px}.swr button:nth-child(2){min-width:52px;font-size:15px}#menu .acts .btn:not(.go){padding-left:7px;padding-right:7px;font-size:15px}#menu .mis{width:27vw}}

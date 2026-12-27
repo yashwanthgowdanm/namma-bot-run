@@ -2,10 +2,11 @@
 // Channels: red = zari (gold), green = second colour, blue = third colour, black = the cloth's own colour.
 // Across the tile: u runs along the cloth and repeats, v = 0 (top row here) is the lower border, v = 1 the upper border.
 import puppeteer from 'puppeteer-core'; import { execFileSync } from 'child_process'; import fs from 'fs';
-export const WEAVES = ['mysuru', 'mysuruP', 'dasara', 'dasaraP', 'ilkal', 'ilkalP', 'udupi', 'lungi', 'panche', 'chele', 'kasuti', 'khana', 'jari', 'langa', 'achkan', 'towel', 'valli'];
+export const WEAVES = ['mysuru', 'mysuruP', 'dasara', 'dasaraP', 'ilkal', 'ilkalP', 'udupi', 'lungi', 'panche', 'chele', 'kasuti', 'khana', 'jari', 'langa', 'achkan', 'towel', 'valli', 'jersey'];
 const src = fs.readFileSync('tools/play.mjs', 'utf8'), exe = src.match(/executablePath:\s*([^,}]+)/)?.[1];
 const b = await puppeteer.launch({ executablePath: exe && /^['"]/.test(exe) ? exe.slice(1, -1) : process.env.CHROME || eval(exe), args: ['--no-sandbox'], headless: true });
-const p = await b.newPage(); await p.setViewport({ width: 512, height: 512 * WEAVES.length }); await p.setContent('<body style="margin:0;background:#000"><canvas></canvas>');
+const p = await b.newPage(); await p.setViewport({ width: 512, height: 512 * WEAVES.length }); const F = 'node_modules/@fontsource/baloo-tamma-2/files/baloo-tamma-2-', face = (sub) => `@font-face{font-family:Baloo;font-weight:800;src:url(data:font/woff2;base64,${fs.readFileSync(F + sub + '-800-normal.woff2').toString('base64')});${sub === 'kannada' ? 'unicode-range:U+0964-0965,U+0C80-0CFF,U+200C-200D' : 'unicode-range:U+0000-00FF'}}`;
+await p.setContent(`<style>${face('kannada')}${face('latin')}</style><body style="margin:0;background:#000"><canvas></canvas>`); await p.evaluate(() => Promise.all([document.fonts.load('800 40px Baloo', 'ನಮ್ಮ'), document.fonts.load('800 40px Baloo', '12')]));
 await p.evaluate((W) => {
   const S = 512, cv = document.querySelector('canvas'); cv.width = S; cv.height = S * W.length; cv.style.display = 'block'; const x = cv.getContext('2d');
   const Z = '#f00', G = '#0f0', B = '#00f', K = '#000';
@@ -39,6 +40,9 @@ await p.evaluate((W) => {
     jari: () => { band(Z, 0, 150); band(K, 24, 7); band(K, 116, 9); each(16, (X) => { poly(K, [[X - 11, 73], [X, 50], [X + 11, 73], [X, 96]]); }); band(Z, 172, 8); band(Z, S - 30, 14); },
     langa: () => { for (let j = 0; j < 5; j++) for (let i = 0; i < 8; i++) { const X = 32 + i * 64 + (j % 2) * 32; for (const q of [X, X - S]) flower(Z, q, 214 + j * 58, 9); } band(G, 0, 150); band(Z, 0, 20); band(Z, 30, 5); band(Z, 122, 22); band(Z, 110, 4); each(8, (X, w, i) => mango(Z, X, 76, 1.05, i % 2 ? 1 : -1)); temple(Z, 150, 26, 32); },
     achkan: () => { for (let j = 0; j < 6; j++) for (let i = 0; i < 6; i++) { const w = S / 6, X = w / 2 + i * w + (j % 2) * w / 2, Y = w / 2 + j * w; for (const q of [X, X - S]) mango(Z, q, Y, .92); } },
+    jersey: () => { for (let i = -12; i < 40; i++) poly('#030', [[i * 16, 0], [i * 16 + 4, 0], [i * 16 + 4 + 120, S], [i * 16 + 120, S]]); for (const X of [128, 384]) { rect(G, X - 34, 0, 68, S); rect(Z, X - 40, 0, 4, S); rect(Z, X + 36, 0, 4, S); } band(G, S - 34, 34); band(Z, S - 40, 4); band(G, 0, 40);
+      const T = (t, X, Y, px, w, f) => { x.save(); x.translate(X, Y); x.scale(1, 1.85); x.font = `800 ${px}px ${f}`; x.textAlign = 'center'; x.textBaseline = 'middle'; x.lineJoin = 'round'; x.lineWidth = w; x.strokeStyle = G; x.strokeText(t, 0, 0); x.fillStyle = B; x.fillText(t, 0, 0); x.restore(); };
+      T('12', S / 2, 262, 100, 12, 'Baloo'); T('ಬೆಂಗಳೂರು', S / 2, 118, 22, 5, 'Baloo'); for (const X of [0, S]) { T('ನಮ್ಮ', X, 178, 40, 7, 'Baloo'); T('BENGALURU', X, 250, 19, 4, 'Baloo'); } },
     towel: () => { for (let i = 0; i < 16; i++) { rect('#080', i * 32, 0, 12, S); } x.globalAlpha = .55; for (let i = 0; i < 16; i++) rect('#0c0', 0, i * 32, S, 12); x.globalAlpha = 1; for (const y of [0, S - 26]) band(G, y, 26); },
   };
   W.forEach((k, i) => { x.save(); x.beginPath(); x.rect(0, i * S, S, S); x.clip(); x.translate(0, i * S); D[k](); x.restore(); });
