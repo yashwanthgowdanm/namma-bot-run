@@ -158,7 +158,7 @@ def metro():
     k = kit('f_trackbed', 974); L = 20
     for x in (-2.4, 0, 2.4): k.box((1.9, L, .07), (x, 0, .035), CER, b=.02); k.box((.24, L, .05), (x, 0, .075), GLOW(PU, 1.2)); [k.box((.1, L, .12), (x + s * .86, 0, .08), WHT) for s in (1, -1)]
     for s in (1, -1): k.box((.3, L, 1.0), (s * 4.75, 0, .5), WHT, b=.06); k.box((.05, L, .06), (s * 4.58, 0, .86), GLOW(PU, 2)); k.leaves((s * 4.95, 0, 1.1), (.28, 9.8, .3), 60, .24, LF + FL[:3], .5, .3)
-    k = kit('f_catenary', 975); pts = [(5.0 * cos(a), 0, .2 + 6.4 * sin(a)) for a in np.linspace(0, pi, 15)]; k.tube(pts, .15, WHT, 10); k.tube([(x * .965, -.12, z * .965) for x, _, z in pts], .03, GLOW(PU, 2.6), 5)
+    k = kit('f_catenary', 975); pts = [(5.0 * math.copysign(abs(cos(a)) ** .7, cos(a)), 0, .2 + 8.3 * sin(a) ** .6) for a in np.linspace(0, pi, 25)]; k.tube(pts, .15, WHT, 10); k.tube([(x * .965, -.12, z * .965) for x, _, z in pts], .03, GLOW(PU, 2.6), 5)
 
 
 # ------------------------------------------------------------ street furniture and the robots who work here

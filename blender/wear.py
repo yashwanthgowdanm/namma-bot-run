@@ -453,10 +453,9 @@ class Wear:
         s.done(k)
 
     def uniform(s):
-        """Metro crew details on the shirt: tie, epaulettes, name plate, shoulder patch and a proper belt."""
+        """Metro crew details on the shirt: epaulettes, name plate, shoulder patch and a proper belt. The operators wear it open at the neck, with a dark cap."""
         f = s.f; k = Kit('acc_uniform'); T_ = s.torso; top = 1.396 if f else 1.446
-        rows = [[T_(z, -90 + a * w, .0265 + .003 * (1 - abs(a))) for a in np.linspace(-1, 1, 5)] for z, w in ((1.075, .5), (1.1, 9 if f else 7.4), (1.2, 8 if f else 6.6), (1.3, 6 if f else 5), (top - .028, 4 if f else 3.4))]; cloth(k, rows, S2, None, [[s.up(r[0].z)] * 5 for r in rows]); k.bone = 'chest'
-        p = T_(top - .02, -90, .029); s.box(k, (.026, .016, .022), p, S2, b=.004, taper=1.25); p = T_(1.19, -90, .0305); k.box((.034, .004, .006), p, GO, b=.0015)
+        k.bone = 'chest'
         p = T_(1.285 if f else 1.3, -90 - (36 if f else 30), .024); k.box((.052, .005, .016), p, GO, (0, 0, -30 if f else -20), b=.002)
         q = 1. if f else 1.2
         for x, sd in ((1, 'L'), (-1, 'R')):

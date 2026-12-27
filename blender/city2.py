@@ -271,5 +271,6 @@ def ground2():
     k = kit('g_bridge'); GR(k, -5.3, 5.3, -10, 10, 0, 'asphalt', '#565a61', sub=4); DS(k, L); ED(k, L, 3.95, '#ffffff')
 def gantry2():
     for n in ('malles', 'basava', 'lalbagh', 'majestic', 'indira', 'koram', 'church', 'silk', 'hmys', 'htum', 'hhas', 'ram', 'cha', 'man', 'srp', 'nel', 'tum', 'chi', 'hos', 'has', 'skl', 'shi', 'train', 'rvc', 'rvs', 'hpt'): k = kit('sgn_' + n, 110); k.box((4.3, .12, 1.45), (0, 0, 0), St('#d9dde2', .4, .5), b=.05); k.panel(4.1, 1.31, (0, -.07, 0), sign('s_' + n)); k.box((3.9, .2, .05), (0, -.4, .8), LAMP)
+    k = kit('bendtop', 396); [k.box((.08, .08, .5), (x, 0, .8), STEEL, b=.01) for x in (-1.2, 1.2)]; k.box((3.6, .12, 1.15), (0, 0, 0), BLK, b=.04); k.panel(3.5, 1.05, (0, -.07, 0), sign('bend'))   # the same board, hung from a gantry
     k = kit('bendboard', 395); [k.cyl(.1, 3, (x, 0, 1.5), STEEL, 10) for x in (-1.5, 1.5)]; k.box((4.2, .12, 1.15), (0, 0, 3.2), BLK, b=.04); k.panel(4.1, 1.05, (0, -.07, 3.2), sign('bend'))
 SETS2 = dict(oldtown=oldtown, majestic=majestic, newtown=newtown, highway=highway, hazards=hazards, film=film, special=special, ground2=ground2, gantry2=gantry2)
