@@ -156,6 +156,16 @@ E['bark'] = np.concatenate([bark(330), np.zeros(4000), bark(300)])
 t = T(.9); E['star'] = sum(np.sin(2 * np.pi * f * t) * np.exp(-t * 5) for f in (1174.7, 1480, 1760, 2349)) * .2
 t = T(.9); E['down'] = np.tanh(2 * sweep(520, 95, .9, 3)) * env(t, .01, 3) * .35
 t = T(.12); E['step'] = lp(rng.standard_normal(len(t)), 1300) * env(t, .001, 50) * .8 + np.sin(2 * np.pi * 130 * t) * env(t, .001, 48) * .3
+# "ayyo!" from somebody on the footpath: a voice made of a buzzing source and four moving mouth shapes, a - i - o
+t = T(.52); f = 215 * (1 + .22 * np.sin(np.pi * np.clip(t / .2, 0, 1)) - .26 * np.clip((t - .24) / .28, 0, 1)) * (1 + .012 * np.sin(2 * np.pi * 6 * t)); ph = np.cumsum(f) / SR % 1; src = (np.where(ph < .6, np.sin(np.pi * ph / .6) ** 2, 0) - .3) + .05 * rng.standard_normal(len(t)); src = np.diff(src, prepend=0) * 6
+def mouth(x, F, B):   # formants that move through the word, filtered in short overlapping frames
+    n = 512; h = n // 2; w = np.hanning(n); y = np.zeros(len(x) + n); fr = np.fft.rfftfreq(n * 4, 1 / SR)
+    for i in range(0, len(x) - n, h):
+        k = i / len(x); H = sum(g / (1 + ((fr - np.interp(k, [q[0] for q in F], [q[1][j] for q in F])) / (B[j] / 2)) ** 2) for j, g in enumerate((1., .7, .28, .14))); y[i:i + n] += np.fft.irfft(np.fft.rfft(x[i:i + n] * w, n * 4) * H, n * 4)[:n]
+    return y[:len(x)]
+y = mouth(src, [(0, (780, 1250, 2550, 3500)), (.2, (760, 1350, 2550, 3500)), (.36, (330, 2250, 2950, 3600)), (.5, (420, 1500, 2600, 3400)), (.66, (520, 920, 2450, 3300)), (1, (430, 800, 2400, 3300))], (110, 130, 190, 260)); E['ayyo'] = y * np.clip(t / .025, 0, 1) * np.clip((.52 - t) / .14, 0, 1) * (1 - .35 * np.exp(-((t - .19) / .035) ** 2))
+E['beep'] = np.concatenate([horn((622, 784), .07), np.zeros(int(.045 * SR)), horn((622, 784), .16)])   # autos and scooters
+t = T(.34); E['thump'] = np.tanh(2.2 * sweep(118, 46, .34, 13) * np.exp(-t * 15)) + lp(rng.standard_normal(len(t)), 900) * np.exp(-t * 34) * 1.1 + bp(rng.standard_normal(len(t)), 1800, 5200) * np.exp(-t * 60) * .22   # a metal body meets the road
 pos = .1; idx = {}; out = [np.zeros(int(.1 * SR))]
 for n_, x in E.items(): x = np.nan_to_num(np.asarray(x, float)); x = x / max(1e-6, np.abs(x).max()) * .85; idx[n_] = [round(pos, 4), round(len(x) / SR, 4)]; out += [x, np.zeros(int(.09 * SR))]; pos += len(x) / SR + int(.09 * SR) / SR
 save(np.concatenate(out)[None], 'sfx.mp3', '96k', 1); json.dump(dict(loop=N / SR, sfx=idx), open(os.path.join(OUT, 'audio.json'), 'w')); print(len(E), 'effects', round(pos, 1), 's')

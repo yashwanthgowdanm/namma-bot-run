@@ -6,6 +6,7 @@ import { ZONES, HOME, AWAY, ZOB, BLD, DECOR, AHEAD, SIGHTS, EXTRA, ARRIVE, isRoa
 export { ZONES, HOME, AWAY };
 
 import { hash } from './save.js';
+import { Loose } from './tumble.js';
 export const LANE = 2.4, CH = 20;
 // t: jump | slide | block; h top height, b clear height underneath, d half depth
 const OB = {
@@ -23,6 +24,7 @@ const OB = {
   cow: { t: 'block', h: 1.7, d: .95, ani: 'cow' }, cowlie: { t: 'block', h: 1.7, d: .8, ani: 'cow' }, dogsleep: { t: 'jump', h: .4, d: .3, ani: 'dog' },
 };
 const _m = new THREE.Matrix4(), _q = new THREE.Quaternion(), _e = new THREE.Euler(), _p = new THREE.Vector3(), _s = new THREE.Vector3();
+const _v = new THREE.Vector3(), _q2 = new THREE.Quaternion(), _q3 = new THREE.Quaternion(), _y = new THREE.Vector3(0, 1, 0), _z = new THREE.Vector3(0, 0, 1);
 const _sph = new THREE.Sphere(), _box = new THREE.Box3();
 const HEAVY = new Set([...Object.values(BLD).flat().map((e) => e[0]), 'raintree', 'coffeebush', 'gopuram', 'coconutcart', 'flowerstall', 'fruitstall', 'nutstall', 'gt1', 'gt2', 'gt3', 'gt4', 'skybridge', 'skyisle', 'golgumbaz', 'stadium', 'sunflowers', 'terminal2', 'pocketpark', 'ulsoor', 'murugopura']);   // detail is dropped sooner on these
 // one special challenge that belongs to each of these places
@@ -101,6 +103,8 @@ export class World {
     return h;
   }
   move(h, seg, x, y, s, ry = 0, sc = 1, rx = 0) { this.matrix(seg, x, y, s, ry, sc, rx); for (const [b, id] of h.b) b.setMatrixAt(id, _m); }
+  /** Draw a thing that is turning freely. */
+  moveQ(h, seg, x, y, s, q, sc = 1) { _m.compose(_p.set(x, y, -s), q, typeof sc === 'number' ? _s.set(sc, sc, sc) : _s.set(...sc)); _m.premultiply(seg.M); for (const [b, id] of h.b) b.setMatrixAt(id, _m); }
   /** swap a placed model to its near / middle / far version */
   lod(h, lv) { if (!h || h.dead || h.lv === lv) return; h.lv = lv; for (const [b, id, p] of h.b) { const gi = p.ids[lv]; b.setVisibleAt(id, gi >= 0); if (gi >= 0) b.setGeometryIdAt(id, gi); } }
   lodAt(d) { const k = this.gfx.Q.lod * (this.lodBoost || 1); return d < 34 * k ? 0 : d < 92 * k ? 1 : 2; }
@@ -164,7 +168,8 @@ export class World {
     if (this.old && s > 42) { this.killSeg(this.old); this.old = null; }
     for (let i = g.obs.length - 1; i >= 0; i--) { const o = g.obs[i];
       o.ps = o.s; o.px = o.x; if (o.v && !o.fly) { if (o.s - s < 95) this.drive(g, o, s, dt); } else if (o.sw && !o.fly && o.s - s < 90) this.swing(g, o, dt);
-      if (o.fly) { o.fly.t += dt; const t = o.fly.t; o.s += o.fly.vs * dt; if (o.h) this.move(o.h, g, o.x + o.fly.vx * t, Math.max(0, o.fly.vy * t - 14 * t * t), o.s, o.ry + t * o.fly.w, 1); if (t > 1.6) { this.delOb(o); g.obs.splice(i, 1); continue; } }
+      if (o.fly) { const f = o.fly, th = f.step(dt); if (th > 1.6) this.onThud?.(o.veh, th, this.toWorld(g, -f.p.z, f.p.x, .1, new THREE.Vector3())); f.foot(_v); if (o.h) this.moveQ(o.h, g, _v.x, _v.y, -_v.z, f.q); o.s = -f.p.z; o.x = f.p.x; if (o.s < s - 9 || f.t > 7) { this.delOb(o); g.obs.splice(i, 1); } continue; }
+      if (o.jolt) { const J = o.jolt; J.t += dt; const e = Math.exp(-J.t * 4.5) * J.k; this.move(o.h, g, o.x, o.y || 0, o.s + .12 * e, o.ry + (o.yw || 0) + .03 * e * Math.sin(J.t * 9), 1, -.07 * e * Math.cos(J.t * 16)); if (J.t > 1.4) o.jolt = null; continue; }
       if (o.tv && o.go0 - s < 55) { o.s += o.tv * dt; this.move(o.h, g, o.x, o.y || 0, o.s, o.ry); }                        // the train you can climb
       if (o.pull && !o.fly) { const q = o.pull; if (!q.on && o.s - o.d - s < Math.max(30, this.speed * 2.5)) { q.on = 1; o.sig = -q.side; this.onHorn?.(); } if (q.on && q.t < 1) { q.t = Math.min(1, q.t + dt / 1.15); const k = q.t * q.t * (3 - 2 * q.t); o.x = q.side * (5.7 - 3.3 * k); this.move(o.h, g, o.x, .12 * (1 - k), o.s, o.ry + q.side * .16 * Math.sin(Math.PI * k)); if (q.t >= 1) o.sig = 0; } }   // a bus leaving its bay
       if (o.wv) { o.wv.t += dt; const e = Math.sin(o.wv.t * 1.15); o.x = -9 + 6.7 * Math.max(-.2, e); o.up = e > .1; this.move(o.h, g, o.x, 0, o.s, 0); }
@@ -182,7 +187,11 @@ export class World {
     const free = (l) => { const x = l * LANE; return !g.obs.some((q) => q !== o && q.t !== 'none' && (q.t === 'pit' || Math.abs(q.x - x) < 1.5 || q.sw) && (dir > 0 ? q.s < o.s + 6 && q.s > o.s - 24 : q.s > o.s - 6 && q.s < o.s + 24)); }; const near = o.s - s;
     if (o.turn === undefined && o.kind !== 'rail' && near > 13) { const want = best && gap < 9 ? 1 : o.cut && near < 46 ? 2 : 0; if (want) { const c = [-1, 1].map((k) => o.lane + k).filter((l) => Math.abs(l) < 2 && free(l) && (dir < 0 || !g.obs.some((q) => q !== o && q.t === 'block' && Math.abs(q.s - o.s) < 9 && q.lane !== o.lane && q.lane !== l))); if (c.length) { o.to = c[Math.floor(this.rnd() * c.length)]; o.turn = 0; o.sig = Math.sign(o.to - o.lane); } o.cut = 0; } }
     if (o.turn !== undefined) { o.turn += dt; const k = Math.min(1, Math.max(0, (o.turn - .75) / .75)), e = k * k * (3 - 2 * k); if (k > 0 && o.lane !== o.to && e > .5) o.lane = o.to; o.x = (o.x0 ?? (o.x0 = o.x)) + (o.to * LANE - o.x0) * e; o.yw = Math.sin(Math.PI * k) * .3 * o.sig * dir; if (k >= 1) { o.x = o.to * LANE; o.turn = undefined; o.x0 = undefined; o.yw = 0; o.sig = 0; } }
-    const lim = Math.max(0, gap - 1.2) * 1.6; const tv = Math.min(Math.abs(o.v0), lim); o.sp = o.sp === undefined ? Math.abs(o.v0) : o.sp + Math.max(-16 * dt, Math.min(5 * dt, tv - o.sp)); o.s -= dir * o.sp * dt; this.move(o.h, g, o.x, o.roll ? 1 : 0, o.s, o.ry + (o.yw || 0), 1, o.roll ? o.s : 0);
+    const lim = Math.max(0, gap - 1.2) * 1.6; const tv = Math.min(Math.abs(o.v0), lim); o.sp = o.sp === undefined ? Math.abs(o.v0) : o.sp + Math.max(-16 * dt, Math.min(5 * dt, tv - o.sp)); o.s -= dir * o.sp * dt;
+    // a driver who finds a robot in the lane ahead: horn, brakes, lights, and a twitch of the wheel
+    if (!o.roll && !o.sawn && near > 6 && near < Math.max(20, (this.speed + (dir > 0 ? o.sp : -o.sp)) * 1.25) && Math.abs(o.x - (this.px || 0)) < 1.3) { o.sawn = { t: 0, k: dir }; if (!(this.hornT > this.now) || this.hornT > this.now + 3) { this.hornT = this.now + 1.1; this.onHorn?.(o, Math.max(-1, Math.min(1, o.x / 4))); } }
+    let dip = 0, tw = 0; if (o.sawn) { const A = o.sawn; A.t += dt; dip = .045 * A.k * Math.min(1, A.t * 7) * Math.exp(-Math.max(0, A.t - .7) * 3) + (A.t > .8 ? -.018 * A.k * Math.exp(-(A.t - .8) * 4) * Math.sin((A.t - .8) * 12) : 0); tw = Math.sin(A.t * 13) * .035 * Math.exp(-A.t * 2.6); A.flash = A.t < .75 && dir > 0 && A.t % .25 < .13; }
+    this.move(o.h, g, o.x, o.roll ? 1 : 0, o.s, o.ry + (o.yw || 0) + tw, 1, o.roll ? o.s : dip);
   }
   /** Crane loads and rolling barriers: hold in a lane, warn, then move across. */
   /** Where a swinging or crossing thing will be a moment from now. */
@@ -335,10 +344,22 @@ export class World {
   /** Clear small things off the footpath so that something bigger can stand there. */
   clear(g, side, a, b) { for (const l of g.chunks.values()) for (let i = l.length - 1; i >= 0; i--) { const h = l[i]; if (h.x * side > 4.3 && h.x * side < 8 && h.s > a && h.s < b && /^(ppl|bench|bin|busstop|traffic|hedge|flowers|.*stall|.*cart)/.test(h.name)) { this.del(h); l.splice(i, 1); } } }
   /** People on the footpath notice the runner: they turn to look, hop back when she is close, and some cheer. */
-  crowd(g, s, x, t) { for (let c = Math.floor((s - 4) / CH); c <= Math.floor((s + 24) / CH); c++) for (const h of g.chunks.get(c) || []) { if (h.dead) continue; if (h.name.startsWith('butterfly')) { const q = h.s * 9.1; this.move(h, g, h.x + Math.sin(t * 1.3 + q) * .8, h.y + Math.sin(t * 2.9 + q) * .35, h.s + Math.cos(t * 1.1 + q) * .8, h.ry + Math.sin(t * .9 + q) * 2, [h.sc * (.25 + .75 * Math.abs(Math.sin(t * 13 + q))), h.sc, h.sc]); continue; } if (!h.name.startsWith('ppl')) continue; const d = h.s - s; if (d > 22 || d < -5) continue; const near = Math.max(0, 1 - Math.abs(d) / 5), sd = Math.sign(h.x) || 1, q = Math.atan2(x - h.x, d), k = Math.min(1, Math.max(0, (22 - d) / 9)); let a = q - h.ry; a = Math.atan2(Math.sin(a), Math.cos(a)); const id = (h.s * 7.3) % 3, hop = id < 1 ? Math.abs(Math.sin(t * 7 + h.s)) * .1 * k : id < 2 ? Math.sin(t * 3 + h.s) * .012 : 0; this.move(h, g, h.x + sd * near * near * .45, h.y + hop + near * .05, h.s, h.ry + a * k + (id >= 1 ? Math.sin(t * 2.2 + h.s) * .12 * k : 0), h.sc); } }
+  /** People on the footpath: they turn to watch, wave or hop, and leap back with a shout when the runner comes past close by. */
+  crowd(g, s, x, t, dt = .016) {
+    this.px = x; this.now = t;
+    for (let c = Math.floor((s - 14) / CH); c <= Math.floor((s + 24) / CH); c++) for (const h of g.chunks.get(c) || []) {
+      if (h.dead) continue; if (h.name.startsWith('butterfly')) { const q = h.s * 9.1; this.move(h, g, h.x + Math.sin(t * 1.3 + q) * .8, h.y + Math.sin(t * 2.9 + q) * .35, h.s + Math.cos(t * 1.1 + q) * .8, h.ry + Math.sin(t * .9 + q) * 2, [h.sc * (.25 + .75 * Math.abs(Math.sin(t * 13 + q))), h.sc, h.sc]); continue; }
+      if (!h.name.startsWith('ppl')) continue; const d = h.s - s; if (d > 22 || d < -14) continue; const sd = Math.sign(h.x) || 1, id = (h.s * 7.3) % 3;
+      if (!h.leap && d < this.speed * .42 && d > 0 && Math.abs(h.x - x) < 3.5 && Math.abs(h.x) > 3.2 && this.speed > 10) { h.leap = { t: 0, a: Math.max(.12, Math.min(.7 + (h.s * 3.7 % 1) * .4, ((FACE[g.zone] || [])[h.x > 0 ? 0 : 1] || 9) - .5 - Math.abs(h.x))) }; if (t > (this.yellT || 0) || t < (this.yellT || 0) - 9) { this.yellT = t + 1.6; this.onYell?.(h, sd * .6); } }
+      const q = Math.atan2(x - h.x, d), k = Math.min(1, Math.max(0, (22 - d) / 9)); let a = q - h.ry; a = Math.atan2(Math.sin(a), Math.cos(a)); let ox = 0, oy = 0, lean = 0, tw = 0;
+      if (h.leap) { const L = h.leap; L.t += dt; const u = Math.min(1, L.t / .42), e = 1 - (1 - u) ** 2, back = L.t > 1.5 ? Math.min(1, (L.t - 1.5) / 1.4) : 0, bk = back * back * (3 - 2 * back); ox = sd * L.a * e * (1 - bk); oy = 1.5 * u * (1 - u) + (bk > 0 && bk < 1 ? Math.abs(Math.sin(L.t * 9)) * .05 : 0); const w = Math.max(0, L.t - .42); lean = -sd * (.3 * Math.sin(Math.PI * Math.min(1, u * 1.15)) + (w > 0 && w < 1 ? -.16 * Math.exp(-w * 5) * Math.sin(w * 13) : 0)); tw = w > 0 && w < 1.2 ? Math.sin(w * 11) * .1 * Math.exp(-w * 3) : 0; }
+      else oy = id < 1 ? Math.abs(Math.sin(t * 7 + h.s)) * .1 * k : id < 2 ? Math.sin(t * 3 + h.s) * .012 : 0;
+      _q2.setFromAxisAngle(_z, lean).multiply(_q3.setFromAxisAngle(_y, h.ry + a * k + tw + (id >= 1 && !h.leap ? Math.sin(t * 2.2 + h.s) * .12 * k : 0))); this.moveQ(h, g, h.x + ox, h.y + oy, h.s, _q2, h.sc);
+    }
+  }
   low(g, lane, s, Z) { this.ob(g, this.pick(R2(this) ? Z.jump : Z.slide), lane, s) || this.ob(g, 'barricade', lane, s); }
   /** knock an obstacle flying (coffee / auto / shield). Animals simply trot aside. */
-  knock(o, side) { if (o.fly || o.away) return; if (o.ani) { o.away = 1; o.ani.flee(side || (this.rnd() < .5 ? 1 : -1)); o.t = 'none'; return; } o.t = 'none'; o.fly = { t: 0, vx: (side || (this.rnd() < .5 ? 1 : -1)) * (5 + this.rnd() * 5), vy: 9 + this.rnd() * 3, vs: 14, w: (this.rnd() - .5) * 9 }; o.v = 0; }
+  knock(o, side, k = 1) { if (o.fly || o.away) return; if (o.ani) { o.away = 1; o.ani.flee(side || (this.rnd() < .5 ? 1 : -1)); o.t = 'none'; return; } o.t = 'none'; const O = OB[o.name] || {}, sd = side || (this.rnd() < .5 ? 1 : -1), hv = O.veh ? .5 : o.d > .8 ? .75 : 1, r = () => this.rnd() - .5, hy = Math.min(1.9, Math.max(.15, (O.top ? Math.max(...O.top) : o.ht || 1) / 2)), v = Math.max(8, this.speed || 14); o.fly = new Loose(Math.max(.2, o.hw || .8), hy, Math.max(.15, O.zb || o.d || .4), o.x, o.y || 0, o.s, o.ry || 0, new THREE.Vector3(sd * (2.4 + this.rnd() * 3) * k * (hv < 1 ? 1.25 : 1), (hv < 1 ? 3.4 : 5.2 + this.rnd() * 2) * k, -v * (hv < 1 ? .75 : .85) * k), new THREE.Vector3(-(2 + this.rnd() * 5) * hv, r() * 7, -sd * (1.5 + this.rnd() * 5) * hv).multiplyScalar(k)); o.v = 0; }
 }
 const R2 = (w) => w.rnd() < .5;
 export { OB };

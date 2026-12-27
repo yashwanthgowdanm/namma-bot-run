@@ -7,8 +7,8 @@ import { FullScreenQuad } from 'three/examples/jsm/postprocessing/Pass.js';
 const C = (h) => new THREE.Color(h);
 // lod = how far full-detail models reach; bdiv/bmips = glow resolution; shadowSkip = redraw shadows every n frames
 export const QUALITY = {
-  ultra: { rfar: 140, dpr: 2, shadow: 4096, msaa: 4, refl: .6, view: 1, parts: 1, rays: 24, bdiv: 2, bmips: 7, lod: 1.6, lamps: 1, skip: 1, mp: 9 },
-  high: { rfar: 95, dpr: 1.5, shadow: 2048, msaa: 2, refl: .4, view: 1, parts: .7, rays: 16, bdiv: 2, bmips: 6, lod: 1, lamps: 1, skip: 1, mp: 3.4 },
+  ultra: { ao: 1, rfar: 140, dpr: 2, shadow: 4096, msaa: 4, refl: .75, view: 1, parts: 1, rays: 24, bdiv: 2, bmips: 7, lod: 1.6, lamps: 1, skip: 1, mp: 9 },
+  high: { ao: 1, rfar: 95, dpr: 1.5, shadow: 2048, msaa: 2, refl: .45, view: 1, parts: .7, rays: 16, bdiv: 2, bmips: 6, lod: 1, lamps: 1, skip: 1, mp: 3.4 },
   // High for modest chips: same models, light and range; only reflections and shadows are trimmed
   highlite: { rfar: 55, dpr: 1.5, shadow: 1536, msaa: 0, refl: .25, view: 1, parts: .6, rays: 12, bdiv: 4, bmips: 5, lod: .85, lamps: 0, skip: 1, mp: 2.4 },
   medium: { rfar: 45, dpr: 1.25, shadow: 1024, msaa: 0, refl: .22, view: .85, parts: .5, rays: 10, bdiv: 4, bmips: 5, lod: .7, lamps: 0, skip: 1, mp: 1.8 },
@@ -41,7 +41,7 @@ export class Gfx {
     this.su = { top: { value: C('#fff') }, mid: { value: C('#fff') }, hor: { value: C('#fff') }, gnd: { value: C('#fff') }, sun: { value: C('#fff') }, cloudC: { value: C('#fff') }, cloudD: { value: C('#fff') }, uSunDir: { value: new THREE.Vector3(0, 1, 0) }, cloud: { value: 0 }, star: { value: 0 }, uTime: U.uTime, flash: U.uFlash, uNoise: U.uNoise, envPass: { value: 0 }, moon: { value: 0 }, disc: { value: 1 } };
     const sm = new THREE.ShaderMaterial({ uniforms: this.su, side: THREE.BackSide, depthWrite: false, depthTest: true, vertexShader: 'varying vec3 vD; void main(){ vD = position; vec4 p = projectionMatrix * mat4(mat3(modelViewMatrix)) * vec4(position, 1.); gl_Position = p.xyww; }', fragmentShader: SKY_FS });
     this.sky = new THREE.Mesh(new THREE.SphereGeometry(100, 32, 20), sm); this.sky.renderOrder = 40; this.sky.frustumCulled = false; this.scene.add(this.sky);
-    this.moodEnv = {}; this.cur = {}; this.from = null; this.t = 1; this.noReflect = []; this.fx = { blur: 0, ca: 0, hurt: 0, glow: 0, fade: 0, boost: 0 };
+    this.moodEnv = {}; this.cur = {}; this.from = null; this.t = 1; this.noReflect = []; this.fx = { blur: 0, ca: 0, hurt: 0, glow: 0, fade: 0, boost: 0, dof: 0, foc: 5 };
     this.buildPost(); this.studio = null;
   }
   buildEnvs() {   // prefilter one environment per mood
@@ -99,7 +99,7 @@ export class Gfx {
   draw(dt, opt = {}) {
     U.uTime.value += dt;
     const c = this.cur, F = this.post.u, fx = this.fx, st = opt.studio; this.r.info.reset();
-    F.uExp.value = st ? 1.05 : c.exp; F.uSat.value = st ? 1.08 : c.sat; F.uTint.value.copy(st ? C('#fff') : c.tint); { const w = st ? .25 : Math.max(0, Math.min(1, (c.sun.r - c.sun.b) * 1.35)) * (1 - c.wet * .6) + c.night * .45, n = st ? 0 : c.night; F.uShd.value.set(-.030 * w - .008 * n, -.002 * w, .034 * w + .012 * n); F.uHil.value.set(.036 * w, .012 * w, -.034 * w); } F.uBlur.value = fx.blur; F.uCA.value = fx.ca; F.uHurt.value = fx.hurt; F.uFade.value = fx.fade; F.uBoost.value = fx.boost; F.uRainL.value = st || opt.photo ? 0 : c.rain * (this.Q.parts > .4 ? 1 : 0);
+    F.uExp.value = st ? 1.05 : c.exp; F.uSat.value = st ? 1.08 : c.sat; F.uTint.value.copy(st ? C('#fff') : c.tint); { const w = st ? .25 : Math.max(0, Math.min(1, (c.sun.r - c.sun.b) * 1.35)) * (1 - c.wet * .6) + c.night * .45, n = st ? 0 : c.night; F.uShd.value.set(-.030 * w - .008 * n, -.002 * w, .034 * w + .012 * n); F.uHil.value.set(.036 * w, .012 * w, -.034 * w); } F.uBlur.value = fx.blur; F.uCA.value = fx.ca; F.uHurt.value = fx.hurt; F.uFade.value = fx.fade; F.uBoost.value = fx.boost; F.uAO.value = st ? .65 : .8 - .2 * c.night; this.dofV = (this.dofV || 0) + ((st ? 0 : opt.photo ? 0 : fx.dof) - (this.dofV || 0)) * Math.min(1, dt * 5); F.uDof.value = this.dofV; F.uFoc.value = fx.foc; F.uRainL.value = st || opt.photo ? 0 : c.rain * (this.Q.parts > .4 ? 1 : 0);
     if (!st && this.dir) { const v = this._v || (this._v = new THREE.Vector3()); v.copy(this.cam.position).addScaledVector(this.dir, 200).project(this.cam); const on = v.z < 1 && Math.abs(v.x) < 1.5 && Math.abs(v.y) < 1.6; F.uSunS.value.set(v.x * .5 + .5, v.y * .5 + .5, 0); F.uSunC.value.copy(c.sun); F.uRay.value = on && this.Q.rays && !c.moon ? c.ray * c.disc * (1 - Math.max(0, Math.max(Math.abs(v.x), Math.abs(v.y)) - .9) / .7) : 0; } else F.uRay.value = 0;
     F.uBloom.value = st ? .22 : (c.bloom + fx.glow) * (.55 + .4 * c.night * c.night); this.post.down.uniforms.th.value = st ? .9 : .95;
     if (!st) this.reflect(opt.polish); this.fc = (this.fc || 0) + 1; const sm = this.r.shadowMap; sm.autoUpdate = st || this.fresh > 0 || this.fc % this.Q.skip === 0; if (this.fresh > 0) this.fresh--; this.post.render(st ? opt.studio.scene : this.scene, st ? opt.studio.cam : this.cam); sm.autoUpdate = true;

@@ -1,11 +1,11 @@
 {
- "n": 23,
+ "n": 24,
  "date": "2026-12-27",
  "news": [
-  "A clean home page: your runner in the middle, one Run button, and Mode, Workshop, Missions and More below.",
-  "On the metro roof, slide under the striped low beams. They knock your head if you do not.",
-  "Signs, arches and signals overhead are solid now, and every vehicle is hit at its real size.",
-  "The metro outfit now follows a real Namma Metro operator, and shoes stay inside long sarees."
+  "Crashes have real weight: the robot is thrown back, falls and gets up. Crates and barriers tumble and bounce.",
+  "People leap back from the kerb with an Ayyo. Drivers brake, flash their lights and sound the horn.",
+  "The camera glides around your runner as you move through the menus.",
+  "High and Ultra graphics add contact shadows and a soft, film-like background."
  ],
  "before": {
   "13": [
@@ -57,6 +57,12 @@
    "Gold borders on sarees and turbans stay gold at night, whatever colour the robot glows.",
    "Sleeves now join the body at the shoulder, so shirts, kurtas and blouses look like one piece of cloth.",
    "The raincoat hood is sealed at the neck, and the cricket bat no longer covers the number on the jersey."
+  ],
+  "23": [
+   "A clean home page: your runner in the middle, one Run button, and Mode, Workshop, Missions and More below.",
+   "On the metro roof, slide under the striped low beams. They knock your head if you do not.",
+   "Signs, arches and signals overhead are solid now, and every vehicle is hit at its real size.",
+   "The metro outfit now follows a real Namma Metro operator, and shoes stay inside long sarees."
   ]
  }
 }

@@ -25,6 +25,8 @@ export class Body {
   reset() { this.ready = false; this.t = this.d = 1; this.pend = false; for (const k of ['pitch', 'roll', 'yaw', 'sink', 'jolt', 'side']) this[k].zero(); this.w = 0; }
   land(vy) { this.sink.v -= clamp(-vy * .17, .5, 3.1); this.jolt.v += clamp(-vy * .14, .4, 2.4); }
   hit(f, s = 0) { this.jolt.v += f; this.side.v += s; }
+  /** Take the pose as it is on screen now, wherever it came from: the next clip starts from there. */
+  take() { const B = this.b; for (let i = 0; i < B.length; i++) this.q[i].copy(B[i].quaternion); this.p[0].copy(B[0].position); this.p[1].copy(B[1].position); this.ready = true; for (const k of ['pitch', 'roll', 'yaw', 'sink', 'jolt', 'side']) this[k].zero(); }
   /** Give the clip its own clean pose back: it only rewrites the bones that it moves, so additions would pile up. */
   restore() { const B = this.b; for (let i = 0; i < B.length; i++) B[i].quaternion.copy(this.rq[i]); B[0].position.copy(this.rp[0]); B[1].position.copy(this.rp[1]); }
   update(dt) {
