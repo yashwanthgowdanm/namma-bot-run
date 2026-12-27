@@ -316,6 +316,7 @@ def accessories(g, d, arm, surf):
         for z in np.linspace(1.16, 1.32, 4): k.sph(.0065, torso(z, -90 + x * (gap + 3), .033), GO, 8)
     k.box((.045, .006, .05), torso(1.26, -58, .034), CL, (0, 0, 24), b=.002); out.append(k.build(arm=arm))
     def arms(k, st, full, r=1., trim=GO):
+        wear.yoke(k, d, st, (1. if f else 1.2) * r)
         for x, s_ in ((1, 'L'), (-1, 'R')):
             sx = d['sx'] * x; q = (1. if f else 1.2) * r; k.bone = 'arm.' + s_; ze = d['zel']
             up = [(zsh + .0535 * q, .003, .003, sx + x * .003, 0, 2), (zsh + .05 * q, .019 * q, .02 * q, sx + x * .003, 0, 2), (zsh + .04 * q, .0355 * q, .0375 * q, sx + x * .003, 0, 2), (zsh + .023 * q, .048 * q, .05 * q, sx + x * .004, 0, 2.05), (zsh, .053 * q, .0555 * q, sx + x * .005, 0, 2.15), (zsh - .06, .054 * q, .057 * q, sx + x * .005, 0, 2.3)]

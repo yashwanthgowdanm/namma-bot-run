@@ -42,6 +42,17 @@ def cloth(k, rows, st, uv=None, wt=None, loop=False, flip=False):
     k.commit(v, f, st, uvs=uu if uv else ([[(.3, .5)] * 4] * len(f) if st.mat.startswith('silk') else None), weights=[w for r in wt for w in r] if wt else None)
 
 
+def yoke(k, d, st, q, top=None, uv=None):
+    """Shoulder of a garment: joins the sleeve cap to the body so the two read as one piece of cloth. It is round where it meets the arm, so the arm can turn in any direction inside it."""
+    n = 24; zs = d['zsh']; top = top or (1.396 if d['f'] else 1.446)
+    for x, sd in ((1, 'L'), (-1, 'R')):
+        sx = d['sx'] * x + x * .003; xi = x * (.052 if d['f'] else .074); rows, wt = [], []; ez = .054 * q
+        for i in range(8):
+            t = i / 7; h = smooth(t * 1.15); rz = .044 * q + (.0005 + .01 * q) * h; ry = .05 * q + (.0005 + .006 * q) * h; zt = (top - .004) + (zs + ez + .0005 - top + .004) * h; X = xi + (sx - xi) * t
+            rows.append([Vector((X, ry * cos(2 * pi * j / n), zt - rz + rz * sin(2 * pi * j / n))) for j in range(n)]); w = smooth((t - .25) / .6); wt.append([{b: v for b, v in {'shoulder.' + sd: w, 'chest': 1 - w}.items() if v > .004}] * n)
+        cloth(k, rows, st, uv, wt, True, flip=x < 0)
+
+
 def fold(x): return abs(((x % 1) * 2) - 1) * 2 - 1      # knife pleat, -1..1
 
 
@@ -156,6 +167,7 @@ class Wear:
         for x, sd in ((1, 'L'), (-1, 'R')):
             sx = s.d['sx'] * x; n = 28; Z = [zsh + .0525 * q, zsh + .049 * q, zsh + .039 * q, zsh + .022 * q, zsh, zsh - ln * .5, zsh - ln]; R = [.003, .019, .0355, .0475, .0515, .049 * (1 + (flare - 1) * .5), .047 * flare]; rows = []
             for i, (z, r) in enumerate(zip(Z, R)): rows.append([Vector((sx + x * .005 + r * q * cos(2 * pi * j / n), r * q * 1.06 * sin(2 * pi * j / n), z)) for j in range(n)])
+            if x < 0: yoke(k, s.d, st, q * .97, 1.36, lambda i, j: (j / 24 * 1.2, .3 + .05 * i))
             c = {'arm.' + sd: 1.}; cloth(k, rows, st, lambda i, j: (j / n * 1.2, .01 + vb * (Z[i] - Z[-1]) / (Z[0] - Z[-1])), [[c] * n] * len(Z), True, flip=True)
 
     def jewel(s):
@@ -212,6 +224,7 @@ class Wear:
         for x, sd in ((1, 'L'), (-1, 'R')):
             sx = s.d['sx'] * x; n = 28; Z = [zsh + .0545 * q, zsh + .051 * q, zsh + .0405 * q, zsh + .023 * q, zsh, zsh - ln * .6, zsh - ln]; R = [.003, .0195, .037, .0495, .0545, .056, .059]; rows = [[Vector((sx + x * .006 + r * q * cos(2 * pi * j / n), r * q * 1.05 * sin(2 * pi * j / n), z)) for j in range(n)] for z, r in zip(Z, R)]
             cloth(k, rows, st, None, [[{'arm.' + sd: 1.}] * n] * 7, True, flip=True)
+            if x < 0: yoke(k, s.d, st, q)
             if trim: k.bone = 'arm.' + sd; k.loft([(zsh - ln - .002, .061 * q, .064 * q, sx + x * .006, 0, 2), (zsh - ln + .014, .061 * q, .064 * q, sx + x * .006, 0, 2)], trim, 28, 2, cap=False)
 
     def chele(s, name='acc_chele', wd=.105, ends=2):
@@ -426,8 +439,8 @@ class Wear:
         cloth(k, [arch, [p + Vector((0, .05, .012)) for p in arch], [Vector((p.x * .6, .03, H + .152 if f else H + .16)) for p in arch]], CL, None, [[{'head': 1.}] * 9] * 3, flip=True)
         k.tube([r[0] for r in rows[:10]] + arch[1:-1] + [r[-1] for r in rows[:10]][::-1], .0055, SH2, 7)
         n = 40; rows = []   # neck of the hood, down to the shoulders
-        for z, rx, ry, yy in ((H - .055, .126, .134, .02), (H - .085, .125, .134, .02), (H - .12, .117, .126, .018), (top + .022, .108, .108, .012), (top - .008, .113, .1, .008)): rows.append([Vector((rx * cos(rad(-90 + 44 + 272 * j / n)), yy + ry * sin(rad(-90 + 44 + 272 * j / n)), z)) for j in range(n + 1)])
-        cloth(k, rows, CL, None, [[{'head': 1.}] * (n + 1), [{'head': .85, 'chest': .15}] * (n + 1), [{'head': .5, 'chest': .5}] * (n + 1), [{'chest': 1.}] * (n + 1), [{'chest': 1.}] * (n + 1)], flip=True); s.cuffs(k, CL, 1.12); s.done(k)
+        for z, rx, ry, yy in ((H - .028, .129, .138, .022), (H - .058, .1265, .136, .0275), (H - .085, .125, .135, .023), (H - .12, .117, .126, .018), (top + .022, .108, .108, .012), (top - .008, .113, .1, .008)): rows.append([Vector((rx * cos(rad(-90 + 44 + 272 * j / n)), yy + ry * sin(rad(-90 + 44 + 272 * j / n)), z)) for j in range(n + 1)])
+        cloth(k, rows, CL, None, [[{'head': 1.}] * (n + 1), [{'head': 1.}] * (n + 1), [{'head': .85, 'chest': .15}] * (n + 1), [{'head': .5, 'chest': .5}] * (n + 1), [{'chest': 1.}] * (n + 1), [{'chest': 1.}] * (n + 1)], flip=True); s.cuffs(k, CL, 1.12); s.done(k)
 
     def gumboots(s):
         k = Kit('acc_gumboots'); q3 = 1. if s.f else 1.1
@@ -485,10 +498,10 @@ class Wear:
 
     def bat(s):
         """Cricket bat slung across the back."""
-        k = Kit('acc_bat'); k.bone = 'chest'; M = T(-.03, .205, 1.2) @ R(0, 42, 0); s.box(k, (.082, .03, .44), (0, 0, -.12), S3, b=.012, seg=2, M=M); s.box(k, (.03, .018, .42), (0, .016, -.12), S3, b=.008, M=M); k.loft([(.09, .03, .014, 0, 0, 2.4), (.13, .015, .013, 0, 0, 2), (.36, .0145, .0135, 0, 0, 2), (.368, .012, .011, 0, 0, 2)], SH2, 16, 3, M)
+        k = Kit('acc_bat'); k.bone = 'chest'; M = T(-.142, .175, 1.24) @ R(0, -7, 0); s.box(k, (.082, .03, .44), (0, 0, -.12), S3, b=.012, seg=2, M=M); s.box(k, (.03, .018, .42), (0, .016, -.12), S3, b=.008, M=M); k.loft([(.09, .03, .014, 0, 0, 2.4), (.13, .015, .013, 0, 0, 2), (.36, .0145, .0135, 0, 0, 2), (.368, .012, .011, 0, 0, 2)], SH2, 16, 3, M)
         for z in np.linspace(.15, .34, 7): k.torus(.0152, .0022, M @ Vector((0, 0, z)), WH, 14, 5, (0, 28, 0))
         for z in (-.02, -.2): s.box(k, (.086, .034, .02), (0, 0, z), S2, b=.003, M=M)
-        pts = [s.torso(1.36, -125, .03), s.torso(1.27, -92, .032), s.torso(1.16, -60, .032), s.torso(1.1, -20, .036), s.torso(1.06, 30, .04), M @ Vector((.03, -.012, -.22))]; k.tube(pts, .007, DK, 7); k.tube([s.torso(1.36, -125, .03), Vector((-.2, .02, 1.45)), M @ Vector((-.02, -.01, .06))], .007, DK, 7); s.done(k)
+        pts = [M @ Vector((.0, -.012, .07)), Vector((-.128, .085, 1.475)), Vector((-.125, .0, 1.482)), s.torso(1.4, -142, .034), s.torso(1.3, -152, .036), s.torso(1.18, -166, .036), s.torso(1.12, 172, .04), M @ Vector((-.02, -.014, -.2))]; k.tube(pts, .007, DK, 7); s.done(k)
 
     def petti(s):
         """Plain underskirt cloth on the legs in the saree's colour, so a lifted leg never shows as bare metal."""

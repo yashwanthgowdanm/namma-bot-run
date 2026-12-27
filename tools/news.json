@@ -1,51 +1,56 @@
 {
- "n": 21,
- "date": "2026-12-27",
- "news": [
-  "The Runner screen shows the runner you pick again."
- ],
- "before": {
-  "13": [
-   "The game tells you when an update is ready and when it is safe to play offline."
+  "n": 22,
+  "date": "2026-12-27",
+  "news": [
+    "Gold borders on sarees and turbans stay gold at night, whatever colour the robot glows.",
+    "Sleeves now join the body at the shoulder, so shirts, kurtas and blouses look like one piece of cloth.",
+    "The raincoat hood is sealed at the neck, and the cricket bat no longer covers the number on the jersey."
   ],
-  "14": [
-   "The last stretch of a trip counts down the metres to the finish."
-  ],
-  "15": [
-   "Beat the Clock now has destinations: reach Mysuru, Karwar or nine other places before time runs out.",
-   "Endless: Karnataka is open to everyone.",
-   "Difficulty levels: Easy, Normal, Hard and Expert. Change them any time, even during a run."
-  ],
-  "16": [
-   "Pick places on a map of Karnataka that lights up as you visit them.",
-   "Daily Run: one road for everyone, new every day, with a streak.",
-   "A see-through runner shows your best run.",
-   "Dabba chases: Parcel Storm, Laser Gates and Dabba Dash.",
-   "Combos multiply your points, and you can share your result."
-  ],
-  "17": [
-   "Two new runners: Buguri, a wind-up tin robot, and Bhadra, a big builder.",
-   "Every runner has a strength, and the Workshop makes it stronger.",
-   "Eight new destinations: Nandi Hills, Kolar, Coorg, Chikkamagaluru, Jog Falls, Badami, Kalaburagi and Bidar.",
-   "Four new Bengaluru areas: Ulsoor, Rajajinagar, Bellandur and JP Nagar."
-  ],
-  "18": [
-   "The road ahead stays clear: messages are now one slim line in the sky.",
-   "New start places, stamps and badges wait for the results screen.",
-   "Famous buildings appear only after you turn into their street.",
-   "Phones: the results screen fits, and the game fills the whole iPhone screen."
-  ],
-  "19": [
-   "Ten outfits from Karnataka are rebuilt after the real thing: Mysuru silk, Ilkal, langa, Kodava kupya, durbar coat and more.",
-   "Sarees reach the ankle, with real pleats and borders, and the cloth swings as they run.",
-   "The tin robot is now called Buguri, and the builder is Bhadra."
-  ],
-  "20": [
-   "Runners move with weight: knees bend on landing, every move flows into the next, and strides lengthen with speed.",
-   "The camera moves like a film camera, with slow motion on very close shaves. Turn it off in Settings.",
-   "Change runner from the menu: the camera flies up over the city and comes down to the next one.",
-   "Eight modern outfits rebuilt: hoodies and jeans, a hooded raincoat with gumboots, a metro uniform, a cricket jersey and bomber jackets.",
-   "Warmer sunsets, cooler shadows, and cloud shadows that drift across the streets."
-  ]
- }
+  "before": {
+    "13": [
+      "The game tells you when an update is ready and when it is safe to play offline."
+    ],
+    "14": [
+      "The last stretch of a trip counts down the metres to the finish."
+    ],
+    "15": [
+      "Beat the Clock now has destinations: reach Mysuru, Karwar or nine other places before time runs out.",
+      "Endless: Karnataka is open to everyone.",
+      "Difficulty levels: Easy, Normal, Hard and Expert. Change them any time, even during a run."
+    ],
+    "16": [
+      "Pick places on a map of Karnataka that lights up as you visit them.",
+      "Daily Run: one road for everyone, new every day, with a streak.",
+      "A see-through runner shows your best run.",
+      "Dabba chases: Parcel Storm, Laser Gates and Dabba Dash.",
+      "Combos multiply your points, and you can share your result."
+    ],
+    "17": [
+      "Two new runners: Buguri, a wind-up tin robot, and Bhadra, a big builder.",
+      "Every runner has a strength, and the Workshop makes it stronger.",
+      "Eight new destinations: Nandi Hills, Kolar, Coorg, Chikkamagaluru, Jog Falls, Badami, Kalaburagi and Bidar.",
+      "Four new Bengaluru areas: Ulsoor, Rajajinagar, Bellandur and JP Nagar."
+    ],
+    "18": [
+      "The road ahead stays clear: messages are now one slim line in the sky.",
+      "New start places, stamps and badges wait for the results screen.",
+      "Famous buildings appear only after you turn into their street.",
+      "Phones: the results screen fits, and the game fills the whole iPhone screen."
+    ],
+    "19": [
+      "Ten outfits from Karnataka are rebuilt after the real thing: Mysuru silk, Ilkal, langa, Kodava kupya, durbar coat and more.",
+      "Sarees reach the ankle, with real pleats and borders, and the cloth swings as they run.",
+      "The tin robot is now called Buguri, and the builder is Bhadra."
+    ],
+    "20": [
+      "Runners move with weight: knees bend on landing, every move flows into the next, and strides lengthen with speed.",
+      "The camera moves like a film camera, with slow motion on very close shaves. Turn it off in Settings.",
+      "Change runner from the menu: the camera flies up over the city and comes down to the next one.",
+      "Eight modern outfits rebuilt: hoodies and jeans, a hooded raincoat with gumboots, a metro uniform, a cricket jersey and bomber jackets.",
+      "Warmer sunsets, cooler shadows, and cloud shadows that drift across the streets."
+    ],
+    "21": [
+      "The Runner screen shows the runner you pick again."
+    ]
+  }
 }
