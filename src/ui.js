@@ -60,7 +60,7 @@ export class UI {
   purse() { return `<div class="purse"><span class="led"><i class="dot"></i>${N(save.coins)}</span><span class="led"><i class="dot t"></i>${N(save.tokens)}</span></div>`; }
   tickets() { return missions().map((m, i) => `<div class="tk ${['', 'b', 'm'][i]}"><span>${m.text}</span><b>${N(m.v)}</b><i style="--v:${m.v / m.n * 100}%"></i></div>`).join(''); }
   /** How far down the screen the runner may stand on the home page (0 to 1): just above their name. */
-  stand() { if (((this.stN = (this.stN || 0) + 1) % 20 === 1 || !this.st) && this.cur === 'menu') { let e = $('.hname'), y = 0; while (e && e.id !== 'ui') { y += e.offsetTop; e = e.offsetParent; } if (y) this.st = Math.min(.86, Math.max(.45, (y - 4) / innerHeight)); } return this.st || .74; }
+  stand() { if (((this.stN = (this.stN || 0) + 1) % 20 === 1 || !this.st) && this.cur === 'menu') { let e = $('.hname'), y = 0; while (e && e.id !== 'ui') { y += e.offsetTop; e = e.offsetParent; } if (y) this.st = Math.min(.86, Math.max(.45, (y - innerHeight * .032) / innerHeight)); } return this.st || .74; }
   /** Where this mode starts or ends, in a few words for the Run button. */
   where() { const md = save.mode || 'endless', trip = onTrip(), from = startAt(); return md === 'daily' ? [`${placeName(DAILY())} today`, 0] : trip ? [`to ${placeName(save.dest)}`, 0] : md === 'clock' ? [`two minutes from ${placeName(from)}`, FARE(from)] : [`from ${placeName(from)}`, FARE(from)]; }
   bestOf(md) { const B = BESTS[md], t = md === 'daily' ? (save.daily?.day === dayKey() ? save.daily.best : 0) : md === 'clock' && onTrip() ? 0 : B ? save[B[0]] : 0; return t ? `Best ${N(t)}` : ''; }
