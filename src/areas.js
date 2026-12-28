@@ -80,6 +80,7 @@ export function ways(z, prev, back, trip) {
   if (!trip) return near(z, prev).filter((k) => !isRoad(k));
   const X = CROSS[z]; if (!X) return near(z, prev).filter((k) => !isRoad(k)); const hw = X.filter(isRoad); return !prev && hw.length ? hw : X.filter((k) => k !== prev);
 }
+export const NEARBY = (z) => NEAR[z] || [];
 function near(z, prev) {
   if (z === 'metro') { if (YL.includes(prev)) return [...YL.filter((k) => k !== prev), ...RV]; const l = Object.values(LINES).filter((a) => a.includes(prev)); const s = new Set((l.length ? l : [LINES.Purple]).flat()); s.delete(prev); if (RV.includes(prev)) for (const k of YL) s.add(k); return [...s]; } const o = NEAR[z].filter((k) => k !== prev); return o.length ? o : [...NEAR[z]];
 }

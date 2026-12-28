@@ -4,9 +4,10 @@ export const STYLES = {
   mix: ['Namma Mix', (w) => w],
   carnatic: ['Carnatic', (w) => ({ drone: w.drone, mridangam: (w.mridangam || 0) * 1.05, lead: (w.lead || 0) * 1.05, carn: w.mridangam ? .16 + (w.drums || 0) * .3 : 0 })],
   folk: ['Folk', (w) => ({ drone: (w.drone || 0) * .45, reed: (w.lead || 0) * .42, folk: Math.min(.5, (w.mridangam || 0) * .22 + (w.drums || 0) * .3) })],
+  none: ['', () => ({})],
   electronic: ['Electronic', (w) => ({ drone: (w.drone || 0) * .4, synth: (w.lead || 0) * .42, bass: w.bass || 0, drums: Math.max(w.drums || 0, (w.mridangam || 0) * .45) })],
 };
-const NEED = { mix: ['drone', 'mridangam', 'bass', 'drums', 'lead'], carnatic: ['drone', 'mridangam', 'lead', 'carn'], folk: ['drone', 'reed', 'folk'], electronic: ['drone', 'synth', 'bass', 'drums'] }, ALL = [...new Set(Object.values(NEED).flat())];
+const NEED = { none: [], mix: ['drone', 'mridangam', 'bass', 'drums', 'lead'], carnatic: ['drone', 'mridangam', 'lead', 'carn'], folk: ['drone', 'reed', 'folk'], electronic: ['drone', 'synth', 'bass', 'drums'] }, ALL = [...new Set(Object.values(NEED).flat())];
 export class Sound {
   constructor() { this.on = false; this.vol = { music: .7, sfx: .9 }; this.stems = {}; this.g = {}; this.want = {}; this.kind = 'mix'; }
   async load(base) { this.base = base; try { this.meta = await (await fetch(base + 'audio.json' + V_)).json(); this.raw = await Promise.all([...ALL, 'sfx'].map(async (n) => [n, await (await fetch(base + (n === 'sfx' ? 'sfx' : 'm_' + n) + '.mp3' + V_)).arrayBuffer()])); } catch (e) { console.warn('audio unavailable', e); } }
