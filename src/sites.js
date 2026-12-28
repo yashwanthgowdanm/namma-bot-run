@@ -123,4 +123,9 @@ export const SITES = [
   ["a_bhoga",["nandi"],"Bhoga Nandeeshwara","An old twin temple at the foot of Nandi Hills. Some of it is over a thousand years old.",[-25.6,25.8,0.2,37.7]],
   ["a_adiyogi",["nandi","dvh"],"Adiyogi, Chikkaballapura","The first yogi, 112 feet tall, looks out from the foot of the hills.",[-23.3,24.8,3,38.1]],
   ["a_panambur",["mlr"],"Panambur Beach","Kites from many countries fly here at the coastal festival.",[-14,14,-1,12]],
+  ["stadium",["mg","park"],"Chinnaswamy Stadium","The home of cricket in the city. In 2015 it became the first cricket stadium in the world to make most of its own power from the sun.",[-27,27,-0.1,13.6]],
+  ["stmarks",["church"],"St Mark's Cathedral","A cream church with a round dome, beside Cubbon Park since the early 1800s.",[-9.5,9.5,-0.6,22]],
+  ["tipupalace",["market"],"Tipu's Summer Palace","Teak pillars and balconies, finished in 1791. Tipu Sultan called it a home of happiness.",[-11.8,11.8,-0.6,11.8]],
+  ["freedom",["majestic"],"Freedom Park","Once the Central Jail, where freedom fighters were held. Now it is a park for walking and for speaking up.",[-3.4,3.4,-3.4,3.4]],
+  ["theatre",["jp"],"Ranga Shankara","A theatre built in memory of the actor Shankar Nag. It opened in 2004, and a play is on almost every day.",[-12,12,-2.1,15]],
 ];

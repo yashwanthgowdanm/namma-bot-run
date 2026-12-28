@@ -220,3 +220,7 @@ Bot Run|ಬಾಟ್ ರನ್
 The market hall, the mall and the airport run more smoothly on slower devices.|ಮಾರುಕಟ್ಟೆ, ಮಾಲ್ ಮತ್ತು ವಿಮಾನ ನಿಲ್ದಾಣ ಈಗ ನಿಧಾನ ಸಾಧನಗಳಲ್ಲೂ ಸರಾಗವಾಗಿ ಓಡುತ್ತವೆ.
 Sharing your result works every time, even if you have not opened the dressing room.|ಉಡುಪಿನ ಕೋಣೆ ತೆರೆಯದಿದ್ದರೂ ಫಲಿತಾಂಶ ಹಂಚಿಕೊಳ್ಳುವುದು ಈಗ ಪ್ರತಿ ಬಾರಿ ಕೆಲಸ ಮಾಡುತ್ತದೆ.
 Power Cut|ಕರೆಂಟ್ ಇಲ್ಲ
+The whole world is rebuilt: textured walls, shops you can see into, streets with depth, and new vehicles, trees, animals and people.|ಇಡೀ ಜಗತ್ತನ್ನು ಹೊಸದಾಗಿ ಕಟ್ಟಿದ್ದೇವೆ: ನಿಜವಾದ ಗೋಡೆ, ಒಳಗೆ ಕಾಣುವ ಅಂಗಡಿಗಳು, ಆಳವಾದ ಬೀದಿಗಳು, ಹೊಸ ವಾಹನ, ಮರ, ಪ್ರಾಣಿ ಮತ್ತು ಜನ.
+Roads curve, climb and dip. Run over flyovers and through painted underpasses, past working signals and garden circles.|ರಸ್ತೆಗಳು ತಿರುಗುತ್ತವೆ, ಏರುತ್ತವೆ, ಇಳಿಯುತ್ತವೆ. ಮೇಲ್ಸೇತುವೆ ಮತ್ತು ಚಿತ್ರಗಳಿರುವ ಕೆಳಸೇತುವೆಗಳಲ್ಲಿ ಓಡಿ. ಸಿಗ್ನಲ್ ಮತ್ತು ಉದ್ಯಾನದ ವೃತ್ತಗಳೂ ಇವೆ.
+# landmarks line the streets of Bengaluru and Karnataka, each with a true story in your Passport.|ಬೆಂಗಳೂರು ಮತ್ತು ಕರ್ನಾಟಕದ ಬೀದಿಗಳಲ್ಲಿ # ಹೆಗ್ಗುರುತುಗಳು. ಪ್ರತಿಯೊಂದರ ನಿಜವಾದ ಕಥೆ ನಿಮ್ಮ ಪಾಸ್‌ಪೋರ್ಟ್‌ನಲ್ಲಿದೆ.
+Phones with little memory get lighter models.|ಕಡಿಮೆ ಮೆಮೊರಿಯ ಫೋನ್‌ಗಳಿಗೆ ಹಗುರವಾದ ಮಾದರಿಗಳು.

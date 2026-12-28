@@ -1,10 +1,11 @@
 {
- "n": 31,
- "date": "2026-12-27",
+ "n": 32,
+ "date": "2026-12-28",
  "news": [
-  "The whole game in Kannada. Choose your language on the home page or in Settings.",
-  "The market hall, the mall and the airport run more smoothly on slower devices.",
-  "Sharing your result works every time, even if you have not opened the dressing room."
+  "The whole world is rebuilt: textured walls, shops you can see into, streets with depth, and new vehicles, trees, animals and people.",
+  "Roads curve, climb and dip. Run over flyovers and through painted underpasses, past working signals and garden circles.",
+  "128 landmarks line the streets of Bengaluru and Karnataka, each with a true story in your Passport.",
+  "Phones with little memory get lighter models."
  ],
  "before": {
   "13": [
@@ -108,6 +109,11 @@
    "Take a side street, or run right through the market hall, a mall and the airport.",
    "Watch a replay of how a run ended, and save it as a clip.",
    "Statues of Nadaprabhu Kempegowda at the airport and Rani Chennamma in Hubballi. Nobody shouts Ayyo any more."
+  ],
+  "31": [
+   "The whole game in Kannada. Choose your language on the home page or in Settings.",
+   "The market hall, the mall and the airport run more smoothly on slower devices.",
+   "Sharing your result works every time, even if you have not opened the dressing room."
   ]
  }
 }
