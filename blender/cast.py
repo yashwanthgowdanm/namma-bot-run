@@ -308,8 +308,8 @@ def rigged(name, bones, build, clips_):
     return arm, ob
 
 
-def cow():
-    C, D, P, H = St('#efe3cf', .8), St('#a8886a', .85), St('#e0a090', .7), St('#3a2f28', .5)
+def cow(look=0):   # 0: white, dressed for a festival. 1: a grey Hallikar with long horns. 2: brown and white, with a rope
+    C, D, P, H = St(['#efe3cf', '#b9b4ac', '#9a5a30'][look], .8), St(['#a8886a', '#6f6a64', '#efe3cf'][look], .85), St(['#e0a090', '#6a5a58', '#d99a8a'][look], .7), St('#3a2f28', .5)
     legs = [('fl.L', .2, -.55), ('fl.R', -.2, -.55), ('bl.L', .2, .55), ('bl.R', -.2, .55)]
     bones = [('root', (0, 0, 0), (0, 0, .2), None), ('body', (0, 0, .95), (0, 0, 1.2), 'root'), ('neck', (0, -.7, 1.18), (0, -1.0, 1.38), 'body'), ('head', (0, -1.0, 1.4), (0, -1.35, 1.25), 'neck'), ('ear.L', (.13, -1.02, 1.46), (.3, -1.0, 1.44), 'head'), ('ear.R', (-.13, -1.02, 1.46), (-.3, -1.0, 1.44), 'head'), ('tail1', (0, .84, 1.28), (0, .92, .9), 'body'), ('tail2', (0, .92, .9), (0, .94, .5), 'tail1')]
     for n, x, y in legs: bones += [(n, (x, y, .8), (x, y, .42), 'body'), (n + '2', (x, y, .42), (x, y, .05), n)]
@@ -320,16 +320,19 @@ def cow():
         k.loft([(-.02, .16, .24, 0, 0, 2), (.12, .13, .19, 0, 0, 2), (.24, .06, .09, 0, .02, 2), (.27, .01, .02, 0, .02, 2)], C, 20, 4, T(0, -.42, 1.3))   # hump
         k.loft([(0, .02, .1, 0, 0, 2), (.12, .05, .26, 0, 0, 2), (.4, .07, .24, 0, 0, 2)], C, 14, 3, T(0, -.72, .66))  # dewlap
         k.sph(.13, (0, .42, .66), P, 14, (1, 1.1, .7)); [k.cyl(.018, .07, (x * .05, .42 + y * .05, .56), P, 8) for x in (1, -1) for y in (1, -1)]
-        k.commit(*_saddle(), St('#c2185b', .7)); k.commit(*_saddle(.02, 1.012), St('#ffc43b', .6))
+        if look == 0: k.commit(*_saddle(), St('#c2185b', .7)); k.commit(*_saddle(.02, 1.012), St('#ffc43b', .6))
+        if look == 1: k.loft([(-.62, .27, .33, 0, 1.075, 2.2), (-.42, .335, .405, 0, 1.025, 2.3)], St('#8d8880', .85), 26, 2, Ry, cap=False)
         k.bone = 'neck'; k.tube([(0, -.55, 1.12), (0, -.82, 1.25), (0, -1.02, 1.4)], [.26, .19, .15], C, 18)
-        for i in range(16): a = 2 * pi * i / 16; k.sph(.034, (.215 * cos(a), -.8 + .1 * sin(a), 1.2 + .22 * sin(a)), St(['#ff8c1a', '#ffd83b', '#ffffff'][i % 3], .8), 8)
+        if look == 1: k.torus(.215, .02, (0, -.8, 1.2), St('#5a2f8a', .7), 22, 7, (64, 0, 0)); [k.sph(.022, (.225 * cos(a), -.8 + .1 * sin(a), 1.2 + .225 * sin(a)), St('#d9a441', .3, 1), 7) for a in np.linspace(pi * 1.1, pi * 1.9, 6)]
+        if look == 2: k.torus(.21, .016, (0, -.8, 1.2), St('#c9a06a', .9), 22, 6, (64, 0, 0))
+        for i in range(16 if look == 0 else 0): a = 2 * pi * i / 16; k.sph(.034, (.215 * cos(a), -.8 + .1 * sin(a), 1.2 + .22 * sin(a)), St(['#ff8c1a', '#ffd83b', '#ffffff'][i % 3], .8), 8)
         k.lathe([(.02, .09), (.05, .07), (.06, 0), (.045, 0), (0, .06)][::-1], (0, -.76, .86), St('#d9a441', .3, 1), 14)
         k.bone = 'head'
         k.loft([(0, .1, .1, 0, 0, 2.2), (.08, .135, .14, 0, 0, 2.3), (.25, .11, .12, 0, 0, 2.4), (.38, .085, .09, 0, 0, 2.4), (.46, .09, .085, 0, 0, 2.6), (.5, .06, .05, 0, 0, 2.4)], C, 22, 4, T(0, -.95, 1.46) @ R(118, 0, 0))
         k.sph(.092, (0, -1.355, 1.255), P, 16, (1, .75, .8)); [k.sph(.014, (x * .035, -1.42, 1.27), H, 8) for x in (1, -1)]
         for x in (1, -1):
             k.sph(.03, (x * .115, -1.1, 1.44), St('#150d0a', .1), 12); k.sph(.008, (x * .137, -1.115, 1.452), St('#ffffff', e=.6), 6)
-            k.tube([(x * .07, -.95, 1.55), (x * .16, -.97, 1.63), (x * .19, -1.02, 1.75), (x * .14, -1.05, 1.86)], [.034, .031, .022, .006], St('#d8503a', .45) if x > 0 else St('#2f7fc4', .45), 12); k.sph(.018, (x * .14, -1.05, 1.86), St('#e0b040', .3, 1), 8)
+            k.tube([[(x * .07, -.95, 1.55), (x * .16, -.97, 1.63), (x * .19, -1.02, 1.75), (x * .14, -1.05, 1.86)], [(x * .06, -.94, 1.55), (x * .09, -.88, 1.72), (x * .13, -.86, 1.92), (x * .1, -.96, 2.1)], [(x * .08, -.96, 1.54), (x * .15, -.99, 1.58), (x * .19, -1.05, 1.63), (x * .17, -1.1, 1.69)]][look], [.034, .031, .022, .006], [St('#d8503a', .45) if x > 0 else St('#2f7fc4', .45), St('#3a332e', .4), St('#8a7a68', .5)][look], 12); look != 2 and k.sph(.018, [(x * .14, -1.05, 1.86), (x * .1, -.96, 2.1)][look], St('#e0b040', .3, 1), 8)
         k.sph(.022, (0, -1.085, 1.55), St('#d5202a', .6), 10, (1, .6, 1))
         for x, s in ((1, 'L'), (-1, 'R')): k.bone = 'ear.' + s; k.sph(.12, (x * .23, -1.0, 1.44), C, 14, (1, .25, .5), (0, x * 14, 0)); k.sph(.08, (x * .235, -1.02, 1.438), P, 12, (1, .2, .45), (0, x * 14, 0))
         k.bone = 'tail1'; k.tube([(0, .84, 1.28), (0, .93, 1.15), (0, .92, .9)], [.03, .024, .02], C, 8); k.bone = 'tail2'; k.tube([(0, .92, .9), (0, .94, .62)], [.02, .016], C, 8); k.sph(.05, (0, .94, .55), H, 10, (.8, .8, 1.9))
@@ -356,15 +359,15 @@ def _saddle(w=.0, o=1.0):
     return v, f
 
 
-def dog():
-    C, W, B_ = St('#b8783a', .85), St('#f3e6d0', .85), St('#1a1210', .3)
+def dog(look=0):   # 0: brown with a blue collar. 1: black and white. 2: cream
+    C, W, B_ = St(['#b8783a', '#2a2624', '#e3cfa4'][look], .85), St(['#f3e6d0', '#f3ede2', '#f7efdc'][look], .85), St('#1a1210', .3)
     legs = [('fl.L', .075, -.2), ('fl.R', -.075, -.2), ('bl.L', .075, .2), ('bl.R', -.075, .2)]
     bones = [('root', (0, 0, 0), (0, 0, .1), None), ('body', (0, 0, .4), (0, 0, .5), 'root'), ('neck', (0, -.26, .48), (0, -.34, .6), 'body'), ('head', (0, -.34, .62), (0, -.5, .6), 'neck'), ('ear.L', (.05, -.33, .7), (.07, -.33, .78), 'head'), ('ear.R', (-.05, -.33, .7), (-.07, -.33, .78), 'head'), ('tail1', (0, .28, .47), (0, .38, .58), 'body'), ('tail2', (0, .38, .58), (0, .36, .7), 'tail1')]
     for n, x, y in legs: bones += [(n, (x, y, .4), (x, y, .2), 'body'), (n + '2', (x, y, .2), (x, y, .02), n)]
     def build(k):
         Ry = Matrix(((1, 0, 0, 0), (0, 0, 1, 0), (0, 1, 0, 0), (0, 0, 0, 1)))
         k.bone = 'body'; k.loft([(-.3, .05, .07, 0, .45, 2), (-.24, .1, .13, 0, .43, 2.1), (-.08, .108, .14, 0, .42, 2.1), (.12, .088, .105, 0, .44, 2.1), (.24, .09, .105, 0, .44, 2.1), (.31, .04, .05, 0, .45, 2)], C, 22, 4, Ry); k.sph(.085, (0, -.23, .4), W, 14, (.85, .8, 1.1))
-        k.bone = 'neck'; k.tube([(0, -.22, .47), (0, -.3, .56), (0, -.35, .63)], [.09, .072, .062], C, 14); k.torus(.076, .012, (0, -.275, .535), St('#1746a2', .5), 18, 6, (-42, 0, 0))
+        k.bone = 'neck'; k.tube([(0, -.22, .47), (0, -.3, .56), (0, -.35, .63)], [.09, .072, .062], C, 14); look != 1 and k.torus(.076, .012, (0, -.275, .535), St(['#1746a2', '', '#c0392b'][look], .5), 18, 6, (-42, 0, 0))
         k.bone = 'head'; k.sph(.085, (0, -.38, .655), C, 18, (.95, 1.05, .92)); k.loft([(0, .05, .045, 0, 0, 2.2), (.08, .037, .034, 0, 0, 2.3), (.125, .026, .024, 0, 0, 2.2)], W, 14, 3, T(0, -.43, .635) @ R(98, 0, 0)); k.sph(.018, (0, -.555, .643), B_, 10)
         for x in (1, -1): k.sph(.0135, (x * .042, -.452, .682), B_, 10); k.sph(.004, (x * .046, -.464, .688), St('#ffffff', e=.6), 6)
         k.box((.024, .06, .006), (0, -.53, .596), St('#e8637a', .5), b=.003)
@@ -517,6 +520,8 @@ def pickups():
     return out
 
 
+def animals():
+    for i, e in enumerate(('', '2', '3')): reset(); a, o = cow(i); bake_ao([o]); export(f'cow{e}.glb', [a, o], True); reset(); a, o = dog(i); bake_ao([o], dist=.6); export(f'dog{e}.glb', [a, o], True)
 if __name__ == '__main__':
     what = sys.argv[1:] or ['all']; pv = 'preview' in what
     if 'guests' in what:
@@ -529,6 +534,10 @@ if __name__ == '__main__':
             else: bake_ao([o], dist=.6); export(n + '.glb', [a, o], True)
         reset(); G = [q.build() for q in gates()]
         if pv: G[0].location = (0, 0, 0); G[1].location = (-2.4, 0, .0); G[2].location = (0, -.36, 4.42); G[3].location = (-2.4, -.36, 4.42); preview('/tmp/g_gate.png', (2, -11, 2.4), (0, 0, 2.6), (900, 560), 45, 16)
+        sys.exit()
+    if 'animals' in what:
+        if not pv: animals(); sys.exit()
+        for i in range(3): reset(); a, o = cow(i); a.animation_data.action = bpy.data.actions['cow_stand']; b_, o2 = dog(i); b_.location.x = 1.6; b_.animation_data.action = bpy.data.actions['dog_sit']; preview(f'/tmp/c_ani{i}.png', (2.4, -4.2, 1.7), (.6, 0, .75), (560, 420), 45, 20)
         sys.exit()
     reset(); arm, ob = dabba(); dabba_clips(arm)
     if pv:
@@ -553,5 +562,4 @@ if __name__ == '__main__':
         preview('/tmp/c_ani.png', (2.4, -4.2, 1.7), (.6, 0, .75), (760, 560), 45, 20)
     else:
         obs = [q.build() for q in V + P]; bake_ao(obs[:len(V)], samples=20); bake_ao(obs[len(V):], ground=False, dist=.4); export('things.glb', obs)
-        reset(); a, o = cow(); bake_ao([o]); export('cow.glb', [a, o], True)
-        reset(); a, o = dog(); bake_ao([o], dist=.6); export('dog.glb', [a, o], True)
+        animals()
