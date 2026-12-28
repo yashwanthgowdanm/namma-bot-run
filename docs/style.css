@@ -75,7 +75,7 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;paddin
 
 /* sheets */
 .sheet{align-items:center;justify-content:center;background:rgba(18,8,32,.66);pointer-events:auto}
-.panel{width:min(560px,100%);max-height:100%;overflow:auto;touch-action:pan-y;scrollbar-width:thin}
+.panel{width:min(560px,100%);max-height:100%;padding-bottom:4px;overflow:auto;touch-action:pan-y;scrollbar-width:thin}
 .panel h2,.side h2{font-weight:800;font-size:38px;line-height:1.1;color:var(--yellow)}
 .col{display:grid;gap:12px;margin-top:18px}
 .row{display:flex;align-items:center;justify-content:space-between;gap:18px;min-height:46px}.seg{display:flex;flex-wrap:wrap;gap:6px}.seg button{padding:7px 13px 3px;border-radius:8px;background:rgba(255,255,255,.13);min-height:42px}.seg button.on{background:var(--yellow);color:var(--deep);font-weight:700}
@@ -223,7 +223,8 @@ input[type=range]{accent-color:var(--yellow);width:190px;height:34px}
 @media (max-aspect-ratio:1/1){#ui.corner #line{top:auto;bottom:calc(138px + var(--sab))}#ui.corner #zone{visibility:hidden}}
 #ui.run #say{font-size:16px;padding:6px 12px 3px;max-width:210px}#ui.run #say small{font-size:13px}
 /* results: nothing may be wider than the panel */
-.col{grid-template-columns:minmax(0,1fr)}#over .tk{grid-template-columns:auto minmax(0,1fr)}#over .otpr{gap:12px}#over .otpr .btn{flex:none;white-space:nowrap;padding-left:18px;padding-right:18px}#over .foot{flex-wrap:wrap}#over .foot .btn{white-space:nowrap}
+.col{grid-template-columns:minmax(0,1fr)}#over .tk{grid-template-columns:auto minmax(0,1fr)}#over .otpr{gap:12px}#over .otpr .btn{flex:none;white-space:nowrap;padding-left:18px;padding-right:18px}#over .foot{flex-wrap:wrap}#over .foot .btn{white-space:nowrap}#over .foot .go{flex:1 0 auto;min-width:min-content;padding-left:16px;padding-right:16px}#over .foot .btn:not(.go){padding-left:15px;padding-right:15px}
+@media (min-height:481px) and (min-width:521px){#over .foot .go{font-size:24px;min-height:62px}}
 @media (max-width:520px){#over .foot .go{flex:1 0 100%;min-height:60px;padding:9px 18px 4px}#over .foot .btn:not(.go){flex:1}#over .otpr .rt8{font-size:16px}}
 @media (max-aspect-ratio:1/1){#over::before{background:linear-gradient(0deg,rgba(18,8,32,.92) 58%,rgba(18,8,32,.6) 68%,#0000 80%)}}
 @media (max-width:520px){#over .tk{font-size:16px;gap:1px 14px;padding:11px 16px 8px 22px}#over #fin{font-size:42px;padding:10px 18px 4px}#over .col{gap:10px;margin-top:12px}}
