@@ -279,7 +279,6 @@ Every place outside Bengaluru stamps your passport the first time you run into i
 Destinations|ಗುರಿಯ ಊರುಗಳು
 Towns on the Way|ದಾರಿಯ ಊರುಗಳು
 Landmarks|ಪ್ರಸಿದ್ಧ ಸ್ಥಳಗಳು
-# of # stories open. Run through a place to read about its landmark.|#2 ರಲ್ಲಿ #1 ಕಥೆ ತೆರೆದಿವೆ. ಒಂದು ಊರಿನ ಕಥೆ ಓದಲು ಆ ಊರಿನ ಮೂಲಕ ಓಡಿ.
 Not Seen Yet|ಇನ್ನೂ ನೋಡಿಲ್ಲ
 Places you have run through|ನೀವು ಓಡಿದ ಊರುಗಳು
 Outfits|ಉಡುಪುಗಳು
@@ -680,3 +679,8 @@ Train to Bengaluru|ಬೆಂಗಳೂರಿಗೆ ರೈಲು
 Mysuru Road|ಮೈಸೂರು ರಸ್ತೆ
 Tumakuru Road|ತುಮಕೂರು ರಸ್ತೆ
 Hassan Road|ಹಾಸನ ರಸ್ತೆ
+New Landmarks|ಹೊಸ ಹೆಗ್ಗುರುತುಗಳು
+New Landmark|ಹೊಸ ಹೆಗ್ಗುರುತು
+# of # landmarks seen. Run past one to read its story here. Each time you run through a place, different ones line the street.|#2 ರಲ್ಲಿ #1 ಹೆಗ್ಗುರುತು ಕಂಡಿದ್ದೀರಿ. ಒಂದರ ಪಕ್ಕ ಓಡಿದರೆ ಅದರ ಕಥೆ ಇಲ್ಲಿ ತೆರೆಯುತ್ತದೆ. ಒಂದು ಜಾಗದಲ್ಲಿ ಪ್ರತಿ ಸಲ ಓಡಿದಾಗ ಬೇರೆ ಬೇರೆ ಹೆಗ್ಗುರುತು ಕಾಣುತ್ತವೆ.
+# of # seen|#2 ರಲ್ಲಿ #1 ಕಂಡಿದ್ದೀರಿ
+# more to find|ಇನ್ನೂ # ಇವೆ

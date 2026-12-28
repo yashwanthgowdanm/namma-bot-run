@@ -883,7 +883,11 @@ def main():
                 if x + b - a > Wd and x: x = 0; y += dep + Wd * .1; dep = 0
                 o.location = (x - a, y - c, 0); x += b - a + Wd * .02; mx = max(mx, x); dep = max(dep, d - c)
             surfaced(); preview('/tmp/w.png', (mx * .5, -mx * .62, mx * .78), (mx * .5, y * .42, 0), (1700, 1200), 38, 18, sun=(50, 0, 32))
-        else: bake_ao(obs, samples=12, dist=2.2, floor=.34); export(f'world_{s}.glb', obs); print('baked', round(time.time() - t0, 1), 's')
+        else:
+            fn = os.path.join(ROOT, 'src', 'sizes.json'); Z = json.load(open(fn)) if os.path.exists(fn) else {}
+            for o in obs:
+                if o.name.startswith('a_'): bb = [Vector(b) for b in o.bound_box]; Z[o.name] = [round(min(q.x for q in bb), 1), round(max(q.x for q in bb), 1), round(min(q.y for q in bb), 1), round(max(q.y for q in bb), 1)]
+            json.dump(Z, open(fn, 'w')); bake_ao(obs, samples=12, dist=2.2, floor=.34); export(f'world_{s}.glb', obs); print('baked', round(time.time() - t0, 1), 's')
 def surfaced():
     """For the pictures only: show the painted surfaces in Blender the way the game does."""
     m = bpy.data.materials.get('tex')

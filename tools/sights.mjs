@@ -1,0 +1,5 @@
+// Turn src/sights.txt (model|areas|name|Kannada name|story|Kannada story) and the measured sizes into src/sites.js, and the Kannada words into src/kn/sights.txt.
+import fs from 'fs';
+const Z = JSON.parse(fs.readFileSync('src/sizes.json')), L = fs.readFileSync('src/sights.txt', 'utf8').split('\n').filter(Boolean).map((l) => l.split('|')), kn = new Map(); const other = new Set(fs.readdirSync('src/kn').filter((f) => f !== 'sights.txt').flatMap((f) => fs.readFileSync('src/kn/' + f, 'utf8').split('\n').map((l) => l.slice(0, l.indexOf('|')).trim())));
+fs.writeFileSync('src/sites.js', '// Made by tools/sights.mjs from sights.txt. [model, areas, name, story, [left, right, front, back] in metres]\nexport const SITES = [\n' + L.map(([n, z, t, tk, d, dk]) => { if (!Z[n]) throw new Error('no size: ' + n); if (!other.has(t)) kn.set(t, tk); if (!other.has(d)) kn.set(d, dk); return '  ' + JSON.stringify([n, z.split(','), t, d, Z[n]]) + ','; }).join('\n') + '\n];\n');
+fs.writeFileSync('src/kn/sights.txt', [...kn].map((a) => a.join('|')).join('\n') + '\n'); console.log(L.length, 'sights');

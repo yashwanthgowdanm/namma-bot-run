@@ -128,8 +128,6 @@ Someshwara Temple|ಸೋಮೇಶ್ವರ ದೇವಾಲಯ
 It is one of the oldest temples in the city, begun by the Cholas and enlarged by the family of Kempe Gowda.|ನಗರದ ಅತಿ ಹಳೆಯ ದೇವಾಲಯಗಳಲ್ಲಿ ಒಂದು. ಚೋಳರು ಶುರು ಮಾಡಿದ್ದನ್ನು ಕೆಂಪೇಗೌಡರ ಮನೆತನ ವಿಸ್ತರಿಸಿತು.
 The Shopping Complex|ವಾಣಿಜ್ಯ ಸಂಕೀರ್ಣ
 Jayanagar was laid out from 1948, as one of the first planned neighbourhoods in the city. The complex is in its 4th Block.|1948ರಿಂದ ರೂಪುಗೊಂಡ ಜಯನಗರ, ನಗರದ ಮೊದಲ ಯೋಜಿತ ಬಡಾವಣೆಗಳಲ್ಲಿ ಒಂದು. ಈ ಸಂಕೀರ್ಣ 4ನೇ ಬ್ಲಾಕ್‌ನಲ್ಲಿದೆ.
-The Hilltop Temple|ಬೆಟ್ಟದ ಮೇಲಿನ ದೇವಾಲಯ
-ISKCON's temple opened in 1997 on a small hill, and joins old temple towers with walls of glass.|ಇಸ್ಕಾನ್ ದೇವಾಲಯ 1997ರಲ್ಲಿ ಪುಟ್ಟ ಬೆಟ್ಟದ ಮೇಲೆ ತೆರೆಯಿತು. ಹಳೆಯ ಶೈಲಿಯ ಗೋಪುರ ಮತ್ತು ಗಾಜಿನ ಗೋಡೆ ಇಲ್ಲಿ ಜೊತೆಯಾಗಿವೆ.
 The Glass Pyramid|ಗಾಜಿನ ಪಿರಮಿಡ್
 Electronic City was started in 1978 by Keonics, a state company led by R. K. Baliga, long before software was a big business here.|ಆರ್.ಕೆ. ಬಾಳಿಗ ನೇತೃತ್ವದ ರಾಜ್ಯ ಸಂಸ್ಥೆ ಕಿಯೋನಿಕ್ಸ್ 1978ರಲ್ಲಿ ಎಲೆಕ್ಟ್ರಾನಿಕ್ ಸಿಟಿ ಶುರು ಮಾಡಿತು, ಸಾಫ್ಟ್‌ವೇರ್ ಇಲ್ಲಿ ದೊಡ್ಡ ಉದ್ಯಮವಾಗುವ ಎಷ್ಟೋ ಮೊದಲು.
 The Tech Park|ಟೆಕ್ ಪಾರ್ಕ್
@@ -314,3 +312,5 @@ I ordered the other tin. I wanted to see whether somebody would care enough to a
 One, nine, five, six.|ಒಂದು, ಒಂಬತ್ತು, ಐದು, ಆರು.
 Correct. Order delivered.|ಸರಿಯಾಗಿದೆ. ಆರ್ಡರ್ ತಲುಪಿತು.
 It holds one photograph, with room for more people. Stand next to me, both of you.|ಇದರಲ್ಲಿ ಒಂದೇ ಫೋಟೊ ಇದೆ, ಇನ್ನೂ ಜನರಿಗೆ ಜಾಗ ಇದೆ. ಇಬ್ಬರೂ ನನ್ನ ಪಕ್ಕ ನಿಂತ್ಕೊಳ್ಳಿ.
+Mysore Sandal Soap|ಮೈಸೂರು ಸ್ಯಾಂಡಲ್ ಸೋಪ್
+The state has made this soap with real sandalwood oil since 1916. On some days you can smell the factory from the road.|1916ರಿಂದ ಸರ್ಕಾರ ಈ ಸೋಪನ್ನು ನಿಜವಾದ ಗಂಧದ ಎಣ್ಣೆಯಿಂದ ಮಾಡುತ್ತಿದೆ. ಕೆಲವು ದಿನ ರಸ್ತೆಗೇ ಕಾರ್ಖಾನೆಯ ಪರಿಮಳ ಬರುತ್ತದೆ.

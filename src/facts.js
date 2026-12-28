@@ -9,7 +9,7 @@ export const FACTS = {
   hebbal: ['Bangalore Palace', 'Wooden towers and arched windows make it look like an English castle. It belongs to the royal family of Mysuru.'],
   ulsoor: ['Someshwara Temple', 'It is one of the oldest temples in the city, begun by the Cholas and enlarged by the family of Kempe Gowda.'],
   jaya: ['The Shopping Complex', 'Jayanagar was laid out from 1948, as one of the first planned neighbourhoods in the city. The complex is in its 4th Block.'],
-  raja: ['The Hilltop Temple', 'ISKCON\'s temple opened in 1997 on a small hill, and joins old temple towers with walls of glass.'],
+  raja: ['Mysore Sandal Soap', 'The state has made this soap with real sandalwood oil since 1916. On some days you can smell the factory from the road.'],
   ecity: ['The Glass Pyramid', 'Electronic City was started in 1978 by Keonics, a state company led by R. K. Baliga, long before software was a big business here.'],
   white: ['The Tech Park', 'International Tech Park opened in the 1990s, when fields still surrounded Whitefield.'],
   banner: ['The Butterfly Park', 'It opened in 2006 as the first butterfly park in India. The butterflies fly freely under a large dome.'],
