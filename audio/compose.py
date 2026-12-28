@@ -164,8 +164,6 @@ def mouth(x, F, B):   # formants that move through the word, filtered in short o
         k = i / len(x); H = sum(g / (1 + ((fr - np.interp(k, [q[0] for q in F], [q[1][j] for q in F])) / (B[j] / 2)) ** 2) for j, g in enumerate((1., .7, .28, .14))); y[i:i + n] += np.fft.irfft(np.fft.rfft(x[i:i + n] * w, n * 4) * H, n * 4)[:n]
     return y[:len(x)]
 y = mouth(src, [(0, (780, 1250, 2550, 3500)), (.2, (760, 1350, 2550, 3500)), (.36, (330, 2250, 2950, 3600)), (.5, (420, 1500, 2600, 3400)), (.66, (520, 920, 2450, 3300)), (1, (430, 800, 2400, 3300))], (110, 130, 190, 260)); void = 0
-def spoken(n, f0=1.):   # words made from Kannada phonetics (audio/say.py), so that they are said the Kannada way: short a, a held yy, long o
-    x = np.load(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'voice', n + '.npy')).astype(float) / 32768; i = np.arange(0, len(x) - 1, .5 * f0); return bp(np.interp(i, np.arange(len(x)), x), 110, 8200) * 1.2
 E['beep'] = np.concatenate([horn((622, 784), .07), np.zeros(int(.045 * SR)), horn((622, 784), .16)])   # autos and scooters
 t = T(.34); E['thump'] = np.tanh(2.2 * sweep(118, 46, .34, 13) * np.exp(-t * 15)) + lp(rng.standard_normal(len(t)), 900) * np.exp(-t * 34) * 1.1 + bp(rng.standard_normal(len(t)), 1800, 5200) * np.exp(-t * 60) * .22   # a metal body meets the road
 # ---- sounds of each area, each made with its own dice so the older effects never change
@@ -188,11 +186,6 @@ E['chime'] = np.concatenate([sum(np.sin(2 * np.pi * k * m * T(.42)) * np.exp(-T(
 def voice(f, t):   # a throat: buzz, a little breath, a little shake
     f = f * (1 + .013 * np.sin(2 * np.pi * 5.8 * t) + .004 * lp(nz(t), 30) * 8); ph = np.cumsum(f) / SR % 1; return np.where(ph < .6, np.sin(np.pi * ph / .6) ** 2, 0) - .3 + .04 * nz(t)
 AA, OO, UU, II = (760, 1200, 2550, 3500), (480, 880, 2500, 3350), (330, 760, 2300, 3300), (310, 2300, 2950, 3600); BW = (100, 120, 180, 240)
-def word(d, f, F, on=.03, off=.07): t = T(d); return mouth(voice(np.interp(t / d, [q[0] for q in f], [q[1] for q in f]), t), F, BW) * np.clip(t / on, 0, 1) * np.clip((d - t) / off, 0, 1)
-def pop(lo, hi, d=.03): t = T(d); return bp(nz(t), lo, hi) * np.exp(-t * 90) * .5
-E['hoovu'] = np.concatenate([spoken('hoovu'), gap(.22), spoken('hoovu', 1.05), gap(.05)])   # "hoovu!", flowers
-kp = lambda f: np.concatenate([pop(900, 2600), word(.27, [(0, f), (.6, f * 1.12), (1, f * 1.05)], [(0, AA), (1, AA)], .012, .03), gap(.05), pop(500, 1500, .02), word(.17, [(0, f * 1.18), (1, f * .94)], [(0, II), (1, II)], .012, .05)])
-E['kaapi'] = np.concatenate([spoken('kaapi'), gap(.1), spoken('kaapi', 1.04), gap(.12), spoken('kaapi', .95), gap(.05)])   # "kaapi, kaapi, kaapi!"
 def ding(): t = T(.16); return sum(np.sin(2 * np.pi * f * t) * np.exp(-t * 16) for f in (2480, 3720, 5230))
 E['cbell'] = np.concatenate([ding(), ding(), ding(), gap(.12), ding(), ding(), ding() * .8])
 t = T(6.4); E['waves'] = ring(lp(nz(t), 900) * (.25 + np.sin(np.pi * (t % 3.0) / 3.0) ** 3) + hp(lp(nz(t), 6000), 1400) * .3 * np.exp(-((t % 3.0 - 1.7) / .55) ** 2), int(.4 * SR))

@@ -1,11 +1,8 @@
 {
- "n": 32,
+ "n": 33,
  "date": "2026-12-28",
  "news": [
-  "The whole world is rebuilt: textured walls, shops you can see into, streets with depth, and new vehicles, trees, animals and people.",
-  "Roads curve, climb and dip. Run over flyovers and through painted underpasses, past working signals and garden circles.",
-  "128 landmarks line the streets of Bengaluru and Karnataka, each with a true story in your Passport.",
-  "Phones with little memory get lighter models."
+  "The street sellers' computer-made voices are gone. Markets and stations keep their bells, horns and birds."
  ],
  "before": {
   "13": [
@@ -114,6 +111,12 @@
    "The whole game in Kannada. Choose your language on the home page or in Settings.",
    "The market hall, the mall and the airport run more smoothly on slower devices.",
    "Sharing your result works every time, even if you have not opened the dressing room."
+  ],
+  "32": [
+   "The whole world is rebuilt: textured walls, shops you can see into, streets with depth, and new vehicles, trees, animals and people.",
+   "Roads curve, climb and dip. Run over flyovers and through painted underpasses, past working signals and garden circles.",
+   "128 landmarks line the streets of Bengaluru and Karnataka, each with a true story in your Passport.",
+   "Phones with little memory get lighter models."
   ]
  }
 }
