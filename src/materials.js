@@ -1,5 +1,10 @@
 import * as THREE from 'three';
 
+/* Same picture, less work. Windows drivers cannot skip a texture read inside an "if" when the read has to work out its own sharpness: they do it for every pixel.
+   So reads that are only sometimes needed say their sharpness themselves, and the five shadow samples share one turn of the dial instead of five. */
+{ const C = THREE.ShaderChunk, k = 'shadowmap_pars_fragment', m = C[k].match(/shadow = \(\s*texture\( shadowMap, vec3\( shadowCoord\.xy \+ vogelDiskSample\( 0, 5, phi \)[\s\S]*?\) \* 0\.2;/);
+  if (m) C[k] = C[k].replace(m[0], `float cp = cos(phi), sp = sin(phi); mat2 rt = mat2(cp, sp, -sp, cp); shadow = (${[0, 1, 2, 3, 4].map((i) => { const r = Math.sqrt((i + .5) / 5), a = i * 2.399963229728653; return `textureLod(shadowMap, vec3(shadowCoord.xy + rt * vec2(${(r * Math.cos(a)).toFixed(7)}, ${(r * Math.sin(a)).toFixed(7)}) * radius, shadowCoord.z), 0.)`; }).join(' + ')}) * 0.2;`); else console.warn('shadow samples: library changed'); }
+
 // Uniforms shared by every material in the world.
 export const U = {
   uTime: { value: 0 }, uBend: { value: new THREE.Vector2(0, 0.0011) }, uFlip: { value: 1 },
@@ -90,8 +95,14 @@ export function patch(mat, kind, opt = {}) {
         mvPosition = viewMatrix * mvPosition; gl_Position = projectionMatrix * mvPosition;`);
     let f = s.fragmentShader.replace('#include <common>', `#include <common>
       ${opt.weave ? 'uniform vec3 uC2, uC3;' : ''}
-      ${FOG}${HASH} uniform float uTime, uNight, uWet, uRain, uReflOn, uFlash, uFlip, uGrid, uHead, uNeon, uFut, uCloud; uniform vec2 uOrigin, uFwd; uniform vec3 uSunCol; uniform sampler2D uRefl, uNoise; uniform vec2 uRes; varying vec3 vWP; varying vec2 vPk; varying float vSeed; varying vec3 vWN; varying vec3 vBP; float pkAO = 1.; vec3 pkRefl = vec3(0.); float cloudSh(vec3 p){ if (uCloud < .01) return 1.; vec2 q = (p.xz - uSunDir.xz / max(uSunDir.y, .25) * p.y) * .0043 + uTime * vec2(.0052, .0031); float n = texture2D(uNoise, q).r; return 1. - uCloud * (1. - smoothstep(.40, .55, n)); } vec3 neonC(float h){ h = fract(h); return h < .3 ? vec3(1., .56, .1) : h < .55 ? vec3(.86, 1., .9) : h < .75 ? vec3(.52, .28, 1.) : h < .9 ? vec3(1., .16, .28) : vec3(.12, .85, .7); }`);
-    if (opt.world !== false) f = f.replace('#include <lights_fragment_begin>', THREE.ShaderChunk.lights_fragment_begin.replace('getDirectionalLightInfo( directionalLight, directLight );', 'getDirectionalLightInfo( directionalLight, directLight ); directLight.color *= cloudSh(vWP);'));   // shadows of drifting clouds
+      ${FOG}${HASH} uniform float uTime, uNight, uWet, uRain, uReflOn, uFlash, uFlip, uGrid, uHead, uNeon, uFut, uCloud; uniform vec2 uOrigin, uFwd; uniform vec3 uSunCol; uniform sampler2D uRefl, uNoise; uniform vec2 uRes; varying vec3 vWP; varying vec2 vPk; varying float vSeed; varying vec3 vWN; varying vec3 vBP; float pkAO = 1.; vec3 pkRefl = vec3(0.); float cloudSh(vec3 p){ if (uCloud < .01) return 1.; vec2 q = (p.xz - uSunDir.xz / max(uSunDir.y, .25) * p.y) * .0043 + uTime * vec2(.0052, .0031); float n = textureLod(uNoise, q, 0.).r; return 1. - uCloud * (1. - smoothstep(.40, .55, n)); } vec3 neonC(float h){ h = fract(h); return h < .3 ? vec3(1., .56, .1) : h < .55 ? vec3(.86, 1., .9) : h < .75 ? vec3(.52, .28, 1.) : h < .9 ? vec3(1., .16, .28) : vec3(.12, .85, .7); }`);
+    if (opt.world !== false) f = f.replace('#include <lights_fragment_begin>', THREE.ShaderChunk.lights_fragment_begin.replace('getDirectionalLightInfo( directionalLight, directLight );', `getDirectionalLightInfo( directionalLight, directLight );
+#ifdef USE_CLEARCOAT
+ bool lt_ = true;
+#else
+ bool lt_ = dot(geometryNormal, directLight.direction) > 0.;
+#endif
+ if (lt_) directLight.color *= cloudSh(vWP);`).replace('( directLight.visible && receiveShadow ) ? getShadow( directionalShadowMap', '( lt_ && directLight.visible && receiveShadow ) ? getShadow( directionalShadowMap'));   // shadows of drifting clouds
     if (opt.vc !== false) f = f.replace('#include <color_fragment>', 'diffuseColor.rgb *= vColor.rgb; pkAO = vColor.a;');
     const wet = `float up = smoothstep(.35, .9, vWN.y); float wt = uWet * up; diffuseColor.rgb *= 1. - .35 * wt; roughnessFactor = mix(roughnessFactor, .16, wt * .8);`;
     if (kind === 'uber') {
@@ -121,8 +132,8 @@ export function patch(mat, kind, opt = {}) {
       f = f.replace('#include <common>', `#include <common>
         precision highp sampler2DArray; uniform sampler2DArray uSurf; ${tab('S_M', 1)} ${tab('S_R', 2)} ${tab('S_H', 3)} ${tab('S_K', 5)} const vec3 S_C[16] = vec3[16](${SURF.map((s) => vec(s[4])).join(', ')}); float txH = 0., txA = 1.;`)
         .replace('#include <roughnessmap_fragment>', `
-          float sid = floor(vPk.x / 64. + .5); int si = int(clamp(sid, 0., 15.)); float lit = floor((vPk.y + 512.) / 1024.); vec2 su = vec2(vPk.x - sid * 64., vPk.y - lit * 1024.) / S_M[si]; vec3 tx;
-          if (si == 8 || si == 15) { vec3 w = pow(abs(normalize(vWN)), vec3(4.)); w /= w.x + w.y + w.z; vec3 q = vWP / S_M[si]; tx = texture(uSurf, vec3(q.zy, sid)).rgb * w.x + texture(uSurf, vec3(q.xz, sid)).rgb * w.y + texture(uSurf, vec3(q.xy, sid)).rgb * w.z; } else tx = texture(uSurf, vec3(su, sid)).rgb;
+          float sid = floor(vPk.x / 64. + .5); int si = int(clamp(sid, 0., 15.)); float lit = floor((vPk.y + 512.) / 1024.); vec2 su = vec2(vPk.x - sid * 64., vPk.y - lit * 1024.) / S_M[si]; vec3 tx, dWx = dFdx(vWP), dWy = dFdy(vWP); vec2 dPx = dFdx(vPk), dPy = dFdy(vPk);
+          if (si == 8 || si == 15) { vec3 w = pow(abs(normalize(vWN)), vec3(4.)); w /= w.x + w.y + w.z; vec3 q = vWP / S_M[si]; vec3 qx = dWx / S_M[si], qy = dWy / S_M[si]; tx = vec3(0.); if (w.x > .004) tx += textureGrad(uSurf, vec3(q.zy, sid), qx.zy, qy.zy).rgb * w.x; if (w.y > .004) tx += textureGrad(uSurf, vec3(q.xz, sid), qx.xz, qy.xz).rgb * w.y; if (w.z > .004) tx += textureGrad(uSurf, vec3(q.xy, sid), qx.xy, qy.xy).rgb * w.z; } else tx = textureGrad(uSurf, vec3(su, sid), dPx / S_M[si], dPy / S_M[si]).rgb;
           float gr = texture2D(uNoise, (vWP.xz + vWP.y * .7) * .045).r, up0 = abs(vWN.y); vec3 dc = diffuseColor.rgb * (.5 + tx.r); dc = mix(dc, S_C[si] * (.5 + tx.r), clamp(tx.b * S_K[si] * (.25 + .7 * gr), 0., .9)); dc *= (.98 + .22 * gr) * vec3(1.08, 1.04, .97); dc *= mix(1., .82 + .18 * smoothstep(-.1, .5 + gr, vWP.y), step(up0, .5));   // splashes along the foot of a wall
           diffuseColor.rgb = dc; txH = tx.g * S_H[si]; txA = .82 + .18 * smoothstep(.05, .5, tx.g); float roughnessFactor = clamp(S_R[si] + (tx.g - .5) * -.12, .1, 1.); ${wet}`)
         .replace('#include <metalnessmap_fragment>', 'float metalnessFactor = 0.;')
@@ -133,7 +144,7 @@ export function patch(mat, kind, opt = {}) {
       f = f.replace('#include <aomap_fragment>', 'pkAO *= txA;\n#include <aomap_fragment>');
     } else if (kind === 'road') {
       f = f.replace('#include <roughnessmap_fragment>', `
-          float ty = floor(vPk.x + .5); vec2 wp = vWP.xz; vec4 n1 = texture2D(uNoise, wp * .035), n2 = texture2D(uNoise, wp * .21), n3 = texture2D(uNoise, wp * .9);
+          float ty = floor(vPk.x + .5); vec2 wp = vWP.xz, wx = dFdx(wp), wy = dFdy(wp); vec4 n1 = texture2D(uNoise, wp * .035), n2 = texture2D(uNoise, wp * .21), n3 = texture2D(uNoise, wp * .9);
           float roughnessFactor = .9, hgt = 0., gloss = 0.; vec3 dc = diffuseColor.rgb; float pud = smoothstep(.5, .62, n1.r + (n2.g - .5) * .16);
           if (ty < .5) { dc *= .82 + .3 * n2.r + .22 * (n3.b - .5); hgt = n3.b * .5 + n2.g * .3; float ck = smoothstep(.018, .0, abs(n2.r - .5)) * step(.52, n1.g); if (uFut > .5) { vec2 hp = wp * vec2(1., 1.1547) * .9; hp.x += .5 * mod(floor(hp.y), 2.); vec2 hf = abs(fract(hp) - .5); float hx = smoothstep(.5, .455, max(hf.x, hf.y)); dc *= vec3(.74, .84, .94) * (.86 + .14 * hx) * (.94 + .1 * h21(floor(hp))); ck = 0.; roughnessFactor = .5; } dc *= 1. - .35 * ck; roughnessFactor = .88 - .12 * n2.g; }
           else if (ty < 1.5) { vec2 p = wp * vec2(4.2, 2.1); p.x += step(1., mod(p.y, 2.)) * .5; vec2 c = floor(p), e = abs(fract(p) - .5); float j = smoothstep(.5, .44, max(e.x, e.y * 1.02)); float r = h21(c); dc *= (.72 + .28 * j) * (.82 + .36 * r); dc = mix(dc, dc * vec3(.8, .92, 1.12), step(.72, r)); hgt = j * .8 + n3.b * .25; roughnessFactor = .84; }
@@ -142,7 +153,7 @@ export function patch(mat, kind, opt = {}) {
           else if (ty < 4.5) { vec2 e = abs(fract(wp * .8) - .5); float j = smoothstep(.5, .49, max(e.x, e.y)); dc *= .8 + .2 * j; gloss = .55; roughnessFactor = .16; }
           else if (ty < 5.5) { vec2 p = wp * 6.; float r = h21(floor(p * 2.2 + n3.gb * .9)); dc *= .5 + .75 * r; hgt = r * 1.6 + n3.b; roughnessFactor = .95; pud *= .3; }
           else if (ty > 7.5) { dc *= .8 + .3 * n2.r + .16 * (n3.b - .5); hgt = n2.g * 1.4 + n3.b * .5; roughnessFactor = .95; pud *= .15; float wl = smoothstep(-19., -23.5, vPk.y); dc *= 1. - .4 * wl; roughnessFactor = mix(roughnessFactor, .3, wl); }
-          else if (ty > 6.5) { vec2 q = wp * .16; float t = uTime; float a = texture2D(uNoise, q * .5 + vec2(t * .018, t * .011)).r, b = texture2D(uNoise, q * 1.3 - vec2(t * .021, -t * .017)).g; hgt = (a + b) * 5.; float sh = -vPk.y - 22.; float wv = sin(sh * .42 + t * 1.1 + a * 5.) * .5 + .5; float fm = smoothstep(.86, .98, wv) * smoothstep(34., 0., sh) + smoothstep(3.4 + sin(t * .8 + wp.y * .05) * 1.6, .4, sh); dc = mix(dc * vec3(1.25, 1.2, 1.05), dc * .5, smoothstep(0., 60., sh)); dc = mix(dc, vec3(.92, .97, 1.), clamp(fm * (.55 + .6 * b), 0., .9)); roughnessFactor = mix(.12, .7, clamp(fm, 0., 1.)); pud = 0.; }
+          else if (ty > 6.5) { vec2 q = wp * .16; float t = uTime; float a = textureGrad(uNoise, q * .5 + vec2(t * .018, t * .011), wx * .08, wy * .08).r, b = textureGrad(uNoise, q * 1.3 - vec2(t * .021, -t * .017), wx * .208, wy * .208).g; hgt = (a + b) * 5.; float sh = -vPk.y - 22.; float wv = sin(sh * .42 + t * 1.1 + a * 5.) * .5 + .5; float fm = smoothstep(.86, .98, wv) * smoothstep(34., 0., sh) + smoothstep(3.4 + sin(t * .8 + wp.y * .05) * 1.6, .4, sh); dc = mix(dc * vec3(1.25, 1.2, 1.05), dc * .5, smoothstep(0., 60., sh)); dc = mix(dc, vec3(.92, .97, 1.), clamp(fm * (.55 + .6 * b), 0., .9)); roughnessFactor = mix(.12, .7, clamp(fm, 0., 1.)); pud = 0.; }
           else { dc *= .8 + .32 * n1.r + .14 * (n2.g - .5); hgt = n3.b * .25; roughnessFactor = .85; }
           float wt = uWet; pud *= smoothstep(.15, .75, wt); dc *= mix(1., .58, wt); dc = mix(dc, dc * .45, pud); roughnessFactor = mix(roughnessFactor, .32, wt * .75); roughnessFactor = mix(roughnessFactor, .05, smoothstep(.55, 1., pud)); diffuseColor.rgb = dc; gloss = max(gloss, max(pud, wt * .32)); gloss = max(gloss, uNeon * uNight * .22 * step(ty, .5));`)
         .replace('#include <emissivemap_fragment>', `float lx = abs(vPk.y); if (uNeon > .01 && ty < 3.) { float e = smoothstep(.07, .03, abs(lx - 3.95)) + .22 * exp(-abs(lx - 3.95) * 3.); totalEmissiveRadiance += mix(vec3(1., .56, .12), vec3(.8, 1., .88), step(0., vPk.y)) * e * uNeon * uGrid * (.12 + .85 * uNight); }
@@ -152,7 +163,7 @@ export function patch(mat, kind, opt = {}) {
             vec3 N = normalize(vWN); vec3 R1 = cross(dpy, N), R2 = cross(N, dpx); float dt = dot(dpx, R1); vec3 gr = sign(dt) * (g.x * R1 + g.y * R2); vec3 wn = normalize(abs(dt) * N - gr * .012 * amp);
             if (uRain > .01 && dF < 26.) { for (int i = 0; i < 3; i++) { vec2 p = vWP.xz * (1.1 + float(i) * .37) + float(i) * 7.3; vec2 c = floor(p); float r = h21(c + float(i)); float tt = fract(uTime * (1.1 + r * .5) + r * 9.); vec2 o = fract(p) - .5 - (vec2(r, fract(r * 17.)) - .5) * .5; float l = length(o); float w = sin((l - tt * .42) * 46.) * smoothstep(.07, .0, abs(l - tt * .42)) * (1. - tt); wn.xz += normalize(o + 1e-4) * w * .3 * uRain * max(pud, .35); } wn = normalize(wn); }
             normal = normalize((viewMatrix * vec4(wn, 0.)).xyz);
-            if (uReflOn > .5 && gloss > .01) { vec2 sc = gl_FragCoord.xy / uRes; vec3 rf = texture2D(uRefl, clamp(sc + wn.xz * vec2(.05, .12), .002, .998)).rgb; vec3 vv = normalize(cameraPosition - vBP); float fr = .05 + .95 * pow(1. - max(dot(vv, wn), 0.), 4.); pkRefl = rf * clamp(fr * 1.7, 0., .95) * gloss; } }`);
+            if (uReflOn > .5 && gloss > .01) { vec2 sc = gl_FragCoord.xy / uRes; vec3 rf = textureLod(uRefl, clamp(sc + wn.xz * vec2(.05, .12), .002, .998), 0.).rgb; vec3 vv = normalize(cameraPosition - vBP); float fr = .05 + .95 * pow(1. - max(dot(vv, wn), 0.), 4.); pkRefl = rf * clamp(fr * 1.7, 0., .95) * gloss; } }`);
     } else if (kind === 'char') {
       f = f.replace('#include <roughnessmap_fragment>', `float roughnessFactor = roughness; ${opt.world === false ? '' : 'roughnessFactor = mix(roughnessFactor, .12, uWet * .4);'}`);
       if (opt.world !== false) f = f.replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>

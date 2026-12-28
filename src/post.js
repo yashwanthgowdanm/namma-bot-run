@@ -7,7 +7,8 @@ const VS = 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position
 export class Post {
   constructor(r) {
     this.r = r; this.type = this.pickType();
-    const mk = (fs, u, o = {}) => new THREE.ShaderMaterial({ uniforms: u, vertexShader: VS, fragmentShader: fs, depthTest: false, depthWrite: false, ...o });
+    const one = '#undef texture2D\n#define texture2D(s, u) textureLod(s, u, 0.)\n';   // none of these pictures has smaller copies, and saying so lets the graphics chip skip the reads of blur, rain and lens when they are off
+    const mk = (fs, u, o = {}) => new THREE.ShaderMaterial({ uniforms: u, vertexShader: VS, fragmentShader: one + fs, depthTest: false, depthWrite: false, ...o });
     this.down = mk(`varying vec2 vUv; uniform sampler2D t; uniform vec2 px; uniform float first, th;
       vec3 s(vec2 o){ return min(texture2D(t, vUv + o * px).rgb, vec3(30.)); }
       void main(){ vec3 c = s(vec2(0.)) * .25 + (s(vec2(-1., -1.)) + s(vec2(1., -1.)) + s(vec2(-1., 1.)) + s(vec2(1., 1.))) * .125 + (s(vec2(-2., 0.)) + s(vec2(2., 0.)) + s(vec2(0., -2.)) + s(vec2(0., 2.))) * .0625;
