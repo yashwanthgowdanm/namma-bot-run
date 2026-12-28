@@ -8,15 +8,23 @@ export const U = {
   uFogCol: { value: new THREE.Color(0.7, 0.75, 0.8) }, uFogSun: { value: new THREE.Color(1, 0.8, 0.5) },
   uFog: { value: new THREE.Vector4(0.004, 1.0, 0.03, 20) }, // density, max, height falloff, start
   uSunDir: { value: new THREE.Vector3(0.3, 0.5, -1) }, uSunCol: { value: new THREE.Color(1, 1, 1) },
-  uRefl: { value: null }, uReflOn: { value: 0 }, uRes: { value: new THREE.Vector2(1, 1) }, uNoise: { value: null }, uFlash: { value: 0 }, uNeon: { value: 1 }, uFut: { value: 1 }, uGrid: { value: 1 }, uHead: { value: 0 }, uCloud: { value: 0 },   // street power, and the runner's headlight
+  uRefl: { value: null }, uReflOn: { value: 0 }, uRes: { value: new THREE.Vector2(1, 1) }, uNoise: { value: null }, uFlash: { value: 0 }, uNeon: { value: 1 }, uFut: { value: 1 }, uGrid: { value: 1 }, uHead: { value: 0 }, uCloud: { value: 0 },
+  uSurf: { value: null }, uPro: { value: Array.from({ length: 28 }, () => new THREE.Vector3()) }, uRo: { value: new THREE.Vector2() }, uRf: { value: new THREE.Vector2(0, -1) },   // the lie of the land ahead (src/terrain.js), the runner's place on the centre line, and the way the street runs
+  // street power, and the runner's headlight
 };
 
 export const BEND = /* glsl */`
-uniform vec2 uBend; uniform float uFlip; uniform vec2 uOrigin; uniform vec2 uFwd;
+uniform vec2 uBend; uniform float uFlip; uniform vec2 uOrigin; uniform vec2 uFwd; uniform vec3 uPro[28]; uniform vec2 uRo; uniform vec2 uRf;
+vec3 land(float d){ float t = clamp(d / 9. + 3., 0., 26.999); int i = int(t); float f = t - float(i); vec3 a = uPro[max(i - 1, 0)], b = uPro[i], c = uPro[i + 1], e = uPro[min(i + 2, 27)]; return b + .5 * f * (c - a + f * (2. * a - 5. * b + 4. * c - e + f * (3. * (b - c) + e - a))); }
 vec3 bendWorld(vec3 p){
+  vec2 rq = p.xz - uRo, rr = vec2(-uRf.y, uRf.x); vec3 L = land(dot(rq, uRf)); p.y += (L.y - L.z * smoothstep(4.35, 4.75, abs(dot(rq, rr)))) * uFlip; p.xz += rr * L.x;
   float d = dot(p.xz - uOrigin, uFwd); float a = max(0., d - 6.); float s = a * a;
   p.y -= uBend.y * s * uFlip; p.xz += vec2(-uFwd.y, uFwd.x) * uBend.x * s; return p; }
 `;
+/** The sixteen surfaces painted by blender/surfaces.py: how many metres one picture covers, how rough it is, how deep its bumps are, and its second colour (mortar, moss, rust) with how strongly that shows. */
+export const SURF = [['plaster', 4, .9, .5, '#8f8878', .42], ['brick', 2.4, .9, 1, '#b9b0a2', .85], ['ashlar', 3.2, .85, 1.1, '#6f6a5c', .6], ['rubble', 3, .92, 1.6, '#a39c8e', .85], ['concrete', 4, .88, .6, '#6d6a62', .5], ['planks', 2, .72, .7, '#2a1c12', .7], ['tiles', 2.4, .82, 1.6, '#4d4a34', .6], ['shutter', 1.6, .5, 1.1, '#7a4a2c', .7],
+  ['rock', 7, .93, 2.2, '#5f6350', .5], ['bark', 1.6, .95, 1.8, '#6f7a55', .6], ['frieze', 3.2, .86, 1.9, '#4a4236', .5], ['tilefloor', 2.4, .3, .35, '#8a8377', .7], ['panel', 3, .35, .4, '#6d7076', .4], ['laterite', 2.4, .95, 1.3, '#7d5a48', .6], ['straw', 1.6, .95, 1.1, '#7a6a3e', .4], ['turf', 5, .97, 1.5, '#8a7a4a', .5]];
+const vec = (c) => { const q = new THREE.Color(c); return `vec3(${q.r.toFixed(4)}, ${q.g.toFixed(4)}, ${q.b.toFixed(4)})`; }, tab = (n, k) => `const float ${n}[16] = float[16](${SURF.map((s) => s[k].toFixed(3)).join(', ')});`;
 export const FOG = /* glsl */`
 uniform vec3 uFogCol; uniform vec3 uFogSun; uniform vec4 uFog; uniform vec3 uSunDir;
 vec3 applyFog(vec3 c, vec3 wp){
@@ -109,6 +117,20 @@ export function patch(mat, kind, opt = {}) {
           shade *= 1. - .45 * hp.z / 2.6; if (bk) { shade *= mix(1., .45, step(.35, fract(hp.x * 1.1 + r2)) * step(hp.y, .9 + r1)); }
           float cur = step(q.x, .5 * r2) + step(cs.x - .5 * r1, q.x); float lit = step(.42, r1) * (.55 + .45 * r2);
           vec3 room = wall * shade * mix(1., .75, cur); totalEmissiveRadiance += room * (lit * uGrid * uNight * .95 * smoothstep(.3, .8, uNight) + .16 * lit * uGrid * uNight + .055 * (1. - uNight)); diffuseColor.rgb *= .5;`);
+    } else if (kind === 'tex') {   // walls, stone, wood and roofs with a real surface
+      f = f.replace('#include <common>', `#include <common>
+        precision highp sampler2DArray; uniform sampler2DArray uSurf; ${tab('S_M', 1)} ${tab('S_R', 2)} ${tab('S_H', 3)} ${tab('S_K', 5)} const vec3 S_C[16] = vec3[16](${SURF.map((s) => vec(s[4])).join(', ')}); float txH = 0., txA = 1.;`)
+        .replace('#include <roughnessmap_fragment>', `
+          float sid = floor(vPk.x / 64. + .5); int si = int(clamp(sid, 0., 15.)); float lit = floor((vPk.y + 512.) / 1024.); vec2 su = vec2(vPk.x - sid * 64., vPk.y - lit * 1024.) / S_M[si]; vec3 tx;
+          if (si == 8 || si == 15) { vec3 w = pow(abs(normalize(vWN)), vec3(4.)); w /= w.x + w.y + w.z; vec3 q = vWP / S_M[si]; tx = texture(uSurf, vec3(q.zy, sid)).rgb * w.x + texture(uSurf, vec3(q.xz, sid)).rgb * w.y + texture(uSurf, vec3(q.xy, sid)).rgb * w.z; } else tx = texture(uSurf, vec3(su, sid)).rgb;
+          float gr = texture2D(uNoise, (vWP.xz + vWP.y * .7) * .045).r, up0 = abs(vWN.y); vec3 dc = diffuseColor.rgb * (.5 + tx.r); dc = mix(dc, S_C[si] * (.5 + tx.r), clamp(tx.b * S_K[si] * (.25 + .7 * gr), 0., .9)); dc *= .92 + .2 * gr; dc *= mix(1., .82 + .18 * smoothstep(-.1, .5 + gr, vWP.y), step(up0, .5));   // splashes along the foot of a wall
+          diffuseColor.rgb = dc; txH = tx.g * S_H[si]; txA = .82 + .18 * smoothstep(.05, .5, tx.g); float roughnessFactor = clamp(S_R[si] + (tx.g - .5) * -.12, .1, 1.); ${wet}`)
+        .replace('#include <metalnessmap_fragment>', 'float metalnessFactor = 0.;')
+        .replace('#include <emissivemap_fragment>', `if (lit > 1.5) totalEmissiveRadiance += diffuseColor.rgb * vec3(1.5, .82, .34) * uGrid * uNight * (.95 * exp(-max(vWP.y, 0.) * .13) + .12);
+          else if (lit > .5 && uNeon > .01) { float wall = step(abs(vWN.y), .4), sd = floor(vSeed * 997.), hh = h21(vec2(sd, 3.)), stp = 3.1 + 2.6 * h21(vec2(sd, 9.)), yy = mod(vWP.y - 2.6, stp), ln = smoothstep(.075, .03, abs(yy - .3)) + .16 * exp(-abs(yy - .3) * 2.6); totalEmissiveRadiance += neonC(hh * 7.3) * ln * .8 * step(.62, hh) * step(2.7, vWP.y) * wall * uNeon * uGrid * (.1 + 1.9 * uNight); }`)
+        .replace('#include <normal_fragment_maps>', `{ float dF = length(vBP - cameraPosition), amp = smoothstep(70., 6., dF); if (amp > .01) { vec2 g = vec2(dFdx(txH), dFdy(txH)); vec3 px = dFdx(vBP), py = dFdy(vBP), N = normal; vec3 vx = (viewMatrix * vec4(px, 0.)).xyz, vy = (viewMatrix * vec4(py, 0.)).xyz, R1 = cross(vy, N), R2 = cross(N, vx); float dt = dot(vx, R1); normal = normalize(abs(dt) * N - sign(dt) * (g.x * R1 + g.y * R2) * .035 * amp); } }`)
+        .replace('pkAO = vColor.a;', 'pkAO = vColor.a;');
+      f = f.replace('#include <aomap_fragment>', 'pkAO *= txA;\n#include <aomap_fragment>');
     } else if (kind === 'road') {
       f = f.replace('#include <roughnessmap_fragment>', `
           float ty = floor(vPk.x + .5); vec2 wp = vWP.xz; vec4 n1 = texture2D(uNoise, wp * .035), n2 = texture2D(uNoise, wp * .21), n3 = texture2D(uNoise, wp * .9);
@@ -175,13 +197,19 @@ function holoMaterial(map) {
     }` });
 }
 export const M = {};
+/** Put the sixteen pictures into one stack on the graphics chip. Smaller pictures on weaker devices. */
+export async function loadSurfaces(get, size) {
+  const n = SURF.length, all = new Uint8Array(size * size * 4 * n), c = document.createElement('canvas'); c.width = c.height = size; const x = c.getContext('2d', { willReadFrequently: true }); x.imageSmoothingQuality = 'high';
+  for (let i = 0; i < n; i++) { const im = await get(SURF[i][0]); x.drawImage(im, 0, 0, size, size); all.set(x.getImageData(0, 0, size, size).data, i * size * size * 4); im.close?.(); }
+  const t = new THREE.DataArrayTexture(all, size, size, n); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.minFilter = THREE.LinearMipmapLinearFilter; t.magFilter = THREE.LinearFilter; t.generateMipmaps = true; t.anisotropy = size > 600 ? 8 : 4; t.needsUpdate = true; t.onUpdate = () => { t.image.data = null; t.onUpdate = null; }; U.uSurf.value = t; return t;
+}
 export function buildMaterials(signs, silk, holo, weave) {
   holo.colorSpace = THREE.SRGBColorSpace; holo.flipY = false; holo.anisotropy = 4; M.holo = holoMaterial(holo);
   U.uNoise.value = noiseTexture();
   signs.colorSpace = THREE.SRGBColorSpace; signs.anisotropy = 8; signs.flipY = false; silk.wrapS = silk.wrapT = THREE.RepeatWrapping; silk.flipY = false; silk.anisotropy = 8;
   const Std = THREE.MeshStandardMaterial;
   M.uber = patch(new Std({ roughness: 1, metalness: 1 }), 'uber'); M.sign = patch(new Std({ map: signs, roughness: .42 }), 'sign');
-  M.window = patch(new Std({ roughness: .06, envMapIntensity: 1.7 }), 'window'); M.leaf = patch(new Std({ side: THREE.DoubleSide, roughness: .6 }), 'leaf'); M.road = patch(new Std({ roughness: .9 }), 'road');
+  M.window = patch(new Std({ roughness: .06, envMapIntensity: 1.7 }), 'window'); M.leaf = patch(new Std({ side: THREE.DoubleSide, roughness: .6 }), 'leaf'); M.road = patch(new Std({ roughness: .9 }), 'road'); M.tex = patch(new Std({ roughness: .9 }), 'tex');
   M.uberSpin = patch(new Std({ roughness: 1, metalness: 1, envMapIntensity: 1.5 }), 'uber', { spin: true }); M.signSpin = patch(new Std({ map: signs, roughness: .4 }), 'sign', { spin: true });
   M.silkTex = silk; M.weave = weave.image; M.wv = {}; M.signs = signs;
 }
@@ -209,6 +237,6 @@ export function skinMaterials(sk, studio) {
 }
 /** Make a plain three.js material follow the bend of the road like everything else. */
 export function bent(mat) {
-  mat.onBeforeCompile = (s) => { for (const k of ['uBend', 'uFlip', 'uOrigin', 'uFwd']) s.uniforms[k] = U[k]; s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\n' + BEND).replace('#include <project_vertex>', 'vec4 wB = modelMatrix * vec4(transformed, 1.); wB.xyz = bendWorld(wB.xyz); vec4 mvPosition = viewMatrix * wB; gl_Position = projectionMatrix * mvPosition;'); };
+  mat.onBeforeCompile = (s) => { for (const k of ['uBend', 'uFlip', 'uOrigin', 'uFwd', 'uPro', 'uRo', 'uRf']) s.uniforms[k] = U[k]; s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\n' + BEND).replace('#include <project_vertex>', 'vec4 wB = modelMatrix * vec4(transformed, 1.); wB.xyz = bendWorld(wB.xyz); vec4 mvPosition = viewMatrix * wB; gl_Position = projectionMatrix * mvPosition;'); };
   mat.customProgramCacheKey = () => 'nbr-bent'; return mat;
 }
