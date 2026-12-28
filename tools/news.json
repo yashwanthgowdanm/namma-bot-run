@@ -1,13 +1,10 @@
 {
- "n": 30,
+ "n": 31,
  "date": "2026-12-27",
  "news": [
-  "A story in twenty chapters: find out who really has the OTP, from MG Road to the sea at Karwar.",
-  "Journeys: tap towns on the Karnataka map and run your own road trip. Every town now links to every other by the real highways.",
-  "Ride an electric cycle, a hoverboard, or run along the roofs of double-decker buses.",
-  "Take a side street, or run right through the market hall, a mall and the airport.",
-  "Watch a replay of how a run ended, and save it as a clip.",
-  "Statues of Nadaprabhu Kempegowda at the airport and Rani Chennamma in Hubballi. Nobody shouts Ayyo any more."
+  "The whole game in Kannada. Choose your language on the home page or in Settings.",
+  "The market hall, the mall and the airport run more smoothly on slower devices.",
+  "Sharing your result works every time, even if you have not opened the dressing room."
  ],
  "before": {
   "13": [
@@ -103,6 +100,14 @@
    "The streets are alive. People walk, shop, stop to talk, and cross the road well ahead of you.",
    "Festival days on their real dates, from Sankranti to New Year. Dasara lights up Mysuru, and the groundnut fair fills Basavanagudi.",
    "Want to see one today? Pick any festival in Settings."
+  ],
+  "30": [
+   "A story in twenty chapters: find out who really has the OTP, from MG Road to the sea at Karwar.",
+   "Journeys: tap towns on the Karnataka map and run your own road trip. Every town now links to every other by the real highways.",
+   "Ride an electric cycle, a hoverboard, or run along the roofs of double-decker buses.",
+   "Take a side street, or run right through the market hall, a mall and the airport.",
+   "Watch a replay of how a run ended, and save it as a clip.",
+   "Statues of Nadaprabhu Kempegowda at the airport and Rani Chennamma in Hubballi. Nobody shouts Ayyo any more."
   ]
  }
 }

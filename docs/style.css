@@ -320,3 +320,12 @@ input[type=range]{accent-color:var(--yellow);width:190px;height:34px}
 .tend .talk p{color:#24123f;background:rgba(36,18,63,.1)}.tend .talk p b{color:#7a2a00}.tend .talk p.y{background:#1d7a45;color:#fff}.tend .talk p.d{background:#c9500f;color:#fff}.tend .talk p.y b,.tend .talk p.d b{color:#fff}.tend .tlk .st3 i:not(.f){background:rgba(36,18,63,.25)}.chs button .st3{display:flex}
 
 #replay{justify-content:space-between;align-items:stretch;flex-direction:column;background:none}#replay::before{display:none}.rpt{padding:calc(14px + var(--sat)) 20px 0;font-size:22px;color:var(--yellow);text-shadow:0 1px 6px rgba(18,8,32,.9)}.rpt .rec::before{content:'';display:inline-block;width:13px;height:13px;border-radius:50%;background:#ff3b2f;margin-right:9px}.rpb{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;padding:0 16px calc(16px + var(--sab))}
+
+.hlang{font-weight:700;font-size:16px;min-height:36px;padding:6px 13px 2px;border-radius:18px;background:rgba(28,10,46,.62);color:#fff;border:2px solid rgba(255,255,255,.55)}
+html[lang=kn] #say>small,html[lang=kn] #zone small,html[lang=kn] #turn small{display:none}
+html[lang=kn] .logo{letter-spacing:0;line-height:1.02}html[lang=kn] .btn,html[lang=kn] .seg button,html[lang=kn] .hd,html[lang=kn] .mcard,html[lang=kn] .mrow{line-height:1.22}html[lang=kn] #big{line-height:1.12;font-size:clamp(32px,5.6vw,68px)}
+html[lang=kn] .foot{flex-wrap:wrap}html[lang=kn] .foot .btn{min-width:min-content}html[lang=kn] #showroom .head .seg button{min-width:42px}
+@media (max-width:420px){html[lang=kn] .hd{font-size:12.5px;min-width:0;padding-left:2px;padding-right:2px}}
+@media (max-width:900px){html[lang=kn] #sky i{display:none}}
+@media (max-height:350px){html[lang=kn] #showroom .skins button{font-size:13px}html[lang=kn] .foot .btn{font-size:15px;padding-left:9px;padding-right:9px}}
+@media (max-width:340px){html[lang=kn] .hd{font-size:11px}html[lang=kn] .tk .foot .btn{font-size:16px;padding-left:8px;padding-right:8px}}

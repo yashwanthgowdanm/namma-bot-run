@@ -1,0 +1,682 @@
+Ready|ಸಿದ್ಧ
+Namma|ನಮ್ಮ
+Bot Run|ಬಾಟ್ ರನ್
+Namma Bot Run|ನಮ್ಮ ಬಾಟ್ ರನ್
+Kavya|ಕಾವ್ಯ
+Kiran|ಕಿರಣ್
+Buguri|ಬುಗುರಿ
+Bhadra|ಭದ್ರ
+Dabba|ಡಬ್ಬ
+You|ನೀವು
+Bengaluru|ಬೆಂಗಳೂರು
+Karnataka|ಕರ್ನಾಟಕ
+Change Outfit|ಉಡುಪು ಬದಲಿಸಿ
+See Outfits|ಉಡುಪುಗಳನ್ನು ನೋಡಿ
+Mode|ಆಟ
+Workshop|ಕಾರ್ಯಾಗಾರ
+Missions|ಗುರಿಗಳು
+More|ಇನ್ನಷ್ಟು
+Run|ಓಡಿ
+Choose a Mode|ಆಟವನ್ನು ಆರಿಸಿ
+Story: The Four Digits|ಕಥೆ: ನಾಲ್ಕು ಅಂಕಿಗಳು
+Who really has the OTP? Follow the clues across Karnataka in twenty chapters, all the way to the sea.|OTP ನಿಜವಾಗಿ ಯಾರ ಹತ್ತಿರ ಇದೆ? ಇಪ್ಪತ್ತು ಅಧ್ಯಾಯಗಳಲ್ಲಿ ಸುಳಿವುಗಳ ಜಾಡು ಹಿಡಿದು, ಕರ್ನಾಟಕ ದಾಟಿ ಸಮುದ್ರದ ತನಕ ಓಡಿ.
+All Chapters|ಎಲ್ಲ ಅಧ್ಯಾಯಗಳು
+Chapter #|ಅಧ್ಯಾಯ #
+Endless: Bengaluru|ಕೊನೆಯಿಲ್ಲದ ಓಟ: ಬೆಂಗಳೂರು
+Stay away from Dabba and his OTP for as long as you can, anywhere in the city.|ನಗರದಲ್ಲಿ ಎಲ್ಲಿ ಬೇಕಾದರೂ ಓಡಿ. ಡಬ್ಬ ಮತ್ತು ಅವನ OTP ಇಂದ ಸಾಧ್ಯವಾದಷ್ಟು ಹೊತ್ತು ದೂರವಿರಿ.
+Endless: Karnataka|ಕೊನೆಯಿಲ್ಲದ ಓಟ: ಕರ್ನಾಟಕ
+Start on the highway just outside Bengaluru and run through the whole state for as long as you can.|ಬೆಂಗಳೂರಿನ ಹೊರಗಿನ ಹೆದ್ದಾರಿಯಿಂದ ಶುರು ಮಾಡಿ, ಸಾಧ್ಯವಾದಷ್ಟು ಹೊತ್ತು ಇಡೀ ರಾಜ್ಯ ಸುತ್ತಿ.
+Beat the Clock|ಸಮಯದ ಸವಾಲು
+Stay ahead of Dabba for two minutes and the order times out.|ಎರಡು ನಿಮಿಷ ಡಬ್ಬನಿಗಿಂತ ಮುಂದಿರಿ, ಆರ್ಡರ್ ರದ್ದಾಗುತ್ತದೆ.
+Take the real highway through every town on the way and reach the famous sight before time runs out.|ನಿಜವಾದ ಹೆದ್ದಾರಿಯಲ್ಲಿ ಪ್ರತಿ ಊರನ್ನೂ ದಾಟಿ, ಸಮಯ ಮುಗಿಯುವ ಮೊದಲು ಆ ಪ್ರಸಿದ್ಧ ಸ್ಥಳ ತಲುಪಿ.
+Journey|ಪ್ರವಾಸ
+Plan your own road trip across Karnataka and run it, stop by stop, along the real highways.|ಕರ್ನಾಟಕದಲ್ಲಿ ನಿಮ್ಮದೇ ಪ್ರವಾಸ ಯೋಜಿಸಿ, ನಿಜವಾದ ಹೆದ್ದಾರಿಗಳಲ್ಲಿ ಒಂದೊಂದೇ ಊರು ಓಡಿ.
+Rescue|ನೆರವು
+Carry something precious across town. Every stumble shakes it, so run gently.|ಅಮೂಲ್ಯವಾದ ಒಂದು ವಸ್ತುವನ್ನು ಊರಿನಾಚೆ ತಲುಪಿಸಿ. ಎಡವಿದರೆ ಅದು ಅಲುಗಾಡುತ್ತದೆ, ಜೋಪಾನವಾಗಿ ಓಡಿ.
+Play as Dabba|ಡಬ್ಬ ಆಗಿ ಆಡಿ
+You have the order, and somebody has the OTP. Catch them before the dosa goes cold.|ಆರ್ಡರ್ ನಿಮ್ಮ ಹತ್ತಿರ, OTP ಇನ್ನೊಬ್ಬರ ಹತ್ತಿರ. ದೋಸೆ ತಣ್ಣಗಾಗುವ ಮೊದಲು ಅವರನ್ನು ಹಿಡಿಯಿರಿ.
+Practice|ಅಭ್ಯಾಸ
+Pick one thing and try it as often as you like. Nothing can end the run, and nothing is lost.|ಒಂದು ವಿಷಯ ಆರಿಸಿ, ಎಷ್ಟು ಬೇಕಾದರೂ ಅಭ್ಯಾಸ ಮಾಡಿ. ಓಟ ನಿಲ್ಲುವುದಿಲ್ಲ, ಏನೂ ಕಳೆದುಹೋಗುವುದಿಲ್ಲ.
+Day Challenge|ದಿನದ ಸವಾಲು
+The meeting keeps getting longer. Last one day, then three, then seven.|ಮೀಟಿಂಗ್ ಮುಗಿಯುತ್ತಲೇ ಇಲ್ಲ. ಮೊದಲು ಒಂದು ದಿನ, ಆಮೇಲೆ ಮೂರು, ನಂತರ ಏಳು ದಿನ ಉಳಿಯಿರಿ.
+Weekly Event|ವಾರದ ವಿಶೇಷ
+Daily Run|ಇಂದಿನ ಓಟ
+One road, the same for everyone, new every day. Run each day to build your streak.|ಎಲ್ಲರಿಗೂ ಒಂದೇ ದಾರಿ, ಪ್ರತಿದಿನ ಹೊಸದು. ದಿನವೂ ಓಡಿ, ಸರಣಿ ಬೆಳೆಸಿ.
+Two Players|ಇಬ್ಬರು ಆಟಗಾರರು
+Side by side on one keyboard. Race the same road, or one of you is Dabba.|ಒಂದೇ ಕೀಬೋರ್ಡ್‌ನಲ್ಲಿ ಅಕ್ಕಪಕ್ಕ. ಒಂದೇ ದಾರಿಯಲ್ಲಿ ಓಡಿ, ಇಲ್ಲವೇ ನಿಮ್ಮಲ್ಲೊಬ್ಬರು ಡಬ್ಬ ಆಗಿ.
+Race|ಪಂದ್ಯ
+Runner Against Dabba|ಓಟಗಾರ ಮತ್ತು ಡಬ್ಬ
+Player 1|ಆಟಗಾರ 1
+Player 2|ಆಟಗಾರ 2
+Moon Gravity|ಚಂದ್ರನ ಮೇಲೆ
+Jumps are long and slow, and tricks score three times.|ಜಿಗಿತ ಉದ್ದ ಮತ್ತು ನಿಧಾನ. ಚಮತ್ಕಾರಗಳಿಗೆ ಮೂರು ಪಟ್ಟು ಅಂಕ.
+Monsoon Week|ಮಳೆಗಾಲದ ವಾರ
+The rain never stops, and every coin counts twice.|ಮಳೆ ನಿಲ್ಲುವುದೇ ಇಲ್ಲ, ಪ್ರತಿ ನಾಣ್ಯಕ್ಕೂ ಎರಡು ಪಟ್ಟು ಬೆಲೆ.
+Coffee Festival|ಕಾಫಿ ಹಬ್ಬ
+Every power-up on the road is a Filter Coffee.|ದಾರಿಯಲ್ಲಿ ಸಿಗುವ ಪ್ರತಿ ಶಕ್ತಿಯೂ ಫಿಲ್ಟರ್ ಕಾಫಿ.
+Night Owl|ರಾತ್ರಿ ಗೂಬೆ
+The sun has the week off. Power cuts are common, and points count one and a half times.|ಈ ವಾರ ಸೂರ್ಯನಿಗೆ ರಜೆ. ಕರೆಂಟ್ ಆಗಾಗ ಹೋಗುತ್ತದೆ, ಅಂಕ ಒಂದೂವರೆ ಪಟ್ಟು.
+Golden Week|ಚಿನ್ನದ ವಾರ
+Twice as many coin trails.|ನಾಣ್ಯದ ಸಾಲುಗಳು ಎರಡು ಪಟ್ಟು.
+Drone Week|ಡ್ರೋನ್ ವಾರ
+Dabba sends his drones from the start. Points count one and a half times.|ಡಬ್ಬ ಶುರುವಿನಿಂದಲೇ ಡ್ರೋನ್ ಕಳಿಸುತ್ತಾನೆ. ಅಂಕ ಒಂದೂವರೆ ಪಟ್ಟು.
+Rush Hour|ಜನದಟ್ಟಣೆ ಸಮಯ
+A third more traffic, and points count one and a half times.|ವಾಹನಗಳು ಮೂರನೇ ಒಂದರಷ್ಟು ಹೆಚ್ಚು, ಅಂಕ ಒಂದೂವರೆ ಪಟ್ಟು.
+Express Week|ಎಕ್ಸ್‌ಪ್ರೆಸ್ ವಾರ
+Everything is a fifth faster, and points count one and a half times.|ಎಲ್ಲವೂ ಐದನೇ ಒಂದರಷ್ಟು ವೇಗ, ಅಂಕ ಒಂದೂವರೆ ಪಟ್ಟು.
+Next Week|ಮುಂದಿನ ವಾರ
+# points|# ಅಂಕ
+Done|ಆಯ್ತು
+Back|ಹಿಂದೆ
+Battery|ಬ್ಯಾಟರಿ
+Low|ಕಡಿಮೆ
+Tap or press Space to skip|ಮುಂದೆ ಹೋಗಲು ತಟ್ಟಿ ಅಥವಾ Space ಒತ್ತಿ
+Game view|ಆಟದ ನೋಟ
+Previous runner|ಹಿಂದಿನ ಓಟಗಾರ
+Next runner|ಮುಂದಿನ ಓಟಗಾರ
+Pause|ನಿಲ್ಲಿಸಿ
+Steam Turbo|ಸ್ಟೀಮ್ ಟರ್ಬೊ
+Throw Parcel|ಪಾರ್ಸೆಲ್ ಎಸೆಯಿರಿ
+Read How It Ended|ಕೊನೆ ಹೇಗಾಯ್ತು ಓದಿ
+Read the Beginning|ಶುರುವನ್ನು ಓದಿ
+Heavy rain|ಜೋರು ಮಳೆ
+After dark|ಕತ್ತಲಾದ ಮೇಲೆ
+Evening|ಸಂಜೆ
+Drones|ಡ್ರೋನ್‌ಗಳು
+Find three clue letters on the way. One star for arriving, one for being on time and one for all three letters.|ದಾರಿಯಲ್ಲಿ ಮೂರು ಸುಳಿವಿನ ಪತ್ರಗಳನ್ನು ಹುಡುಕಿ. ತಲುಪಿದರೆ ಒಂದು ನಕ್ಷತ್ರ, ಸಮಯಕ್ಕೆ ಬಂದರೆ ಒಂದು, ಮೂರೂ ಪತ್ರ ಸಿಕ್ಕರೆ ಇನ್ನೊಂದು.
+The Four Digits|ನಾಲ್ಕು ಅಂಕಿಗಳು
+# of # stars|#2 ರಲ್ಲಿ #1 ನಕ್ಷತ್ರ
+# of # chapters|#2 ರಲ್ಲಿ #1 ಅಧ್ಯಾಯ
+# of #|#2 ರಲ್ಲಿ #1
+Not Yet|ಇನ್ನೂ ಇಲ್ಲ
+Finish the one before|ಹಿಂದಿನದನ್ನು ಮುಗಿಸಿ
+The First Digit|ಮೊದಲ ಅಂಕಿ
+The Second Digit|ಎರಡನೇ ಅಂಕಿ
+The Third Digit|ಮೂರನೇ ಅಂಕಿ
+The Last Digit|ಕೊನೆಯ ಅಂಕಿ
+Chapter # Done|ಅಧ್ಯಾಯ # ಮುಗಿಯಿತು
+Chapter Done!|ಅಧ್ಯಾಯ ಮುಗಿಯಿತು!
+So Close to the Truth|ಸತ್ಯ ಇನ್ನೇನು ಹತ್ತಿರವಿತ್ತು
+You were late.|ನೀವು ತಡವಾಗಿ ಬಂದಿರಿ.
+# of # letters found.|#2 ರಲ್ಲಿ #1 ಪತ್ರ ಸಿಕ್ಕಿತು.
+You earned # coins.|ನೀವು # ನಾಣ್ಯ ಗಳಿಸಿದಿರಿ.
+You earned # coins, a third of the first reward.|ನೀವು # ನಾಣ್ಯ ಗಳಿಸಿದಿರಿ, ಮೊದಲ ಬಹುಮಾನದ ಮೂರನೇ ಒಂದು ಭಾಗ.
+Next Chapter|ಮುಂದಿನ ಅಧ್ಯಾಯ
+Finish|ಮುಗಿಸಿ
+Replay|ಮರುನೋಟ
+Play Again|ಮತ್ತೆ ತೋರಿಸಿ
+Save Clip|ವಿಡಿಯೊ ಉಳಿಸಿ
+Recording|ರೆಕಾರ್ಡ್ ಆಗುತ್ತಿದೆ
+Cancel|ಬೇಡ
+Plan on the Map|ನಕ್ಷೆಯಲ್ಲಿ ಯೋಜಿಸಿ
+# km, about # minutes|# ಕಿ.ಮೀ, ಸುಮಾರು # ನಿಮಿಷ
+# km|# ಕಿ.ಮೀ
+About # minutes|ಸುಮಾರು # ನಿಮಿಷ
+Plan a Journey|ಪ್ರವಾಸ ಯೋಜಿಸಿ
+Map|ನಕ್ಷೆ
+List|ಪಟ್ಟಿ
+View|ನೋಟ
+Arabian Sea|ಅರಬ್ಬಿ ಸಮುದ್ರ
+Map of Karnataka|ಕರ್ನಾಟಕದ ನಕ್ಷೆ
+Map of Bengaluru|ಬೆಂಗಳೂರಿನ ನಕ್ಷೆ
+Tap another town to add it, or the last one again to take it off. Up to seven stops.|ಸೇರಿಸಲು ಇನ್ನೊಂದು ಊರನ್ನು ತಟ್ಟಿ, ತೆಗೆಯಲು ಕೊನೆಯದನ್ನೇ ಮತ್ತೆ ತಟ್ಟಿ. ಏಳು ನಿಲ್ದಾಣಗಳವರೆಗೆ.
+Now tap the next place to go to.|ಈಗ ಮುಂದೆ ಹೋಗಬೇಕಾದ ಊರನ್ನು ತಟ್ಟಿ.
+Undo|ಹಿಂದಿನದನ್ನು ತೆಗೆಯಿರಿ
+Start Over|ಮತ್ತೆ ಶುರು ಮಾಡಿ
+Add|ಸೇರಿಸಿ
+Stop #|ನಿಲ್ದಾಣ #
+Stop # and #|ನಿಲ್ದಾಣ # ಮತ್ತು #
+Journey Complete!|ಪ್ರವಾಸ ಮುಗಿಯಿತು!
+Settings|ಸೆಟ್ಟಿಂಗ್ಸ್
+Difficulty|ಕಷ್ಟದ ಮಟ್ಟ
+Points x# change it any time|ಅಂಕ x# ಯಾವಾಗ ಬೇಕಾದರೂ ಬದಲಿಸಿ
+The Daily Run is always Normal|ಇಂದಿನ ಓಟ ಯಾವಾಗಲೂ ಸಾಮಾನ್ಯ
+Easy|ಸುಲಭ
+Normal|ಸಾಮಾನ್ಯ
+Hard|ಕಷ್ಟ
+Expert|ಪರಿಣತ
+Graphics|ಚಿತ್ರದ ಗುಣಮಟ್ಟ
+Auto|ತಾನಾಗಿ
+Medium|ಮಧ್ಯಮ
+High|ಹೆಚ್ಚು
+Ultra|ಅತಿ ಹೆಚ್ಚು
+Graphics Chip|ಗ್ರಾಫಿಕ್ಸ್ ಚಿಪ್
+Music|ಸಂಗೀತ
+Kind of Music|ಸಂಗೀತದ ಬಗೆ
+Namma Mix|ನಮ್ಮ ಮಿಶ್ರಣ
+Carnatic|ಕರ್ನಾಟಕ ಸಂಗೀತ
+Folk|ಜಾನಪದ
+Electronic|ಎಲೆಕ್ಟ್ರಾನಿಕ್
+Sound Effects|ಸದ್ದುಗಳು
+Camera Shake|ಕ್ಯಾಮೆರಾ ಅಲುಗಾಟ
+On|ಇದೆ
+Off|ಇಲ್ಲ
+Slow Motion on Close Shaves|ಕೂದಲೆಳೆ ಅಂತರದಲ್ಲಿ ನಿಧಾನ ಚಲನೆ
+City|ನಗರ
+Switching reloads the game|ಬದಲಿಸಿದರೆ ಆಟ ಮತ್ತೆ ತೆರೆಯುತ್ತದೆ
+Bengaluru #|ಬೆಂಗಳೂರು #
+Classic|ಇಂದಿನ ನಗರ
+Real Weather|ನಿಜವಾದ ಹವಾಮಾನ
+The sky follows Bengaluru and each town. From|ಬೆಂಗಳೂರು ಮತ್ತು ಪ್ರತಿ ಊರಿನ ನಿಜವಾದ ಆಕಾಶ. ಮಾಹಿತಿ:
+Festivals|ಹಬ್ಬಗಳು
+On Their Dates|ಆಯಾ ದಿನಗಳಂದು
+See One Now|ಈಗಲೇ ನೋಡಿ
+No decorations|ಅಲಂಕಾರ ಇಲ್ಲ
+The streets are decorated on each festival day|ಪ್ರತಿ ಹಬ್ಬದ ದಿನ ಬೀದಿಗಳು ಅಲಂಕಾರಗೊಳ್ಳುತ್ತವೆ
+Sankranti|ಸಂಕ್ರಾಂತಿ
+Eid|ಈದ್
+Ugadi|ಯುಗಾದಿ
+Ganesha Festival|ಗಣೇಶ ಹಬ್ಬ
+Dasara|ದಸರಾ
+Deepavali|ದೀಪಾವಳಿ
+Kannada Rajyotsava|ಕನ್ನಡ ರಾಜ್ಯೋತ್ಸವ
+Kadalekai Parishe|ಕಡಲೆಕಾಯಿ ಪರಿಷೆ
+Christmas|ಕ್ರಿಸ್‌ಮಸ್
+New Year|ಹೊಸ ವರ್ಷ
+Sugar cane, new pots and kites|ಕಬ್ಬು, ಹೊಸ ಮಡಕೆ ಮತ್ತು ಗಾಳಿಪಟ
+Strings of stars and crescents|ನಕ್ಷತ್ರ ಮತ್ತು ಅರ್ಧಚಂದ್ರದ ಸಾಲುಗಳು
+Mango leaves and marigolds for the new year|ಹೊಸ ವರ್ಷಕ್ಕೆ ಮಾವಿನ ತೋರಣ ಮತ್ತು ಚೆಂಡು ಹೂವು
+Banana plants, flowers and lamps|ಬಾಳೆ ಕಂದು, ಹೂವು ಮತ್ತು ದೀಪ
+Lamps over every street, brightest in Mysuru|ಪ್ರತಿ ಬೀದಿಯಲ್ಲೂ ದೀಪ, ಮೈಸೂರಿನಲ್ಲಿ ಎಲ್ಲಕ್ಕಿಂತ ಹೆಚ್ಚು
+Clay lamps, sky lanterns and silent fireworks|ಹಣತೆ, ಆಕಾಶಬುಟ್ಟಿ ಮತ್ತು ಸದ್ದಿಲ್ಲದ ಬಾಣಬಿರುಸು
+Yellow and red flags on every street|ಪ್ರತಿ ಬೀದಿಯಲ್ಲೂ ಹಳದಿ ಕೆಂಪು ಬಾವುಟ
+The groundnut fair fills Basavanagudi|ಬಸವನಗುಡಿ ತುಂಬಾ ಕಡಲೆಕಾಯಿ
+Star lanterns over the streets|ಬೀದಿಗಳ ಮೇಲೆ ನಕ್ಷತ್ರ ದೀಪಗಳು
+Star lanterns and silent fireworks|ನಕ್ಷತ್ರ ದೀಪ ಮತ್ತು ಸದ್ದಿಲ್ಲದ ಬಾಣಬಿರುಸು
+Language|ಭಾಷೆ
+Ghost Runner|ನೆರಳು ಓಟಗಾರ
+A see-through runner shows your best run|ನಿಮ್ಮ ಅತ್ಯುತ್ತಮ ಓಟವನ್ನು ಪಾರದರ್ಶಕ ಓಟಗಾರ ತೋರಿಸುತ್ತಾನೆ
+Opening Film|ಆರಂಭದ ಚಿತ್ರ
+Full|ಪೂರ್ತಿ
+Short|ಚಿಕ್ಕದು
+Install as an App|ಆ್ಯಪ್ ಆಗಿ ಇನ್‌ಸ್ಟಾಲ್ ಮಾಡಿ
+Install|ಇನ್‌ಸ್ಟಾಲ್
+Version #|ಆವೃತ್ತಿ #
+This browser always opens the newest version and needs internet|ಈ ಬ್ರೌಸರ್ ಯಾವಾಗಲೂ ಹೊಸ ಆವೃತ್ತಿ ತೆರೆಯುತ್ತದೆ, ಇಂಟರ್ನೆಟ್ ಬೇಕು
+Full Screen|ಪೂರ್ಣ ಪರದೆ
+Switch|ಬದಲಿಸಿ
+Checking|ನೋಡುತ್ತಿದೆ
+Downloading, #%|ಡೌನ್‌ಲೋಡ್ ಆಗುತ್ತಿದೆ, #%
+The download stopped. It will try again|ಡೌನ್‌ಲೋಡ್ ನಿಂತಿತು. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸುತ್ತದೆ
+Version # is ready|ಆವೃತ್ತಿ # ಸಿದ್ಧವಾಗಿದೆ
+Version # is available|ಆವೃತ್ತಿ # ಲಭ್ಯವಿದೆ
+Stay online until every file is saved|ಎಲ್ಲ ಫೈಲ್ ಉಳಿಯುವವರೆಗೆ ಆನ್‌ಲೈನ್‌ನಲ್ಲಿರಿ
+Not Ready|ಸಿದ್ಧವಿಲ್ಲ
+Order|ಆರ್ಡರ್
+Order #|ಆರ್ಡರ್ #
+Fastest Catch|ಅತಿ ವೇಗದ ಹಿಡಿತ
+Swipe to steer and jump. Tap the parcel button to throw, straight ahead in your lane.|ತಿರುಗಲು ಮತ್ತು ಜಿಗಿಯಲು ಸ್ವೈಪ್ ಮಾಡಿ. ಎಸೆಯಲು ಪಾರ್ಸೆಲ್ ಗುಂಡಿ ತಟ್ಟಿ, ನಿಮ್ಮ ಸಾಲಿನಲ್ಲೇ ನೇರವಾಗಿ ಹೋಗುತ್ತದೆ.
+Steer and jump as usual. Press E or Shift to throw a parcel, straight ahead in your lane.|ಎಂದಿನಂತೆ ತಿರುಗಿ, ಜಿಗಿಯಿರಿ. ಪಾರ್ಸೆಲ್ ಎಸೆಯಲು E ಅಥವಾ Shift ಒತ್ತಿ, ನಿಮ್ಮ ಸಾಲಿನಲ್ಲೇ ನೇರವಾಗಿ ಹೋಗುತ್ತದೆ.
+A hit slows the runner down.|ತಗುಲಿದರೆ ಓಟಗಾರ ನಿಧಾನವಾಗುತ್ತಾರೆ.
+You fit under low things.|ತಗ್ಗಾದ ವಸ್ತುಗಳ ಕೆಳಗೆ ನೀವು ಹಿಡಿಸುತ್ತೀರಿ.
+# m away|# ಮೀ ದೂರ
+# m|# ಮೀ
+Combo #|ಕಾಂಬೊ #
+Rainy|ಮಳೆ
+Sunny|ಬಿಸಿಲು
+Cloudy|ಮೋಡ
+Clear|ತಿಳಿ ಆಕಾಶ
+Paused|ನಿಂತಿದೆ
+The runner is # m ahead.|ಓಟಗಾರ # ಮೀ ಮುಂದಿದ್ದಾರೆ.
+Order #.|ಆರ್ಡರ್ #.
+Resume|ಮುಂದುವರಿಸಿ
+Photo Mode|ಫೋಟೊ ತೆಗೆಯಿರಿ
+Give Up|ಬಿಟ್ಟುಬಿಡಿ
+Order Delivered!|ಆರ್ಡರ್ ತಲುಪಿತು!
+The Dosa Went Cold|ದೋಸೆ ತಣ್ಣಗಾಯ್ತು
+Order # in # one direct hit.|ಆರ್ಡರ್ #, # ಸಮಯದಲ್ಲಿ, ಒಂದು ನೇರ ಹೊಡೆತ.
+Order # in # # direct hits.|ಆರ್ಡರ್ #1, #2 ಸಮಯದಲ್ಲಿ, #3 ನೇರ ಹೊಡೆತ.
+Order # got away.|ಆರ್ಡರ್ # ಕೈತಪ್ಪಿತು.
+Throw parcels and follow every turn.|ಪಾರ್ಸೆಲ್ ಎಸೆಯಿರಿ, ಪ್ರತಿ ತಿರುವನ್ನೂ ಹಿಂಬಾಲಿಸಿ.
+Distance|ದೂರ
+Coins|ನಾಣ್ಯ
+Metro Tokens|ಮೆಟ್ರೋ ಟೋಕನ್
+Areas Visited|ನೋಡಿದ ಜಾಗಗಳು
+Easy, points x#|ಸುಲಭ, ಅಂಕ x#
+Normal, points x#|ಸಾಮಾನ್ಯ, ಅಂಕ x#
+Hard, points x#|ಕಷ್ಟ, ಅಂಕ x#
+Expert, points x#|ಪರಿಣತ, ಅಂಕ x#
+Days on the Run|ಓಡಿದ ದಿನಗಳು
+Missions Finished|ಮುಗಿದ ಗುರಿಗಳು
+Know the OTP? Win # coins|OTP ಗೊತ್ತಾ? # ನಾಣ್ಯ ಗೆಲ್ಲಿ
+Next guess after your next run|ಮುಂದಿನ ಓಟದ ನಂತರ ಮತ್ತೆ ಊಹಿಸಿ
+Guess It|ಊಹಿಸಿ
+Next Order|ಮುಂದಿನ ಆರ್ಡರ್
+Try Again|ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ
+Share|ಹಂಚಿಕೊಳ್ಳಿ
+Menu|ಮುಖಪುಟ
+Old City|ಹಳೆ ಊರು
+Long Roads|ಉದ್ದ ದಾರಿ
+Far Away|ದೂರದ ಊರು
+up to #|# ವರೆಗೆ
+Up to #|# ವರೆಗೆ
+# for a repeat|ಮತ್ತೆ ಮಾಡಿದರೆ #
+Fragile: every knock counts double|ನಾಜೂಕು: ಪ್ರತಿ ಪೆಟ್ಟು ಎರಡರಷ್ಟು
+Pouring rain|ಸುರಿಯುವ ಮಳೆ
+After dark, with power cuts|ಕತ್ತಲಾದ ಮೇಲೆ, ಕರೆಂಟ್ ಹೋಗುತ್ತಿರುತ್ತದೆ
+Against the clock: being late costs a star|ಸಮಯದ ಜೊತೆ ಓಟ: ತಡವಾದರೆ ಒಂದು ನಕ್ಷತ್ರ ಕಡಿಮೆ
+Dabba's drones are out|ಡಬ್ಬನ ಡ್ರೋನ್‌ಗಳು ಹೊರಗಿವೆ
+Rush hour|ಜನದಟ್ಟಣೆ ಸಮಯ
+# Turns to Go|ಇನ್ನು # ತಿರುವು
+One Turn to Go|ಇನ್ನು ಒಂದು ತಿರುವು
+Almost There|ಇನ್ನೇನು ಬಂತು
+Delivered!|ತಲುಪಿತು!
+Caught with the Parcel|ಪಾರ್ಸೆಲ್ ಸಮೇತ ಸಿಕ್ಕಿಬಿದ್ದಿರಿ
+Everything|ಎಲ್ಲವೂ
+Jumps|ಜಿಗಿತ
+Slides|ಜಾರುವುದು
+Traffic|ವಾಹನಗಳು
+Rails and Walls|ಹಳಿ ಮತ್ತು ಗೋಡೆ
+Turns|ತಿರುವು
+Slow|ನಿಧಾನ
+Fast|ವೇಗ
+# in a Row|ಸತತ #
+Best # in a row|ಅತ್ಯುತ್ತಮ ಸತತ #
+Practice Paused|ಅಭ್ಯಾಸ ನಿಂತಿದೆ
+Practise Something Else|ಬೇರೆ ಅಭ್ಯಾಸ ಮಾಡಿ
+Passport|ಪಾಸ್‌ಪೋರ್ಟ್
+Every place outside Bengaluru stamps your passport the first time you run into it. The stories of the landmarks are further down.|ಬೆಂಗಳೂರಿನ ಹೊರಗಿನ ಪ್ರತಿ ಊರೂ ಮೊದಲ ಬಾರಿ ನೀವು ಬಂದಾಗ ಪಾಸ್‌ಪೋರ್ಟ್‌ಗೆ ಮುದ್ರೆ ಹಾಕುತ್ತದೆ. ಪ್ರಸಿದ್ಧ ಸ್ಥಳಗಳ ಕಥೆಗಳು ಕೆಳಗಿವೆ.
+Destinations|ಗುರಿಯ ಊರುಗಳು
+Towns on the Way|ದಾರಿಯ ಊರುಗಳು
+Landmarks|ಪ್ರಸಿದ್ಧ ಸ್ಥಳಗಳು
+# of # stories open. Run through a place to read about its landmark.|#2 ರಲ್ಲಿ #1 ಕಥೆ ತೆರೆದಿವೆ. ಒಂದು ಊರಿನ ಕಥೆ ಓದಲು ಆ ಊರಿನ ಮೂಲಕ ಓಡಿ.
+Not Seen Yet|ಇನ್ನೂ ನೋಡಿಲ್ಲ
+Places you have run through|ನೀವು ಓಡಿದ ಊರುಗಳು
+Outfits|ಉಡುಪುಗಳು
+Winning Poses|ಗೆಲುವಿನ ಭಂಗಿಗಳು
+In Use|ಈಗ ಇದೇ
+Use|ಬಳಸಿ
+Wearing|ತೊಟ್ಟಿದ್ದಾರೆ
+Wear|ತೊಡಿಸಿ
+Included|ಜೊತೆಗೆ ಬಂದಿದೆ
+Buy for #|# ಕ್ಕೆ ಕೊಳ್ಳಿ
+Take a Bow|ಬಾಗಿ ವಂದಿಸಿ
+Fist in the Air|ಮೇಲೆತ್ತಿದ ಮುಷ್ಟಿ
+Namaste|ನಮಸ್ಕಾರ
+Star Jump|ನಕ್ಷತ್ರ ಜಿಗಿತ
+Salute|ಸೆಲ್ಯೂಟ್
+It's a Six!|ಸಿಕ್ಸರ್!
+Strong Arms|ಬಲಿಷ್ಠ ತೋಳು
+Cool Turn|ಸ್ಟೈಲ್ ತಿರುಗು
+Hero Landing|ಹೀರೋ ಎಂಟ್ರಿ
+Update Ready|ಹೊಸ ಆವೃತ್ತಿ ಸಿದ್ಧ
+Version # is saved on this device. Starting it takes a few seconds, and your coins and scores stay.|ಆವೃತ್ತಿ # ಈ ಸಾಧನದಲ್ಲಿ ಉಳಿದಿದೆ. ಶುರುವಾಗಲು ಕೆಲವು ಸೆಕೆಂಡ್ ಸಾಕು, ನಿಮ್ಮ ನಾಣ್ಯ ಮತ್ತು ಅಂಕ ಹಾಗೇ ಇರುತ್ತವೆ.
+Update Now|ಈಗ ಅಪ್‌ಡೇಟ್ ಮಾಡಿ
+Later|ಆಮೇಲೆ
+Later means the next time you open the game.|ಆಮೇಲೆ ಅಂದರೆ ಮುಂದಿನ ಬಾರಿ ಆಟ ತೆರೆದಾಗ.
+Update Available|ಹೊಸ ಆವೃತ್ತಿ ಇದೆ
+Version # is a # MB download, and you are on mobile data.|ಆವೃತ್ತಿ # ಡೌನ್‌ಲೋಡ್ # MB, ನೀವು ಮೊಬೈಲ್ ಡೇಟಾದಲ್ಲಿದ್ದೀರಿ.
+Download|ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ
+On Wi-Fi it downloads by itself.|ವೈ-ಫೈನಲ್ಲಿ ತಾನಾಗಿಯೇ ಡೌನ್‌ಲೋಡ್ ಆಗುತ್ತದೆ.
+Downloading|ಡೌನ್‌ಲೋಡ್ ಆಗುತ್ತಿದೆ
+You can play while it downloads.|ಡೌನ್‌ಲೋಡ್ ಆಗುವಾಗಲೂ ಆಡಬಹುದು.
+Hide|ಮರೆಮಾಡಿ
+What's New in Version #|ಆವೃತ್ತಿ # ರಲ್ಲಿ ಹೊಸದೇನು
+Got It|ಗೊತ್ತಾಯ್ತು
+Offline|ಆಫ್‌ಲೈನ್
+No internet, so it could not check|ಇಂಟರ್ನೆಟ್ ಇಲ್ಲ, ನೋಡಲು ಆಗಲಿಲ್ಲ
+Check for Updates|ಅಪ್‌ಡೇಟ್ ಇದೆಯಾ ನೋಡಿ
+Offline Play|ಇಂಟರ್ನೆಟ್ ಇಲ್ಲದೆ ಆಟ
+Every file is saved on this device|ಎಲ್ಲ ಫೈಲ್ ಈ ಸಾಧನದಲ್ಲಿ ಉಳಿದಿವೆ
+Ready to Play Offline|ಇಂಟರ್ನೆಟ್ ಇಲ್ಲದೆ ಆಡಲು ಸಿದ್ಧ
+You have the newest version|ನಿಮ್ಮಲ್ಲಿ ಹೊಸ ಆವೃತ್ತಿಯೇ ಇದೆ
+Locked|ಬೀಗ ಹಾಕಿದೆ
+Unlock|ಬೀಗ ತೆರೆಯಿರಿ
+Costs|ಬೆಲೆ
+# # more needed|#1, ಇನ್ನೂ #2 ಬೇಕು
+# more needed|ಇನ್ನೂ # ಬೇಕು
+Use the Stronger Graphics Card|ಶಕ್ತಿಯುತ ಗ್ರಾಫಿಕ್ಸ್ ಕಾರ್ಡ್ ಬಳಸಿ
+This computer may have one the game is not using|ಈ ಕಂಪ್ಯೂಟರ್‌ನಲ್ಲಿ ಆಟ ಬಳಸದ ಒಂದು ಕಾರ್ಡ್ ಇರಬಹುದು
+How to Play|ಆಡುವುದು ಹೇಗೆ
+Play from your home screen, even offline|ಮುಖಪರದೆಯಿಂದಲೇ ಆಡಿ, ಇಂಟರ್ನೆಟ್ ಇಲ್ಲದಿದ್ದರೂ
+Use a Stronger Card|ಶಕ್ತಿಯುತ ಕಾರ್ಡ್ ಬಳಸಿ
+The game is drawing on:|ಆಟ ಬಳಸುತ್ತಿರುವ ಕಾರ್ಡ್:
+Many Windows laptops and PCs have two graphics chips, and Windows decides which one a browser gets. A game cannot change that, but you can:|ಅನೇಕ ವಿಂಡೋಸ್ ಕಂಪ್ಯೂಟರ್‌ಗಳಲ್ಲಿ ಎರಡು ಗ್ರಾಫಿಕ್ಸ್ ಚಿಪ್ ಇರುತ್ತವೆ. ಬ್ರೌಸರ್‌ಗೆ ಯಾವುದು ಸಿಗಬೇಕು ಎಂದು ವಿಂಡೋಸ್ ನಿರ್ಧರಿಸುತ್ತದೆ. ಆಟ ಅದನ್ನು ಬದಲಿಸಲಾರದು, ನೀವು ಬದಲಿಸಬಹುದು:
+Open Windows Settings, then System, Display, Graphics.|ವಿಂಡೋಸ್ Settings ತೆರೆಯಿರಿ, ನಂತರ System, Display, Graphics.
+Find your browser in the list, or add it with Add Desktop App.|ಪಟ್ಟಿಯಲ್ಲಿ ನಿಮ್ಮ ಬ್ರೌಸರ್ ಹುಡುಕಿ, ಇಲ್ಲವೇ Add Desktop App ಮೂಲಕ ಸೇರಿಸಿ.
+Choose Options, High Performance, Save. The wording can differ a little between Windows versions.|Options, High Performance, Save ಆರಿಸಿ. ವಿಂಡೋಸ್ ಆವೃತ್ತಿಗೆ ತಕ್ಕಂತೆ ಪದಗಳು ಸ್ವಲ್ಪ ಬೇರೆ ಇರಬಹುದು.
+Close the browser completely, open it again and come back. The game tunes itself to the new card.|ಬ್ರೌಸರ್ ಪೂರ್ತಿ ಮುಚ್ಚಿ, ಮತ್ತೆ ತೆರೆದು ಬನ್ನಿ. ಆಟ ಹೊಸ ಕಾರ್ಡ್‌ಗೆ ತಾನೇ ಹೊಂದಿಕೊಳ್ಳುತ್ತದೆ.
+With only one graphics chip there is nothing to change. The game already picks the best quality it can hold.|ಒಂದೇ ಚಿಪ್ ಇದ್ದರೆ ಬದಲಿಸಲು ಏನೂ ಇಲ್ಲ. ಆಟ ಈಗಾಗಲೇ ಸಾಧ್ಯವಾದಷ್ಟು ಒಳ್ಳೆಯ ಗುಣಮಟ್ಟ ಆರಿಸಿದೆ.
+Install the Game|ಆಟ ಇನ್‌ಸ್ಟಾಲ್ ಮಾಡಿ
+It opens in its own window, like an app, and works without internet after the first visit.|ಆ್ಯಪ್‌ನಂತೆ ತನ್ನದೇ ಕಿಟಕಿಯಲ್ಲಿ ತೆರೆಯುತ್ತದೆ, ಮೊದಲ ಬಾರಿಯ ನಂತರ ಇಂಟರ್ನೆಟ್ ಇಲ್ಲದೆಯೂ ನಡೆಯುತ್ತದೆ.
+Open this page in Chrome or Edge.|ಈ ಪುಟವನ್ನು Chrome ಅಥವಾ Edge ನಲ್ಲಿ ತೆರೆಯಿರಿ.
+Click the install icon at the right end of the address bar.|ವಿಳಾಸ ಪಟ್ಟಿಯ ಬಲ ತುದಿಯ ಇನ್‌ಸ್ಟಾಲ್ ಗುರುತನ್ನು ಒತ್ತಿ.
+Choose Install.|Install ಆರಿಸಿ.
+Open this page in Safari.|ಈ ಪುಟವನ್ನು Safari ನಲ್ಲಿ ತೆರೆಯಿರಿ.
+Tap the Share button.|Share ಗುಂಡಿ ತಟ್ಟಿ.
+Choose Add to Home Screen.|Add to Home Screen ಆರಿಸಿ.
+Your coins and scores stay on this device, in the browser you install from.|ನಿಮ್ಮ ನಾಣ್ಯ ಮತ್ತು ಅಂಕ ಈ ಸಾಧನದಲ್ಲೇ, ನೀವು ಇನ್‌ಸ್ಟಾಲ್ ಮಾಡಿದ ಬ್ರೌಸರ್‌ನಲ್ಲೇ ಇರುತ್ತವೆ.
+Start From|ಇಲ್ಲಿಂದ ಶುರು
+Free to start here|ಇಲ್ಲಿಂದ ಶುರು ಮಾಡಲು ಉಚಿತ
+Reach a place once, and after that a ticket lets you start there. One ticket is one run.|ಒಂದು ಜಾಗವನ್ನು ಒಮ್ಮೆ ತಲುಪಿ, ಆಮೇಲೆ ಟಿಕೆಟ್ ಕೊಂಡು ಅಲ್ಲಿಂದಲೇ ಶುರು ಮಾಡಬಹುದು. ಒಂದು ಟಿಕೆಟ್‌ಗೆ ಒಂದು ಓಟ.
+Ramanagara leads to Mysuru and Coorg, Devanahalli to Nandi Hills, Hoskote to Kolar, and Nelamangala to everywhere else.|ರಾಮನಗರದಿಂದ ಮೈಸೂರು ಮತ್ತು ಕೊಡಗು, ದೇವನಹಳ್ಳಿಯಿಂದ ನಂದಿ ಬೆಟ್ಟ, ಹೊಸಕೋಟೆಯಿಂದ ಕೋಲಾರ, ನೆಲಮಂಗಲದಿಂದ ಉಳಿದೆಲ್ಲ ಕಡೆ.
+Highway Towns|ಹೆದ್ದಾರಿ ಊರುಗಳು
+Coast|ಕರಾವಳಿ
+Cities|ನಗರಗಳು
+Visited, # of #|ನೋಡಿದ್ದು, #2 ರಲ್ಲಿ #1
+Visited|ನೋಡಿದ್ದು
+Not yet|ಇನ್ನೂ ಇಲ್ಲ
+# for a ticket|ಟಿಕೆಟ್‌ಗೆ #
+for a ticket|ಒಂದು ಟಿಕೆಟ್‌ಗೆ
+for a ticket, not enough coins|ಒಂದು ಟಿಕೆಟ್‌ಗೆ, ನಾಣ್ಯ ಸಾಲದು
+Free|ಉಚಿತ
+Reach It Once|ಒಮ್ಮೆ ತಲುಪಿ
+Run To|ಇಲ್ಲಿಗೆ ಓಡಿ
+Where To?|ಎಲ್ಲಿಗೆ?
+Two Minutes|ಎರಡು ನಿಮಿಷ
+Stay in Bengaluru|ಬೆಂಗಳೂರಲ್ಲೇ ಇರಿ
+Outlast the order|ಆರ್ಡರ್ ರದ್ದಾಗುವ ತನಕ ಓಡಿ
+# or more|# ಅಥವಾ ಹೆಚ್ಚು
+Arrive in time for the full reward, then run back home for double. When time is up, Dabba is right behind you and the reward is halved.|ಸಮಯಕ್ಕೆ ತಲುಪಿದರೆ ಪೂರ್ತಿ ಬಹುಮಾನ, ಮನೆಗೆ ಓಡಿ ವಾಪಸ್ ಬಂದರೆ ಎರಡರಷ್ಟು. ಸಮಯ ಮುಗಿದರೆ ಡಬ್ಬ ಬೆನ್ನ ಹಿಂದೆಯೇ ಇರುತ್ತಾನೆ, ಬಹುಮಾನ ಅರ್ಧ.
+# km, #½ min|#1 ಕಿ.ಮೀ, #2½ ನಿಮಿಷ
+# km, # min|#1 ಕಿ.ಮೀ, #2 ನಿಮಿಷ
+# km, best #|#1 ಕಿ.ಮೀ, ಅತ್ಯುತ್ತಮ #2
+# trips, home # times|#1 ಪ್ರವಾಸ, #2 ಬಾರಿ ಮನೆಗೆ
+# trips|# ಪ್ರವಾಸ
+# trip|# ಪ್ರವಾಸ
+# trips, home once|# ಪ್ರವಾಸ, ಒಮ್ಮೆ ಮನೆಗೆ
+# trip, home once|# ಪ್ರವಾಸ, ಒಮ್ಮೆ ಮನೆಗೆ
+Mysuru Palace|ಮೈಸೂರು ಅರಮನೆ
+Virupaksha Temple|ವಿರೂಪಾಕ್ಷ ದೇವಾಲಯ
+The Lighthouse|ದೀಪಸ್ತಂಭ
+The Temple Square|ರಥಬೀದಿ
+The Longest Platform|ಅತಿ ಉದ್ದದ ಪ್ಲಾಟ್‌ಫಾರ್ಮ್
+Karnatak University|ಕರ್ನಾಟಕ ವಿಶ್ವವಿದ್ಯಾಲಯ
+Suvarna Soudha|ಸುವರ್ಣ ಸೌಧ
+The Gopura by the Sea|ಕಡಲ ತೀರದ ಗೋಪುರ
+Om Beach|ಓಂ ಬೀಚ್
+The Warship Museum|ಯುದ್ಧನೌಕೆ ವಸ್ತುಸಂಗ್ರಹಾಲಯ
+Gol Gumbaz|ಗೋಳ ಗುಮ್ಮಟ
+The Hilltop Lookout|ಬೆಟ್ಟದ ತುದಿಯ ನೋಟ
+Kolaramma Temple|ಕೋಲಾರಮ್ಮ ದೇವಾಲಯ
+Raja's Seat|ರಾಜಾಸೀಟ್
+Mullayanagiri Peak|ಮುಳ್ಳಯ್ಯನಗಿರಿ ಶಿಖರ
+The Four Falls|ನಾಲ್ಕು ಜಲಧಾರೆ
+The Cave Temples|ಗುಹಾಂತರ ದೇವಾಲಯಗಳು
+Kalaburagi Fort|ಕಲಬುರಗಿ ಕೋಟೆ
+Bidar Fort|ಬೀದರ್ ಕೋಟೆ
+the Finish|ಕೊನೆಗೆ
+Today|ಇಂದು
+Yesterday|ನಿನ್ನೆ
+Streak|ಸರಣಿ
+# days|# ದಿನ
+1 day|1 ದಿನ
+Parcel Storm|ಪಾರ್ಸೆಲ್ ಸುರಿಮಳೆ
+Laser Gates|ಲೇಸರ್ ಗೇಟ್
+Dabba Dash|ಡಬ್ಬ ದೌಡು
+Your Best Run|ನಿಮ್ಮ ಅತ್ಯುತ್ತಮ ಓಟ
+The see-through runner is your best run. The number shows how far ahead you are|ಪಾರದರ್ಶಕ ಓಟಗಾರ ನಿಮ್ಮ ಅತ್ಯುತ್ತಮ ಓಟ. ನೀವು ಎಷ್ಟು ಮುಂದಿದ್ದೀರಿ ಎಂದು ಸಂಖ್ಯೆ ತೋರಿಸುತ್ತದೆ
+Power-Ups|ಶಕ್ತಿಗಳು
+Runner Strengths|ಓಟಗಾರರ ಬಲ
+Gold Coins make your power-ups stronger, ten levels each.|ಚಿನ್ನದ ನಾಣ್ಯಗಳಿಂದ ಶಕ್ತಿಗಳನ್ನು ಬಲಪಡಿಸಿ, ಪ್ರತಿಯೊಂದಕ್ಕೂ ಹತ್ತು ಹಂತ.
+Each runner does one thing better than the others. In the Daily Run, strengths stay at their starting level.|ಪ್ರತಿ ಓಟಗಾರರಿಗೂ ಒಂದು ವಿಶೇಷ ಬಲ ಇದೆ. ಇಂದಿನ ಓಟದಲ್ಲಿ ಎಲ್ಲರ ಬಲವೂ ಮೊದಲ ಹಂತದಲ್ಲೇ ಇರುತ್ತದೆ.
+The stronger your robot, the busier the city.|ನಿಮ್ಮ ರೋಬೋಟ್ ಬಲವಾದಷ್ಟೂ ನಗರದ ದಟ್ಟಣೆ ಹೆಚ್ಚು.
+# levels so far: #% faster, #% more traffic, points x#|ಇದುವರೆಗೆ #1 ಹಂತ: ವೇಗ #2% ಹೆಚ್ಚು, ವಾಹನ #3% ಹೆಚ್ಚು, ಅಂಕ x#4
+One level so far: #% faster, #% more traffic, points x#|ಇದುವರೆಗೆ ಒಂದು ಹಂತ: ವೇಗ #1% ಹೆಚ್ಚು, ವಾಹನ #2% ಹೆಚ್ಚು, ಅಂಕ x#3
+Coin Magnet|ನಾಣ್ಯ ಅಯಸ್ಕಾಂತ
+Magnet|ಅಯಸ್ಕಾಂತ
+Shield|ರಕ್ಷಾ ಕವಚ
+Jetpack|ಜೆಟ್‌ಪ್ಯಾಕ್
+Double Score|ಡಬಲ್ ಅಂಕ
+Coffee Boost|ಕಾಫಿ ಶಕ್ತಿ
+Coffee|ಕಾಫಿ
+Auto Ride|ಆಟೋ ಸವಾರಿ
+Cycle|ಸೈಕಲ್
+Board|ತೇಲುವ ಹಲಗೆ
+Bigger Battery|ದೊಡ್ಡ ಬ್ಯಾಟರಿ
+Now # seconds|ಈಗ # ಸೆಕೆಂಡ್
+Next # seconds|ಮುಂದೆ # ಸೆಕೆಂಡ್
+Now # seconds, takes # hit|ಈಗ # ಸೆಕೆಂಡ್, # ಪೆಟ್ಟು ತಡೆಯುತ್ತದೆ
+Next # seconds, takes # hit|ಮುಂದೆ # ಸೆಕೆಂಡ್, # ಪೆಟ್ಟು ತಡೆಯುತ್ತದೆ
+Now # seconds, takes one hit|ಈಗ # ಸೆಕೆಂಡ್, ಒಂದು ಪೆಟ್ಟು ತಡೆಯುತ್ತದೆ
+Next # seconds, takes one hit|ಮುಂದೆ # ಸೆಕೆಂಡ್, ಒಂದು ಪೆಟ್ಟು ತಡೆಯುತ್ತದೆ
+Now # seconds, takes # hits|ಈಗ # ಸೆಕೆಂಡ್, # ಪೆಟ್ಟು ತಡೆಯುತ್ತದೆ
+Next # seconds, takes # hits|ಮುಂದೆ # ಸೆಕೆಂಡ್, # ಪೆಟ್ಟು ತಡೆಯುತ್ತದೆ
+Now normal size|ಈಗ ಸಾಮಾನ್ಯ ಗಾತ್ರ
+Now #% bigger|ಈಗ #% ದೊಡ್ಡದು
+Next #% bigger|ಮುಂದೆ #% ದೊಡ್ಡದು
+Now # m away|ಈಗ # ಮೀ ದೂರದಿಂದ
+Next # m away|ಮುಂದೆ # ಮೀ ದೂರದಿಂದ
+Now once every # seconds|ಈಗ # ಸೆಕೆಂಡಿಗೊಮ್ಮೆ
+Next once every # seconds|ಮುಂದೆ # ಸೆಕೆಂಡಿಗೊಮ್ಮೆ
+Coin Reach|ನಾಣ್ಯ ಸೆಳೆತ
+Long Combo|ಉದ್ದ ಕಾಂಬೊ
+Wind-Up Key|ಕೀಲಿ ಕೈ
+Wind-Up Key, ready|ಕೀಲಿ ಕೈ, ಸಿದ್ಧ
+Strong Arms, ready|ಬಲಿಷ್ಠ ತೋಳು, ಸಿದ್ಧ
+Pulls in nearby coins|ಹತ್ತಿರದ ನಾಣ್ಯಗಳನ್ನು ಸೆಳೆಯುತ್ತದೆ
+Keeps a combo alive for longer|ಕಾಂಬೊ ಹೆಚ್ಚು ಹೊತ್ತು ಉಳಿಯುತ್ತದೆ
+Adds #% when the battery is low|ಬ್ಯಾಟರಿ ಕಡಿಮೆಯಾದಾಗ #% ತುಂಬುತ್ತದೆ
+Pushes one obstacle aside|ಒಂದು ಅಡೆತಡೆಯನ್ನು ಪಕ್ಕಕ್ಕೆ ತಳ್ಳುತ್ತದೆ
+Pulls in coins up to # m away|# ಮೀ ದೂರದ ನಾಣ್ಯಗಳನ್ನೂ ಸೆಳೆಯುತ್ತದೆ
+Keeps a combo alive for # seconds|ಕಾಂಬೊ # ಸೆಕೆಂಡ್ ಉಳಿಯುತ್ತದೆ
+Adds #% when the battery is low, once every # seconds|ಬ್ಯಾಟರಿ ಕಡಿಮೆಯಾದಾಗ #1% ತುಂಬುತ್ತದೆ, #2 ಸೆಕೆಂಡಿಗೊಮ್ಮೆ
+Pushes one obstacle aside, once every # seconds|ಒಂದು ಅಡೆತಡೆಯನ್ನು ಪಕ್ಕಕ್ಕೆ ತಳ್ಳುತ್ತದೆ, # ಸೆಕೆಂಡಿಗೊಮ್ಮೆ
+Order Timer|ಆರ್ಡರ್ ಸಮಯ
+Time Left|ಉಳಿದ ಸಮಯ
+Late|ತಡ
+One Day Done!|ಒಂದು ದಿನ ಮುಗಿಯಿತು!
+Three Days Done!|ಮೂರು ದಿನ ಮುಗಿಯಿತು!
+Seven Days Done!|ಏಳು ದಿನ ಮುಗಿಯಿತು!
+Order Cancelled!|ಆರ್ಡರ್ ರದ್ದಾಯ್ತು!
+Nobody has ever outrun Dabba for longer. Take your bonus.|ಇದಕ್ಕಿಂತ ಹೆಚ್ಚು ಹೊತ್ತು ಡಬ್ಬನಿಂದ ಯಾರೂ ತಪ್ಪಿಸಿಕೊಂಡಿಲ್ಲ. ಬೋನಸ್ ತೆಗೆದುಕೊಳ್ಳಿ.
+Bank # coins now, or run on to day # for #|ಈಗಲೇ #1 ನಾಣ್ಯ ತೆಗೆದುಕೊಳ್ಳಿ, ಇಲ್ಲವೇ #2 ನೇ ದಿನದವರೆಗೆ ಓಡಿ #3 ಗೆಲ್ಲಿ
+Bank # coins now, or run on to day # for #.|ಈಗಲೇ #1 ನಾಣ್ಯ ತೆಗೆದುಕೊಳ್ಳಿ, ಇಲ್ಲವೇ #2 ನೇ ದಿನದವರೆಗೆ ಓಡಿ #3 ಗೆಲ್ಲಿ.
+Bank # coins now, or outrun one more order for #.|ಈಗಲೇ #1 ನಾಣ್ಯ ತೆಗೆದುಕೊಳ್ಳಿ, ಇಲ್ಲವೇ ಇನ್ನೊಂದು ಆರ್ಡರ್ ತಪ್ಪಿಸಿ #2 ಗೆಲ್ಲಿ.
+If Dabba catches you first, the bonus is gone.|ಅಷ್ಟರಲ್ಲಿ ಡಬ್ಬ ಹಿಡಿದರೆ ಬೋನಸ್ ಹೋಯ್ತು.
+Bank #|# ಪಡೆಯಿರಿ
+Keep Going|ಮುಂದುವರಿಸಿ
+Run Back Home|ಮನೆಗೆ ಓಡಿ
+Home Again!|ಮತ್ತೆ ಮನೆಗೆ!
+Home|ಮನೆ
+Back in Bengaluru|ಮರಳಿ ಬೆಂಗಳೂರಿಗೆ
+You took # with # seconds to spare.|#1 ಸಮಯ ತೆಗೆದುಕೊಂಡಿರಿ, #2 ಸೆಕೆಂಡ್ ಉಳಿದಿತ್ತು.
+Your best time yet.|ಇದುವರೆಗಿನ ನಿಮ್ಮ ಅತ್ಯುತ್ತಮ ಸಮಯ.
+You earned # coins and a stamp.|# ನಾಣ್ಯ ಮತ್ತು ಒಂದು ಮುದ್ರೆ ಗಳಿಸಿದಿರಿ.
+You earned # more coins.|ಇನ್ನೂ # ನಾಣ್ಯ ಗಳಿಸಿದಿರಿ.
+There and back, # km.|ಹೋಗಿ ಬಂದದ್ದು # ಕಿ.ಮೀ.
+Run back home in time for # more.|ಸಮಯಕ್ಕೆ ಮನೆಗೆ ಓಡಿದರೆ ಇನ್ನೂ # ಸಿಗುತ್ತದೆ.
+You were late, so the reward is halved.|ತಡವಾಯಿತು, ಅದಕ್ಕೆ ಅರ್ಧ ಬಹುಮಾನ.
+Keep Running?|ಓಡುತ್ತಾ ಇರುತ್ತೀರಾ?
+Pay a quarter of your Metro Tokens and carry on from this spot. The next one costs half.|ಮೆಟ್ರೋ ಟೋಕನ್‌ಗಳ ಕಾಲು ಭಾಗ ಕೊಟ್ಟು ಇಲ್ಲಿಂದಲೇ ಮುಂದುವರಿಸಿ. ಮುಂದಿನ ಬಾರಿ ಅರ್ಧ ಕೊಡಬೇಕು.
+Pay half of your Metro Tokens and carry on from this spot. This is your last chance.|ಮೆಟ್ರೋ ಟೋಕನ್‌ಗಳ ಅರ್ಧ ಕೊಟ್ಟು ಇಲ್ಲಿಂದಲೇ ಮುಂದುವರಿಸಿ. ಇದೇ ಕೊನೆಯ ಅವಕಾಶ.
+Pay # Gold Coins and carry on from this spot. The next one costs #.|# ಚಿನ್ನದ ನಾಣ್ಯ ಕೊಟ್ಟು ಇಲ್ಲಿಂದಲೇ ಮುಂದುವರಿಸಿ. ಮುಂದಿನ ಬಾರಿ # ಬೇಕು.
+Pay # Gold Coins and carry on from this spot. This is your last chance.|# ಚಿನ್ನದ ನಾಣ್ಯ ಕೊಟ್ಟು ಇಲ್ಲಿಂದಲೇ ಮುಂದುವರಿಸಿ. ಇದೇ ಕೊನೆಯ ಅವಕಾಶ.
+Pay #|# ಕೊಡಿ
+End Run|ಓಟ ಮುಗಿಸಿ
+You have # Metro Tokens|ನಿಮ್ಮಲ್ಲಿ # ಮೆಟ್ರೋ ಟೋಕನ್ ಇವೆ
+You have # Gold Coins|ನಿಮ್ಮಲ್ಲಿ # ಚಿನ್ನದ ನಾಣ್ಯ ಇವೆ
+Stop and Talk|ನಿಂತು ಮಾತಾಡಿ
+Quit to Menu|ಮುಖಪುಟಕ್ಕೆ ಹೋಗಿ
+Stop and Talk ends the run politely and keeps your score and coins. Quit to Menu does not.|ನಿಂತು ಮಾತಾಡಿದರೆ ಓಟ ಮರ್ಯಾದೆಯಿಂದ ಮುಗಿಯುತ್ತದೆ, ಅಂಕ ಮತ್ತು ನಾಣ್ಯ ಉಳಿಯುತ್ತವೆ. ಮುಖಪುಟಕ್ಕೆ ಹೋದರೆ ಉಳಿಯುವುದಿಲ್ಲ.
+Zoom|ಹತ್ತಿರ
+Time|ಸಮಯ
+Save Photo|ಫೋಟೊ ಉಳಿಸಿ
+No OTP, No Dosa|OTP ಇಲ್ಲ, ದೋಸೆ ಇಲ್ಲ
+New Best Run|ಹೊಸ ದಾಖಲೆ
+Best of the Week|ವಾರದ ಅತ್ಯುತ್ತಮ
+You Outlasted Dabba!|ಡಬ್ಬನೇ ಸೋತ!
+Best Score|ಅತ್ಯುತ್ತಮ ಅಂಕ
+Best #|ಅತ್ಯುತ್ತಮ #
+Run Again|ಮತ್ತೆ ಓಡಿ
+Stopped by a crash|ಡಿಕ್ಕಿ ಹೊಡೆದು ನಿಂತಿರಿ
+Stumbled while Dabba was close|ಡಬ್ಬ ಹತ್ತಿರ ಇದ್ದಾಗ ಎಡವಿದಿರಿ
+Stopped by a closed gate|ಮುಚ್ಚಿದ ಗೇಟ್ ತಡೆಯಿತು
+Missed a turn|ತಿರುವು ತಪ್ಪಿತು
+Too low on battery to get away|ತಪ್ಪಿಸಿಕೊಳ್ಳಲು ಬ್ಯಾಟರಿ ಸಾಲಲಿಲ್ಲ
+Stopped to talk to Dabba|ಡಬ್ಬನ ಜೊತೆ ಮಾತಾಡಲು ನಿಂತಿರಿ
+Bonus banked: # coins|ಬೋನಸ್ ಸಿಕ್ಕಿತು: # ನಾಣ್ಯ
+On time: # coins|ಸಮಯಕ್ಕೆ ಸರಿಯಾಗಿ: # ನಾಣ್ಯ
+Late, so half the reward: # coins|ತಡ, ಅದಕ್ಕೆ ಅರ್ಧ ಬಹುಮಾನ: # ನಾಣ್ಯ
+Guess the OTP|OTP ಊಹಿಸಿ
+One guess after each run. Green is right, yellow is in another place.|ಪ್ರತಿ ಓಟದ ನಂತರ ಒಂದು ಊಹೆ. ಹಸಿರು ಸರಿ, ಹಳದಿ ಬೇರೆ ಜಾಗದಲ್ಲಿದೆ.
+Send|ಕಳಿಸಿ
+Delete|ಅಳಿಸಿ
+Wrong OTP|ತಪ್ಪು OTP
+Right OTP!|ಸರಿಯಾದ OTP!
+You win # Gold Coins. The next order has a new OTP.|ನೀವು # ಚಿನ್ನದ ನಾಣ್ಯ ಗೆದ್ದಿರಿ. ಮುಂದಿನ ಆರ್ಡರ್‌ಗೆ ಹೊಸ OTP.
+Badges|ಪದಕಗಳು
+New Badges|ಹೊಸ ಪದಕಗಳು
+New Badge|ಹೊಸ ಪದಕ
+New Start Places|ಹೊಸ ಶುರುವಿನ ಜಾಗಗಳು
+Passport Stamps|ಪಾಸ್‌ಪೋರ್ಟ್ ಮುದ್ರೆಗಳು
+Level #|ಹಂತ #
+Level #.|ಹಂತ #.
+Finish all three to go up a level.|ಮೂರನ್ನೂ ಮುಗಿಸಿದರೆ ಮುಂದಿನ ಹಂತ.
+Your level multiplies your score.|ಹಂತ ಹೆಚ್ಚಾದಷ್ಟೂ ಅಂಕ ಹೆಚ್ಚು.
+# delivered|# ತಲುಪಿಸಿದ್ದೀರಿ
+# finished|# ಮುಗಿದಿವೆ
+Speed Boost|ವೇಗ ಹೆಚ್ಚಿತು
+Weather Change|ಹವಾಮಾನ ಬದಲಾವಣೆ
+Not Enough Coins|ನಾಣ್ಯ ಸಾಲದು
+Starting from Ramanagara|ರಾಮನಗರದಿಂದ ಶುರು
+Starting on MG Road|ಎಂ.ಜಿ. ರಸ್ತೆಯಿಂದ ಶುರು
+Mission Complete|ಗುರಿ ಮುಗಿಯಿತು
+Careful!|ಜೋಪಾನ!
+Rough Landing|ಒರಟು ಇಳಿತ
+Wall Run|ಗೋಡೆ ಓಟ
+Day #|ದಿನ #
+Another 24 Hours|ಇನ್ನೊಂದು ದಿನ
+Power Is Back|ಕರೆಂಟ್ ಬಂತು
+The street lights are on again|ಬೀದಿ ದೀಪ ಮತ್ತೆ ಹೊತ್ತಿವೆ
+Power Cut!|ಕರೆಂಟ್ ಹೋಯ್ತು!
+Next Stop, RV Road|ಮುಂದಿನ ನಿಲ್ದಾಣ, ಆರ್.ವಿ. ರಸ್ತೆ
+Change here for the Green Line|ಹಸಿರು ಮಾರ್ಗಕ್ಕೆ ಇಲ್ಲಿ ಬದಲಿಸಿ
+Roof Run|ಛಾವಣಿ ಓಟ
+Sky Bridge|ಆಕಾಶ ಸೇತುವೆ
+Wound Up +#%|ಕೀಲಿ ಕೊಟ್ಟಾಯ್ತು +#%
+Battery Low|ಬ್ಯಾಟರಿ ಕಡಿಮೆ
+Charged Up|ಚಾರ್ಜ್ ಆಯ್ತು
+Dabba is falling behind|ಡಬ್ಬ ಹಿಂದೆ ಬೀಳುತ್ತಿದ್ದಾನೆ
+Find a Battery!|ಬ್ಯಾಟರಿ ಹುಡುಕಿ!
+Gate Closing|ಗೇಟ್ ಮುಚ್ತಿದೆ
+Under the Gate|ಗೇಟ್ ಕೆಳಗಿಂದ
+Ten Seconds Left|ಹತ್ತು ಸೆಕೆಂಡ್ ಉಳಿದಿದೆ
+Hurry to the finish|ಬೇಗ ಕೊನೆ ಮುಟ್ಟಿ
+Keep running|ಓಡುತ್ತಾ ಇರಿ
+Running Late|ತಡ ಆಗ್ತಿದೆ
+Stop Reached|ನಿಲ್ದಾಣ ತಲುಪಿತು
+Time Is Up!|ಸಮಯ ಮುಗೀತು!
+Dabba Is Right Behind You|ಡಬ್ಬ ಬೆನ್ನ ಹಿಂದೆಯೇ ಇದ್ದಾನೆ
+Do not stumble|ಎಡವಬೇಡಿ
+Too Close!|ತುಂಬಾ ಹತ್ತಿರ!
+Moving Walkway|ಚಲಿಸುವ ದಾರಿ
+Extra speed|ಹೆಚ್ಚಿನ ವೇಗ
+Drone Lift!|ಡ್ರೋನ್ ಸವಾರಿ!
+Up You Go|ಮೇಲೆ ಹೋಗಿ
+Glide|ತೇಲಾಟ
+Close Shave|ಕೂದಲೆಳೆ ಅಂತರ
+Sorry!|ಕ್ಷಮಿಸಿ!
+Strong Arms!|ಬಲಿಷ್ಠ ತೋಳು!
+Hopped Off!|ಇಳಿದಾಯ್ತು!
+Shield Holds!|ಕವಚ ತಡೆಯಿತು!
+Rail Grind|ಹಳಿ ಜಾರಾಟ
+Passport Stamp|ಪಾಸ್‌ಪೋರ್ಟ್ ಮುದ್ರೆ
+Run Back Home!|ಮನೆಗೆ ಓಡಿ!
+Keep Going!|ಮುಂದುವರಿಸಿ!
+Keep Running!|ಓಡ್ತಾ ಇರಿ!
+Sharp Turn|ಚುರುಕು ತಿರುವು
+Late Turn|ಕೊನೆ ಕ್ಷಣದ ತಿರುವು
+Side Street|ಸಣ್ಣ ಓಣಿ
+New Start Place|ಹೊಸ ಶುರುವಿನ ಜಾಗ
+Long Way Home|ಮನೆಗೆ ದೂರದ ದಾರಿ
+Bus to Hosapete Junction, then the train|ಹೊಸಪೇಟೆ ಜಂಕ್ಷನ್‌ಗೆ ಬಸ್, ಆಮೇಲೆ ರೈಲು
+Clue # of #|#2 ರಲ್ಲಿ #1 ಸುಳಿವು
+Parcel Ready|ಪಾರ್ಸೆಲ್ ಸಿದ್ಧ
+Battery +#%|ಬ್ಯಾಟರಿ +#%
+Turbo Ready|ಟರ್ಬೊ ಸಿದ್ಧ
+Fake Battery|ನಕಲಿ ಬ್ಯಾಟರಿ
+Look for the eyes|ಕಣ್ಣುಗಳನ್ನು ಗಮನಿಸಿ
+ISRO Launch|ಇಸ್ರೋ ಉಡಾವಣೆ
+Another satellite on its way|ಇನ್ನೊಂದು ಉಪಗ್ರಹ ಹೊರಟಿದೆ
+Installed|ಇನ್‌ಸ್ಟಾಲ್ ಆಯ್ತು
+Open it from your home screen or app list|ಮುಖಪರದೆ ಅಥವಾ ಆ್ಯಪ್ ಪಟ್ಟಿಯಿಂದ ತೆರೆಯಿರಿ
+Download Stopped|ಡೌನ್‌ಲೋಡ್ ನಿಂತಿತು
+It carries on the next time you are online|ಮುಂದಿನ ಬಾರಿ ಆನ್‌ಲೈನ್ ಬಂದಾಗ ಮುಂದುವರಿಯುತ್ತದೆ
+Picture Saved|ಚಿತ್ರ ಉಳಿಯಿತು
+Photo Saved|ಫೋಟೊ ಉಳಿಯಿತು
+Clip Saved|ವಿಡಿಯೊ ಉಳಿಯಿತು
+Check your downloads folder|ಡೌನ್‌ಲೋಡ್ ಫೋಲ್ಡರ್ ನೋಡಿ
+No Picture This Time|ಈ ಬಾರಿ ಚಿತ್ರ ಬರಲಿಲ್ಲ
+Please try again|ದಯವಿಟ್ಟು ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ
+Direct Hit!|ನೇರ ಹೊಡೆತ!
+He Found a Coffee|ಕಾಫಿ ಸಿಕ್ಕಿತು
+She Found a Coffee|ಕಾಫಿ ಸಿಕ್ಕಿತು
+Wrong Way|ತಪ್ಪು ದಾರಿ
+Bump!|ಡಿಕ್ಕಿ!
+Clean Pass|ಪಾರಾದಿರಿ
+He Gave Up, for Now|ಸದ್ಯಕ್ಕೆ ಅವನು ಬಿಟ್ಟ
+# Gold Coins|# ಚಿನ್ನದ ನಾಣ್ಯ
+Sunrise|ಸೂರ್ಯೋದಯ
+Sunset|ಸೂರ್ಯಾಸ್ತ
+Faster and trickier from here|ಇಲ್ಲಿಂದ ಇನ್ನೂ ವೇಗ, ಇನ್ನೂ ಕಷ್ಟ
+The road gets trickier from here|ಇಲ್ಲಿಂದ ದಾರಿ ಕಷ್ಟವಾಗುತ್ತದೆ
+Steam Turbo!|ಸ್ಟೀಮ್ ಟರ್ಬೊ!
+Front Flip|ಮುಂದಿನ ಪಲ್ಟಿ
+Back Flip|ಹಿಂದಿನ ಪಲ್ಟಿ
+Cartwheel|ಚಕ್ರಾಸನ
+Corkscrew|ಸುರುಳಿ ಪಲ್ಟಿ
+Heel Grab|ಹಿಮ್ಮಡಿ ಹಿಡಿತ
+OTP Checkpoint|OTP ತಪಾಸಣೆ
+Jump the low boom|ತಗ್ಗಾದ ಅಡ್ಡಗಂಬ ಜಿಗಿಯಿರಿ
+Battery Cell|ಬ್ಯಾಟರಿ ಸೆಲ್
+Keeps you at full speed|ನಿಮ್ಮ ವೇಗ ಉಳಿಸುತ್ತದೆ
+Hot Food|ಬಿಸಿ ತಿಂಡಿ
+Fills your Steam Turbo|ಸ್ಟೀಮ್ ಟರ್ಬೊ ತುಂಬುತ್ತದೆ
+Trench|ಗುಂಡಿ
+Grind along the yellow rail|ಹಳದಿ ಹಳಿಯ ಮೇಲೆ ಜಾರಿ
+Blue Hoarding|ನೀಲಿ ಫಲಕ
+Push into it to run on it|ಅದರ ಕಡೆ ಒತ್ತಿ, ಅದರ ಮೇಲೆ ಓಡಿ
+Pulls coins to you|ನಾಣ್ಯಗಳನ್ನು ಸೆಳೆಯುತ್ತದೆ
+Saves you from one crash|ಒಂದು ಡಿಕ್ಕಿಯಿಂದ ಕಾಪಾಡುತ್ತದೆ
+Counts twice for a while|ಸ್ವಲ್ಪ ಹೊತ್ತು ಎರಡರಷ್ಟು ಅಂಕ
+Filter Coffee|ಫಿಲ್ಟರ್ ಕಾಫಿ
+Smash through anything|ಏನಿದ್ದರೂ ನುಗ್ಗಿ
+Auto Key|ಆಟೋ ಕೀ
+Hop in and drive|ಹತ್ತಿ ಓಡಿಸಿ
+Fly above the traffic|ವಾಹನಗಳ ಮೇಲೆ ಹಾರಿ
+Electric Cycle|ಎಲೆಕ್ಟ್ರಿಕ್ ಸೈಕಲ್
+Electric Cycle!|ಎಲೆಕ್ಟ್ರಿಕ್ ಸೈಕಲ್!
+Pedalling charges your battery|ತುಳಿದರೆ ಬ್ಯಾಟರಿ ಚಾರ್ಜ್ ಆಗುತ್ತದೆ
+Hoverboard|ತೇಲುವ ಹಲಗೆ
+Hoverboard!|ತೇಲುವ ಹಲಗೆ!
+Glide over anything low|ತಗ್ಗಾದ ಎಲ್ಲದರ ಮೇಲೂ ತೇಲಿ
+Double-Decker|ಡಬಲ್ ಡೆಕ್ಕರ್
+Run up the yellow ramp|ಹಳದಿ ಇಳಿಜಾರಿನ ಮೇಲೆ ಓಡಿ
+Cargo Lifter|ಸರಕು ವಾಹನ
+Slide under it|ಅದರ ಕೆಳಗೆ ಜಾರಿ
+Lift Drone|ಎತ್ತುವ ಡ್ರೋನ್
+Jump and hold on|ಜಿಗಿದು ಹಿಡಿದುಕೊಳ್ಳಿ
+Run up the ramp|ಇಳಿಜಾರಿನ ಮೇಲೆ ಓಡಿ
+Flower Cart|ಹೂವಿನ ಗಾಡಿ
+Pass behind it|ಅದರ ಹಿಂದಿನಿಂದ ಹೋಗಿ
+Metro Roof|ಮೆಟ್ರೋ ಛಾವಣಿ
+Low Beam|ತಗ್ಗಿನ ತೊಲೆ
+Slide under it on the train roof|ರೈಲಿನ ಛಾವಣಿ ಮೇಲೆ ಅದರ ಕೆಳಗೆ ಜಾರಿ
+Bus Bays|ಬಸ್ ನಿಲುಗಡೆ
+A horn means one is pulling out|ಹಾರ್ನ್ ಕೇಳಿದರೆ ಒಂದು ಬಸ್ ಹೊರಡುತ್ತಿದೆ
+Sprinkler|ನೀರಿನ ಕಾರಂಜಿ
+Slide under the water|ನೀರಿನ ಕೆಳಗೆ ಜಾರಿ
+Joggers|ಓಡುವವರು
+Do not bump into them|ಅವರಿಗೆ ಡಿಕ್ಕಿ ಹೊಡೆಯಬೇಡಿ
+Falling Rocks|ಬೀಳುವ ಬಂಡೆ
+Watch for the glowing ring|ಹೊಳೆಯುವ ಉಂಗುರ ಗಮನಿಸಿ
+Rolling Boulder|ಉರುಳುವ ಬಂಡೆ
+Change lanes|ಸಾಲು ಬದಲಿಸಿ
+Waves|ಅಲೆಗಳು
+Stay right, or jump|ಬಲಕ್ಕಿರಿ, ಇಲ್ಲವೇ ಜಿಗಿಯಿರಿ
+Swipe sideways to change lanes|ಸಾಲು ಬದಲಿಸಲು ಪಕ್ಕಕ್ಕೆ ಸ್ವೈಪ್ ಮಾಡಿ
+Swipe up to jump|ಜಿಗಿಯಲು ಮೇಲೆ ಸ್ವೈಪ್ ಮಾಡಿ
+Swipe down to slide|ಜಾರಲು ಕೆಳಗೆ ಸ್ವೈಪ್ ಮಾಡಿ
+Left and right to change lanes|ಸಾಲು ಬದಲಿಸಲು ಎಡ ಬಲ ಒತ್ತಿ
+Up to jump|ಜಿಗಿಯಲು ಮೇಲಿನ ಬಾಣ
+Down to slide|ಜಾರಲು ಕೆಳಗಿನ ಬಾಣ
+Back Home|ಮನೆಗೆ ವಾಪಸ್
+Welcome|ಸ್ವಾಗತ
+Not Now|ಈಗ ಬೇಡ
+in the game|ಆಟದಲ್ಲಿ
+Bus to Hosapete Junction|ಹೊಸಪೇಟೆ ಜಂಕ್ಷನ್‌ಗೆ ಬಸ್
+Train to Bengaluru|ಬೆಂಗಳೂರಿಗೆ ರೈಲು
+Mysuru Road|ಮೈಸೂರು ರಸ್ತೆ
+Tumakuru Road|ತುಮಕೂರು ರಸ್ತೆ
+Hassan Road|ಹಾಸನ ರಸ್ತೆ

@@ -1,0 +1,222 @@
+chapter #|ಅಧ್ಯಾಯ #
+one star|ಒಂದು ನಕ್ಷತ್ರ
+two stars|ಎರಡು ನಕ್ಷತ್ರ
+three stars|ಮೂರು ನಕ್ಷತ್ರ
+Whitefield Techie|ವೈಟ್‌ಫೀಲ್ಡ್ ಟೆಕ್ಕಿ
+Monsoon Yellow|ಮಳೆಗಾಲದ ಹಳದಿ
+Mysuru Silk|ಮೈಸೂರು ರೇಷ್ಮೆ
+Dasara Gold|ದಸರಾ ಚಿನ್ನ
+Koramangala Neon|ಕೋರಮಂಗಲ ನಿಯಾನ್
+Malleshwaram Morning|ಮಲ್ಲೇಶ್ವರಂ ಮುಂಜಾನೆ
+Namma Metro Operator|ನಮ್ಮ ಮೆಟ್ರೋ ಚಾಲಕಿ
+Ilkal Saree|ಇಳಕಲ್ ಸೀರೆ
+Karavali Coast|ಕರಾವಳಿ
+Mysuru Peta|ಮೈಸೂರು ಪೇಟ
+Stand-Up Ready|ಆಫೀಸಿಗೆ ಸಿದ್ಧ
+Gully Cricket|ಗಲ್ಲಿ ಕ್ರಿಕೆಟ್
+Dasara Raja|ದಸರಾ ರಾಜ
+Indiranagar Neon|ಇಂದಿರಾನಗರ ನಿಯಾನ್
+Kodava Kupya|ಕೊಡವ ಕುಪ್ಯ
+Dharwad Kurta|ಧಾರವಾಡ ಜುಬ್ಬ
+Toy Shop Blue|ಗೊಂಬೆ ಅಂಗಡಿ ನೀಲಿ
+Auto Driver|ಆಟೋ ಚಾಲಕ
+Post Box Red|ಅಂಚೆ ಪೆಟ್ಟಿಗೆ ಕೆಂಪು
+Brass Lamp|ಹಿತ್ತಾಳೆ ದೀಪ
+Dasara Drum|ದಸರಾ ನಗಾರಿ
+Space Age Silver|ಬಾಹ್ಯಾಕಾಶ ಬೆಳ್ಳಿ
+Namma Metro Purple|ನಮ್ಮ ಮೆಟ್ರೋ ನೇರಳೆ
+Site Boss|ಕಟ್ಟಡದ ಮೇಸ್ತ್ರಿ
+Metro Tunneller|ಮೆಟ್ರೋ ಸುರಂಗಗಾರ
+Shivajinagar Welder|ಶಿವಾಜಿನಗರ ವೆಲ್ಡರ್
+Kolar Granite|ಕೋಲಾರ ಗ್ರಾನೈಟ್
+Dasara Guard|ದಸರಾ ಕಾವಲುಗಾರ
+Monsoon Crew|ಮಳೆಗಾಲದ ತಂಡ
+Night Shift Neon|ರಾತ್ರಿ ಪಾಳಿ ನಿಯಾನ್
+Delivery Orange|ಡೆಲಿವರಿ ಕಿತ್ತಳೆ
+Auto Green|ಆಟೋ ಹಸಿರು
+Raincoat Yellow|ರೇನ್‌ಕೋಟ್ ಹಳದಿ
+Bus Blue|ಬಸ್ ನೀಲಿ
+Midnight|ಮಧ್ಯರಾತ್ರಿ
+Combos last # seconds, not #|ಕಾಂಬೊ #2 ಅಲ್ಲ, #1 ಸೆಕೆಂಡ್ ಉಳಿಯುತ್ತದೆ
+Out of Order Time|ಸಮಯ ಮುಗಿದಿದೆ
+last day|ಕೊನೆಯ ದಿನ
+# days left|# ದಿನ ಉಳಿದಿದೆ
+On time|ಸಮಯಕ್ಕೆ ಸರಿಯಾಗಿ
+Late, so half the reward|ತಡ, ಅದಕ್ಕೆ ಅರ್ಧ ಬಹುಮಾನ
+Speed|ವೇಗ
+Hampi Road|ಹಂಪಿ ರಸ್ತೆ
+Belagavi Road|ಬೆಳಗಾವಿ ರಸ್ತೆ
+North Karnataka|ಉತ್ತರ ಕರ್ನಾಟಕ
+Vijayapura Road|ವಿಜಯಪುರ ರಸ್ತೆ
+Coast Road|ಕರಾವಳಿ ರಸ್ತೆ
+Ankola|ಅಂಕೋಲಾ
+Madikeri Road|ಮಡಿಕೇರಿ ರಸ್ತೆ
+Madikeri|ಮಡಿಕೇರಿ
+Belur Road|ಬೇಲೂರು ರಸ್ತೆ
+Malnad|ಮಲೆನಾಡು
+Shivamogga Road|ಶಿವಮೊಗ್ಗ ರಸ್ತೆ
+Kalaburagi Road|ಕಲಬುರಗಿ ರಸ್ತೆ
+Bidar Road|ಬೀದರ್ ರಸ್ತೆ
+Ballari Road|ಬಳ್ಳಾರಿ ರಸ್ತೆ
+Chikkaballapura District|ಚಿಕ್ಕಬಳ್ಳಾಪುರ ಜಿಲ್ಲೆ
+Old Madras Road|ಹಳೆ ಮದ್ರಾಸ್ ರಸ್ತೆ
+Kolar District|ಕೋಲಾರ ಜಿಲ್ಲೆ
+Devanahalli|ದೇವನಹಳ್ಳಿ
+Hoskote|ಹೊಸಕೋಟೆ
+Yellow|ಹಳದಿ
+Yellow Line|ಹಳದಿ ಮಾರ್ಗ
+Green Line|ಹಸಿರು ಮಾರ್ಗ
+Purple Line|ನೇರಳೆ ಮಾರ್ಗ
+Yellow Line, then Green Line|ಹಳದಿ ಮಾರ್ಗ, ನಂತರ ಹಸಿರು ಮಾರ್ಗ
+Green Line, then Yellow Line|ಹಸಿರು ಮಾರ್ಗ, ನಂತರ ಹಳದಿ ಮಾರ್ಗ
+Yellow Line, then Green|ಹಳದಿ ಮಾರ್ಗ, ನಂತರ ಹಸಿರು
+Green Line, then Yellow|ಹಸಿರು ಮಾರ್ಗ, ನಂತರ ಹಳದಿ
+Silk Board, via RV Road|ಸಿಲ್ಕ್ ಬೋರ್ಡ್, ಆರ್.ವಿ. ರಸ್ತೆ ಮೂಲಕ
+Electronic City, via RV Road|ಎಲೆಕ್ಟ್ರಾನಿಕ್ ಸಿಟಿ, ಆರ್.ವಿ. ರಸ್ತೆ ಮೂಲಕ
+Tumakuru Road, almost home|ತುಮಕೂರು ರಸ್ತೆ, ಮನೆ ಹತ್ತಿರ
+Tumakuru Road, the road divides ahead|ತುಮಕೂರು ರಸ್ತೆ, ಮುಂದೆ ದಾರಿ ಕವಲಾಗುತ್ತದೆ
+You changed at RV Road|ಆರ್.ವಿ. ರಸ್ತೆಯಲ್ಲಿ ರೈಲು ಬದಲಿಸಿದಿರಿ
+Dodge the marked lanes|ಗುರುತಿಟ್ಟ ಸಾಲುಗಳಿಂದ ತಪ್ಪಿಸಿಕೊಳ್ಳಿ
+Jump yellow, slide under blue|ಹಳದಿಗೆ ಜಿಗಿಯಿರಿ, ನೀಲಿಗೆ ಜಾರಿ
+Leave the red lane|ಕೆಂಪು ಸಾಲು ಬಿಡಿ
+Chase Survived|ಅಟ್ಟಾಟದಿಂದ ಪಾರಾದಿರಿ
+Perfect Escape|ಅದ್ಭುತ ಪಾರು
+Loading both games|ಎರಡೂ ಆಟಗಳು ಸಿದ್ಧವಾಗುತ್ತಿವೆ
+Player #|ಆಟಗಾರ #
+Arrow keys, and Right Shift or Enter|ಬಾಣದ ಕೀಗಳು, ಬಲ Shift ಅಥವಾ Enter
+A, D, W, S, and E|A, D, W, S ಮತ್ತು E
+One road, two runners. The last one still running wins.|ಒಂದೇ ದಾರಿ, ಇಬ್ಬರು ಓಟಗಾರರು. ಕೊನೆಯವರೆಗೆ ಓಡಿದವರೇ ಗೆದ್ದಂತೆ.
+The last key is the Steam Turbo. Press P to pause.|ಕೊನೆಯ ಕೀ ಸ್ಟೀಮ್ ಟರ್ಬೊಗೆ. ನಿಲ್ಲಿಸಲು P ಒತ್ತಿ.
+The last key is the Steam Turbo, or the parcel for Dabba. Press P to pause.|ಕೊನೆಯ ಕೀ ಸ್ಟೀಮ್ ಟರ್ಬೊಗೆ, ಡಬ್ಬ ಆದರೆ ಪಾರ್ಸೆಲ್‌ಗೆ. ನಿಲ್ಲಿಸಲು P ಒತ್ತಿ.
+Swap Sides|ಬದಿ ಬದಲಿಸಿ
+Start|ಶುರು ಮಾಡಿ
+Go|ಓಡಿ
+A Draw|ಸಮಬಲ
+Player # Wins!|ಆಟಗಾರ # ಗೆದ್ದರು!
+Rematch|ಮತ್ತೊಂದು ಪಂದ್ಯ
+Side by side|ಅಕ್ಕಪಕ್ಕ
+Player # leads by # m|ಆಟಗಾರ # ಮುಂದೆ, # ಮೀ
+Player # ran # m, Player # ran # m.|ಆಟಗಾರ # ಓಡಿದ್ದು # ಮೀ, ಆಟಗಾರ # ಓಡಿದ್ದು # ಮೀ.
+Player # is out after # m.|ಆಟಗಾರ # ಸಿಕ್ಕಿಬಿದ್ದರು, # ಮೀ ನಂತರ.
+First to the end of the road.|ದಾರಿಯ ಕೊನೆ ಮೊದಲು ತಲುಪಿದವರು.
+# m apart|# ಮೀ ಅಂತರ
+The runner had to give up the OTP.|ಓಟಗಾರ OTP ಕೊಡಲೇಬೇಕಾಯಿತು.
+Caught after # seconds.|# ಸೆಕೆಂಡ್‌ಗೆ ಸಿಕ್ಕಿಬಿದ್ದರು.
+The dosa went cold before Dabba could catch up.|ಡಬ್ಬ ಹಿಡಿಯುವ ಮೊದಲೇ ದೋಸೆ ತಣ್ಣಗಾಯಿತು.
+Warming up the graphics|ಚಿತ್ರಗಳು ಸಿದ್ಧವಾಗುತ್ತಿವೆ
+Tuning for your screen|ನಿಮ್ಮ ಪರದೆಗೆ ಹೊಂದಿಸಲಾಗುತ್ತಿದೆ
+# in a Row!|ಸತತ #!
+Swipe Up Again in the Air|ಗಾಳಿಯಲ್ಲಿ ಮತ್ತೆ ಮೇಲಕ್ಕೆ ಸ್ವೈಪ್ ಮಾಡಿ
+Press Jump Again in the Air|ಗಾಳಿಯಲ್ಲಿ ಮತ್ತೆ ಜಿಗಿತ ಒತ್ತಿ
+A trick, for extra points|ಸಾಹಸಕ್ಕೆ ಹೆಚ್ಚು ಅಂಕ
+Spare Heat, Battery +#%|ಹೆಚ್ಚುವರಿ ಶಾಖ, ಬ್ಯಾಟರಿ +#%
+Dosa Heat|ದೋಸೆಯ ಶಾಖ
+Idli Heat|ಇಡ್ಲಿಯ ಶಾಖ
+Vada Heat|ವಡೆಯ ಶಾಖ
+Double-tap for the Steam Turbo|ಸ್ಟೀಮ್ ಟರ್ಬೊಗೆ ಎರಡು ಸಲ ತಟ್ಟಿ
+Press E for the Steam Turbo|ಸ್ಟೀಮ್ ಟರ್ಬೊಗೆ E ಒತ್ತಿ
+Drones, Slide!|ಡ್ರೋನ್‌ಗಳು, ಜಾರಿ!
+Drone, Slide!|ಡ್ರೋನ್, ಜಾರಿ!
+Ahead of Your Best Run|ನಿಮ್ಮ ಅತ್ಯುತ್ತಮ ಓಟಕ್ಕಿಂತ ಮುಂದೆ
+Past # m|# ಮೀ ದಾಟಿದಿರಿ
+He Went Left|ಎಡಕ್ಕೆ ಹೋದರು
+He Went Right|ಬಲಕ್ಕೆ ಹೋದರು
+Coffee Blossom Honey|ಕಾಫಿ ಹೂವಿನ ಜೇನು
+A basket of blossoms has to go back to the hills that grew it.|ಒಂದು ಬುಟ್ಟಿ ಹೂವು ತಾನು ಬೆಳೆದ ಬೆಟ್ಟಕ್ಕೇ ಮರಳಬೇಕು.
+The coffee grower|ಕಾಫಿ ಬೆಳೆಗಾರರು
+The First OTP|ಮೊದಲ OTP
+Inside is the very first OTP, printed on paper. Dabba must never see it.|ಕಾಗದದಲ್ಲಿ ಮುದ್ರಿಸಿದ ಮೊಟ್ಟಮೊದಲ OTP ಒಳಗಿದೆ. ಡಬ್ಬ ಇದನ್ನು ನೋಡಲೇಬಾರದು.
+Nobody is allowed to say|ಯಾರೂ ಹೇಳುವಂತಿಲ್ಲ
+Loading the city|ನಗರ ಸಿದ್ಧವಾಗುತ್ತಿದೆ
+Charging the robots|ರೋಬೋಟ್‌ಗಳು ಚಾರ್ಜ್ ಆಗುತ್ತಿವೆ
+Packing your order|ನಿಮ್ಮ ಆರ್ಡರ್ ಕಟ್ಟುತ್ತಿದ್ದೇವೆ
+The graphics driver restarted.|ಗ್ರಾಫಿಕ್ಸ್ ಮತ್ತೆ ಶುರುವಾಯಿತು.
+Reload the Game|ಆಟವನ್ನು ಮತ್ತೆ ತೆರೆಯಿರಿ
+Swipe to steer and jump. Tap the parcel button to throw a parcel, straight ahead in your lane. A hit slows the runner down. You fit under low things.|ತಿರುಗಲು ಮತ್ತು ಜಿಗಿಯಲು ಸ್ವೈಪ್ ಮಾಡಿ. ಪಾರ್ಸೆಲ್ ಗುಂಡಿ ತಟ್ಟಿದರೆ ನಿಮ್ಮ ಸಾಲಿನಲ್ಲಿ ನೇರವಾಗಿ ಎಸೆಯುತ್ತೀರಿ. ತಗುಲಿದರೆ ಓಟಗಾರ ನಿಧಾನವಾಗುತ್ತಾರೆ. ತಗ್ಗಿನ ವಸ್ತುಗಳ ಕೆಳಗೆ ನೀವು ಹೋಗಬಹುದು.
+Steer and jump as usual. Press E or Shift to throw a parcel, straight ahead in your lane. A hit slows the runner down. You fit under low things.|ಎಂದಿನಂತೆ ತಿರುಗಿ, ಜಿಗಿಯಿರಿ. E ಅಥವಾ Shift ಒತ್ತಿದರೆ ನಿಮ್ಮ ಸಾಲಿನಲ್ಲಿ ನೇರವಾಗಿ ಪಾರ್ಸೆಲ್ ಎಸೆಯುತ್ತೀರಿ. ತಗುಲಿದರೆ ಓಟಗಾರ ನಿಧಾನವಾಗುತ್ತಾರೆ. ತಗ್ಗಿನ ವಸ್ತುಗಳ ಕೆಳಗೆ ನೀವು ಹೋಗಬಹುದು.
+Order # in #, # direct hits.|ಆರ್ಡರ್ #, # ಸಮಯದಲ್ಲಿ, # ನೇರ ಹೊಡೆತ.
+Order # in #, one direct hit.|ಆರ್ಡರ್ #, # ಸಮಯದಲ್ಲಿ, ಒಂದು ನೇರ ಹೊಡೆತ.
+You took #, with # seconds to spare.|# ಸಮಯ ತೆಗೆದುಕೊಂಡಿರಿ, # ಸೆಕೆಂಡ್ ಉಳಿದಿತ್ತು.
+Unknown|ಗೊತ್ತಿಲ್ಲ
+Tap the menu with three dots.|ಮೂರು ಚುಕ್ಕಿಯ ಮೆನು ತಟ್ಟಿ.
+Open this page in Chrome.|ಈ ಪುಟವನ್ನು Chrome ನಲ್ಲಿ ತೆರೆಯಿರಿ.
+Choose Add to Home Screen, then Add.|Add to Home Screen ಆರಿಸಿ, ನಂತರ Add ಒತ್ತಿ.
+Choose Add to Home Screen, then Install.|Add to Home Screen ಆರಿಸಿ, ನಂತರ Install ಒತ್ತಿ.
+Version # is a # KB download, and you are on mobile data.|ಆವೃತ್ತಿ #, # ಕೆಬಿ ಡೌನ್‌ಲೋಡ್. ನೀವು ಮೊಬೈಲ್ ಡೇಟಾದಲ್ಲಿದ್ದೀರಿ.
+not enough|ಸಾಲದು
+not enough coins|ನಾಣ್ಯ ಸಾಲದು
+best #|ಅತ್ಯುತ್ತಮ #
+One level so far: #% faster, #% more traffic, points x#.|ಇಲ್ಲಿಯವರೆಗೆ ಒಂದು ಹಂತ: #% ವೇಗ, #% ಹೆಚ್ಚು ವಾಹನ, ಅಂಕ x#.
+# levels so far: #% faster, #% more traffic, points x#.|ಇಲ್ಲಿಯವರೆಗೆ # ಹಂತ: #% ವೇಗ, #% ಹೆಚ್ಚು ವಾಹನ, ಅಂಕ x#.
+The sky follows Bengaluru and each town.|ಬೆಂಗಳೂರು ಮತ್ತು ಪ್ರತಿ ಊರಿನ ನಿಜವಾದ ಆಕಾಶ ಕಾಣುತ್ತದೆ.
+Bonus banked|ಬೋನಸ್ ಜೋಪಾನ
+goal reached|ಗುರಿ ತಲುಪಿದಿರಿ
+# points is the next goal|# ಅಂಕ ಮುಂದಿನ ಗುರಿ
+Dabba Delivered Order #|ಡಬ್ಬ ಆರ್ಡರ್ # ತಲುಪಿಸಿತು
+# km Journey|# ಕಿ.ಮೀ ಪ್ರಯಾಣ
+Outlasted Dabba|ಡಬ್ಬನಿಗಿಂತ ಹೆಚ್ಚು ಓಡಿದಿರಿ
+I scored # in Namma Bot Run.|ನಮ್ಮ ಬಾಟ್ ರನ್‌ನಲ್ಲಿ ನನಗೆ # ಅಂಕ ಬಂದಿದೆ.
+Can you beat it?|ನೀವು ಮೀರಿಸ್ತೀರಾ?
+Owned|ನಿಮ್ಮದು
+Day # of #|ದಿನ #, ಒಟ್ಟು #
+Home, sweet home|ನಮ್ಮೂರೇ ನಮಗೆ ಚೆಂದ
+Your destination|ನಿಮ್ಮ ಗುರಿ
+Pay # Gold Coins and carry on from this spot.|# ಚಿನ್ನದ ನಾಣ್ಯ ಕೊಟ್ಟು ಇಲ್ಲಿಂದಲೇ ಮುಂದುವರಿಯಿರಿ.
+Pay half of your Metro Tokens and carry on from this spot.|ನಿಮ್ಮ ಮೆಟ್ರೋ ಟೋಕನ್‌ಗಳಲ್ಲಿ ಅರ್ಧ ಕೊಟ್ಟು ಇಲ್ಲಿಂದಲೇ ಮುಂದುವರಿಯಿರಿ.
+Pay a quarter of your Metro Tokens and carry on from this spot.|ನಿಮ್ಮ ಮೆಟ್ರೋ ಟೋಕನ್‌ಗಳಲ್ಲಿ ಕಾಲು ಭಾಗ ಕೊಟ್ಟು ಇಲ್ಲಿಂದಲೇ ಮುಂದುವರಿಯಿರಿ.
+This is your last chance.|ಇದು ಕೊನೆಯ ಅವಕಾಶ.
+The next one costs #.|ಮುಂದಿನ ಬಾರಿ #.
+The next one costs half.|ಮುಂದಿನ ಬಾರಿ ಅರ್ಧ.
+The sun is coming out|ಬಿಸಿಲು ಬರುತ್ತಿದೆ
+The sky is clearing|ಆಕಾಶ ತಿಳಿಯಾಗುತ್ತಿದೆ
+The night sky is clearing|ರಾತ್ರಿಯ ಆಕಾಶ ತಿಳಿಯಾಗುತ್ತಿದೆ
+Clouds are rolling in|ಮೋಡ ಕವಿಯುತ್ತಿದೆ
+Here comes the rain|ಮಳೆ ಬಂತು
+Wrong. Try Again|ತಪ್ಪು. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ
+Select All the Autos|ಎಲ್ಲಾ ಆಟೋಗಳನ್ನು ಆರಿಸಿ
+Customer is moving. Following customer.|ಗ್ರಾಹಕರು ಓಡುತ್ತಿದ್ದಾರೆ. ಹಿಂಬಾಲಿಸುತ್ತಿದೆ.
+Left and Right change lanes|ಎಡ, ಬಲ ಒತ್ತಿದರೆ ಸಾಲು ಬದಲಾಗುತ್ತದೆ
+Up jumps|ಮೇಲೆ ಒತ್ತಿದರೆ ಜಿಗಿತ
+Down slides|ಕೆಳಗೆ ಒತ್ತಿದರೆ ಜಾರುವಿಕೆ
+Coming Later Today|ಇಂದು ಆಮೇಲೆ
+Clue Found|ಸುಳಿವು ಸಿಕ್ಕಿತು
+This game needs 3D graphics (WebGL 2), and this browser has it switched off or does not have it. Try an up-to-date Chrome, Edge, Firefox or Safari, and make sure graphics acceleration is on in its settings.|ಈ ಆಟಕ್ಕೆ 3D ಗ್ರಾಫಿಕ್ಸ್ (WebGL 2) ಬೇಕು. ಈ ಬ್ರೌಸರ್‌ನಲ್ಲಿ ಅದು ಇಲ್ಲ ಅಥವಾ ಆಫ್ ಆಗಿದೆ. ಹೊಸ Chrome, Edge, Firefox ಅಥವಾ Safari ಬಳಸಿ, ಸೆಟ್ಟಿಂಗ್ಸ್‌ನಲ್ಲಿ ಗ್ರಾಫಿಕ್ಸ್ ವೇಗವರ್ಧನೆ ಆನ್ ಇದೆಯೇ ನೋಡಿ.
+Points x#, change it any time|ಅಂಕ x#, ಯಾವಾಗ ಬೇಕಾದರೂ ಬದಲಿಸಿ
+Kavya has to stay free for # seconds.|ಕಾವ್ಯ # ಸೆಕೆಂಡ್ ಸಿಕ್ಕಿಬೀಳಬಾರದು.
+Kiran has to stay free for # seconds.|ಕಿರಣ್ # ಸೆಕೆಂಡ್ ಸಿಕ್ಕಿಬೀಳಬಾರದು.
+Buguri has to stay free for # seconds.|ಬುಗುರಿ # ಸೆಕೆಂಡ್ ಸಿಕ್ಕಿಬೀಳಬಾರದು.
+Bhadra has to stay free for # seconds.|ಭದ್ರ # ಸೆಕೆಂಡ್ ಸಿಕ್ಕಿಬೀಳಬಾರದು.
+Dabba has to catch up, and can throw parcels.|ಡಬ್ಬ ಹಿಡಿಯಬೇಕು, ಪಾರ್ಸೆಲ್ ಎಸೆಯಬಹುದು.
+Side by side on one keyboard.|ಒಂದೇ ಕೀಬೋರ್ಡ್‌ನಲ್ಲಿ ಅಕ್ಕಪಕ್ಕ.
+Race, or let one player drive Dabba.|ಪಂದ್ಯ ಓಡಿ, ಅಥವಾ ಒಬ್ಬರು ಡಬ್ಬನನ್ನು ಓಡಿಸಿ.
+# MB|# ಎಂಬಿ
+# KB|# ಕೆಬಿ
+# min|# ನಿಮಿಷ
+#½ min|#½ ನಿಮಿಷ
+for #|ಬೆಲೆ #
+Run # metres|# ಮೀಟರ್ ಓಡಿ
+Collect # Hot Dosas, Idlis or Vadas|# ಬಿಸಿ ದೋಸೆ, ಇಡ್ಲಿ ಅಥವಾ ವಡೆ ಸಂಗ್ರಹಿಸಿ
+Pick up # Battery Cells|# ಬ್ಯಾಟರಿ ಸೆಲ್ ಎತ್ತಿಕೊಳ್ಳಿ
+Wall-run along # Hoarding|# ಜಾಹೀರಾತು ಫಲಕದ ಮೇಲೆ ಓಡಿ
+Wall-run along # Hoardings|# ಜಾಹೀರಾತು ಫಲಕಗಳ ಮೇಲೆ ಓಡಿ
+Grab # Filter Coffee|# ಫಿಲ್ಟರ್ ಕಾಫಿ ಹಿಡಿಯಿರಿ
+Grab # Filter Coffees|# ಫಿಲ್ಟರ್ ಕಾಫಿ ಹಿಡಿಯಿರಿ
+Ride # Auto|# ಆಟೋ ಹತ್ತಿ
+Ride # Autos|# ಆಟೋ ಹತ್ತಿ
+Send # obstacles flying|# ಅಡೆತಡೆ ಹಾರಿಸಿ
+Fire the Steam Turbo once|ಸ್ಟೀಮ್ ಟರ್ಬೊ ಒಮ್ಮೆ ಬಳಸಿ
+Fire the Steam Turbo # times|ಸ್ಟೀಮ್ ಟರ್ಬೊ # ಸಲ ಬಳಸಿ
+Use # Jetpack|# ಜೆಟ್‌ಪ್ಯಾಕ್ ಬಳಸಿ
+Use # Jetpacks|# ಜೆಟ್‌ಪ್ಯಾಕ್ ಬಳಸಿ
+Collect # Gold Coins in a single run|ಒಂದೇ ಓಟದಲ್ಲಿ # ಚಿನ್ನದ ನಾಣ್ಯ ಸಂಗ್ರಹಿಸಿ
+Slide under # Closing Gate|ಮುಚ್ಚುತ್ತಿರುವ # ಗೇಟ್ ಕೆಳಗೆ ಜಾರಿ
+Slide under # Closing Gates|ಮುಚ್ಚುತ್ತಿರುವ # ಗೇಟ್‌ಗಳ ಕೆಳಗೆ ಜಾರಿ
+Land # Tricks in the Air|ಗಾಳಿಯಲ್ಲಿ # ಸಾಹಸ ಮುಗಿಸಿ
+to the Finish|ಕೊನೆಯವರೆಗೆ
+Kannada Could Not Load|ಕನ್ನಡ ತೆರೆಯಲಾಗಲಿಲ್ಲ
+Check your connection and try again|ಇಂಟರ್ನೆಟ್ ನೋಡಿ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ
+Namma|ನಮ್ಮ
+Bot Run|ಬಾಟ್ ರನ್
+The market hall, the mall and the airport run more smoothly on slower devices.|ಮಾರುಕಟ್ಟೆ, ಮಾಲ್ ಮತ್ತು ವಿಮಾನ ನಿಲ್ದಾಣ ಈಗ ನಿಧಾನ ಸಾಧನಗಳಲ್ಲೂ ಸರಾಗವಾಗಿ ಓಡುತ್ತವೆ.
+Sharing your result works every time, even if you have not opened the dressing room.|ಉಡುಪಿನ ಕೋಣೆ ತೆರೆಯದಿದ್ದರೂ ಫಲಿತಾಂಶ ಹಂಚಿಕೊಳ್ಳುವುದು ಈಗ ಪ್ರತಿ ಬಾರಿ ಕೆಲಸ ಮಾಡುತ್ತದೆ.
+Power Cut|ಕರೆಂಟ್ ಇಲ್ಲ

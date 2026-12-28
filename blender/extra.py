@@ -306,6 +306,7 @@ def gullies():
 
 
 def heap(k, x, y, z, r, h, c, n=60):
+    n = int(n * .6)
     k.lathe([(0, h), (r * .35, h * .74), (r * .75, h * .28), (r, 0)], (x, y, z), P(c, .85), 18)
     for i in range(n): q = math.sqrt((i + .5) / n); a = i * 2.4; k.sph(r * .13, (x + r * q * cos(a), y + r * q * sin(a), z + h * (1 - q) ** .9 + .01), P(c, .8, jit=.1), 5)
 

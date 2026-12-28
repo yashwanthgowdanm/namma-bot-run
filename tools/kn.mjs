@@ -1,0 +1,3 @@
+// Join src/kn/*.txt into one file of words for the page, and stop when a line is broken.
+import fs from 'fs';
+export function words() { const D = {}, bad = []; for (const f of fs.readdirSync('src/kn').sort()) for (const l of fs.readFileSync('src/kn/' + f, 'utf8').split('\n')) { if (!l.trim()) continue; const i = l.indexOf('|'); if (i < 1 || !l.slice(i + 1).trim()) { bad.push(f + ': ' + l); continue; } const k = l.slice(0, i).trim(), v = l.slice(i + 1).trim(); if (D[k] && D[k] !== v) bad.push(`${f}: two meanings for "${k}"`); D[k] ??= v; if ((k.match(/#/g) || []).length < (v.match(/#/g) || []).length) bad.push(f + ': more numbers than the English: ' + l); } return { D, bad }; }
