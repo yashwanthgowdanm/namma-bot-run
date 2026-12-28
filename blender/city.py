@@ -6,7 +6,7 @@ from nbk import *
 from cast import SG, sign, BLK, CHR, GLS, RIM, RUB, HEAD, TAIL, AMB, wheel
 K = {}
 def kit(n, seed=1):
-    k = Kit(n, seed); K[n] = k; return k
+    k = Kit(n, seed); k.auto = dress(n); K[n] = k; return k
 LAMP, WARM = St('#ffd9a0', e=5, night=True), St('#ffb35c', e=2.4, night=True)
 CONC, CONC2, STEEL, WOOD, WOOD2 = St('#b9b4aa', .85), St('#98948c', .9), St('#6d747d', .4, .7), St('#7a4a26', .7), St('#a87443', .7)
 def P(c, r=.72, **q): return St(c, r, **q)

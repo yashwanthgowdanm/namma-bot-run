@@ -47,7 +47,40 @@ def S(x=1, y=None, z=None):
     return Matrix.Diagonal((x, y, z, 1))
 
 
+# The sixteen painted surfaces of surfaces.py: number, and how many metres one picture covers
+SURF = {n: (i, m) for i, (n, m) in enumerate([('plaster', 4.), ('brick', 2.4), ('ashlar', 3.2), ('rubble', 3.), ('concrete', 4.), ('planks', 2.), ('tiles', 2.4), ('shutter', 1.6), ('rock', 7.), ('bark', 1.6), ('frieze', 3.2), ('tilefloor', 2.4), ('panel', 3.), ('laterite', 2.4), ('straw', 1.6), ('turf', 5.)])}
+def X(name, col='#ffffff', jit=0., lit=0, turn=False, at=None):
+    """A painted surface. lit: 1 may carry light strips in 2050, 2 is an old monument, lit warmly at night. turn: lay the picture on its side. at: (u, v) shift in metres."""
+    s = St(col, .9, mat='tex', jit=jit); s.sid, s.tile = SURF[name]; s.lit, s.turn, s.at = lit, turn, at; return s
+
+
+def dress(name):
+    """Which painted surface the plain colours of an older model should become. Small things, moving things and shiny things stay plain."""
+    import re, colorsys
+    if re.match(r'^(auto|taxi|car|bus|bus2|tanker|scooter|foodtruck|metro|coach|loco|coco|police|hover|airtaxi|towtruck|people|ppl|hum|cow|dog|deer|butterfly|pc_|fl_|sgn_|tb_|arrow|gt\d|sky|drone|dab|coin|token|battery|lamp|f_|x_|nt\d|flykit|holo|wave|lakewater|river|canal|waterfall|jogfall|flowers|grass|hedge|stringlights|bunting|marigold|garland|laundry|umbrella|beachumb|surf|volley|net|boat|baggage|luggage|parcel|clue|cycle|board|ebike|hboard|toyhorse|tow|office|otp|afc|scan|cone|jersey|barricade|hoard|crash|rail|wallrun|ramp|pit|horing|g_)', name): return None
+    rock = re.match(r'^(boulder|hillrock|rockhill|rockfall|rollstone|hillfort|nandirock|omcliff|badami|basalt|ghatwall|mullaya)', name); hill = re.match(r'^(hillgreen|estate|rajaseat)', name); tree = re.match(r'^(raintree|gulmohar|jacaranda|tabebuia|neem|palm|areca|bamboo|banana|coffeebush|log|branch)', name)
+    stone = re.match(r'^(vidhana|church|stmarks|gopuram|hgopuram|mantapa|chariot|ruin|fallenpillar|lintel|fort|golgumbaz|ibrahim|gulfort|bidfort|belgate|dvhgate|kolaramma|hoysala|suvarna|univ|bandstand|steptank|dam|tipupalace|murugopura|udupimath|library|mysorepalace|bpalace|redcourt|bridge|riverbridge|bull|kempegowda|chennamma)', name)
+    def pick(st, size):
+        if st.m or st.e is not None or st.r < .55 or getattr(st, 'mark', 0): return st
+        a, b = sorted(size)[::-1][:2]
+        if a < .8 or b < .3: return st
+        h, l, s = colorsys.rgb_to_hls(*[min(1, max(0, c)) ** .4545 for c in st.col]); brown, red = .04 < h < .12 and s > .3 and l < .42, (h < .045 or h > .97) and s > .4 and l < .5
+        if tree: n = 'bark' if s < .7 and (h < .14 or s < .15) else None
+        elif rock: n = 'turf' if .18 < h < .45 and s > .15 else 'rock'
+        elif hill: n = 'turf' if .15 < h < .45 else 'rock' if s < .3 else 'plaster'
+        elif .2 < h < .45 and s > .25 and l < .5: n = 'turf' if a > 3 else None
+        elif brown and not stone: n = 'planks'
+        elif red and not stone: n = 'tiles' if b > 1.2 and size[2] > .3 and size[2] < a * .8 else 'plaster'
+        elif stone: n = 'ashlar' if s < .55 or l > .5 else 'plaster'
+        elif s < .1 and l < .75: n = 'concrete'
+        else: n = 'plaster'
+        if not n: return st
+        q = X(n, st.col, st.jit); q.lit = 2 if stone else 0; return q
+    return pick
+
+
 class Kit:
+    lit = 0; auto = None
     """Collects primitives into one mesh object."""
     def __init__(k, name, seed=1):
         k.name, k.v, k.f, k.fm, k.luv, k.fc, k.vb = name, [], [], [], [], [], []
@@ -58,6 +91,26 @@ class Kit:
 
     # -- core ---------------------------------------------------------------
     def commit(k, verts, faces, st, M=None, uvs=None, weights=None, flip=False):
+        """Add faces. A painted surface is laid over each face in metres, along whichever way the face looks, so that courses of brick and stone run level right round a building."""
+        if k.auto and st.mat == 'uber' and uvs is None:
+            q = np.array([[*v] for v in verts], float) @ np.array(k.M @ (M if M is not None else Matrix.Identity(4)))[:3, :3].T; st = k.auto(st, q.max(0) - q.min(0))
+        if st.mat == 'tex' and uvs is None:
+            m = np.array(k.M @ (M if M is not None else Matrix.Identity(4))); a = np.array([[*v] for v in verts], float) @ m[:3, :3].T + m[:3, 3]; uvs = []; lit = max(st.lit, k.lit) * 1024.
+            for f in faces:
+                q = a[list(f)]; n = np.zeros(3)
+                for i in range(len(q)): n += np.cross(q[i] - q[0], q[(i + 1) % len(q)] - q[0])
+                L = np.linalg.norm(n); n = n / L if L > 1e-12 else np.array([0, 0, 1.]); s = max(0., 1 - n[2] ** 2) ** .5
+                if s < .3: u, v = q[:, 0], q[:, 1]
+                else: u, v = (q[:, 0] if abs(n[1]) >= abs(n[0]) else q[:, 1]), q[:, 2] / s
+                if st.turn: u, v = v, u
+                if st.at: u, v = u + st.at[0], v + st.at[1]
+                u = u - round(u.mean() / st.tile) * st.tile; v = v - round(v.mean() / st.tile) * st.tile; uvs.append([(x + 64. * st.sid, y + lit) for x, y in zip(u, v)])
+        seen, vs, fs = set(), None, []   # cloth and awnings are drawn on both sides: the back gets points of its own
+        for f in faces:
+            q = frozenset(f)
+            if len(q) > 2 and q in seen: vs = list(verts) if vs is None else vs; o = len(vs); vs += [vs[i] for i in f]; f = range(o, o + len(f)); weights = weights + [weights[i] for i in q] if weights is not None else None
+            seen.add(q); fs.append(f)
+        verts, faces = (verts if vs is None else vs), fs
         M = k.M @ (M if M is not None else Matrix.Identity(4))
         if M.determinant() < 0: flip = not flip
         a = np.array([[*v] for v in verts], dtype=float)
