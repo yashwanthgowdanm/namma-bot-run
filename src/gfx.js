@@ -94,6 +94,13 @@ export class Gfx {
   }
   /** True drawing time in ms from the graphics chip, where the browser allows it. */
   gpuMs() { const v = this.tq?.ms || 0; if (v) this.tq.ms = 0; return v; }
+  /** What one picture costs the graphics chip itself, in ms (0 = this browser will not say). The browser's own share of the work comes on top. */
+  async cost(n = 5) {
+    const gl = this.r.getContext(), x = gl.getExtension('EXT_disjoint_timer_query_webgl2'), q = []; if (!x) return 0; gl.getParameter(x.GPU_DISJOINT_EXT);
+    for (let i = 0; i < n; i++) { const a = gl.createQuery(); gl.beginQuery(x.TIME_ELAPSED_EXT, a); this.fc = i; this.draw(.001, {}); gl.endQuery(x.TIME_ELAPSED_EXT); q.push(a); } gl.flush(); const t = performance.now(), last = q[n - 1];
+    while (!gl.getQueryParameter(last, gl.QUERY_RESULT_AVAILABLE)) { if (performance.now() - t > 600) { q.forEach((a) => gl.deleteQuery(a)); return 0; } await new Promise((r) => setTimeout(r, 4)); }
+    const bad = gl.getParameter(x.GPU_DISJOINT_EXT), v = q.map((a) => gl.getQueryParameter(a, gl.QUERY_RESULT) / 1e6).sort((a, b) => a - b); q.forEach((a) => gl.deleteQuery(a)); return bad ? 0 : v[n >> 1];
+  }
   render(dt, opt = {}) { const T = this.tq || (this.tq = this.timer()); T.begin(); this.draw(dt, opt); T.end(); }
   timer() { const gl = this.r.getContext(), x = gl.getExtension('EXT_disjoint_timer_query_webgl2'), q = []; let on = null, n = 0; const T = { ms: 0, begin() {}, end() {} }; if (!x) return T; T.begin = () => { if (++n % 4 || q.length > 5) return; on = gl.createQuery(); gl.beginQuery(x.TIME_ELAPSED_EXT, on); }; T.end = () => { if (on) { gl.endQuery(x.TIME_ELAPSED_EXT); q.push(on); on = null; } while (q.length && gl.getQueryParameter(q[0], gl.QUERY_RESULT_AVAILABLE)) { const a = q.shift(); if (!gl.getParameter(x.GPU_DISJOINT_EXT)) T.ms = gl.getQueryParameter(a, gl.QUERY_RESULT) / 1e6; gl.deleteQuery(a); } }; return T; }
   draw(dt, opt = {}) {

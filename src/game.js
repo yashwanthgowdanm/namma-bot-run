@@ -80,12 +80,13 @@ export class Game {
   }
   /** Ladder of quality steps, best first. Auto walks it by measuring real frame time on this device. */
   async tune() {
-    const id = [this.gpuName(), Math.round(innerWidth * Math.min(devicePixelRatio, 2) / 200), Math.round(innerHeight * Math.min(devicePixelRatio, 2) / 200), 12].join('|'); this.gid = id; if (save.gpu?.id === id) { this.setStep(save.gpu.step); return; }
+    const id = [this.gpuName(), Math.round(innerWidth * Math.min(devicePixelRatio, 2) / 200), Math.round(innerHeight * Math.min(devicePixelRatio, 2) / 200), 13].join('|'); this.gid = id; if (save.gpu?.id === id) { this.setStep(save.gpu.step); return; }
     const n = this.gpuName(), soft = /swiftshader|llvmpipe|software|basic render/i.test(n), weak = /Radeon\(TM\) (Graphics|\d{3}M)|Radeon \d{3}M|Vega|UHD|HD Graphics|Iris|Mali|Adreno|PowerVR/i.test(n) || matchMedia('(pointer: coarse)').matches; if (soft) { this.setStep(LADDER.length - 1); return; }
     const gl = this.gfx.r.getContext(), px = new Uint8Array(4); this.R.detail(false); this.dabba.detail(false); this.world.glow.visible = false; this.gfx.fx.dof = 0; let idle = 9;   // measure what a run costs, without the home page's lens blur
     for (let k = 0; k < 6; k++) { const t = performance.now(); gl.clear(gl.COLOR_BUFFER_BIT); gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px); idle = Math.min(idle, performance.now() - t); } const measure = () => { for (let i = 0; i < 2; i++) this.gfx.render(.001, {}); gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px); const t = performance.now(), n = 5; for (let i = 0; i < n; i++) { this.gfx.fc = i; this.gfx.render(.001, {}); gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px); } return (performance.now() - t) / n - idle; };
     let i = weak ? 4 : 1, best = LADDER.length - 1, up = false; for (let k = 0; k < 9; k++) { this.setStep(i); let ms = measure(); if (ms > 15) { await new Promise((r) => setTimeout(r, 40)); ms = Math.min(ms, measure()); }   // the first try after loading is often slowed by other work
-      (this.tuneLog = this.tuneLog || []).push([i, +ms.toFixed(1)]); await new Promise((r) => setTimeout(r)); if (ms <= 14.6) { best = i; if (i === 0 || (k > 0 && !up)) break; up = true; i--; } else { if (up || i === LADDER.length - 1) break; i++; } }
+      const hw = ms > 14.6 && ms < 60 ? await this.gfx.cost() : 0, fits = ms <= 14.6 || (hw > .3 && hw <= 12.8);   // the stopwatch above also counts work that overlaps in a real run, so ask the graphics chip before giving a level up
+      (this.tuneLog = this.tuneLog || []).push([i, +ms.toFixed(1), +hw.toFixed(1)]); await new Promise((r) => setTimeout(r)); if (fits) { best = i; if (i === 0 || (k > 0 && !up)) break; up = true; i--; } else { if (up || i === LADDER.length - 1) break; i++; } }
     this.setStep(best); save.gpu = { id, step: best }; store();
   }
   setStep(i) { this.step_ = i = clamp(i, 0, LADDER.length - 1); const [q, k] = LADDER[i]; const g = this.gfx; g.scale = k; if (g.q !== q) g.setQuality(q); else g.resize(); if (this.world) { this.world.view = 210 * g.Q.view; this.weather.set(g.Q.parts); } }
@@ -224,7 +225,7 @@ export class Game {
     // All the way down and no faster? Then the graphics chip is not what holds the frames back (a busy or power-saving computer): give the picture back and accept that pace.
     const D = this.down; if (D && !this.gave && this.step_ >= LADDER.length - 2 && f > D.f * .93) { if (++D.n > 1) { this.gave = 1; this.down = null; this.floor = f; this.bad = {}; this.setStep(D.from); this.calm = this.time + 20; this.good = 0; this.keepStep(); return; } } else if (D && f <= bar) this.down = null;
     if (f > bar && this.step_ < LADDER.length - 1 && (!h || h > 11)) { this.bad = this.bad || {}; const B = this.bad[this.step_] || { n: 0 }; this.bad[this.step_] = { n: B.n + 1, t: this.time + 60 * 3 ** B.n }; if (!this.down) this.down = { from: this.step_, f, n: 0 }; this.setStep(this.step_ + (f > 34 ? 2 : 1)); this.calm = this.time + 2; this.good = 0; this.keepStep(); }
-    else if ((h ? h < 11.4 : f < bar) && f < bar && this.step_ > 0 && !(this.bad?.[this.step_ - 1]?.t > this.time)) { if (++this.good > (h ? 2 : 11)) { this.good = 0; this.setStep(this.step_ - 1); this.calm = this.time + 2; this.keepStep(); } } else this.good = 0;
+    else if ((h ? h < 12.8 : f < bar) && f < bar && this.step_ > 0 && !(this.bad?.[this.step_ - 1]?.t > this.time)) { if (++this.good > (h ? 2 : 11)) { this.good = 0; this.setStep(this.step_ - 1); this.calm = this.time + 2; this.keepStep(); } } else this.good = 0;
   }
   keepStep() { save.gpu = { id: this.gid, step: this.step_ }; store(); }
   /** Shiradi Ghat and Sakleshpur are often inside the clouds. */
