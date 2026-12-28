@@ -110,6 +110,7 @@ export const SKINS = {
 
 /** How tall each runner stands next to Kavya and Kiran. */
 const TALL = { tagadu: .95, gatti: 1.1 };
+const PED = [.42, .34, -.12, .42, .7];
 export class Runner extends Actor {
   constructor(gltf, who) {
     super(gltf); this.who = who; this.root.rotation.y = Math.PI; this.tilt = new THREE.Group(); this.g.remove(this.root); this.tilt.add(this.root); this.g.add(this.tilt);
@@ -126,7 +127,9 @@ export class Runner extends Actor {
   over(k) { const r = this.clips.run, s = this.clips.sprint; if (this.cur !== r || k < .02) { if (this.mixed) { this.mixed = 0; s.setEffectiveWeight(1); if (this.cur !== s) s.stop(); r.setEffectiveWeight(1); } return; } if (!this.mixed) { this.mixed = 1; s.reset(); s.setLoop(THREE.LoopRepeat, Infinity); s.play(); } s.timeScale = 0; s.time = r.time / r.getClip().duration * s.getClip().duration; s.setEffectiveWeight(k); r.setEffectiveWeight(1 - k); }
   /** Knocked over: the clip stops and the body falls by its own weight. */
   fall(vel, spin, floor, wall) { if (!this.tum.ok) return false; this.tum.start(vel, spin, floor, wall); return true; }
-  update(dt, wind) { if (this.tum.on) { const th = this.tum.step(dt); if (th > 0) this.onThud?.(th); this.g.updateMatrixWorld(true); this.tum.apply(); this.g.updateMatrixWorld(true); if (this.wrap) this.skirt.update(dt, wind, this.tum.floor + .02); this.springs.update(dt, wind, this.g.getWorldPosition(v2).clone()); return; } this.over(this.mix); this.body.restore(); this.mixer.update(dt); this.feel(dt); this.body.update(dt); if (this.key) { this.kt += dt * this.ks; this.ks += (2 - this.ks) * Math.min(1, dt * 1.5); this.key.quaternion.copy(this.keyq).multiply(q1.setFromAxisAngle(UP, this.kt)); } if (this.long) for (const b of this.shins) { const w = Math.min(1, Math.abs(b.quaternion.w)), a = 2 * Math.acos(w); if (a > .6) b.quaternion.slerp(skQ.identity(), 1 - (.6 + (a - .6) * .3) / a); }   // smaller, neater steps in a full-length saree
+  /** Legs go round with the pedals of the electric cycle. */
+  turnPedals() { const B = this.pb ||= ['L', 'R'].map((s) => [this.root.getObjectByName('thigh' + s) || this.root.getObjectByName('thigh.' + s), this.root.getObjectByName('shin' + s) || this.root.getObjectByName('shin.' + s)]); B.forEach(([t, s], i) => { if (!t || !s) return; const a = this.pedal + i * Math.PI; t.quaternion.multiply(q1.setFromAxisAngle(v1.set(1, 0, 0), PED[0] + PED[1] * Math.sin(a))); s.quaternion.multiply(q1.setFromAxisAngle(v1.set(1, 0, 0), PED[2] + PED[3] * Math.sin(a + PED[4]))); }); }
+  update(dt, wind) { if (this.tum.on) { const th = this.tum.step(dt); if (th > 0) this.onThud?.(th); this.g.updateMatrixWorld(true); this.tum.apply(); this.g.updateMatrixWorld(true); if (this.wrap) this.skirt.update(dt, wind, this.tum.floor + .02); this.springs.update(dt, wind, this.g.getWorldPosition(v2).clone()); return; } this.over(this.mix); this.body.restore(); this.mixer.update(dt); if (this.pedal !== undefined) this.turnPedals(); this.feel(dt); this.body.update(dt); if (this.key) { this.kt += dt * this.ks; this.ks += (2 - this.ks) * Math.min(1, dt * 1.5); this.key.quaternion.copy(this.keyq).multiply(q1.setFromAxisAngle(UP, this.kt)); } if (this.long) for (const b of this.shins) { const w = Math.min(1, Math.abs(b.quaternion.w)), a = 2 * Math.acos(w); if (a > .6) b.quaternion.slerp(skQ.identity(), 1 - (.6 + (a - .6) * .3) / a); }   // smaller, neater steps in a full-length saree
     this.g.updateMatrixWorld(true); this.body.plant(); if (this.wrap) this.skirt.update(dt, wind, this.g.getWorldPosition(v2).y + .03); this.springs.update(dt, wind, this.g.getWorldPosition(v2).clone()); }
 }
 

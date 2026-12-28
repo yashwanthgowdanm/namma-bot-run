@@ -163,10 +163,9 @@ def mouth(x, F, B):   # formants that move through the word, filtered in short o
     for i in range(0, len(x) - n, h):
         k = i / len(x); H = sum(g / (1 + ((fr - np.interp(k, [q[0] for q in F], [q[1][j] for q in F])) / (B[j] / 2)) ** 2) for j, g in enumerate((1., .7, .28, .14))); y[i:i + n] += np.fft.irfft(np.fft.rfft(x[i:i + n] * w, n * 4) * H, n * 4)[:n]
     return y[:len(x)]
-y = mouth(src, [(0, (780, 1250, 2550, 3500)), (.2, (760, 1350, 2550, 3500)), (.36, (330, 2250, 2950, 3600)), (.5, (420, 1500, 2600, 3400)), (.66, (520, 920, 2450, 3300)), (1, (430, 800, 2400, 3300))], (110, 130, 190, 260)); E['ayyo'] = y * np.clip(t / .025, 0, 1) * np.clip((.52 - t) / .14, 0, 1) * (1 - .35 * np.exp(-((t - .19) / .035) ** 2))
+y = mouth(src, [(0, (780, 1250, 2550, 3500)), (.2, (760, 1350, 2550, 3500)), (.36, (330, 2250, 2950, 3600)), (.5, (420, 1500, 2600, 3400)), (.66, (520, 920, 2450, 3300)), (1, (430, 800, 2400, 3300))], (110, 130, 190, 260)); void = 0
 def spoken(n, f0=1.):   # words made from Kannada phonetics (audio/say.py), so that they are said the Kannada way: short a, a held yy, long o
     x = np.load(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'voice', n + '.npy')).astype(float) / 32768; i = np.arange(0, len(x) - 1, .5 * f0); return bp(np.interp(i, np.arange(len(x)), x), 110, 8200) * 1.2
-E['ayyo'] = spoken('ayyo')
 E['beep'] = np.concatenate([horn((622, 784), .07), np.zeros(int(.045 * SR)), horn((622, 784), .16)])   # autos and scooters
 t = T(.34); E['thump'] = np.tanh(2.2 * sweep(118, 46, .34, 13) * np.exp(-t * 15)) + lp(rng.standard_normal(len(t)), 900) * np.exp(-t * 34) * 1.1 + bp(rng.standard_normal(len(t)), 1800, 5200) * np.exp(-t * 60) * .22   # a metal body meets the road
 # ---- sounds of each area, each made with its own dice so the older effects never change
@@ -208,7 +207,6 @@ E['nada'] = lp(np.concatenate([reed(hz(d, 1), b, hz(p, 1)) for d, b, p in ((4, .
 t = T(1.9); E['cooker'] = (bp(nz(t), 2200, 9000) * .5 + np.sin(2 * np.pi * np.cumsum(2650 + 160 * np.clip(t / .3, 0, 1) + 40 * np.sin(2 * np.pi * 17 * t)) / SR) * .5) * np.clip(t / .25, 0, 1) * np.clip((1.9 - t) / .5, 0, 1)
 t = T(5.0); E['plane'] = (lp(nz(t), 420) * 2.2 + bp(nz(t), 500, 2200) * .5 + .12 * np.sin(2 * np.pi * np.cumsum(1500 - 620 * t / 5) / SR)) * np.sin(np.pi * t / 5) ** 2
 t = T(.62); E['tick'] = np.concatenate([tone(np.full(int(.07 * SR), 1568.), T(.07), .004, .03), gap(.05), tone(np.full(int(.16 * SR), 2093.), T(.16), .004, .1)])
-E['ayyayyo'] = spoken('ayyayyo')
 pos = .1; idx = {}; out = [np.zeros(int(.1 * SR))]
 for n_, x in E.items(): x = np.nan_to_num(np.asarray(x, float)); x = x / max(1e-6, np.abs(x).max()) * .85; idx[n_] = [round(pos, 4), round(len(x) / SR, 4)]; out += [x, np.zeros(int(.09 * SR))]; pos += len(x) / SR + int(.09 * SR) / SR
 save(np.concatenate(out)[None], 'sfx.mp3', '96k', 1); json.dump(dict(loop=N / SR, sfx=idx), open(os.path.join(OUT, 'audio.json'), 'w')); print(len(E), 'effects', round(pos, 1), 's')

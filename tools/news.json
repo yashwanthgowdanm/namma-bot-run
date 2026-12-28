@@ -1,10 +1,11 @@
 {
- "n": 29,
+ "n": 30,
  "date": "2026-12-27",
  "news": [
-  "The streets are alive. People walk, shop, stop to talk, and cross the road well ahead of you.",
-  "Festival days on their real dates, from Sankranti to New Year. Dasara lights up Mysuru, and the groundnut fair fills Basavanagudi.",
-  "Want to see one today? Pick any festival in Settings."
+  "Journeys: tap towns on the Karnataka map and run your own road trip, stop by stop.",
+  "The roads between towns now follow the real highways, so you can get from any town to any other.",
+  "Nadaprabhu Kempegowda stands at the airport, and Rani Chennamma on horseback in Hubballi.",
+  "People on the footpath no longer shout Ayyo. They still jump back."
  ],
  "before": {
   "13": [
@@ -95,6 +96,11 @@
    "Dabba's orders are tougher: runners dodge more and find Filter Coffee.",
    "Kiran's Mysuru peta is wound the real way.",
    "\"Ayyo\" is now said the Kannada way."
+  ],
+  "29": [
+   "The streets are alive. People walk, shop, stop to talk, and cross the road well ahead of you.",
+   "Festival days on their real dates, from Sankranti to New Year. Dasara lights up Mysuru, and the groundnut fair fills Basavanagudi.",
+   "Want to see one today? Pick any festival in Settings."
   ]
  }
 }

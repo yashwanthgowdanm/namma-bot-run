@@ -18,7 +18,7 @@ export const festNow = (pick, d) => pick === 'off' ? '' : FEST[pick] ? pick : fe
 
 /** Dress one 20 m piece of street. A(name, x, y, s, ry, scale); R() is that piece's own luck. */
 export function dress(f, z, i, s0, A, R) {
-  const H = Math.PI / 2, old = z === 'mysuru' || z === 'market' || z === 'malles' || z === 'basava', both = (fn) => { fn(1); fn(-1); };
+  if (z === 'gully') return; const H = Math.PI / 2, old = z === 'mysuru' || z === 'market' || z === 'malles' || z === 'basava', both = (fn) => { fn(1); fn(-1); };
   if (f === 'dasara') { if (z === 'mysuru' || i % 2 === 0) A('fl_lamps', 0, 0, s0 + 2); if (i % (z === 'mysuru' ? 3 : 5) === 1) A('fl_arch', 0, .1, s0 + 14); if (i % 4 === 2) A('fl_dolls', (i % 8 === 2 ? 1 : -1) * 5.9, .16, s0 + 8, i % 8 === 2 ? -H : H, .9); }
   if (f === 'raj') { if (i % 2) A('bunting', 0, .5, s0 + 9); both((q) => A('fl_flag', q * 4.75, .14, s0 + (q > 0 ? 1.5 : 11.5), q > 0 ? 0 : Math.PI)); }
   if (f === 'deepa') { if (i % 2 === 0) A('fl_lantern', 0, 0, s0 + 9); both((q) => { A('fl_diyas', q * 4.42, .15, s0 + 4, H); if (old || i % 2) A('fl_diyas', q * 4.42, .15, s0 + 14, H); }); if (i % 3 === 1) A('rangoli', (R() < .5 ? -1 : 1) * 5.1, .17, s0 + 17, 0, .8); }
