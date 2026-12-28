@@ -243,8 +243,47 @@ class Wear:
             for j in range(9): p = rows[-1][j]; k.commit(*drop((p.x, p.y, p.z - .02), .0055, .042), GO, weights=[wt[-1][0]] * 13)
         s.done(k)
 
+    def peta(s, name, kalgi=False):
+        """The Mysuru peta, after the 2017 India Post stamp and real ones: white silk with a broad gold stripe, wound in two sets of loops tilted
+        left and right. They cross over the forehead, leave an upside-down V below, come down to the ears, and swell out above them."""
+        k = Kit(name); k.bone = 'head'; H = s.d['head']; n = 72; cy = .012
+        P = np.array([(H - .04, .1, .112), (H + .0, .118, .126), (H + .03, .136, .138), (H + .07, .156, .15), (H + .105, .166, .157), (H + .14, .158, .15), (H + .168, .132, .128), (H + .188, .09, .09), (H + .198, .04, .042), (H + .2, .002, .002)])
+        rad_ = lambda z: (np.interp(z, P[:, 0], P[:, 1]), np.interp(z, P[:, 0], P[:, 2]))
+        k.loft([(z, x * .985, y * .985, 0, cy, 2.1) for z, x, y in P[3:]], S3, 48, 3, uvs=False)   # the crown under the folds
+        L = 4; tilt = .054; one = [[{'head': 1.}] * n]
+        def band(sg, z0, wd, off, m0, m1, v0, v1, kt):   # one tilted loop between two heights of its own width
+            rows = []
+            for e in range(5):
+                v = m0 + (m1 - m0) * e / 4; row = []
+                for j in range(n):
+                    a = 2 * pi * j / n; front = max(0, -sin(a)); z = z0 + sg * kt * cos(a) - .016 * (1 - front) * (1 - min(1, (z0 - H) / .12)) + wd * v; z = min(H + .1985, z); rx, ry = rad_(z); o = off + .0075 * sin(pi * v) ** .8 + .0035 * (1 - v)
+                    row.append(Vector(((rx + o) * cos(a), cy + (ry + o) * sin(a), z)))
+                rows.append(row)
+            cloth(k, rows, S3, lambda q, j: (j / n * 6, v0 + (v1 - v0) * q / 4), one * 5, True)
+        for i in reversed(range(L)):
+            t = i / (L - 1); z0 = H + .052 + .037 * i; wd = .053 - .006 * t; kt = tilt * (1 - .6 * t)
+            for sg, up in ((-1, 0), (1, .0055)):   # the loop that goes up to the runner's left lies on top
+                off = .006 + up + .0035 * (1 - t)
+                g0, g1 = (.42, .68) if i == 0 else (.66, .84); band(sg, z0, wd, off, .0, g0 + .03, .46, .54, kt); band(sg, z0, wd, off + .0008, g0, g1, .005, .29, kt); band(sg, z0, wd, off, g1 - .03, 1., .46, .5, kt)   # the sheet of weaves reads from the top: gold first, plain silk in the middle
+        # a rolled hem closes the lower edge, following whichever loop hangs lower
+        k.tube([Vector(((rad_(z)[0] + .008) * cos(a), cy + (rad_(z)[1] + .008) * sin(a), z)) for a in np.linspace(0, 2 * pi, n + 1) for z in [H + .052 - tilt * abs(cos(a)) - .016 * (1 - max(0, -sin(a))) * (1 - .052 / .12) + .001]], .0055, TP, 7)
+        # tucked inside, so that no gap shows the head
+        rows = []
+        for e in range(3):
+            row = []
+            for j in range(n):
+                a = 2 * pi * j / n; z = H + .052 - tilt * abs(cos(a)) - .016 * (1 - max(0, -sin(a))) * (1 - .052 / .12) + .02 * e; rx, ry = rad_(z); q = -.004 + .004 * e; row.append(Vector(((rx + q) * cos(a), cy + (ry + q) * sin(a), z)))
+            rows.append(row)
+        cloth(k, rows, S3, lambda q, j: (j / n * 6, .46 + .04 * q), one * 3, True)
+        if kalgi:   # jewelled crest with an egret plume, above the crossing
+            y = cy - .176; k.lathe([(0, 0), (.025, 0), (.029, .006), (.019, .013), (0, .015)], (0, y + .004, H + .096), GO, 20, (84, 0, 0)); k.sph(.011, (0, y - .012, H + .098), SH2, 12)
+            for i in range(8): a = 2 * pi * i / 8; k.sph(.0042, (.022 * cos(a), y - .008, H + .097 + .022 * sin(a)), WH, 8)
+            for i in range(7): a = (i - 3) * 9; k.loft([(0, .0025, .002, 0, 0, 2), (.05, .008, .003, 0, .004, 2), (.1 - abs(i - 3) * .008, .006, .002, 0, .014, 2), (.12 - abs(i - 3) * .008, .001, .001, 0, .022, 2)], WH, 8, 3, T(0, y + .012, H + .122) @ R(-6, a, 0))
+        s.done(k)
+
     def turban(s, name, zari=True, kalgi=False, flat=False):
         """Mysuru peta: cloth laid in overlapping slanting folds that cross at the front, broad over the ears, with the zari edge showing. flat = the Kodava mande tuni."""
+        if not flat: s.peta(name, kalgi); return
         k = Kit(name); k.bone = 'head'; H = s.d['head']; n = 64; cy = .012
         prof = [(H + .02, .112, .124), (H + .035, .137, .147), (H + .07, .152, .16), (H + .11, .146, .153), (H + .145, .118, .126), (H + .166, .07, .078), (H + .172, .002, .002)]
         if flat: prof = [(H + .02, .112, .124), (H + .034, .131, .142), (H + .062, .14, .15), (H + .098, .138, .148), (H + .122, .124, .134), (H + .13, .08, .09), (H + .131, .002, .002)]

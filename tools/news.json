@@ -1,11 +1,12 @@
 {
- "n": 27,
+ "n": 28,
  "date": "2026-12-27",
  "news": [
-  "Play as Dabba: chase a runner, throw parcels and get the OTP before the dosa goes cold.",
-  "Two Players, on computers: race on a split screen, or let one player drive Dabba.",
-  "Weekly Event: a new rule every Monday, with three goals.",
-  "High graphics draw faster on ordinary laptops."
+  "Forty rescue missions in five sets. They are longer, and get harder as you go.",
+  "Ten levels for everything in the Workshop. As your robot gets stronger, the city gets busier and points count for more.",
+  "Dabba's orders are tougher: runners dodge more and find Filter Coffee.",
+  "Kiran's Mysuru peta is wound the real way.",
+  "\"Ayyo\" is now said the Kannada way."
  ],
  "before": {
   "13": [
@@ -83,6 +84,12 @@
    "Real weather, sounds for every area, and four kinds of music in Settings.",
    "Faces that look scared, proud or tired, and eight winning poses to unlock.",
    "Landmark stories in the Passport, and softer shadows on ordinary laptops."
+  ],
+  "27": [
+   "Play as Dabba: chase a runner, throw parcels and get the OTP before the dosa goes cold.",
+   "Two Players, on computers: race on a split screen, or let one player drive Dabba.",
+   "Weekly Event: a new rule every Monday, with three goals.",
+   "High graphics draw faster on ordinary laptops."
   ]
  }
 }

@@ -2,7 +2,7 @@ const KEY = 'namma-bot-run-1';
 const DEF = { duo: { k: 'race', a: 'kavya', b: 'kiran' }, jobs: {}, job: 'med', pose: 'victory', poses: { victory: 1 }, drill: 'mix', pace: 'slow', drills: {}, coins: 0, tokens: 0, best: 0, bestDist: 0, runs: 0, who: 'kavya', skin: { kavya: 0, kiran: 0, tagadu: 0, gatti: 0 }, owned: { kavya: [0], kiran: [0], tagadu: [0], gatti: [0] }, got: { kavya: 1, kiran: 1, tagadu: 1 }, level: 1, missions: null, ach: {}, stats: {}, set: { q: 'auto', music: .7, sfx: .9, shake: true, film: 'short', look: 'future', diff: 'normal', ghost: true, tune: 'mix', live: true }, seen: false, from: 'mg', reached: { mg: 1 }, stamps: {}, trips: {}, home: {}, dest: 'mysuru', times: {}, daily: null, hwy: 'ram', bestK: 0, bestKD: 0, bestC: 0, bestCD: 0, bestD: 0, bestDD: 0, up: {}, tips: {}, ends: {}, dabba: 0, ownedD: [0], otp: null };
 /** Difficulty: speed, how close together things come, a head start on trickier roads, extra time on the clock, and what points are worth. */
 export const DIFF = { easy: { n: 'Easy', v: .94, rows: .92, lv: -.3, time: 1.3, pts: .8 }, normal: { n: 'Normal', v: 1.04, rows: 1.1, lv: .12, time: 1.15, pts: 1 }, hard: { n: 'Hard', v: 1.12, rows: 1.2, lv: .7, time: 1.12, pts: 1.3 }, expert: { n: 'Expert', v: 1.2, rows: 1.3, lv: 1.3, time: 1.1, pts: 1.6 } };
-export const diff = () => save.mode === 'daily' ? DIFF.normal : DIFF[save.set.diff] || DIFF.normal;
+export const diff = () => { if (save.mode === 'daily') return DIFF.normal; const d = DIFF[save.set.diff] || DIFF.normal; if (['practice', 'duo', 'dabba'].includes(save.mode)) return d; const n = levels(); return n ? { ...d, v: d.v * (1 + .0011 * n), rows: d.rows * (1 + .0016 * n), lv: d.lv + .012 * n, pts: +(d.pts * (1 + .006 * n)).toFixed(2) } : d; };
 /** Daily Run: everyone gets the same road on the same date. */
 /** Winning poses: name, price, and the moment (seconds in) that makes the best picture. */
 export const POSES = { victory: ['Fist in the Air', 0, .65], namaste: ['Namaste', 100, .75], p_star: ['Star Jump', 150, 1.4], p_salute: ['Salute', 200, 1], p_six: ['It\'s a Six!', 250, 1], p_strong: ['Strong Arms', 300, .75], p_bow: ['Take a Bow', 300, .95], p_cross: ['Cool Turn', 400, 1.5], p_hero: ['Hero Landing', 600, 1.6] };
@@ -16,7 +16,7 @@ export const streak = () => { const y = new Date(); y.setDate(y.getDate() - 1); 
 /** Beat the Clock runs either stay in the city for two minutes or go to one destination before time runs out. */
 export const onTrip = () => save.mode === 'clock' && save.dest !== 'city';
 /** Workshop: name, starting value, gain per level, what it says. Five levels each. */
-export const UPS = { magnet: ['Coin Magnet', 11, 2.5, (v) => `${v} seconds`], shield: ['Shield', 22, 3, (v, l) => `${v} seconds, ${l > 4 ? 'takes 3 hits' : l > 2 ? 'takes 2 hits' : 'takes 1 hit'}`], fly: ['Jetpack', 8, 1.2, (v) => `${v} seconds`], double: ['Double Score', 13, 3, (v) => `${v} seconds`], coffee: ['Coffee Boost', 5, .8, (v) => `${v} seconds`], auto: ['Auto Ride', 8, 1.4, (v) => `${v} seconds`], sprint: ['Steam Turbo', 6, .9, (v) => `${v} seconds`], battery: ['Bigger Battery', 100, 10, (v) => (v === 100 ? 'normal size' : `${v - 100}% bigger`)] };
+export const UPS = { magnet: ['Coin Magnet', 11, 2.5, (v) => `${v} seconds`], shield: ['Shield', 22, 3, (v, l) => `${v} seconds, ${l > 8 ? 'takes 5 hits' : l > 6 ? 'takes 4 hits' : l > 4 ? 'takes 3 hits' : l > 2 ? 'takes 2 hits' : 'takes 1 hit'}`], fly: ['Jetpack', 8, 1.2, (v) => `${v} seconds`], double: ['Double Score', 13, 3, (v) => `${v} seconds`], coffee: ['Coffee Boost', 5, .8, (v) => `${v} seconds`], auto: ['Auto Ride', 8, 1.4, (v) => `${v} seconds`], sprint: ['Steam Turbo', 6, .9, (v) => `${v} seconds`], battery: ['Bigger Battery', 100, 10, (v) => (v === 100 ? 'normal size' : `${v - 100}% bigger`)] };
 /** The four runners, and the one thing each does better than the others: name, starting value, gain per level, what it says. Upgraded in the Workshop like the power-ups. */
 export const WHO = {
   kavya: { n: 'Kavya', price: 0, k: 's_reach', s: ['Coin Reach', 1.3, .26, (v) => `Pulls in coins up to ${v} m away`, 'Pulls in nearby coins', (v) => `${v} m away`] },
@@ -26,9 +26,13 @@ export const WHO = {
 };
 export const STR = Object.fromEntries(Object.values(WHO).map((w) => [w.k, w.s]));
 /** A runner's strength in this run. In the Daily Run everyone's stays at its starting level, so the day's road is the same test for all. */
-export const strength = (who) => WHO[who].s[1] + WHO[who].s[2] * (save.mode === 'daily' ? 0 : save.up[WHO[who].k] || 0);
-export const COST = [100, 200, 400, 700, 1100];
-export const worth = (k, l = save.up[k] || 0, u = UPS[k] || STR[k]) => +(u[1] + u[2] * l).toFixed(k === 's_reach' ? 2 : 1);
+export const strength = (who) => WHO[who].s[1] + WHO[who].s[2] * grow(save.mode === 'daily' ? 0 : save.up[WHO[who].k] || 0);
+/** A stronger robot meets a busier city: all Workshop levels together raise the speed, the traffic and the points. */
+export const levels = () => Object.values(save.up || {}).reduce((a, n) => a + n, 0);
+/** Ten levels. The first five are the big steps; the next five add a little more than half as much each. */
+export const COST = [100, 200, 400, 700, 1100, 1600, 2200, 2900, 3700, 4600], TOP = COST.length;
+const grow = (l) => Math.min(l, 5) + Math.max(0, l - 5) * .55;
+export const worth = (k, l = save.up[k] || 0, u = UPS[k] || STR[k]) => +(u[1] + u[2] * grow(l)).toFixed(k === 's_reach' ? 2 : 1);
 const CITY = ['mg', 'church', 'park', 'market', 'majestic', 'malles', 'basava', 'lalbagh', 'koram', 'indira', 'silk', 'tech', 'metro', 'hebbal', 'kia', 'white', 'yesh', 'jaya', 'ecity', 'hsr', 'banner', 'ulsoor', 'raja', 'bell', 'jp'];
 export const save = structuredClone(DEF);
 try { const r = JSON.parse(localStorage.getItem(KEY) || 'null'); if (r) { Object.assign(save, r); save.set = { ...DEF.set, ...r.set }; save.up = { ...r.up }; save.poses = { ...r.poses, victory: 1 }; save.drills = { ...r.drills }; save.jobs = { ...r.jobs }; save.duo = { ...DEF.duo, ...r.duo }; for (const k of ['skin', 'owned', 'got']) save[k] = { ...DEF[k], ...r[k] }; if (!save.got[save.who]) save.who = 'kavya'; save.reached = { mg: 1, ...r.reached }; if (r.set?.diff === undefined) { if (r.mode === 'clock') save.dest = 'city'; if (r.mode === 'trip') save.mode = 'clock'; } for (const k of ['stamps', 'trips', 'home', 'times']) save[k] = { ...r[k] }; if (r.hwy === undefined) { if (r.trip) save.hwy = r.trip; if (['mysuru', 'hampi', 'mlr', 'hub', 'bel', 'vij', 'kar', 'udu', 'mur', 'gok', 'dwd'].some((k) => r.reached?.[k])) save.open = 1; for (const k in r.reached) if (!CITY.includes(k)) save.stamps[k] = 1; } save.ends = { ...r.ends }; save.tips = r.tips || ((r.runs || 0) > 4 ? { battery: 1, food: 1, pit: 1, wall: 1, magnet: 1, shield: 1, double: 1, coffee: 1, autokey: 1, jetpack: 1 } : {}); if (r.set?.intro === false && !r.set.film) save.set.film = 'off'; } } catch { /* private mode: play without saving */ }
