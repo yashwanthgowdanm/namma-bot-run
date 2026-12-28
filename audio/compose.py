@@ -166,6 +166,105 @@ def mouth(x, F, B):   # formants that move through the word, filtered in short o
 y = mouth(src, [(0, (780, 1250, 2550, 3500)), (.2, (760, 1350, 2550, 3500)), (.36, (330, 2250, 2950, 3600)), (.5, (420, 1500, 2600, 3400)), (.66, (520, 920, 2450, 3300)), (1, (430, 800, 2400, 3300))], (110, 130, 190, 260)); E['ayyo'] = y * np.clip(t / .025, 0, 1) * np.clip((.52 - t) / .14, 0, 1) * (1 - .35 * np.exp(-((t - .19) / .035) ** 2))
 E['beep'] = np.concatenate([horn((622, 784), .07), np.zeros(int(.045 * SR)), horn((622, 784), .16)])   # autos and scooters
 t = T(.34); E['thump'] = np.tanh(2.2 * sweep(118, 46, .34, 13) * np.exp(-t * 15)) + lp(rng.standard_normal(len(t)), 900) * np.exp(-t * 34) * 1.1 + bp(rng.standard_normal(len(t)), 1800, 5200) * np.exp(-t * 60) * .22   # a metal body meets the road
+# ---- sounds of each area, each made with its own dice so the older effects never change
+r2 = np.random.default_rng(21)
+def nz(t): return r2.standard_normal(len(t))
+def ring(x, n):   # make a texture loop without a seam: its end fades into its own beginning
+    f = np.linspace(0, 1, n); y = x[:-n].copy(); y[:n] = y[:n] * np.sqrt(f) + x[-n:] * np.sqrt(1 - f); return y
+def tone(f, t, a=.012, r=.03): return np.sin(2 * np.pi * np.cumsum(f) / SR) * np.clip(t / a, 0, 1) * np.clip((t[-1] - t) / r, 0, 1)
+def gap(d): return np.zeros(int(d * SR))
+t = T(2.8); E['tbell'] = sum(a * np.sin(2 * np.pi * 523 * m * t + i) * np.exp(-t * d) for i, (m, a, d) in enumerate(((.5, .5, 1.1), (1, 1, 1.5), (1.19, .55, 2), (1.5, .4, 2.6), (2.01, .5, 3), (2.74, .28, 4.4), (3.76, .16, 6), (5.4, .1, 9)))) + .3 * hp(nz(t), 3000) * np.exp(-t * 140)
+def koo(k): t = T(.42); x = t / .42; return tone(np.where(x < .3, 760 + 60 * x, 780 + (720 + 90 * k) * np.clip((x - .3) / .55, 0, 1) ** .7), t, .03, .08) * (.55 + .45 * x)
+E['koel'] = np.concatenate([q for k in range(4) for q in (koo(k) * (.6 + .13 * k), gap(.24))])   # the koel climbs a little with every call
+def caw(): t = T(.33); f = (470 + 130 * np.sin(np.pi * t / .33)) * (1 + .05 * lp(nz(t), 90) * 3); ph = 2 * np.pi * np.cumsum(f) / SR; return bp(np.tanh(3 * np.sin(ph)) * (1 + .7 * np.sin(2 * np.pi * 63 * t)) + .5 * nz(t), 800, 3200) * np.sin(np.pi * t / .33) ** .6
+E['crow'] = np.concatenate([caw(), gap(.2), caw(), gap(.17), caw() * .8])
+def chirp(f0, f1, d): t = T(d); return tone(f0 + (f1 - f0) * (t / d) ** 2 + 260 * np.sin(2 * np.pi * 34 * t), t, .006, .02)
+E['sparrow'] = np.concatenate([q for f, g_, d, w in ((3600, 4700, .07, .05), (4300, 3500, .06, .09), (3700, 4900, .08, .04), (4600, 3600, .06, .16), (3500, 4400, .07, .05), (4200, 3300, .08, .02)) for q in (chirp(f, g_, d), gap(w))])
+t = T(2.0); E['cricket'] = sum(a * np.sin(2 * np.pi * f * t) * np.clip(np.sin(2 * np.pi * p * t) * 3, 0, 1) * (np.sin(2 * np.pi * q * t + o) > -.25) for f, p, q, o, a in ((4300, 30, 1.5, 0, 1), (4720, 36, 2, 2, .6), (3910, 28, 1, 4, .5)))
+t = T(2.4); f = np.interp(t, (0, 1.1, 1.5, 2.4), (1, 1, .94, .93)); E['thorn'] = np.tanh(sum(lp(np.tanh(2.2 * np.sin(2 * np.pi * np.cumsum(k * f) / SR)), 2600) for k in (277, 330, 415, 554)) * .7) * np.clip(t / .09, 0, 1) * np.clip((2.4 - t) / .7, 0, 1) * (1 - .55 * np.clip((t - 1.3) / .5, 0, 1))
+E['chime'] = np.concatenate([sum(np.sin(2 * np.pi * k * m * T(.42)) * np.exp(-T(.42) * (5 + m)) * a for m, a in ((1, 1), (2, .3), (3, .12))) for k in (880, 1108.7, 1318.5)] + [sum(np.sin(2 * np.pi * 1760 * m * T(.8)) * np.exp(-T(.8) * (4 + m)) * a for m, a in ((1, 1), (2, .2)))])
+def voice(f, t):   # a throat: buzz, a little breath, a little shake
+    f = f * (1 + .013 * np.sin(2 * np.pi * 5.8 * t) + .004 * lp(nz(t), 30) * 8); ph = np.cumsum(f) / SR % 1; return np.where(ph < .6, np.sin(np.pi * ph / .6) ** 2, 0) - .3 + .04 * nz(t)
+AA, OO, UU, II = (760, 1200, 2550, 3500), (480, 880, 2500, 3350), (330, 760, 2300, 3300), (310, 2300, 2950, 3600); BW = (100, 120, 180, 240)
+def word(d, f, F, on=.03, off=.07): t = T(d); return mouth(voice(np.interp(t / d, [q[0] for q in f], [q[1] for q in f]), t), F, BW) * np.clip(t / on, 0, 1) * np.clip((d - t) / off, 0, 1)
+def pop(lo, hi, d=.03): t = T(d); return bp(nz(t), lo, hi) * np.exp(-t * 90) * .5
+E['hoovu'] = np.concatenate([np.concatenate([bp(nz(T(.05)), 400, 2200) * .08, word(.44, [(0, 196), (.4, 232), (1, 240)], [(0, UU), (1, UU)]), word(.62 + .2 * k, [(0, 262), (.3, 294), (.75, 290), (1, 232)], [(0, UU), (.15, OO), (.4, UU), (1, UU)], .05, .22), gap(.2)]) for k in (0, 1)])   # "hoovu!", flowers
+kp = lambda f: np.concatenate([pop(900, 2600), word(.27, [(0, f), (.6, f * 1.12), (1, f * 1.05)], [(0, AA), (1, AA)], .012, .03), gap(.05), pop(500, 1500, .02), word(.17, [(0, f * 1.18), (1, f * .94)], [(0, II), (1, II)], .012, .05)])
+E['kaapi'] = np.concatenate([kp(147), gap(.1), kp(147), gap(.12), kp(156), gap(.05)])   # "kaapi, kaapi, kaapi!"
+def ding(): t = T(.16); return sum(np.sin(2 * np.pi * f * t) * np.exp(-t * 16) for f in (2480, 3720, 5230))
+E['cbell'] = np.concatenate([ding(), ding(), ding(), gap(.12), ding(), ding(), ding() * .8])
+t = T(6.4); E['waves'] = ring(lp(nz(t), 900) * (.25 + np.sin(np.pi * (t % 3.0) / 3.0) ** 3) + hp(lp(nz(t), 6000), 1400) * .3 * np.exp(-((t % 3.0 - 1.7) / .55) ** 2), int(.4 * SR))
+def crowd(d, n, seed):
+    q = np.random.default_rng(seed); y = np.zeros(int(d * SR))
+    for _ in range(n):
+        L = q.uniform(.14, .5); t = T(L); f = q.choice([118, 135, 150, 205, 230, 255]) * q.uniform(.9, 1.1); a, b = (((760, 1200, 2550, 3500), (480, 880, 2500, 3350), (330, 760, 2300, 3300), (310, 2300, 2950, 3600), (520, 1700, 2500, 3500))[i] for i in q.integers(0, 5, 2)); x = mouth(voice(np.linspace(f, f * q.uniform(.85, 1.15), len(t)), t), [(0, a), (1, b)], BW) * np.sin(np.pi * t / L) ** .5; j = int(q.uniform(0, d - L) * SR); y[j:j + len(x)] += x / max(1e-6, np.abs(x).max()) * q.uniform(.2, 1)
+    return y
+E['murmur'] = ring(lp(crowd(4.4, 120, 5), 2300) + lp(nz(T(4.4)), 500) * .12, int(.4 * SR))
+def reed(f, d, sl=None): t = T(d); g = np.full(len(t), float(f)); g = f + ((sl or f) - f) * np.exp(-t / .05); g = g * 2 ** (.35 / 12 * np.sin(2 * np.pi * 5.5 * t) * np.clip((t - .12) * 6, 0, 1)); ph = 2 * np.pi * np.cumsum(g) / SR; y = sum(a * np.sin(n * ph) for n, a in enumerate((.6, .9, 1, .8, .62, .45, .33, .22, .15, .1), 1)); return (y + .05 * bp(nz(t), 1500, 6000)) * np.clip(t / .025, 0, 1) * np.clip((d - t) / .05, 0, 1) * .2
+E['nada'] = lp(np.concatenate([reed(hz(d, 1), b, hz(p, 1)) for d, b, p in ((4, .22, 3), (5, .5, 4), (6, .18, 5), (5, .18, 6), (4, .3, 5), (3, .22, 4), (4, .22, 3), (5, .9, 4))]), 3400)
+t = T(1.9); E['cooker'] = (bp(nz(t), 2200, 9000) * .5 + np.sin(2 * np.pi * np.cumsum(2650 + 160 * np.clip(t / .3, 0, 1) + 40 * np.sin(2 * np.pi * 17 * t)) / SR) * .5) * np.clip(t / .25, 0, 1) * np.clip((1.9 - t) / .5, 0, 1)
+t = T(5.0); E['plane'] = (lp(nz(t), 420) * 2.2 + bp(nz(t), 500, 2200) * .5 + .12 * np.sin(2 * np.pi * np.cumsum(1500 - 620 * t / 5) / SR)) * np.sin(np.pi * t / 5) ** 2
+t = T(.62); E['tick'] = np.concatenate([tone(np.full(int(.07 * SR), 1568.), T(.07), .004, .03), gap(.05), tone(np.full(int(.16 * SR), 2093.), T(.16), .004, .1)])
 pos = .1; idx = {}; out = [np.zeros(int(.1 * SR))]
 for n_, x in E.items(): x = np.nan_to_num(np.asarray(x, float)); x = x / max(1e-6, np.abs(x).max()) * .85; idx[n_] = [round(pos, 4), round(len(x) / SR, 4)]; out += [x, np.zeros(int(.09 * SR))]; pos += len(x) / SR + int(.09 * SR) / SR
 save(np.concatenate(out)[None], 'sfx.mp3', '96k', 1); json.dump(dict(loop=N / SR, sfx=idx), open(os.path.join(OUT, 'audio.json'), 'w')); print(len(E), 'effects', round(pos, 1), 's')
+
+# ------------------------------------------------------------------ three more kinds of music, same length and key, to choose in Settings
+rng = r2; carn, folk, reedS, syn = (Stem() for _ in range(4))
+def violin(f0, d, v=1., sl=None):
+    t = T(d + .1); f = f0 + ((sl or f0) - f0) * np.exp(-t / .06); f = f * 2 ** (.26 / 12 * np.sin(2 * np.pi * 5.4 * t) * np.clip((t - .15) * 5, 0, 1)); ph = 2 * np.pi * np.cumsum(f) / SR; y = sum(np.sin(n * ph + n) / n ** .95 * (1.5 if n in (2, 3, 5) else 1) for n in range(1, 20) if f0 * n < 11000); y = bp(y, 260, 5200) + .035 * bp(nz(t), 1500, 6000); return y * np.clip(t / .045, 0, 1) * np.clip((d + .1 - t) / .09, 0, 1) * v * .3
+def morsing(v, k): t = T(.24); y = saw(SA, t, 5200.); c = 700 + 1500 * k; return bp(y, c * .8, c * 1.35) * np.exp(-t * 11) * v
+def kanjira(v=1.): t = T(.22); f = 95 + 90 * np.exp(-t * 14); return (np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-t * 13) + .28 * hp(nz(t), 6000) * np.exp(-t * 26)) * v
+def tune(stem, seq, t0, inst, o, g, pan, w):
+    t = t0; prev = None
+    for d, b in seq:
+        if d != '-': stem.add(inst(hz(d, o), b * B * .96, .85 + .15 * (abs((t / B) % 1) < .05), hz(prev, o) if prev is not None and 0 < abs(prev - d) <= 2 else None), t, g, pan, w); prev = d
+        else: prev = None
+        t += b * B
+# Carnatic: a violin that shadows the veena a third away and answers it, with morsing and kanjira keeping time
+sh = lambda q, k: [(d if d == '-' else max(0, d - k), b) for d, b in q]
+tune(carn, sh(A, 0), 0, violin, 0, .2, .4, .35); tune(carn, sh(A2, 2), 32 * B, violin, 0, .24, .4, .35); tune(carn, sh(C_, 0), 64 * B, violin, 0, .2, .4, .3); tune(carn, sh(A, 0), 96 * B, violin, 1, .15, .4, .4)
+for bar in range(BEATS // 4):
+    for i, c in enumerate('x.xxx.x.xx.xx.xx' if bar % 2 else 'x..xx.x.x..xx.x.'):
+        if c == 'x': carn.add(morsing(.9 if i % 4 == 0 else .55, (i * 5 % 7) / 7), (bar * 4 + i / 4) * B, .2, -.5, .15)
+    for i in ((0, 6, 8, 14) if bar % 4 < 3 else (0, 3, 6, 8, 10, 12, 13, 14, 15)): carn.add(kanjira(1 if i % 8 == 0 else .7), (bar * 4 + i / 4) * B, .5, .3, .15)
+# Folk: big dollu drums, tamate, brass cymbals and claps in a rolling three; a reed pipe sings a tune in Mohana with a harmonium under it
+MO = [0, 2, 4, 7, 9]; mz = lambda d, o=0: SA * 2 ** (o + d // 5 + MO[d % 5] / 12)
+def dollu(v=1.): t = T(.62); f = 62 + 58 * np.exp(-t * 30); return np.tanh((np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-t * 6.2) * 1.5 + lp(nz(t), 1200) * np.exp(-t * 46) * .8) * 1.3) * v
+def rim(v=1.): t = T(.12); return (bp(nz(t), 900, 4200) * np.exp(-t * 60) + .6 * np.sin(2 * np.pi * 330 * t) * np.exp(-t * 48)) * v
+def tamate(v=1.): t = T(.2); return (sum(np.sin(2 * np.pi * f * t) * np.exp(-t * d) for f, d in ((262, 22), (431, 30), (668, 40))) * .5 + hp(nz(t), 1500) * np.exp(-t * 55) * .6) * v
+def jhanj(v=1., d=9): t = T(.6); return (sum(np.sin(2 * np.pi * f * t + f) for f in (3120, 4270, 5330, 6810, 8150)) * .16 + hp(nz(t), 6000) * .35) * np.exp(-t * d) * v
+for bt in range(BEATS):
+    q8 = bt % 8; tr = lambda k: (bt + k / 3) * B
+    folk.add(dollu(1 if q8 % 2 == 0 else .75), tr(0), .85, -.15, .12)
+    if q8 in (1, 3, 5): folk.add(dollu(.6), tr(2), .8, .15, .12)
+    if q8 in (6, 7): [folk.add(dollu(.55 + .12 * k), tr(k), .7, .2, .12) for k in (1, 2)]
+    [folk.add(rim(.8 if k else 1), tr(k), .4, .4, .1) for k in ((0, 2) if q8 % 2 else (1, 2))]
+    if bt % 32 >= 4: [folk.add(tamate(1 if k == 0 else .6), tr(k), .32, -.55, .15) for k in ((0, 1, 2) if q8 in (3, 7) else (0, 2))]
+    folk.add(jhanj(.8 if bt % 2 else .45), tr(0), .3, .55, .2)
+    if bt % 2 and bt % 64 >= 32: folk.add(clap(1), tr(0), .5, -.2, .25)
+F1 = [(5, 1), (5, 2 / 3), (6, 1 / 3), (7, 1), (6, 2 / 3), (5, 1 / 3), (4, 1), (5, 2 / 3), (4, 1 / 3), (3, 2), (3, 1), (3, 2 / 3), (4, 1 / 3), (5, 1), (4, 2 / 3), (3, 1 / 3), (2, 2 / 3), (3, 1 / 3), (4, 2 / 3), (2, 1 / 3), (3, 2)]
+F2 = [(7, 1), (8, 2 / 3), (7, 1 / 3), (8, 1), (10, 1), (8, 2 / 3), (7, 1 / 3), (6, 2 / 3), (7, 1 / 3), (5, 2), (5, 2 / 3), (6, 1 / 3), (7, 2 / 3), (6, 1 / 3), (5, 1), (4, 1), (3, 2 / 3), (4, 1 / 3), (5, 2 / 3), (4, 1 / 3), (3, 2)]
+def ftune(seq, t0, f, g, pan, w, o):
+    t = t0; prev = None
+    for d, b in seq: y = f(mz(d, o), b * B * .94, mz(prev, o) if prev is not None and prev != d else None); reedS.add(y, t, g, pan, w); prev = d; t += b * B
+def pipe(f, d, sl): return flute(f, d, 1.2, sl)
+for i, (s_, w_) in enumerate(((F1, 0), (F1, 0), (F2, 0), (F1, 1), (F2, 1), (F2, 2), (F1, 2), (F1, 0))):
+    if w_ != 1: ftune(s_, i * 16 * B, reed, .52, -.1, .3, 0)
+    if w_: ftune(s_, i * 16 * B, pipe, .5, .35, .4, 1)
+def harm(f0, d): t = T(d); return sum(sum(np.sin(2 * np.pi * f0 * k * n * t + n) / n for n in range(1, 9)) for k in (1, 1.004, 2.002)) * np.clip(t / .06, 0, 1) * np.clip((d - t) / .08, 0, 1) * (.8 + .2 * np.sin(2 * np.pi * 5 * t)) * .1
+for i in range(BEATS // 4):
+    c = [(0, 2, 3), (0, 2, 3), (3, 4, 6), (0, 2, 3)][i // 2 % 4]
+    for d in c: reedS.add(lp(harm(mz(d, 0), 3.7 * B), 2400), i * 4 * B, .16, .2 * (d % 3 - 1), .25)
+    reedS.add(lp(harm(mz(c[0], -1), 3.7 * B), 900), i * 4 * B, .3, 0, .1)
+# Electronic: a wide synth lead with echoes, chords that breathe with the kick drum, and a high sparkle
+def sup(f0, d, v=1., sl=None):
+    t = T(d + .12); cut = 1500 + 3600 * np.exp(-t * 5); f = f0; y = sum(saw(f * 2 ** (c / 1200), t, cut) for c in (-14, -5, 6, 13)); return y * np.clip(t / .008, 0, 1) * np.clip((d + .12 - t) / .11, 0, 1) * v * .16
+for seq, t0, o, g in ((A, 32, 0, .5), (A2, 64, 0, .5), (C_, 96, 0, .42)):
+    for k, (e, gg) in enumerate(((0, 1), (.75, .34), (1.5, .16))): tune(syn, seq, (t0 + e) * B, sup, o, g * gg, (0, .6, -.6)[k], .25)
+for i, c in enumerate(CH):
+    t = T(8 * B); duck = .18 + .82 * np.clip((t % B) / (B * .55), 0, 1) ** 1.4; op = 900 + 1700 * ((i % 4) / 3)
+    for d in c: syn.add(sum(saw(hz(d, 0) * 2 ** (k / 1200), t, op) for k in (-9, 8)) * duck * np.clip((8 * B - t) / .05, 0, 1) * .11, i * 8 * B, 1, (d % 3 - 1) * .5, .3)
+    if i % 4 > 1: [syn.add(pluck(hz(c[k % 3] + (5 if k % 4 == 3 else 0), 2), B / 4, .7, 1), (i * 8 + k / 4) * B, .1, .7 if k % 2 else -.7, .5) for k in range(32)]
+for n, x, k in (('carn', carn, .5), ('folk', folk, .62), ('reed', reedS, .62), ('synth', syn, .62)):
+    x = x.out(); y = np.tanh(x * k / np.sqrt(np.mean(x ** 2)) * .24 / .62 * 1.05); print(n, 'rms', round(float(np.sqrt(np.mean(y ** 2))), 3), 'peak', round(float(np.abs(y).max()), 2)); save(np.concatenate([y, y[:, :SR]], 1), f'm_{n}.mp3', '112k')

@@ -39,8 +39,8 @@ export class DayNight {
   label() { return WEATHER[this.kind]; }
   clock() { const m = Math.floor(this.h * 60 / 5) * 5, H = Math.floor(m / 60) % 24, M = m % 60; return `${H % 12 || 12}:${String(M).padStart(2, '0')} ${H < 12 ? 'AM' : 'PM'}`; }
   options() { return this.isDay ? ['sunny', 'clear', 'cloudy', 'rainy'] : ['clear', 'cloudy', 'rainy']; }
-  setWeather(k, now) { if (k === 'sunny' && !this.isDay) k = 'clear'; const ch = k !== this.kind; this.kind = k; this.soon = null; this.left = 34 + this.luck() * 34; if (now) { this.w = { cloudy: +(k === 'cloudy'), rainy: +(k === 'rainy'), sunny: +(k === 'sunny') }; this.wetT = +(k === 'rainy'); } return ch; }
-  next() { const o = this.options().filter((k) => k !== this.kind); return o[Math.floor(this.luck() * o.length)]; }
+  setWeather(k, now) { if (k === 'sunny' && !this.isDay) k = 'clear'; const ch = k !== this.kind; this.kind = k; this.soon = null; this.left = 34 + this.luck() * 34; if (this.live?.() === k) this.left *= 1.7; if (now) { this.w = { cloudy: +(k === 'cloudy'), rainy: +(k === 'rainy'), sunny: +(k === 'sunny') }; this.wetT = +(k === 'rainy'); } return ch; }
+  next() { const L = this.live?.(); if (L && L !== this.kind && this.options().includes(L) && this.luck() < .75) return L; const o = this.options().filter((k) => k !== this.kind); return o[Math.floor(this.luck() * o.length)]; }
   /** returns true a moment before the weather changes; `soon` says what is coming */
   update(dt) {
     this.h = (this.h + dt * 24 / DAY_SECONDS ) % 24; let ch = false; this.left -= dt; if (this.left <= LEAD && !this.soon) { this.soon = this.next(); ch = true; } if (this.left <= 0) this.setWeather(this.soon); if (this.kind === 'sunny' && !this.isDay) this.kind = 'clear';

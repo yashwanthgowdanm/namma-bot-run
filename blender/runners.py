@@ -149,7 +149,6 @@ def body(g, d, arm):
             for a in (0, 1): k.patch(c, c, 3.6, 1.4, GL, 10, 2, 1.11, 2, (34 + a * 1.5) * x, 13 - a * 6, **FN)
     k.bone = 'head'
     def onface(t, p_, o=1.11): return hsurf(rad(t), rad(p_), o)
-    k.tube([onface(t, -21 - (3.5 if f else 1) + (t / 13) ** 2 * 5) for t in np.linspace(-13, 13, 11)], [.0015] + [.0032] * 9 + [.0015], GL, 6)
     if f: k.sph(.0065, onface(0, 28, 1.09), GL, 10)
     else:  # LED meese (moustache)
         for x in (1, -1):
@@ -239,6 +238,14 @@ def accessories(g, d, arm, surf):
     f = d['f']; out = []; H = d['head']; zsh = d['zsh']
     TB = chain([f'tail{i}' for i in range(1, 5)]); BB = chain([f'braid{i}' for i in range(1, 5)])
     tp = d['tail']
+    # --- four faces on the lit window: at rest, scared, proud, tired. The game shows one at a time; the eyes themselves are always there
+    hs_ = d['hsurf']; on = lambda t, p_, o=1.11: hs_(rad(t), rad(p_), o); my = -21 - (3.5 if f else 1.6)
+    def line(k, pts, r=.0032): k.tube([on(*p_) for p_ in pts], [r * .5] + [r] * (len(pts) - 2) + [r * .5], GL, 6)
+    def brow(k, x, a, b_, c_): line(k, [(x * t, z) for t, z in ((15, a), (24, b_), (33, c_))], .003)
+    k = Kit('acc_fcalm'); k.bone = 'head'; line(k, [(t, my + (t / 13) ** 2 * 5) for t in np.linspace(-13, 13, 11)]); out.append(k.build(arm=arm))
+    k = Kit('acc_fscared'); k.bone = 'head'; line(k, [(5.5 * cos(a), my + 1 + 5.5 * sin(a)) for a in np.linspace(0, 2 * pi, 17)], .0032); [brow(k, x, 23, 21.5, 16) for x in (1, -1)]; out.append(k.build(arm=arm))
+    k = Kit('acc_fproud'); k.bone = 'head'; line(k, [(t, my - 1 + (t / 15) ** 2 * 8) for t in np.linspace(-15, 15, 13)]); line(k, [(t, my + 6.6 + (t / 15) ** 2 * .6) for t in np.linspace(-14.5, 14.5, 9)], .0026); [line(k, [(x * 37 + 2.4 * cos(a), -13 + 2.4 * sin(a)) for a in np.linspace(0, 2 * pi, 9)], .0022) for x in (1, -1)]; out.append(k.build(arm=arm))
+    k = Kit('acc_ftired'); k.bone = 'head'; line(k, [(t, my + 1 + 1.6 * sin(t * .55)) for t in np.linspace(-11, 11, 15)]); [brow(k, x, 17.5, 14.5, 8.5) for x in (1, -1)]; line(k, [(38 + 2.6 * cos(a) * (1 if sin(a) < .2 else .55), 15 + 4.4 * sin(a)) for a in np.linspace(0, 2 * pi, 13)], .0024); out.append(k.build(arm=arm))
     if f:
         # --- long braid with jasmine and gold tip
         k = Kit('acc_braid'); bp = d['braid']

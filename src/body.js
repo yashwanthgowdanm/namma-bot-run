@@ -40,6 +40,7 @@ export class Body {
     const wob = Math.sin(t * 1.7) * .014 * nz + Math.sin(t * 2.9 + 1) * .009 * nz, rx = (b, v) => a[b].quaternion.multiply(q1.setFromAxisAngle(X, v)), ry = (b, v) => a[b].quaternion.multiply(q1.setFromAxisAngle(Y, v)), rz = (b, v) => a[b].quaternion.multiply(q1.setFromAxisAngle(Z, v));
     if (Math.abs(pitch) > 1e-4) { rx('spine', pitch * .5); rx('chest', pitch * .5); rx('neck', -pitch * .35); rx('head', -pitch * .4); }
     rz('spine', roll * .4); rz('chest', roll * .5 + wob * .6); ry('chest', yaw * .22 + wob); ry('neck', yaw * .3); ry('head', yaw * .45 - wob * .8);
+    if (Math.abs(g.hang || 0) > .004) { rx('chest', g.hang * .6); rx('neck', g.hang * .5); rx('head', g.hang * .6); }   // tired or proud: the head sinks or lifts
     // the head stays level while the body banks
     rz('neck', (g.tilt * .4 - roll * .35) * w); rz('head', (g.tilt * .4 - roll * .35) * w);
     const s = clamp(this.sink.to(0, dt), -.2, .035); this.low = s;

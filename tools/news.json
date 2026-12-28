@@ -1,10 +1,14 @@
 {
- "n": 25,
+ "n": 26,
  "date": "2026-12-27",
  "news": [
-  "A Change Outfit button sits under your runner on the home page.",
-  "The arrows now show every runner. If one is locked, you see the price and can unlock them right there.",
-  "The blurred background on High and Ultra is smooth, without grain."
+  "Rescue: eight missions that carry something precious across town. Stumbles shake it.",
+  "Tricks: jump again in the air to flip and score.",
+  "Dabba has new ideas: drones, OTP checkpoints and fake batteries with eyes.",
+  "Practice mode: one obstacle or the turns, as often as you like. Nothing can end the run.",
+  "Real weather, sounds for every area, and four kinds of music in Settings.",
+  "Faces that look scared, proud or tired, and eight winning poses to unlock.",
+  "Landmark stories in the Passport, and softer shadows on ordinary laptops."
  ],
  "before": {
   "13": [
@@ -68,6 +72,11 @@
    "People leap back from the kerb with an Ayyo. Drivers brake, flash their lights and sound the horn.",
    "The camera glides around your runner as you move through the menus.",
    "High and Ultra graphics add contact shadows and a soft, film-like background."
+  ],
+  "25": [
+   "A Change Outfit button sits under your runner on the home page.",
+   "The arrows now show every runner. If one is locked, you see the price and can unlock them right there.",
+   "The blurred background on High and Ultra is smooth, without grain."
   ]
  }
 }

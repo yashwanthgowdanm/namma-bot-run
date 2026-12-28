@@ -10,8 +10,8 @@ export const QUALITY = {
   ultra: { ao: 1, rfar: 140, dpr: 2, shadow: 4096, msaa: 4, refl: .75, view: 1, parts: 1, rays: 24, bdiv: 2, bmips: 7, lod: 1.6, lamps: 1, skip: 1, mp: 9 },
   high: { ao: 1, rfar: 95, dpr: 1.5, shadow: 2048, msaa: 2, refl: .45, view: 1, parts: .7, rays: 16, bdiv: 2, bmips: 6, lod: 1, lamps: 1, skip: 1, mp: 3.4 },
   // High for modest chips: same models, light and range; only reflections and shadows are trimmed
-  highlite: { rfar: 55, dpr: 1.5, shadow: 1536, msaa: 0, refl: .25, view: 1, parts: .6, rays: 12, bdiv: 4, bmips: 5, lod: .85, lamps: 0, skip: 1, mp: 2.4 },
-  medium: { rfar: 45, dpr: 1.25, shadow: 1024, msaa: 0, refl: .22, view: .85, parts: .5, rays: 10, bdiv: 4, bmips: 5, lod: .7, lamps: 0, skip: 1, mp: 1.8 },
+  highlite: { ao: .5, rfar: 55, dpr: 1.5, shadow: 1536, msaa: 0, refl: .25, view: 1, parts: .6, rays: 12, bdiv: 4, bmips: 5, lod: .85, lamps: 0, skip: 1, mp: 2.4 },
+  medium: { ao: .5, rfar: 45, dpr: 1.25, shadow: 1024, msaa: 0, refl: .22, view: .85, parts: .5, rays: 10, bdiv: 4, bmips: 5, lod: .7, lamps: 0, skip: 1, mp: 1.8 },
   low: { rfar: 1, dpr: 1, shadow: 1024, msaa: 0, refl: 0, view: .68, parts: .3, rays: 0, bdiv: 4, bmips: 4, lod: .42, lamps: 0, skip: 2, mp: 1.2 },
 };
 export const TIERS = ['low', 'medium', 'high', 'ultra'];

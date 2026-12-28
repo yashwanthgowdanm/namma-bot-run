@@ -11,7 +11,7 @@ BASE = dict(x=0, y=0, z=0, pitch=0, roll=0, yaw=0, hp=0, hr=0, hy=0, sp=0, sr=0,
             llf=0, llo=1, llt=6, lkn=2, lft=0, lto=0, lrf=0, lro=1, lrt=6, rkn=2, rft=0, rto=0)
 # short names: al=arm left f/o/t/l(elbow); ll = leg left f/o/t, lkn knee, lft foot, lto toe; lr/r = right
 
-PIVOT = ('jump_flip', 'roll', 'vault', 'fly'); PIV = Vector((0, 0, .95))
+PIVOT = ('jump_flip', 'roll', 'vault', 'fly', 't_front', 't_back', 't_cork', 't_side'); PIV = Vector((0, 0, .95))
 MIRROR = {}
 for a, b in (('alf', 'arf'), ('alo', 'aro'), ('alt', 'art'), ('all', 'arl'), ('ahl', 'ahr'), ('llf', 'lrf'), ('llo', 'lro'), ('llt', 'lrt'), ('lkn', 'rkn'), ('lft', 'rft'), ('lto', 'rto'), ('shL', 'shR')):
     MIRROR[a] = b; MIRROR[b] = a
@@ -251,6 +251,31 @@ def clips(g):
     C['nope'] = ([(0, idl), (6, add(np_, P(hdy=30, eye=.8))), (12, add(np_, P(hdy=-32, eye=.8))), (18, add(np_, P(hdy=30, eye=.8))), (24, add(np_, P(hdy=-26, eye=.9))), (32, idl)], 32, False, 'frame')
     C['victory'] = ([(0, idl), (7, P(z=-.0, pitch=16, llf=46, lkn=78, lft=26, lrf=42, rkn=76, rft=28, alf=-34, arf=-34, alo=20, aro=20, all=36, arl=110, cp=14, hdp=-6)), (12, add(vy, P(z=.22))), (17, add(vy, P(z=.36, arl=4))), (22, add(vy, P(z=.2, llf=34, lkn=60))), (27, P(pitch=12, llf=48, lkn=80, lft=26, lrf=44, rkn=78, rft=28, arf=120, aro=14, arl=100, alf=10, all=80, cp=10, eye=.35, eyew=1.18)),
                      (34, add(idl, P(arf=158, aro=10, arl=30, alf=14, all=92, cp=-6, hdp=-8, eye=.35, eyew=1.18))), (40, add(idl, P(arf=96, aro=16, arl=126, alf=14, all=92, cp=4, eye=.4, eyew=1.15))), (46, add(idl, P(arf=164, aro=10, arl=18, alf=14, all=92, cp=-7, hdp=-8, eye=.35, eyew=1.18))), (62, idl)], 62, False, None)
+    # tricks in the air: a short, complete turn that starts and ends in the shape of a jump
+    ja = P(pitch=8, llf=58, lkn=76, lft=-10, lrf=10, rkn=48, rft=-24, alf=36, arf=36, alo=34, aro=34, all=40, arl=40); tk = P(llf=104, lkn=120, lrf=104, rkn=120, alf=62, arf=62, alo=10, aro=10, all=70, arl=70, cp=22, sp=16, hdp=20, eye=.4, eyew=1.15)
+    C['t_front'] = ([(0, ja), (3, add(tk, P(pitch=70))), (6, add(tk, P(pitch=190))), (9, add(tk, P(pitch=300))), (12, add(ja, P(pitch=368)))], 12, False, None)
+    lo_ = P(llf=20, lkn=40, lrf=-14, rkn=30, alf=150, arf=150, alo=20, aro=20, all=10, arl=10, cp=-24, sp=-14, hdp=-24, eye=.4, eyew=1.15)
+    C['t_back'] = ([(0, ja), (3, add(lo_, P(pitch=-60))), (6, add(lo_, P(pitch=-175, lkn=70, rkn=60))), (9, add(lo_, P(pitch=-290, lkn=60))), (12, add(ja, P(pitch=-352)))], 12, False, None)
+    C['t_side'] = ([(0, ja), (3, P(roll=80, alo=120, aro=120, all=6, arl=6, llo=30, lro=30, llf=10, lrf=10)), (6, P(roll=185, alo=130, aro=130, all=4, arl=4, llo=38, lro=38)), (9, P(roll=290, alo=120, aro=120, all=6, arl=6, llo=30, lro=30, llf=10, lrf=10)), (12, add(ja, P(roll=360)))], 12, False, None)
+    C['t_cork'] = ([(0, ja), (3, P(pitch=40, yaw=110, roll=30, alf=50, arf=50, alo=0, aro=0, all=110, arl=110, llf=30, lkn=40, lrf=10, rkn=30)), (6, P(pitch=70, yaw=260, roll=0, alf=50, arf=50, alo=0, aro=0, all=110, arl=110, llf=10, lkn=20, lrf=0, rkn=20)), (9, P(pitch=40, yaw=430, roll=-20, alo=60, aro=60, all=40, arl=40, llf=30, lkn=50, lrf=10, rkn=40)), (12, add(ja, P(yaw=540 + 180)))], 12, False, None)
+    C['t_grab'] = ([(0, ja), (4, P(pitch=-6, llf=112, lkn=60, llo=34, lrf=112, rkn=60, lro=34, alf=58, alo=20, all=8, arf=120, aro=60, arl=12, cp=26, sp=10, hdp=-16, eye=.4, eyew=1.15)), (8, P(pitch=-10, llf=116, lkn=40, llo=40, lrf=116, rkn=40, lro=40, alf=62, alo=24, all=6, arf=150, aro=50, arl=8, cp=28, sp=10, hdp=-18, eye=.4, eyew=1.15)), (12, ja)], 12, False, None)
+    # winning poses, unlocked one by one; each starts and ends in the resting stance
+    up_ = P(eye=.35, eyew=1.18)
+    cr_ = P(pitch=14, llf=44, lkn=76, lft=24, lrf=44, rkn=76, rft=24, alf=-34, arf=-34, alo=20, aro=20, all=30, arl=30, cp=12)
+    sj = add(up_, P(alo=138, aro=138, all=10, arl=10, llo=34, lro=34, lkn=8, rkn=8, lft=-20, rft=-20, cp=-10, hdp=-12))
+    C['p_star'] = ([(0, idl), (7, cr_), (12, add(sj, P(z=.24))), (17, add(sj, P(z=.38))), (22, add(sj, P(z=.2))), (27, add(cr_, P(alf=20, arf=20, alo=70, aro=70))), (36, add(idl, up_, P(alo=140, aro=140, all=14, arl=14, cp=-8, hdp=-8))), (52, add(idl, up_, P(alo=146, aro=146, all=8, arl=8, cp=-8, hdp=-10, hr=4))), (66, idl)], 66, False, 'frame')
+    sa = P(llo=1, lro=1, llt=10, lrt=10, cp=-7, hdp=-3, shR=3, alf=0, alo=5, all=6, arf=58, aro=70, arl=128, art=22, ahr=0)
+    C['p_salute'] = ([(0, idl), (7, add(idl, P(arf=20, aro=60, arl=60))), (12, sa), (15, add(sa, P(aro=70))), (44, sa), (52, add(sa, P(arf=14, aro=20, arl=20))), (62, idl)], 62, False, 'frame')
+    sx = P(llo=4, lro=4, alf=174, arf=174, alo=9, aro=9, all=5, arl=5, shL=8, shR=8, cp=-5, hdp=-10, eye=.6, eyew=1.12)
+    C['p_six'] = ([(0, idl), (8, add(idl, P(alf=50, arf=50, all=70, arl=70, cp=8, hdp=8))), (16, sx), (20, add(sx, P(alf=170, arf=170))), (34, add(sx, P(hdy=16))), (48, add(sx, P(hdy=-16))), (64, idl)], 64, False, 'frame')
+    st_ = P(llo=12, lro=12, llt=16, lrt=16, lkn=6, rkn=6, alf=88, arf=88, alo=80, aro=80, all=86, arl=86, ahl=16, ahr=16, shL=5, shR=5, cp=-6, eye=.5, eyew=1.15)
+    C['p_strong'] = ([(0, idl), (8, add(st_, P(all=30, arl=30))), (15, st_), (22, add(st_, P(all=98, arl=98, cy=16, hdy=30, cr=4))), (32, add(st_, P(all=82, arl=82))), (40, add(st_, P(all=98, arl=98, cy=-16, hdy=-30, cr=-4))), (52, st_), (66, idl)], 66, False, 'frame')
+    bw = P(hp=26, sp=22, cp=14, hdp=10, llf=30, lrf=22, llo=3, lro=5, lkn=6, rkn=10, arf=32, aro=-4, arl=92, art=58, alf=-34, alo=34, all=14, eye=.08)
+    C['p_bow'] = ([(0, idl), (8, add(idl, P(alf=60, alo=70, all=20, arf=60, aro=70, arl=20, cp=-4))), (22, bw), (36, bw), (50, add(idl, up_, P(cp=-4))), (62, idl)], 62, False, 'frame')
+    ac = P(llo=9, lro=9, llt=14, lrt=14, hr=3, sr=-2, alf=30, alo=8, all=96, alt=-66, arf=44, aro=10, arl=96, art=-62, cp=-5, hdr=5, hdy=12, hdp=-4, eye=.55, eyew=1.1)
+    C['p_cross'] = ([(0, idl), (6, P(yaw=-26, llf=24, lkn=42, lft=18, lrf=24, rkn=42, rft=18, alo=46, aro=46)), (17, P(yaw=170, alo=60, aro=60, all=30, arl=30, llf=20, lkn=56, lrf=0, rkn=6)), (28, add(ac, P(yaw=352))), (34, add(ac, P(yaw=360))), (56, add(ac, P(yaw=360, hdy=-14, hdr=-4))), (70, add(idl, P(yaw=360)))], 70, False, 'frame')
+    hl = P(pitch=26, llf=108, lkn=96, llo=12, lft=0, lrf=18, lro=10, rkn=84, rft=-18, rto=44, sp=14, cp=10, arf=62, aro=8, arl=6, alf=-62, alo=46, all=10, hdp=18, eye=.3)
+    C['p_hero'] = ([(0, idl), (6, cr_), (12, P(z=.34, llf=60, lkn=80, lrf=20, rkn=70, alo=110, aro=110, all=20, arl=20)), (18, hl), (21, add(hl, P(pitch=30))), (32, hl), (42, add(hl, P(hdp=-34, eye=.7))), (54, add(hl, P(hdp=-34, eye=.7))), (68, add(idl, up_, P(cp=-6, alo=20, aro=20))), (78, idl)], 78, False, 'frame')
     C['pickup'] = ([(0, C['run'][0][0][1]), (5, add(C['run'][0][1][1], P(arf=120, all=40, arl=30, eye=.3))), (10, C['run'][0][4][1])], 10, False, 'cycle')
     return C
 
