@@ -99,6 +99,7 @@ The `docs/` folder is the finished site. In the repository settings, open Pages,
 
 | Folder | What it does |
 |---|---|
+| `blender/world.py`, `surfaces.py` | The world of version 32: buildings, streets, ramps, circles, vehicles, people, trees, rocks, animals and 131 landmarks, with 16 painted surfaces |
 | `blender/nbk.py` | Modelling kit: lofts, bevelled boxes, cloth, foliage, baked ambient occlusion, glTF export |
 | `blender/runners.py`, `moves.py` | Kavya and Kiran: bodies, rigs, modern outfits and 47 animation clips |
 | `src/body.js` | Movement with weight: springs, landings, feet that stay planted, and clips that melt into each other |
