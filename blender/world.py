@@ -942,6 +942,228 @@ def street():
 def nbk_surf(s): import city; return city.SURF[s]
 SETS['street'] = street
 
+# =============================================================================================== 8. VEHICLES (the front faces -Y)
+SWP = Matrix(((1, 0, 0, 0), (0, 0, 1, 0), (0, 1, 0, 0), (0, 0, 0, 1)))   # lofts that run along the vehicle instead of upwards
+RUB, RIM_, CHR_ = St('#17181c', .9), St('#c9ccd2', .3, .9), St('#e6e8ec', .15, 1)
+HEAD_, TAIL_, AMB_ = St('#fff3d0', e=3), St('#ff2a1a', e=2.2), St('#ffa01e', e=1.6)
+DGL, SEAT_ = St('#0f161c', .06, .35), St('#2b1d1a', .75)
+SKIN = ['#8a5a3c', '#a06a44', '#6f4630', '#b57e55']
+HOV = {'on': False}
+def whl(k, r, w, x, y, z=None, spokes=5, rim=RIM_, hub=True):
+    if HOV['on']: return
+    z = r if z is None else z; M = T(x, y, z) @ R(0, 90 if x >= 0 else -90, 0)
+    k.lathe([(r * .66, -w * .5), (r * .93, -w * .5), (r, -w * .32), (r, w * .32), (r * .93, w * .5), (r * .66, w * .5)], (0, 0, 0), RUB, 20, M=M, cap=False); k.lathe([(r * .67, w * .46), (r * .6, w * .4), (r * .58, w * .1), (0, w * .1)], (0, 0, 0), St('#5a5f66', .5, .6), 20, M=M)
+    if spokes: [k.box((r * .15, r * .56, w * .16), (0, r * .33, w * .3), rim, M=M @ R(0, 0, 360 * i / spokes), b=.008) for i in range(spokes)]
+    if hub: k.lathe([(r * .16, w * .26), (r * .16, w * .44), (r * .1, w * .5), (0, w * .5)], (0, 0, 0), rim, 12, M=M)
+def sitter(k, x, y, z, top='#2e86ab', skin=None, hair='#15101c', low='#27406b', cap=None, long=False, legs=True, arms='lap', s=1.):
+    """Someone sitting down, facing -Y. z is the height of the seat."""
+    sk = P(skin or choose(k.rng, SKIN), .7); C = P(top, .8); M = T(x, y, z) @ S(s)
+    k.loft([(0, .15, .11, 0, 0, 2.4), (.2, .15, .11, 0, .01, 2.4), (.44, .19, .11, 0, .02, 2.5), (.54, .1, .07, 0, .02, 2.2)], C, 10, 1, M=M); k.cyl(.045, .1, (0, .02, .57), sk, 8, M=M); k.sph(.105, (0, 0, .71), sk, 12, (.92, 1.02, 1.12), M=M)
+    H_ = P(cap or hair, .8); k.sph(.113, (0, .022, .735), H_, 12, (.96, 1.02, 1.04), M=M, lo=-10 if not cap else 8); long and k.sph(.05, (0, .11, .62), H_, 8, (.8, .8, 2.6), M=M)
+    if legs: [k.tube([M @ Vector((q * .08, 0, .05)), M @ Vector((q * .1, -.36, .06)), M @ Vector((q * .1, -.38, -.34))], .065, P(low, .8), 7) for q in (-1, 1)]
+    for q in (-1, 1):
+        e = {'lap': [(q * .19, .02, .44), (q * .23, -.08, .2), (q * .1, -.24, .14)], 'bar': [(q * .19, .02, .44), (q * .27, -.16, .26), (q * .25, -.5, .3)], 'wheel': [(q * .19, .02, .44), (q * .24, -.16, .28), (q * .14, -.42, .36)]}[arms]; k.tube([M @ Vector(a) for a in e[:2]], .048, C, 7); k.tube([M @ Vector(a) for a in e[1:]], .038, sk, 7)
+def plate(k, y, z, back=False, yellow=False, w=.44): k.panel(w, w * .3, (0, y, z), sign('platey' if yellow else 'plate'), 180 if back else 0)
+def mirror(k, x, y, z, st=BLK, h=.13): k.bar((x * .9, y + .06, z - .02), (x, y, z), .012, BLK); k.box((.06, .07, h), (x, y, z), st, b=.02)
+
+def auto_(n='auto', body='#0d7a3e', top='#ffc400', seed=1, ev=False, lady=True):
+    k = new(n, 950 + seed); B, Y = St(body, .34), St(top, .42); D = St('#0b5a2e' if not ev else '#1b4a6a', .5); g = k.rng
+    # floor, rear tub with its rounded back, engine cover with louvres
+    k.box((1.24, 2.1, .06), (0, .12, .33), BLK, b=.02); k.loft([(.36, .6, .16, 0, .47, 4), (.62, .63, .24, 0, .52, 4), (1.1, .64, .27, 0, .56, 4.2), (1.28, .56, .22, 0, .56, 3.6), (1.32, .4, .14, 0, .56, 3)], B, 26, 3, M=SWP)
+    [k.box((.2, .02, .03), (x, 1.325, .5 + i * .055), D, b=.006) for i in range(5) for x in (-.24, .24)]; k.box((1.1, .05, .1), (0, 1.34, .34), BLK, b=.02); [k.box((.2, .015, .2), (x * .52, 1.3, .2), P('#e8452a' if x > 0 else '#f7f3e3', .8)) for x in (-1, 1)]
+    # the nose: one curved shell with a crease, lamp, grille and mudguard
+    k.loft([(.3, .12, .1, 0, 0, 3), (.42, .44, .17, 0, 0, 2.7), (.62, .54, .215, 0, 0, 2.6), (.86, .57, .18, 0, .03, 2.8), (.97, .56, .1, 0, .08, 3.2)], B, 30, 4, T(0, -1.12, 0)); k.tube([(-.52, -1.2, .88), (-.3, -1.34, .84), (0, -1.38, .82), (.3, -1.34, .84), (.52, -1.2, .88)], .016, Y, 6)
+    k.sph(.125, (0, -1.34, .67), CHR_, 16, (1, .7, 1)); k.sph(.104, (0, -1.385, .67), HEAD_, 16, (1, .5, 1)); [k.sph(.045, (x * .37, -1.29, .78), AMB_, 9) for x in (-1, 1)]; [k.box((.3, .02, .022), (0, -1.345 + abs(i) * .004, .5 + i * .04), D, b=.005) for i in range(-1, 2)]; plate(k, -1.31, .4, False, not ev, .36); k.tube([(0, -1.1, .5), (0, -1.03, .24)], .04, BLK, 8); (k.arch(.275, .035, (0, -1.02, .24), B, 3) if not HOV['on'] else None)
+    # half doors, frame, windscreen with wiper and stickers
+    for x in (-1, 1): k.loft([(-.86, .03, .02, x * .6, .52, 3), (-.7, .03, .2, x * .615, .62, 3), (-.42, .03, .26, x * .625, .62, 3.4), (-.3, .025, .12, x * .625, .46, 3)], B, 10, 2, M=SWP); k.tube([(x * .55, -1.05, .93), (x * .575, -.86, 1.5), (x * .56, -.74, 1.66)], .028, BLK, 8); k.tube([(x * .635, .36, .8), (x * .635, .34, 1.66)], .022, BLK, 7); k.tube([(x * .625, 1.2, .8), (x * .62, 1.12, 1.66)], .022, BLK, 7); k.bar((x * .64, .36, .96), (x * .64, 1.2, .96), .016, CHR_); mirror(k, x * .74, -.92, 1.2); k.box((.012, .72, .16), (x * .652, .78, .62), Y, b=.004)
+    k.quad([(-.53, -1.068, .95), (.53, -1.068, .95), (.555, -.85, 1.6), (-.555, -.85, 1.6)], St('#9fc0c8', .04, .5)); k.box((1.14, .05, .06), (0, -.84, 1.63), BLK, b=.01); k.box((1.1, .012, .12), (0, -.885, 1.56), Y, (-18, 0, 0)); k.tube([(.04, -1.075, .98), (.26, -1.0, 1.28)], .008, BLK, 5)
+    # the soft top: ribs pushing up through the cloth, a rolled side curtain and its straps
+    k.loft([(-1.0, .5, .05, 0, 1.6, 4), (-.94, .61, .12, 0, 1.65, 4.5), (-.6, .66, .165, 0, 1.68, 4.6), (.3, .67, .175, 0, 1.69, 4.6), (1.05, .66, .165, 0, 1.68, 4.6), (1.27, .6, .12, 0, 1.64, 4.2), (1.31, .48, .06, 0, 1.6, 4)], Y, 30, 3, M=SWP); [k.tube([(-.675, y, 1.62), (-.61, y, 1.82), (-.3, y, 1.878), (.3, y, 1.878), (.61, y, 1.82), (.675, y, 1.62)], .016, St('#c98f00' if not ev else '#c9d2d6', .5), 5) for y in (-.6, -.1, .4, .9)]
+    [k.box((.03, 2.1, .08), (x * .672, .15, 1.575), BLK, b=.01) for x in (-1, 1)]; k.tube([(.66, .42, 1.54), (.67, .8, 1.52), (.66, 1.14, 1.54)], .05, St('#23262d', .8), 8); [k.box((.12, .03, .13), (.66, y, 1.54), P('#c9a06a'), b=.01) for y in (.56, 1.0)]
+    k.quad([(-.6, 1.3, .8), (.6, 1.3, .8), (.58, 1.24, 1.62), (-.58, 1.24, 1.62)][::-1], Y); k.box((.62, .02, .2), (0, 1.3, 1.24), DGL, (4, 0, 0), b=.01); k.panel(.74, .24, (0, 1.29, 1.49), sign('autoback'), 180); [k.box((.13, .03, .1), (x * .5, 1.33, .74), TAIL_, b=.02) for x in (-1, 1)]; [k.sph(.03, (x * .5, 1.335, .62), AMB_, 8) for x in (-1, 1)]; plate(k, 1.35, .5, True, not ev, .34)
+    # inside: bench, driver's seat, handlebar, meter, a string of flowers, the driver and a passenger
+    k.box((1.12, .48, .14), (0, .84, .66), SEAT_, b=.05, seg=2); k.box((1.12, .12, .56), (0, 1.1, .98), SEAT_, (-8, 0, 0), b=.05, seg=2); [k.box((.015, .4, .02), (x, .84, .735), St('#c0392b', .6)) for x in (-.36, 0, .36)]; k.box((.5, .34, .12), (0, -.2, .76), SEAT_, b=.04, seg=2); k.box((.34, .3, .4), (0, -.18, .52), BLK, b=.03); k.box((.46, .04, .34), (0, .02, 1.0), SEAT_, b=.03)
+    k.tube([(-.3, -.72, 1.04), (-.1, -.78, 1.0), (.1, -.78, 1.0), (.3, -.72, 1.04)], .018, CHR_, 7); [k.tube([(x * .3, -.72, 1.04), (x * .38, -.7, 1.05)], .024, BLK, 7) for x in (-1, 1)]; k.tube([(0, -.78, 1.0), (0, -.96, .5)], .028, BLK, 7); k.box((.14, .1, .12), (-.3, -.9, 1.02), BLK, b=.02); k.box((.1, .01, .045), (-.3, -.845, 1.03), St('#ff3a2a', e=2)); [k.sph(.028, (-.44 + .88 * i / 10, -.99, 1.04 - .09 * sin(pi * i / 10)), P('#ff9d1e' if i % 2 else '#ffd83b', .8), 6) for i in range(11)]
+    sitter(k, 0, -.2, .82, '#b59a63', cap=None, low='#8a7448', arms='bar', s=.92)
+    if lady: sitter(k, -.26, .8, .73, choose(g, ['#c2185b', '#1f7a5a', '#6a3fa0']), long=True, low='#7a1f4a', s=.92); k.box((.2, .3, .26), (.28, .78, .86), P(choose(g, ['#e8743b', '#2e86ab', '#f2b632']), .7), b=.04)
+    whl(k, .235, .12, 0, -1.02, spokes=0); [whl(k, .235, .14, x * .56, .84, spokes=0) for x in (-1, 1)]; return k
+
+def busbody(n, seed, c1, c2, c3, board, side, ac=False, L=9.6, W_=1.22, crowd=.6):
+    """A city bus you can see into: floor, seats, poles, passengers, and bars across the open windows."""
+    k = new(n, 960 + seed); A, B, C = St(c1, .3), St(c2, .32), St(c3, .35); g = k.rng; h = L / 2; n_ = 7; y0, y1 = -h + 1.55, h - .35; st = (y1 - y0) / n_
+    for s in (-1, 1):   # sides: skirt, waist, the wall under the windows with a panel line, pillars, the band over the windows
+        X_ = lambda a, b, p, q, z0, z1, m: k.slab(min(s * a, s * b), max(s * a, s * b), p, q, z0, z1, m)
+        X_(W_ - .06, W_, -h + .1, h - .1, .42, 1.3, A); X_(W_ - .05, W_ + .012, -h + .1, h - .1, 1.18, 1.27, C); X_(W_ - .05, W_ + .008, -h + .1, h - .1, .42, .5, BLK); X_(W_ - .06, W_, -h + .1, h - .1, 2.36, 2.74, B); [X_(W_ - .02, W_ + .006, y - .008, y + .008, .5, 1.18, St('#0c0e12', .8)) for y in np.arange(-h + 1.6, h, 1.15)]
+        for i in range(n_ + 1): X_(W_ - .06, W_ + .004, y0 + i * st - .055, y0 + i * st + .055, 1.3, 2.36, B if 0 < i < n_ else A)
+        X_(W_ - .06, W_, y1, h - .1, 1.3, 2.36, A); X_(W_ - .06, W_, -h + .1, -h + .34, 1.3, 2.36, A)
+        for i in range(n_):
+            a, b = y0 + i * st + .055, y0 + (i + 1) * st - .055
+            if ac: k.commit([(s * W_, a, 1.3), (s * W_, b, 1.3), (s * W_, b, 2.36), (s * W_, a, 2.36)], [(0, 1, 2, 3)], St('#25343d', .05, .3), flip=s < 0)
+            else: [k.bar((s * (W_ - .02), a, z), (s * (W_ - .02), b, z), .012, CHR_) for z in (1.46, 1.6, 1.74)]; X_(W_ - .04, W_ - .025, a, (a + b) / 2, 1.86, 2.34, St('#5a7580', .06, .3)); k.bar((s * (W_ - .02), (a + b) / 2, 1.3), (s * (W_ - .02), (a + b) / 2, 2.36), .012, BLK)
+        # doors: folding, two leaves, on the left of the bus as it drives; the driver's window on the right
+        if s > 0: [X_(W_ - .05, W_ + .008, yy, yy + .5, .45, 2.34, St('#1d2a33', .12, .3)) for yy in (-h + .42, -h + .95)]; [k.slab(W_ + .004, W_ + .02, yy - .02, yy + .02, .45, 2.34, C) for yy in (-h + .4, -h + .935, -h + 1.47)]
+        else: X_(W_ - .06, W_, -h + .34, y0, .42, 1.3, A); k.commit([(-W_, -h + .4, 1.35), (-W_, y0 - .06, 1.35), (-W_, y0 - .06, 2.3), (-W_, -h + .4, 2.3)], [(0, 1, 2, 3)], St('#2d4552', .05, .3), flip=True)
+        k.panel(3.0, .36, (s * (W_ + .016), .9, .84), side, 90 * s)
+        for y in (-2.95, 2.65): whl(k, .46, .28, s * (W_ - .15), y, spokes=0); (k.arch(.55, .05, (s * (W_ - .02), y, .46), BLK, 1.6) if not HOV['on'] else None)
+        k.tube([(s * W_, -h + .2, 2.62), (s * (W_ + .2), -h - .16, 2.56), (s * (W_ + .2), -h - .2, 2.34)], .022, BLK, 6); k.box((.13, .07, .38), (s * (W_ + .2), -h - .2, 2.14), BLK, b=.03)
+    # floor, roof with its curve, ventilators, front and back
+    k.slab(-W_ + .06, W_ - .06, -h + .1, h - .1, .36, .46, BLK); k.loft([(-h + .04, W_ - .16, .1, 0, 2.78, 3), (-h + .2, W_, .2, 0, 2.8, 4), (h - .2, W_, .2, 0, 2.8, 4), (h - .04, W_ - .16, .1, 0, 2.78, 3)], B, 26, 2, M=SWP)
+    if ac: k.box((1.8, 3., .2), (0, 1.2, 3.04), WHITE, b=.07, seg=2); [k.lathe([(.32, 0), (.32, .03), (0, .03)], (0, y, 3.13), BLK, 14) for y in (.4, 1.9)]
+    else: [k.box((.9, .7, .1), (0, y, 3.02), B, b=.03) for y in (-2.6, 0, 2.6)]; [k.slab(x - .02, x + .02, -h + .6, h - .6, 2.985, 3.02, C) for x in (-.7, .7)]
+    k.loft([(.42, W_ - .02, .12, 0, 0, 5), (1.0, W_, .16, 0, 0, 5), (1.28, W_, .14, 0, .01, 5)], A, 26, 2, T(0, -h + .1, 0)); k.quad([(-W_ + .05, -h - .02, 1.3), (W_ - .05, -h - .02, 1.3), (W_ - .09, -h + .06, 2.42), (-W_ + .09, -h + .06, 2.42)], St('#22323c', .04, .35)); k.box((.06, .06, 1.16), (0, -h + .01, 1.86), BLK, (4, 0, 0)); [k.box((.1, .1, 1.2), (s * (W_ - .05), -h + .04, 1.86), A, (4, 0, 0), b=.03) for s in (-1, 1)]
+    k.box((2.3, .1, .4), (0, -h + .05, 2.6), BLK, b=.05); k.panel(1.9, .33, (0, -h - .006, 2.6), St('#ffffff', mat='sign', rect=SG[board])); [k.tube([(s * .5 + .04, -h - .05, 1.34), (s * .5 + .34, -h - .02, 1.95)], .012, BLK, 5) for s in (-1, 1)]
+    for s in (-1, 1): k.box((.36, .06, .2), (s * .84, -h - .05, .82), CHR_, b=.04); [k.sph(.075, (s * (.76 + q * .17), -h - .075, .82), HEAD_, 10, (1, .4, 1)) for q in (0, 1)]; k.box((.13, .05, .1), (s * .5, -h - .06, .82), AMB_, b=.02); k.box((.15, .05, .46), (s * 1.02, h - .02, 1.02), TAIL_, b=.03); k.box((.12, .05, .1), (s * 1.02, h - .02, 1.36), AMB_, b=.02)
+    [k.box((.7, .03, .03), (0, -h - .065, .72 + i * .06), CHR_, b=.006) for i in range(4)]; k.box((2.36, .16, .2), (0, -h - .04, .5), BLK, b=.05); k.box((2.36, .14, .2), (0, h, .5), BLK, b=.05); plate(k, -h - .125, .5); plate(k, h + .075, .5, True)
+    k.slab(-W_ + .02, W_ - .02, h - .12, h - .04, .42, 1.5, A); k.slab(-W_ + .02, W_ - .02, h - .12, h - .04, 2.3, 2.8, B); k.slab(-.95, .95, h - .1, h - .05, 1.5, 2.3, St('#22323c', .05, .3)); [k.slab(s * (W_ - .15) - .13, s * (W_ - .15) + .13, h - .12, h - .035, 1.5, 2.3, A) for s in (-1, 1)]; k.panel(1.3, .23, (0, h - .03, 2.55), sign(board), 180); [k.box((1.2, .02, .03), (0, h - .035, .74 + i * .07), BLK) for i in range(5)]
+    # inside
+    SB = St('#2f6fb0' if not ac else '#3f8f7a', .6)
+    for i in range(n_):
+        for s in (-1, 1):
+            y = y0 + (i + .6) * st
+            if s > 0 and i == 3: continue
+            k.slab(s * .72 - .42, s * .72 + .42, y - .2, y + .22, .88, .96, SB, False); k.slab(s * .72 - .42, s * .72 + .42, y + .2, y + .26, .92, 1.5, SB, False)
+            for q in (-.21, .21):
+                if g.random() < crowd: sitter(k, s * .72 + q, y - .02, .96, choose(g, ['#e4572e', '#f2b632', '#2e86ab', '#f7f3e3', '#8e44ad', '#d81b60', '#3f8f7a', '#ffffff', '#27406b']), long=g.random() < .4, legs=False, s=.95)
+    [k.bar((x, -h + 1.4, 2.42), (x, h - .4, 2.42), .018, CHR_) for x in (-.34, .34)]; [k.bar((x, y, .46), (x, y, 2.42), .018, CHR_) for x in (-.32, .32) for y in (-1.6, 1.6)]
+    sitter(k, -.62, -h + .95, 1.0, '#8a9aa8' if ac else '#b59a63', arms='wheel', legs=False); k.slab(-.86, -.38, -h + .78, -h + 1.2, .5, 1.0, BLK); k.torus(.21, .018, (-.62, -h + .5, 1.34), BLK, 18, 5, (28, 0, 0)); k.slab(-1.12, 1.1, -h + .18, -h + .42, 1.1, 1.24, BLK)
+    if not ac: figure(k, .1, -1.0, .46, 30, '#b59a63', '#5a4a30', s=.98)
+    return k
+
+CARS = {   # sections of the lower body (y, half width, half height, centre height), then the cabin (height, half width, half length, centre)
+    'hatch': ([(-1.95, .58, .15, .5), (-1.9, .75, .23, .53), (-1.5, .85, .29, .57), (-.95, .87, .33, .6), (.4, .87, .34, .61), (1.4, .86, .35, .63), (1.86, .78, .3, .62), (1.95, .66, .2, .58)], [(.88, .8, 1.36, .4), (1.14, .755, 1.2, .43), (1.4, .66, .98, .46), (1.45, .6, .9, .46)], 1.49),
+    'sedan': ([(-1.95, .6, .15, .5), (-1.9, .77, .22, .52), (-1.5, .86, .27, .55), (-.9, .87, .31, .58), (.6, .87, .32, .59), (1.35, .86, .32, .6), (1.85, .79, .27, .6), (1.95, .66, .19, .57)], [(.86, .79, 1.18, .24), (1.12, .74, .98, .25), (1.36, .64, .7, .25), (1.4, .58, .62, .25)], 1.44),
+    'suv': ([(-1.95, .66, .24, .62), (-1.92, .8, .3, .64), (-1.6, .89, .36, .68), (-.9, .9, .4, .7), (.5, .9, .4, .7), (1.5, .9, .4, .71), (1.9, .84, .37, .7), (1.95, .74, .28, .67)], [(1.04, .83, 1.38, .46), (1.28, .8, 1.3, .47), (1.52, .73, 1.18, .48), (1.56, .68, 1.1, .48)], 1.6),
+    'classic': ([(-1.93, .5, .16, .56), (-1.86, .7, .27, .6), (-1.4, .82, .32, .63), (-.8, .86, .33, .63), (.5, .86, .33, .63), (1.2, .84, .31, .62), (1.75, .76, .25, .6), (1.93, .56, .15, .56)], [(.92, .74, 1.08, .22), (1.18, .7, .92, .23), (1.42, .58, .62, .24), (1.48, .5, .48, .24)], 1.53)}
+def car_(n, seed, kind, col, taxi=False, family=True, rack=False):
+    k = new(n, 970 + seed); C = St(col, .2, .12); low, cab, top = CARS[kind]; g = k.rng; hw = max(q[1] for q in low); wz = .33 if kind == 'suv' else .31
+    k.loft([(y, w, h, 0, z, 3.8) for y, w, h, z in low], C, 34, 4, M=SWP); z0, w0, l0, c0 = cab[0]; z1, w1, l1, c1 = cab[-1]; zm, wm, lm, cm = cab[2]
+    # cabin: a roof on pillars, glass in front and behind, side windows rolled down so you can see the people
+    k.loft([(z1 - .1, w1 + .08, l1 + .1, 0, c1, 7), (z1, w1 + .05, l1 + .06, 0, c1, 6), (top, w1 - .1, l1 - .16, 0, c1, 4)], C, 36, 3); f0, f1, b0, b1 = c0 - l0, cm - lm, c0 + l0, cm + lm; zr = z1 - .06
+    for s in (-1, 1): k.tube([(s * (w0 - .01), f0 + .02, z0 - .06), (s * (wm + .02), f1, zm), (s * (w1 + .05), f1 + .1, zr)], .032, C, 7); k.tube([(s * (w0 - .01), b0 - .02, z0 - .06), (s * (wm + .02), b1, zm), (s * (w1 + .05), b1 - .1, zr)], .07, C, 7); k.tube([(s * w0, c0 + .06, z0 - .06), (s * (wm + .02), cm + .06, zm), (s * (w1 + .05), cm + .06, zr)], .034, BLK, 6); (kind in ('hatch', 'suv') and k.tube([(s * w0, c0 + l0 * .62, z0 - .04), (s * (wm + .02), cm + lm * .66, zm), (s * (w1 + .05), cm + lm * .7, zr)], .04, C, 6)); (kind in ('hatch', 'suv') and k.quad([(s * (w0 - .01), c0 + l0 * .62, z0 - .04), (s * (w0 - .03), b0 - .06, z0 - .04), (s * (wm - .0), b1 - .06, zm), (s * (wm + .01), cm + lm * .66, zm)][::s], DGL))
+    for q, m in (([(-w0 + .02, f0 + .0, z0 - .06), (w0 - .02, f0 + .0, z0 - .06), (wm, f1 - .015, zm + .02), (-wm, f1 - .015, zm + .02)], St('#31454f', .04, .3)), ([(w0 - .02, b0, z0 - .06), (-w0 + .02, b0, z0 - .06), (-wm, b1 + .015, zm + .02), (wm, b1 + .015, zm + .02)], DGL)): k.quad(q, m); k.quad(q[::-1], BLK)
+    [k.tube([(x, f0 - .02, z0 - .02), (x + .34, f0 + .12, z0 + .2)], .009, BLK, 4) for x in (-.3, .2)]
+    # bonnet lines, doors, handles, sills, lamps, grille, bumpers
+    fy, by = low[1][0], low[-2][0]; zf, hf = low[1][3], low[1][2]; [k.bar((s * hw * .5, fy + .12, zf + hf + .02), (s * hw * .62, f0 - .02, z0 - .09), .008, St('#0c0e12', .8)) for s in (-1, 1)]
+    for s in (-1, 1):
+        [k.slab(min(s * (hw - .004), s * (hw + .004)), max(s * (hw - .004), s * (hw + .004)), y - .006, y + .006, .42, z0 - .02, St('#0c0e12', .8)) for y in (c0 - l0 * .55, c0 + .06, c0 + l0 * .66)]; [k.box((.025, .15, .026), (s * (hw + .008), y, z0 - .1), CHR_, b=.008) for y in (c0 - .12, c0 + l0 * .56)]; k.box((.05, 2.2, .1), (s * (hw - .03), 0, .3), BLK, b=.02)
+        k.box((.3, .12, .13), (s * (hw - .27), fy - .0, zf + .1), CHR_, (0, 0, -s * 20), b=.04); k.box((.2, .1, .08), (s * (hw - .28), fy - .035, zf + .1), HEAD_, (0, 0, -s * 20), b=.03); k.box((.1, .06, .06), (s * (hw - .2), fy + .02, zf - .12), AMB_, (0, 0, -s * 20), b=.02); k.box((.24, .1, .17), (s * (hw - .24), by + .04, low[-2][3] + .13), TAIL_, (0, 0, s * 14), b=.03); mirror(k, s * (hw + .08), f0 + .22, z0 + .08, C, .12); k.box((.02, .5, .03), (s * hw, c0, z0 - .03), CHR_, b=.006)
+        for y in (-1.24, 1.2): whl(k, wz, .2, s * (hw - .09), y, spokes=5 if kind != 'classic' else 0); (k.arch(wz + .045, .03, (s * (hw - .01), y, wz), BLK, 1.) if not HOV['on'] else None)
+        if taxi: k.box((.01, 2.4, .1), (s * (hw + .004), .1, .66), St('#111111', .5)); [k.box((.012, .09, .05), (s * (hw + .006), -1.0 + i * .19, .66 + (.025 if i % 2 else -.025)), St('#ffd23f', .5)) for i in range(12)]
+    k.box((hw * .9, .06, .13), (0, fy - .04, zf - .02), BLK, b=.03); [k.box((hw * .86, .03, .014), (0, fy - .07, zf - .06 + i * .035), CHR_, b=.004) for i in range(3)]; k.box((hw * 1.7, .12, .16), (0, fy + .03, zf - hf + .1), BLK if kind != 'classic' else CHR_, b=.04); k.box((hw * 1.7, .1, .15), (0, by + .05, low[-2][3] - low[-2][2] + .1), BLK if kind != 'classic' else CHR_, b=.04); plate(k, fy - .075 if kind != 'classic' else fy - .06, zf - hf + .12, False, taxi, .4); plate(k, by + .11, low[-2][3] - .02, True, taxi, .4); k.box((1.5, 3.5, .08), (0, 0, .26), BLK)
+    # seats and people
+    k.box((1.4, 1.9, .3), (0, c0 + .05, z0 - .24), SEAT_, b=.05); [k.box((.5, .12, .56), (s * .36, c0 + .02, z0 + .08), SEAT_, (-8, 0, 0), b=.05) for s in (-1, 1)]; k.box((1.3, .14, .5), (0, c0 + l0 * .62, z0 + .04), SEAT_, (-8, 0, 0), b=.05); k.box((1.36, .3, .16), (0, f0 + .3, z0 - .06), BLK, b=.04); k.torus(.17, .015, (.36, f0 + .5, z0 + .05), BLK, 14, 5, (24, 0, 0)); zs = z0 - .22
+    sitter(k, .36, c0 - .22, zs, choose(g, ['#ffffff', '#2e86ab', '#3f8f7a']) if not taxi else '#f4f1e8', legs=False, arms='wheel', s=.86)
+    if family: sitter(k, -.36, c0 - .2, zs, choose(g, ['#d81b60', '#f2b632', '#8e44ad']), long=True, legs=False, s=.84); (seed % 2 and sitter(k, .3, c0 + l0 * .46, zs, '#e4572e', legs=False, s=.68))
+    if taxi: k.box((.52, .17, .14), (0, .3, top + .05), St('#ffd500', .4), b=.03); k.panel(.46, .12, (0, .212, top + .05), sign('taxi')); k.panel(.46, .12, (0, .388, top + .05), sign('taxi'), 180)
+    if rack: [k.bar((s * .56, -.2, top + .03), (s * .56, 1.1, top + .03), .018, CHR_) for s in (-1, 1)]
+    return k
+
+def two(n, seed, kind='scooter', col='#d5202a', who='bot', at=None, k=None, park=False):
+    """A scooter or a motorcycle, with a rider or standing on its stand."""
+    own = k is None; k = k or new(n, 985 + seed); M0 = k.M.copy(); C = St(col, .22, .1); g = k.rng
+    if at: k.M = M0 @ T(*at[:3]) @ R(0, at[4] if len(at) > 4 else 0, at[3])
+    if kind == 'scooter':
+        k.loft([(.0, .05, .05, 0, 0, 2.5), (.12, .16, .1, 0, .0, 3), (.4, .2, .1, 0, .02, 3), (.62, .17, .08, 0, .05, 3), (.7, .1, .05, 0, .07, 3)], C, 20, 4, T(0, -.52, .3) @ R(-12, 0, 0)); k.box((.3, .5, .05), (0, -.2, .3), BLK, b=.02); [k.box((.26, .02, .012), (0, -.38 + i * .07, .33), St('#3a3d44', .8)) for i in range(6)]; k.loft([(-.1, .1, .1, 0, 0, 3), (0, .17, .18, 0, .02, 3), (.5, .2, .2, 0, .04, 2.8), (.74, .1, .12, 0, .1, 2.6), (.8, .02, .04, 0, .12, 2)], C, 20, 4, T(0, .06, .5) @ R(-90, 0, 0) @ S(1, -1, 1)); k.box((.27, .66, .1), (0, .3, .78), SEAT_, b=.045, seg=2); [k.box((.01, .3, .03), (s * .205, .36, .56), CHR_, b=.004) for s in (-1, 1)]; k.tube([(.13, .62, .8), (.13, .8, .86), (-.13, .8, .86), (-.13, .62, .8)], .012, CHR_, 5); k.loft([(0, .1, .06, 0, 0, 2.6), (.12, .11, .08, 0, 0, 2.6), (.17, .05, .04, 0, 0, 2.4)], C, 14, 3, T(0, -.55, .93)); k.sph(.07, (0, -.61, .99), HEAD_, 12, (1, .5, 1)); (k.arch(.26, .05, (0, -.62, .25), C, 2) if not HOV['on'] else None); fz, bz, r = -.62, .56, .23
+    else:   # a round-lamp motorcycle with an upright seat
+        k.loft([(-.36, .05, .05, 0, .82, 2), (-.3, .12, .12, 0, .83, 2.3), (.0, .15, .13, 0, .82, 2.4), (.14, .1, .08, 0, .78, 2.2)], C, 18, 3, M=SWP); k.box((.26, .72, .1), (0, .46, .8), SEAT_, b=.045, seg=2); k.lathe([(.16, 0), (.16, .24), (.12, .3), (0, .3)], (0, -.02, .3), St('#9aa0a6', .3, .8), 14); [k.lathe([(.15, i * .035), (.15, i * .035 + .015)], (0, -.06, .5), CHR_, 12) for i in range(5)]; k.tube([(.14, -.1, .5), (.17, -.24, .3), (.18, .3, .26), (.18, .9, .32)], [.025, .025, .035, .04], CHR_, 7); k.tube([(0, -.42, .86), (0, -.1, .7), (0, .5, .7), (0, .74, .4)], .022, BLK, 6); [k.tube([(s * .08, -.46, .98), (s * .08, -.7, .32)], .02, CHR_, 6) for s in (-1, 1)]; k.sph(.095, (0, -.56, .93), CHR_, 14, (1, .8, 1)); k.sph(.08, (0, -.6, .93), HEAD_, 12, (1, .5, 1)); [k.box((.12, .3, .26), (s * .17, .62, .52), C, b=.03) for s in (-1, 1)]; (k.arch(.33, .04, (0, -.7, .32), C, 2) if not HOV['on'] else None); fz, bz, r = -.7, .7, .3
+    k.tube([(-.33, -.44, 1.06), (-.12, -.53, 1.04), (.12, -.53, 1.04), (.33, -.44, 1.06)], .017, BLK, 7); [(k.tube([(s * .27, -.48, 1.07), (s * .33, -.5, 1.24)], .008, BLK, 5), k.sph(.05, (s * .33, -.5, 1.27), BLK, 9, (1, .4, .8))) for s in (-1, 1)]
+    whl(k, r, .1, 0.001, fz, spokes=0 if kind == 'scooter' else 9); whl(k, r, .11, .001, bz, spokes=0 if kind == 'scooter' else 9); k.box((.14, .04, .07), (0, bz + .2, .72), TAIL_, b=.02); k.panel(.2, .07, (0, bz + .215, .58), sign('plate'), 180); plate(k, fz - .02 - r * .0, .62, w=.2) if kind != 'scooter' else None
+    if park: k.bar((-.05, .1, .25), (-.24, .14, .01), .014, BLK); k.M = M0; return k
+    if who == 'bot':
+        B_, D, O = St('#e9edf2', .35), St('#2a2d36', .5), St('#00a884', .4); k.loft([(.82, .13, .1, 0, .2, 2.6), (1.0, .15, .11, 0, .18, 2.6), (1.25, .19, .12, 0, .12, 2.6), (1.36, .1, .08, 0, .1, 2.3)], O, 18, 4); k.sph(.145, (0, .06, 1.52), St('#ffcc00', .2), 18, (1, 1.08, 1)); k.patch((0, .06, 1.51), (.145, .157, .145), 60, 30, DGL, 20, 4, 1.03, 3)
+        for x in (1, -1): k.tube([(x * .19, .13, 1.28), (x * .3, -.1, 1.1), (x * .29, -.43, 1.08)], [.055, .048, .035], B_, 9); k.sph(.045, (x * .29, -.45, 1.08), D, 9); k.tube([(x * .1, .22, .84), (x * .17, -.16, .78), (x * .15, -.2, .4)], [.075, .065, .05], D, 9); k.box((.1, .25, .08), (x * .15, -.26, .37), B_, b=.03)
+        k.box((.46, .4, .46), (0, .62, 1.07), St('#ff6a13', .5), b=.04, seg=2); k.box((.47, .41, .03), (0, .62, 1.24), St('#e9edf2', .6), b=.01); k.panel(.4, .2, (0, .824, 1.07), sign('dabba'), 180); [k.panel(.36, .18, (x * .234, .62, 1.07), sign('dabba'), 90 * x) for x in (1, -1)]
+    else:
+        for i, (y, c, hc, h) in enumerate(who): sitter(k, 0, y, .84, c, low='#27406b' if i == 0 else '#6a2f5a', arms='bar' if i == 0 else 'lap', cap=None, long=i > 0); k.sph(.15, (0, y + .0, 1.56), St(hc, .2), 16, (1, 1.06, 1), lo=-20); k.patch((0, y, 1.55), (.15, .16, .15), 55, 24, DGL, 16, 3, 1.03, 3)
+    k.M = M0; return k
+
+def truck(n, seed, cab='#e4572e', tank='#3f8fc4', kind='tanker'):
+    """A water tanker, or a painted goods lorry, both with the same chassis."""
+    k = new(n, 990 + seed); C, Y_ = St(cab, .32), St('#ffd500', .5); g = k.rng; k.box((.9, 6.4, .2), (0, .1, .8), BLK, b=.03); [k.box((.12, 6.2, .14), (s * .5, .1, .92), BLK, b=.02) for s in (-1, 1)]
+    # cab: flat front, wooden trim, painted eyes of flowers, sun visor, open side windows with the driver inside
+    k.slab(-1.08, 1.08, -3.36, -1.75, .62, 1.42, C); [k.slab(min(s * 1.02, s * 1.08), max(s * 1.02, s * 1.08), a, b, 1.42, 2.26, C) for s in (-1, 1) for a, b in ((-3.36, -3.2), (-2.2, -1.75))]; k.slab(-1.08, 1.08, -1.85, -1.75, 1.42, 2.26, C); k.box((2.24, 1.72, .14), (0, -2.55, 2.32), Y_, b=.05, seg=2); k.quad([(-1.0, -3.37, 1.46), (1.0, -3.37, 1.46), (1.0, -3.3, 2.24), (-1.0, -3.3, 2.24)], St('#2b3f4a', .04, .35)); k.bar((0, -3.38, 1.46), (0, -3.3, 2.24), .03, C); k.box((2.2, .4, .05), (0, -3.5, 2.28), Y_, (14, 0, 0), b=.01); [k.box((.12, .02, .1), (-1. + i * .22, -3.68, 2.2), P(['#e4572e', '#27406b'][i % 2], .7)) for i in range(10)]
+    k.slab(-.72, .72, -3.42, -3.36, .84, 1.24, BLK); [k.box((1.36, .03, .03), (0, -3.43, .9 + i * .075), CHR_, b=.006) for i in range(5)]; [(k.lathe([(.16, 0), (.16, .05), (.12, .07), (0, .07)], (s * .9, -3.36, 1.04), CHR_, 14, (90, 0, 0)), k.sph(.12, (s * .9, -3.42, 1.04), HEAD_, 12, (1, .4, 1)), k.box((.12, .05, .08), (s * .9, -3.39, 1.3), AMB_, b=.02)) for s in (-1, 1)]; [k.sph(.065, (-.95 + 1.9 * i / 12, -3.46, 1.4 - .17 * sin(pi * i / 12)), P('#ff9d1e' if i % 2 else '#ffd83b', .8), 7) for i in range(13)]; k.box((2.2, .16, .24), (0, -3.42, .62), BLK, b=.05); plate(k, -3.51, .64, False, True); [k.box((.02, .02, .2), (s * 1.0, -3.52, .64), Y_) for s in (-1, 1)]
+    [mirror(k, s * 1.24, -3.3, 1.86, BLK, .3) for s in (-1, 1)]; sitter(k, .52, -2.4, 1.1, '#c98a3a', arms='wheel', legs=False); k.torus(.22, .02, (.52, -2.9, 1.44), BLK, 16, 5, (30, 0, 0)); k.slab(-.95, .95, -2.35, -1.95, .9, 1.1, SEAT_)
+    [k.slab(min(s * 1.075, s * 1.095), max(s * 1.075, s * 1.095), -3.1, -1.9, z, z + .05, Y_) for s in (-1, 1) for z in (.8, 1.3)]; [k.lathe([(.12, 0), (0, .02)], (s * 1.09, -2.5, 1.06), P('#f7f3e3', .7), 8, (0, 90 * s, 0)) for s in (-1, 1)]
+    for s in (-1, 1): [whl(k, .48, .3, s * .92, y, spokes=0) for y in (-2.6, 1.25, 2.3)]; k.box((.34, 2.2, .06), (s * .93, 1.78, 1.06), BLK, b=.02); k.box((.36, .02, .4), (s * .93, 2.92, .62), P('#1c1d20', .9)); k.box((.2, .05, .14), (s * .8, 3.2, .9), TAIL_, b=.02); k.box((.1, .05, .1), (s * .6, 3.2, .9), AMB_, b=.02); k.box((.5, .9, .4), (s * .82, -.6, .74), P('#4a5058', .6), b=.05)
+    k.box((2.1, .1, .16), (0, 3.18, .72), BLK, b=.03); plate(k, 3.24, .72, True, True)
+    if kind == 'tanker':
+        W = St(tank, .3, .2); k.loft([(-1.6, .5, .4, 0, 0, 2.4), (-1.52, 1.0, .78, 0, 0, 2.5), (-1.4, 1.05, .82, 0, 0, 2.5), (2.9, 1.05, .82, 0, 0, 2.5), (3.02, 1.0, .78, 0, 0, 2.5), (3.1, .5, .4, 0, 0, 2.4)], W, 30, 1, T(0, 0, 1.86) @ R(-90, 0, 0)); [k.loft([(y - .04, 1.075, .845, 0, 0, 2.5), (y + .04, 1.075, .845, 0, 0, 2.5)], Y_, 30, 1, T(0, 0, 1.86) @ R(-90, 0, 0), cap=False) for y in (-1.2, .2, 1.6, 2.8)]
+        [k.panel(2.2, .52, (x * 1.064, .7, 1.88), sign('water'), 90 * x) for x in (1, -1)]; k.lathe([(.3, 0), (.3, .1), (.24, .14), (0, .15)], (0, .5, 2.64), CHR_, 16); k.box((.5, 3.4, .03), (0, .6, 2.7), STEEL, b=.01) if False else None; [k.bar((x, 3.14, 1.0), (x, 3.0, 2.7), .02, STEEL) for x in (-.2, .2)]; [k.bar((-.2, 3.13 - i * .022, 1.2 + i * .28), (.2, 3.13 - i * .022, 1.2 + i * .28), .016, STEEL) for i in range(6)]; k.tube([(.5, 3.1, 1.3), (.6, 3.24, 1.1), (.5, 3.22, .86), (.2, 3.24, .92)], .06, St('#1f6fa8', .6), 8); [k.box((.08, .3, .4), (s * .7, y, 1.1), BLK, b=.02) for s in (-1, 1) for y in (-1, .6, 2.2)]
+    else:   # wooden body with painted panels, a tarpaulin over sacks and a load rope
+        WD = X('planks', '#8a5a34'); pal = ['#e4572e', '#f2b632', '#2e86ab', '#3f8f7a', '#d81b60', '#f7f3e3']; k.slab(-1.08, 1.08, -1.6, 3.15, 1.06, 1.16, WD)
+        for s in (-1, 1): k.slab(min(s * 1.02, s * 1.08), max(s * 1.02, s * 1.08), -1.6, 3.15, 1.16, 1.86, P('#27507a', .6)); [k.slab(min(s * 1.075, s * 1.095), max(s * 1.075, s * 1.095), -1.5 + i * .78, -.86 + i * .78, 1.24, 1.78, P(pal[i % 6], .7)) for i in range(6)]; [k.lathe([(.18, 0), (.18, .012), (0, .012)], (s * 1.096, -1.18 + i * .78, 1.51), P(pal[(i + 3) % 6], .7), 8, (0, 90 * s, 0)) for i in range(6)]; [k.bar((s * 1.1, -1.55 + i * .94, 1.1), (s * 1.1, -1.55 + i * .94, 1.92), .03, Y_) for i in range(6)]
+        k.slab(-1.08, 1.08, 3.09, 3.15, 1.16, 1.86, P('#27507a', .6)); k.panel(1.7, .4, (0, 3.165, 1.52), sign('slow'), 180, rect=SG['autoback']); k.loft([(-1.55, .9, .3, 0, 2.0, 5), (-1.3, 1.06, .46, 0, 2.05, 4.5), (.6, 1.07, .56, 0, 2.12, 4), (2.8, 1.06, .46, 0, 2.05, 4.5), (3.05, .9, .3, 0, 2., 5)], X('straw', '#3f6f9a'), 26, 3, M=SWP); [k.tube([(-1.1, y, 1.8), (-1.08, y, 2.4), (-.5, y, 2.66), (.5, y, 2.66), (1.08, y, 2.4), (1.1, y, 1.8)], .018, P('#e9dcc0', .9), 5) for y in (-.9, .2, 1.3, 2.4)]
+    return k
+
+def foodtruck_(n='foodtruck', seed=1):
+    k = new(n, 995 + seed); C, C2 = St('#00a884', .35), St('#ffe9b8', .5); k.loft([(-1.8, 1.02, .9, 0, 1.56, 6), (-1.6, 1.05, .97, 0, 1.58, 6), (2.3, 1.05, .97, 0, 1.58, 6), (2.42, 1.0, .9, 0, 1.56, 6)], C, 26, 2, M=SWP); k.loft([(-2.82, .8, .3, 0, .82, 4), (-2.76, .96, .42, 0, .9, 4), (-2.3, 1.0, .5, 0, .98, 5), (-1.7, 1.02, .6, 0, 1.1, 5)], C, 24, 3, M=SWP); k.quad([(-.92, -2.46, 1.44), (.92, -2.46, 1.44), (.92, -1.8, 2.26), (-.92, -1.8, 2.26)], St('#2b3f4a', .04, .35))
+    [k.box((.012, 3.9, .12), (s * 1.056, .36, .84), C2, b=.004) for s in (-1, 1)]; [k.lathe([(.14, 0), (.14, .05), (0, .06)], (s * .74, -2.8, .9), CHR_, 14, (90, 0, 0)) for s in (-1, 1)]; [k.sph(.1, (s * .74, -2.86, .9), HEAD_, 10, (1, .5, 1)) for s in (-1, 1)]; [k.box((.9, .03, .03), (0, -2.84, .76 + i * .07), CHR_, b=.006) for i in range(4)]; k.box((2.1, .14, .2), (0, -2.8, .5), BLK, b=.05); plate(k, -2.88, .5); [k.box((.16, .05, .2), (s * .86, 2.44, .9), TAIL_, b=.02) for s in (-1, 1)]; plate(k, 2.45, .62, True)
+    [whl(k, .38, .24, s * .92, y, spokes=5) for s in (-1, 1) for y in (-2.0, 1.5)]
+    k.M = T(0, .4, 0) @ R(0, 0, 90)   # the counter opens on one side
+    k.slab(-1.35, 1.35, -1.075, -1.04, 1.38, 2.36, BLK); k.slab(-1.3, 1.3, -1.078, -1.06, 1.42, 2.32, WARM); [k.slab(-1.2, 1.2, -1.1, -1.06, z, z + .03, X('planks', '#a87443')) for z in (1.72, 2.02)]; [k.lathe([(.05, 0), (.05, .13), (.03, .16), (0, .17)], (-1.1 + i * .17, -1.13, 1.75), P(choose(k.rng, MURAL), .5), 8) for i in range(6)]; k.slab(-1.3, 1.3, -1.42, -1.06, 1.34, 1.4, St('#c9ced6', .3, .9)); k.M = k.M @ T(0, -1.0, 0); canopy(k, 0, 2.56, 2.8, 1.1, '#ffd83b', '#ffffff'); sitter(k, .5, -.14, 1.3, '#ffffff', legs=False, cap='#f4f1e8'); [k.lathe([(.09, 0), (.1, .05), (0, .05)], (x, -.34, 1.4), P('#f7f3e3'), 9) for x in (-.9, -.6, -.3)]; k.M = T(0, .4, 0) @ R(0, 0, 90); k.panel(2.6, .5, (0, -1.09, 1.06), sign('truck'))
+    k.M = Matrix.Identity(4); k.box((.7, .7, .3), (0, 1.2, 2.66), STEEL, b=.05); k.lathe([(.12, 0), (.12, .3), (.2, .32), (0, .46)], (-.5, 0, 2.52), STEEL, 10); return k
+
+def metro_(n, front):
+    k = new(n, 1000 + front); SL, PU, WH_ = St('#d3d8e0', .22, .7), St('#6a2fa0', .3), St('#f4f5f8', .3); L, w = 12., 1.2; y0 = -L / 2 + (1.5 if front else .06); GL_ = G('#2a3a46')
+    if front:
+        k.loft([(-6.0, .68, .66, 0, 1.72, 3), (-5.86, 1.0, 1.04, 0, 1.84, 3.4), (-5.3, w, 1.32, 0, 1.98, 4.6), (-4.5, w, 1.38, 0, 2.02, 6)], WH_, 40, 3, M=SWP); k.box((1.8, .16, 1.06), (0, -5.86, 2.34), St('#16212a', .04, .4), (-13, 0, 0), b=.06, seg=2, taper=.9); k.loft([(-5.99, .72, .16, 0, 1.36, 3), (-5.84, 1.03, .2, 0, 1.36, 3.4), (-5.3, 1.225, .2, 0, 1.36, 5), (-4.5, 1.21, .2, 0, 1.36, 6)], PU, 30, 3, M=SWP); [(k.box((.36, .08, .11), (s * .66, -5.97, 1.62), HEAD_, b=.04), k.box((.3, .06, .05), (s * .66, -5.97, 1.12), TAIL_, b=.02), k.tube([(s * .1, -6.04, 1.84), (s * .5, -5.94, 2.3)], .012, BLK, 5)) for s in (-1, 1)]; k.panel(1.1, .2, (0, -5.83, 3.0), St('#ffffff', mat='sign', rect=SG['busmkt']), tilt=-16); k.box((.5, .3, .3), (0, -6.0, .72), BLK, b=.06)
+    k.loft([(y0, w, 1.38, 0, 2.02, 6), (6.0 - .06, w, 1.38, 0, 2.02, 6)], SL, 30, 1, M=SWP); doors = (-2.6, .6, 3.8) if front else (-4, 0, 4)
+    for s in (-1, 1):
+        Q = lambda a, b, z0, z1, m, e=.004: k.slab(min(s * (w - .02), s * (w + e)), max(s * (w - .02), s * (w + e)), a, b, z0, z1, m)
+        Q(y0, 5.94, 1.1, 1.3, PU); Q(y0, 5.94, 2.96, 3.06, PU); [Q(y0, 5.94, z, z + .015, St('#aeb4bd', .3, .7), .006) for z in (.86, .98)]; edges = sorted([y0 + .2, 5.8] + [d + q for d in doors for q in (-.78, .78)])
+        for a, b in zip(edges[::2], edges[1::2]):
+            if b - a > .5: Q(a, b, 1.78, 2.76, BLK, .008); k.commit([(s * (w + .012), a + .06, 1.84), (s * (w + .012), b - .06, 1.84), (s * (w + .012), b - .06, 2.7), (s * (w + .012), a + .06, 2.7)], [(0, 1, 2, 3)], GL_, flip=s < 0, uvs=[[(a, 1.84), (b, 1.84), (b, 2.7), (a, 2.7)]])
+        for d in doors:
+            Q(d - .7, d + .7, .92, 2.9, WH_, .012); Q(d - .012, d + .012, .92, 2.9, BLK, .02); [Q(d + q - .24, d + q + .24, 1.8, 2.72, BLK, .016) for q in (-.35, .35)]; [k.commit([(s * (w + .02), d + q - .2, 1.84), (s * (w + .02), d + q + .2, 1.84), (s * (w + .02), d + q + .2, 2.68), (s * (w + .02), d + q - .2, 2.68)], [(0, 1, 2, 3)], GL_, flip=s < 0, uvs=[[(d + q, 1.84), (d + q + .4, 1.84), (d + q + .4, 2.68), (d + q, 2.68)]]) for q in (-.35, .35)]; Q(d - .7, d + .7, .9, .95, St('#ffcf3a', .6), .03); k.box((.05, .16, .05), (s * (w + .01), d, 2.96), AMB_, b=.01)
+        for y in (-3.8, 3.8): k.box((.26, 2.1, .3), (s * .78, y, .42), BLK, b=.05); [k.cyl(.33, .12, (s * .72, y + q, .33), RIM_, 16, (0, 90, 0), b=.02) for q in (-.65, .65)]; k.sph(.16, (s * .84, y, .5), P('#ffcf3a', .6), 9, (.7, 1, 1))
+    for y in (-2.2, 2.6): k.box((1.5, 2.4, .26), (0, y, 3.5), St('#aab0ba', .5, .4), b=.06); [k.lathe([(.34, 0), (.34, .02), (0, .02)], (0, y + q, 3.63), BLK, 14) for q in (-.6, .6)]
+    k.box((2.0, L - 1, .3), (0, 0, .62), BLK, b=.05); [k.box((1.4, 1.2, .3), (0, y, .4), P('#4a5058', .7), b=.04) for y in (-1, 1.2)]; return k
+
+def decker():
+    """An open-top double-decker for running on: the deck is at 4.1 m."""
+    k = new('dbldeck', 1004); RD, CR_, BL_ = St('#c81e2a', .28, .1), St('#f7efdc', .4), St('#1b2a36', .06, .3); L = 10.6; h = L / 2; g = k.rng; k.slab(-1.17, 1.17, -h + .1, h - .1, .42, .55, BLK)
+    for s in (-1, 1):
+        Q = lambda a, b, z0, z1, m, e=0.: k.slab(min(s * 1.17, s * (1.23 + e)), max(s * 1.17, s * (1.23 + e)), a, b, z0, z1, m)
+        Q(-h + .08, h - .08, .5, 1.12, RD); Q(-h + .08, h - .08, 2.02, 2.74, RD); Q(-h + .08, h - .08, 3.58, 4.06, RD); Q(-h + .08, h - .08, 2.24, 2.5, CR_, .012); Q(-h + .08, h - .08, .58, .68, CR_, .01); n_ = 7; st = (L - .5) / n_
+        for i in range(n_ + 1): [Q(-h + .25 + i * st - .07, -h + .25 + i * st + .07, a, b, RD) for a, b in ((1.12, 2.02), (2.74, 3.58))]
+        for i in range(n_):
+            y = -h + .25 + (i + .5) * st; [k.bar((s * 1.21, y - st / 2, z), (s * 1.21, y + st / 2, z), .012, CHR_) for z in (1.3, 1.44, 2.92, 3.06)]
+            for z in (.62, 2.5): k.slab(s * .7 - .4, s * .7 + .4, y - .18, y + .2, z + .1, z + .2, St('#2f6fb0', .6), False); k.slab(s * .7 - .4, s * .7 + .4, y + .18, y + .24, z + .2, z + .74, St('#2f6fb0', .6), False); (g.random() < .5 and sitter(k, s * .72, y - .02, z + .2, choose(g, MURAL), legs=False, long=g.random() < .4, s=.92))
+        [whl(k, .48, .3, s * 1.08, y, spokes=0) for y in (-3.4, 3.2)]
+    k.slab(-1.17, 1.17, -h + .1, h - .1, 2.4, 2.5, CR_); k.box((2.5, L, .1), (0, 0, 4.05), St('#4a4f57', .85), b=.02); [k.box((.09, L, .02), (s * 1.17, 0, 4.108), St('#ffc81f', .5), b=.004) for s in (-1, 1)]; [k.box((1.9, .1, .012), (0, -h + 1 + i * 1.7, 4.105), St('#e9ecef', .6), b=.003) for i in range(6)]
+    for y in (-1, 1):
+        yy = y * h; [k.slab(-1.23, 1.23, min(yy, yy - y * .1), max(yy, yy - y * .1), a, b, m) for a, b, m in ((.5, 1.14, RD), (2.02, 2.74, RD), (3.58, 4.06, RD))]; [k.slab(-1.12, 1.12, min(yy, yy - y * .06), max(yy, yy - y * .06), a, b, BL_) for a, b in ((1.14, 2.02), (2.74, 3.58))]; [k.slab(s * 1.16 - .07, s * 1.16 + .07, min(yy, yy - y * .1), max(yy, yy - y * .1), .5, 4.0, RD) for s in (-1, 1)]; [k.box((.34, .05, .16), (s * .86, y * (h + .02), .86), HEAD_ if y < 0 else TAIL_, b=.02) for s in (1, -1)]
+    k.box((1.7, .05, .34), (0, -h - .02, 2.36), BLK, b=.02); k.panel(1.6, .28, (0, -h - .05, 2.36), St('#ffffff', mat='sign', rect=SG['busmkt'])); k.box((2.4, .14, .2), (0, -h - .03, .54), BLK, b=.05); return k
+
+def parked():
+    """Two-wheelers standing outside a shop, as everywhere in this city."""
+    k = new('bikes', 1006); [two('', 0, kd, c, at=(x, .0, 0, a, 5), k=k, park=True) for x, kd, c, a in ((-1.5, 'scooter', '#2e86ab', 8), (-.75, 'bike', '#1c1d20', 5), (0, 'scooter', '#c0392b', 9), (.75, 'scooter', '#e9edf2', 6), (1.5, 'bike', '#7a1f2a', 10))]
+def fleet():
+    auto_('auto', seed=1); auto_('auto2', '#0d7a3e', '#ffc400', 2, lady=False); auto_('auto3', '#f4f7f5', '#2f9e6a', 3, ev=True)
+    busbody('bus', 1, '#1769aa', '#eef3f7', '#ffb52e', 'bus500', sign('b_robot')); busbody('bus2', 2, '#c0392b', '#fdf1dc', '#ffd23f', 'busmkt', sign('dabba2')); busbody('bus3', 3, '#2f9e6a', '#f4f7f5', '#bfe8d0', 'bus500', sign('b_robot'), ac=True)
+    car_('taxi', 1, 'sedan', '#f7f7f5', True); car_('car', 2, 'hatch', '#1f8f86'); car_('car2', 3, 'suv', '#e9edf0', rack=True); car_('car3', 4, 'hatch', '#c0392b', family=False); car_('car4', 5, 'classic', '#f2ead0'); car_('car5', 6, 'sedan', '#2b3f6b'); car_('car6', 7, 'suv', '#5a3a2a')
+    two('scooter', 1); two('scooter2', 2, 'bike', '#1c1d20', ((.28, '#8a5a34', '#c0392b', 0),)); two('scooter3', 3, 'scooter', '#e8b84a', ((.12, '#2e86ab', '#e9edf2', 0), (.46, '#d81b60', '#3f3f8f', 0)))
+    truck('tanker', 1); truck('lorry', 2, '#d0702a', kind='lorry'); foodtruck_(); metro_('metro_front', True); metro_('metro_mid', False); decker(); parked()
+SETS['fleet'] = fleet
+def fleet50():
+    """The same vehicles in 2050: no wheels, they float on pads of light, with solar roofs."""
+    import future; TE, MA, JA = future.TE, future.MA, future.JA; HOV['on'] = True; future.K.clear()
+    try:
+        fleet(); KW.pop('dbldeck', None); KW.pop('bikes', None); B6 = [(x, y, .5) for y in (-3.2, 0, 3.2) for x in (-.7, .7)]
+        def up(n, z, pads, col):
+            k = KW.pop(n); future.hover(k, n, z, pads, col); KW['f_' + n] = k; return k
+        GL = future.GLOW
+        for i, n in enumerate(('auto', 'auto2', 'auto3')): k = up(n, .1, ((0, -.98, .3), (-.46, .72, .32), (.46, .72, .32)), MA if i < 2 else TE); [k.box((.02, 1.5, .05), (s * .68, .42, 1.12), GL(JA, 1.6)) for s in (1, -1)]; k.box((1., 1.3, .04), (0, .1, 1.99), future.SOL, b=.01); k.box((.5, .03, .09), (0, -1.42, .98), GL(TE, 2))
+        for n, c in (('bus', TE), ('bus2', MA), ('bus3', JA)): k = up(n, -.12, B6, c); [k.box((.1, 9.3, .7), (s * 1.17, 0, .54), WHITE, b=.05) for s in (1, -1)]; [k.box((.03, 9., .05), (s * 1.24, 0, .88), GL(c, 1.8)) for s in (1, -1)]; k.box((2., 3.3, .06), (0, -2.6, 2.96), P('#c4ccd2', .4), b=.02); [k.box((.44, .74, .02), (-.72 + a * .48, -3.8 + b * .8, 3.0), future.SOL) for a in range(4) for b in range(4)]; future.bed(k, 0, 2.2, 2.9, 2., 3.4, 46); [k.box((2., .05, .07), (0, y, 1.2), GL(JA, 2)) for y in (-4.92, 4.88)]
+        for n, c in (('taxi', MA), ('car', TE), ('car2', JA), ('car3', MA), ('car4', TE), ('car5', JA), ('car6', TE)): k = up(n, .06, ((-.62, -1.2, .3), (.62, -1.2, .3), (-.62, 1.2, .3), (.62, 1.2, .3)), c); [k.box((.12, 3.2, .26), (s * .82, 0, .34), WHITE, b=.05) for s in (1, -1)]; [k.box((1.1, .03, .05), (0, y, .72), GL(JA, 2)) for y in (-2.02, 2.02)]
+        [up(n, .12, ((0, -.6, .24), (0, .55, .26)), c) for n, c in (('scooter', TE), ('scooter2', MA), ('scooter3', JA))]
+        for n in ('tanker', 'lorry'): k = up(n, -.1, [(x, y, .5) for y in (-2.4, .4, 2.3) for x in (-.7, .7)], TE); [k.box((.12, 5.9, .56), (s * 1.06, -.1, .48), WHITE, b=.05) for s in (1, -1)]; [k.box((1.9, .04, .06), (0, y, 1.0), GL(JA, 2)) for y in (-3.52, 3.24)]
+        k = up('foodtruck', -.02, ((-.62, -1.9, .4), (.62, -1.9, .4), (-.62, 1.5, .4), (.62, 1.5, .4)), JA)
+        for n in ('metro_front', 'metro_mid'): k = KW.pop(n); k.name = 'f_' + n; KW['f_' + n] = k; [k.box((.03, 9.6, .07), (s * 1.215, .6, .96), GL(MA, 2)) for s in (1, -1)]; future.bed(k, 0, 0, 3.64, 1.7, 3., 40)
+    finally: HOV['on'] = False
+SETS['fleet50'] = fleet50
+
 # =============================================================================================== LAST. BUILD
 def main():
     import time; args = sys.argv[1:]; pv = args and args[0] == 'preview'; args = args[1:] if pv else args; pick = [a for a in args if a in SETS] or list(SETS); only = [a for a in args if a not in SETS and not a.replace('.', '').isdigit()]; nums = [float(a) for a in args if a.replace('.', '').isdigit()]; t0 = time.time()
@@ -957,7 +1179,7 @@ def main():
                 bb = [Vector(b) for b in o.bound_box]; a, b = min(q.x for q in bb), max(q.x for q in bb); c, d = min(q.y for q in bb), max(q.y for q in bb)
                 if x + b - a > Wd and x: x = 0; y += dep + Wd * .1; dep = 0
                 o.location = (x - a, y - c, 0); x += b - a + Wd * .02; mx = max(mx, x); dep = max(dep, d - c)
-            surfaced(); preview('/tmp/w.png', (mx * .5, -mx * .62, mx * .78), (mx * .5, y * .42, 0), (1700, 1200), 38, 18, sun=(50, 0, 32))
+            lo = float(os.environ.get('LOW', 0)); surfaced(); preview('/tmp/w.png', (mx * .5, -mx * .62, mx * .78) if not lo else (mx * (.5 + .45 * (1 if lo > 0 else -1)), -mx * .72, mx * abs(lo)), (mx * .5, y * .42, 0) if not lo else (mx * .5, y * .4, .7), (1700, 1200), 38, 18, sun=(50, 0, 32))
         else:
             fn = os.path.join(ROOT, 'src', 'sizes.json'); Z = json.load(open(fn)) if os.path.exists(fn) else {}
             for o in obs:

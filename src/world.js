@@ -47,6 +47,8 @@ const SPECIAL = { market: 'carts', metro: 'roof', majestic: 'bays', park: 'garde
 const NEEDS = { waves: 'beach', rush: 'exp' };   // challenges that only suit one kind of road (Surathkal has the sea all along)
 const GATES = new Set(['metro', 'malles', 'ram', 'cha', 'man', 'nel', 'tum', 'has', 'hos', 'yesh', 'dav', 'smg', 'hum', 'dvh']);   // real railway towns, and the metro tunnel
 const GROUND = { mg: .16, indira: .16, church: .06, yel: 0, mad: 0, ckm: 0, jog: 0, nandi: 0, skl: 0, shi: 0, hampi: .02, bad: .02, mlr: .1 };
+/** The same obstacle, in several shapes and colours. */
+const KIN = { auto: ['auto', 'auto', 'auto2', 'auto3'], car: ['car', 'car2', 'car3', 'car4', 'car5', 'car6'], scooter: ['scooter', 'scooter', 'scooter2', 'scooter3'], bus: ['bus', 'bus', 'bus3'], tanker: ['tanker', 'lorry', 'lorry'] };
 const ZERO = new THREE.Matrix4().makeScale(0, 0, 0);
 
 export class World {
@@ -100,7 +102,7 @@ export class World {
   }
   matrix(seg, x, y, s, ry = 0, sc = 1, rx = 0) { _m.compose(_p.set(x, y, -s), _q.setFromEuler(_e.set(rx, ry, 0)), typeof sc === 'number' ? _s.set(sc, sc, sc) : _s.set(...sc)); return _m.premultiply(seg.M); }
   /** Which model to draw for a name. In 2050, "f_name" takes its place and "x_name" is built onto it; one person in five is a humanoid. */
-  parts(name, s) { if (name.endsWith('~')) { name = name.slice(0, -1); const h = Math.abs(Math.sin(s * 12.9898) * 43758.5) % 1; return this.pre[this.fut && h < .2 ? 'hum' + (1 + Math.floor(h * 20)) : name]; } if (!this.fut) return this.pre[name]; const R_ = this.res || (this.res = {}); if (name.startsWith('ppl')) { const h = Math.abs(Math.sin(s * 12.9898) * 43758.5) % 1; if (h < .2) name = 'hum' + (1 + Math.floor(h * 20)); } if (R_[name]) return R_[name]; const a = this.pre['f_' + name] || this.pre[name], b = this.pre['x_' + name]; return (R_[name] = a && b ? [...a, ...b] : a); }
+  parts(name, s) { const kin = KIN[name]; if (kin && s) { const n = kin[Math.floor(Math.abs(Math.sin(s * 7.13 + name.length) * 4375.85) % 1 * kin.length)]; if (this.pre[n]) name = n; } if (name.endsWith('~')) { name = name.slice(0, -1); const h = Math.abs(Math.sin(s * 12.9898) * 43758.5) % 1; return this.pre[this.fut && h < .2 ? 'hum' + (1 + Math.floor(h * 20)) : name]; } if (!this.fut) return this.pre[name]; const R_ = this.res || (this.res = {}); if (name.startsWith('ppl')) { const h = Math.abs(Math.sin(s * 12.9898) * 43758.5) % 1; if (h < .2) name = 'hum' + (1 + Math.floor(h * 20)); } if (R_[name]) return R_[name]; const a = this.pre['f_' + name] || this.pre[name], b = this.pre['x_' + name]; return (R_[name] = a && b ? [...a, ...b] : a); }
   /** Beside a ramp the ground falls away or rises between 4.35 and 4.75 m from the middle of the road, so nothing may stand across that line, and nothing hangs over the road. */
   offRamp(seg, name, x, s, sc) {
     if (!seg.P?.ramp || Math.abs(sinkAt(seg.P, s)) < .12 || /^(g_|rw_|gantry|sgn_|arrow|bendtop|fl_diyas)/.test(name)) return x; const w = this.half(name) * (typeof sc === 'number' ? Math.abs(sc) : Math.abs(sc[0])); if (Math.abs(x) < 3.6) return x === 0 && w > 4.3 ? null : x;

@@ -17,7 +17,7 @@ export function streetDecor(W, g, i, s0, A, near, kind, R) {
   }
   const B = BEHIND[z]; if (B && !kind) { for (const [k, sd] of [[0, 1], [1, -1]]) if (B[k] && s0 < g.L - 46 && (s0 > 30 || g.first) && R() < .8) A(B[2][Math.floor(R() * B[2].length)], sd * (B[k] + R() * 5), 0, s0 + 7 + R() * 6, -sd * H); }
   if (near || kind || q && s0 + 20 > q.s && s0 < q.e) return;
-  if (TOWN.has(z) && !['park', 'lalbagh', 'kia', 'banner'].includes(z)) { const sd = (i + g.ix) % 2 ? 1 : -1; if (i % 7 === 2) A('xform', sd * 5.5, .14, s0 + 11, H); if (i % 5 === 3) A('ebbox', sd * 6.9, .14, s0 + 2, -sd * H); if (i % 6 === 5) A('cyclestand', -sd * 6.7, .14, s0 + 16, sd * H); if (i % 3 === 1) A('manhole', sd * (1 + (i % 4) * .7), .004, s0 + 6); }
+  if (TOWN.has(z) && !['park', 'lalbagh', 'kia', 'banner'].includes(z)) { const sd = (i + g.ix) % 2 ? 1 : -1; if (i % 7 === 2) A('xform', sd * 5.5, .14, s0 + 11, H); if (i % 5 === 3) A('ebbox', sd * 6.9, .14, s0 + 2, -sd * H); if (i % 6 === 5) A('cyclestand', -sd * 6.7, .14, s0 + 16, sd * H); if (i % 4 === 1) A('bikes', sd * 6.6, .14, s0 + 17, -sd * H + .2); }
   if (isRoad(z) && i % 5 === 2) A('cw' + (1 + i % 3), (i % 2 ? 1 : -1) * 11.5, 0, s0 + 10, -(i % 2 ? 1 : -1) * H);
 }
 const CORE = ['cr_fountain', 'cr_canopy', 'cr_clock', 'cr_lamp', 'cr_nandi'], RIDE = ['auto', 'car', 'taxi', 'scooter', 'auto', 'car'], RING = 21, RAD = 9.6;
