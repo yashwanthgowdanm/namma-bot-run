@@ -275,10 +275,10 @@ Best # in a row|ಅತ್ಯುತ್ತಮ ಸತತ #
 Practice Paused|ಅಭ್ಯಾಸ ನಿಂತಿದೆ
 Practise Something Else|ಬೇರೆ ಅಭ್ಯಾಸ ಮಾಡಿ
 Passport|ಪಾಸ್‌ಪೋರ್ಟ್
-Every place outside Bengaluru stamps your passport the first time you run into it. The stories of the landmarks are further down.|ಬೆಂಗಳೂರಿನ ಹೊರಗಿನ ಪ್ರತಿ ಊರೂ ಮೊದಲ ಬಾರಿ ನೀವು ಬಂದಾಗ ಪಾಸ್‌ಪೋರ್ಟ್‌ಗೆ ಮುದ್ರೆ ಹಾಕುತ್ತದೆ. ಪ್ರಸಿದ್ಧ ಸ್ಥಳಗಳ ಕಥೆಗಳು ಕೆಳಗಿವೆ.
+Every place outside Bengaluru stamps your passport the first time you run into it.|ಬೆಂಗಳೂರಿನ ಹೊರಗಿನ ಪ್ರತಿ ಊರೂ ಮೊದಲ ಬಾರಿ ನೀವು ಬಂದಾಗ ಪಾಸ್‌ಪೋರ್ಟ್‌ಗೆ ಮುದ್ರೆ ಹಾಕುತ್ತದೆ.
 Destinations|ಗುರಿಯ ಊರುಗಳು
 Towns on the Way|ದಾರಿಯ ಊರುಗಳು
-Landmarks|ಪ್ರಸಿದ್ಧ ಸ್ಥಳಗಳು
+Landmarks|ಹೆಗ್ಗುರುತುಗಳು
 Not Seen Yet|ಇನ್ನೂ ನೋಡಿಲ್ಲ
 Places you have run through|ನೀವು ಓಡಿದ ಊರುಗಳು
 Outfits|ಉಡುಪುಗಳು
@@ -684,3 +684,4 @@ New Landmark|ಹೊಸ ಹೆಗ್ಗುರುತು
 # of # landmarks seen. Run past one to read its story here. Each time you run through a place, different ones line the street.|#2 ರಲ್ಲಿ #1 ಹೆಗ್ಗುರುತು ಕಂಡಿದ್ದೀರಿ. ಒಂದರ ಪಕ್ಕ ಓಡಿದರೆ ಅದರ ಕಥೆ ಇಲ್ಲಿ ತೆರೆಯುತ್ತದೆ. ಒಂದು ಜಾಗದಲ್ಲಿ ಪ್ರತಿ ಸಲ ಓಡಿದಾಗ ಬೇರೆ ಬೇರೆ ಹೆಗ್ಗುರುತು ಕಾಣುತ್ತವೆ.
 # of # seen|#2 ರಲ್ಲಿ #1 ಕಂಡಿದ್ದೀರಿ
 # more to find|ಇನ್ನೂ # ಇವೆ
+Stamps|ಮುದ್ರೆಗಳು

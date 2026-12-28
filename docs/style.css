@@ -330,3 +330,4 @@ html[lang=kn] .foot{flex-wrap:wrap}html[lang=kn] .foot .btn{min-width:min-conten
 @media (max-height:350px){html[lang=kn] #showroom .skins button{font-size:13px}html[lang=kn] .foot .btn{font-size:15px;padding-left:9px;padding-right:9px}}
 @media (max-width:340px){html[lang=kn] .hd{font-size:11px}html[lang=kn] .tk .foot .btn{font-size:16px;padding-left:8px;padding-right:8px}}
 .fcts strong{display:block;font-weight:800}.fcts em{font-style:normal;opacity:.8}
+[hidden]{display:none!important}@media (max-width:350px){.tlk{flex-wrap:wrap}}
