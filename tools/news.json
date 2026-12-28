@@ -1,8 +1,8 @@
 {
- "n": 35,
+ "n": 36,
  "date": "2026-12-28",
  "news": [
-  "Sarees move better: shoes no longer show through the cloth, and knees bend fully in slides."
+  "Versions now start with zero, because the game is still growing."
  ],
  "before": {
   "13": [
@@ -124,6 +124,9 @@
   "34": [
    "The game is lighter to draw and looks the same, so ordinary laptops and phones run smoother.",
    "Auto picture quality now judges each device better, and often picks a higher level."
+  ],
+  "35": [
+   "Sarees move better: shoes no longer show through the cloth, and knees bend fully in slides."
   ]
  }
 }
