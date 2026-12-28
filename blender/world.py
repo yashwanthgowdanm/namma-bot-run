@@ -893,6 +893,7 @@ def city_block(n, seed, w, d, h, col, tint, kind):
     tank(k, w * .25, d * .5, h + .1, 1.2); k.slab(-w * .3, -w * .3 + 3, d * .4, d * .4 + 3, h, h + 2.6, wall); (g.random() < .6 and solar(k, 0, d * .3, h + .1)); (kind == 'glass' and k.bar((-w * .2, d * .5, h + 2.6), (-w * .2, d * .5, h + 9), .09, STEEL))
 def compound(n, seed, w, col, top):
     k = new(n, seed); k.slab(-w / 2, w / 2, 0, .22, 0, 1.5, X('plaster', col)); k.slab(-w / 2 - .05, w / 2 + .05, -.05, .27, 1.5, 1.62, P(top, .7)); [k.slab(x - .2, x + .2, -.08, .3, 0, 1.9, X('plaster', col)) for x in (-w / 2 + .2, 0, w / 2 - .2)]
+BACK = [(f'bk{i + 1}', 920 + i, *q) for i, q in enumerate(((14, 11, 16, '#efd9a7', '#24323c', 'plain'), (12, 11, 22, '#d9e2e4', '#2f5666', 'glass'), (15, 12, 19, '#c98a6a', '#24323c', 'flat'), (12, 10, 13, '#b9cdb0', '#2a3a3c', 'plain'), (16, 12, 27, '#e8e2d6', '#27506b', 'flat'), (13, 12, 32, '#aebcc4', '#1f4a5a', 'glass'), (13, 10, 12, '#e0b0a0', '#24323c', 'plain'), (14, 11, 24, '#f1ece0', '#24323c', 'flat')))]
 def street():
     CN, CN2 = X('concrete', '#b9b4a8'), X('concrete', '#a39e93')
     k = new('rw_wall', 900); [(strip(k, s * 4.34, .05, s * 4.78, -11.5, CN), parapet_(k, s), [strip(k, s * 4.37, .02, s * 4.81, -11.5, CN2, .5, 1)]) for s in (-1, 1)]
@@ -931,7 +932,7 @@ def street():
         st = St(col, mat='road'); st.r, st.m = nbk_surf(surf), 0; v = [(r * cos(a0 + (a1 - a0) * i / m), r * sin(a0 + (a1 - a0) * i / m), z) for i in range(m + 1) for r in (r0, r1)]; f = [(2 * i, 2 * i + 1, 2 * i + 3, 2 * i + 2) for i in range(m)]; k.commit(v, f, st, uvs=[[(st.r, 9.) for q in ff] for ff in f])
     city.GR(k, -45, 45, 13.4, 34, .16, 'paver', '#b98a72', sub=6); fan(6.8, 12.4, .175, 'asphalt', '#73757b'); fan(12.4, 12.7, .2, 'concrete', '#efe9dc'); city.GR(k, -45, 45, -13.1, 13.4, .165, 'paver', '#b98a72', sub=6)
     # ---- the row behind
-    for i, (w, d, h, c, t, kd) in enumerate(((14, 11, 16, '#efd9a7', '#24323c', 'plain'), (12, 11, 22, '#d9e2e4', '#2f5666', 'glass'), (15, 12, 19, '#c98a6a', '#24323c', 'flat'), (12, 10, 13, '#b9cdb0', '#2a3a3c', 'plain'), (16, 12, 27, '#e8e2d6', '#27506b', 'flat'), (13, 12, 32, '#aebcc4', '#1f4a5a', 'glass'), (13, 10, 12, '#e0b0a0', '#24323c', 'plain'), (14, 11, 24, '#f1ece0', '#24323c', 'flat'))): city_block(f'bk{i + 1}', 920 + i, w, d, h, c, t, kd)
+    [city_block(*a) for a in BACK]
     for i, (c, t) in enumerate((('#efd9a7', '#a8462c'), ('#d9e2d0', '#ffffff'), ('#c98a6a', '#efe2c4'))): compound(f'cw{i + 1}', 930 + i, 10, c, t)
     # ---- things on the footpath
     k = new('xform', 940); [k.lathe([(.14, 0), (.11, 8.4), (0, 8.45)], (x, 0, 0), X('concrete', '#c4beb0'), 8) for x in (-1.1, 1.1)]; [k.slab(-1.5, 1.5, y - .05, y + .05, z, z + .1, STEEL) for z in (3.1, 6.6, 7.9) for y in (-.16, .16)]; k.box((1.3, .8, 1.1), (0, 0, 3.8), P('#7f8f92', .5, m=.3), b=.05); [k.slab(-.6 + i * .17, -.54 + i * .17, -.56, .56, 3.4, 4.2, P('#6c7a7e', .5)) for i in range(8)]; [k.lathe([(.05, 0), (.1, .1), (.05, .2), (.1, .3), (.04, .42)], (x, 0, 4.35), P('#7a3a24', .4), 8) for x in (-.4, 0, .4)]; [k.wire((x, 0, 4.75), (x * 1.6, 0, 7.9), .1, .012) for x in (-.4, 0, .4)]; [k.wire((-8, 0, 8.1), (8, 0, 8.1), .5, .014)]; k.slab(-.28, .28, -.35, -.14, 1.5, 2.1, P('#c0392b', .5))
@@ -1138,7 +1139,7 @@ def decker():
 
 def parked():
     """Two-wheelers standing outside a shop, as everywhere in this city."""
-    k = new('bikes', 1006); [two('', 0, kd, c, at=(x, .0, 0, a, 5), k=k, park=True) for x, kd, c, a in ((-1.5, 'scooter', '#2e86ab', 8), (-.75, 'bike', '#1c1d20', 5), (0, 'scooter', '#c0392b', 9), (.75, 'scooter', '#e9edf2', 6), (1.5, 'bike', '#7a1f2a', 10))]
+    k = new('bikes', 1006); [two('', 0, kd, c, at=(x, .0, 0, a, 5), k=k, park=True) for x, kd, c, a in ((-.9, 'scooter', '#2e86ab', 8), (0, 'bike', '#1c1d20', 5), (.9, 'scooter', '#c0392b', 9))]
 def fleet():
     auto_('auto', seed=1); auto_('auto2', '#0d7a3e', '#ffc400', 2, lady=False); auto_('auto3', '#f4f7f5', '#2f9e6a', 3, ev=True)
     busbody('bus', 1, '#1769aa', '#eef3f7', '#ffb52e', 'bus500', sign('b_robot')); busbody('bus2', 2, '#c0392b', '#fdf1dc', '#ffd23f', 'busmkt', sign('dabba2')); busbody('bus3', 3, '#2f9e6a', '#f4f7f5', '#bfe8d0', 'bus500', sign('b_robot'), ac=True)
@@ -1387,6 +1388,11 @@ def fauna():
     k = new('monkey', 1530); F_ = P('#a08a68', .9); SK = P('#c98a78', .7); k.loft([(0, .13, .12, 0, .02, 2.2), (.18, .12, .11, 0, .01, 2.2), (.36, .1, .09, 0, -.03, 2.2), (.44, .05, .05, 0, -.04, 2)], F_, 12, 3); k.sph(.095, (0, -.06, .5), F_, 11, (1, .95, 1)); k.sph(.07, (0, -.11, .49), SK, 9, (.95, .7, 1.05)); [k.sph(.01, (x * .028, -.16, .51), BLK, 5) for x in (-1, 1)]; [k.sph(.035, (x * .095, -.05, .51), SK, 6, (.4, .8, 1)) for x in (-1, 1)]; k.sph(.05, (0, -.05, .575), P('#7a6448', .9), 7, (1.2, 1, .4)); [(k.tube([(x * .1, -.02, .36), (x * .15, -.14, .22), (x * .1, -.2, .08)], [.04, .03, .022], F_, 6), k.tube([(x * .08, .02, .08), (x * .16, -.2, .16), (x * .13, -.24, .02)], [.055, .04, .025], F_, 6)) for x in (-1, 1)]; k.tube([(0, .12, .06), (.1, .3, .04), (.3, .36, .05), (.42, .22, .06)], [.025, .02, .018, .012], F_, 6); k.v = [(x * 1.25, y * 1.25, z * 1.25) for x, y, z in k.v]
     k = new('cat', 1531); C = P('#d98a3a', .9); k.loft([(0, .085, .1, 0, .04, 2.2), (.12, .07, .085, 0, .01, 2.2), (.22, .045, .05, 0, -.03, 2)], C, 11, 3); k.sph(.06, (0, -.05, .27), C, 10, (1.05, .95, .95)); [k.commit([(x * .015, -.045, .315), (x * .055, -.045, .305), (x * .045, -.05, .36)], [(0, 1, 2), (2, 1, 0)], C) for x in (-1, 1)]; [k.sph(.009, (x * .024, -.103, .275), P('#6f9f3a', .3), 5) for x in (-1, 1)]; [k.tube([(x * .03, -.05, .14), (x * .032, -.075, .02)], [.022, .018], C, 6) for x in (-1, 1)]; k.tube([(0, .12, .02), (.12, .1, .02), (.14, -.04, .025)], [.018, .016, .01], C, 6); k.v = [(x * 1.3, y * 1.3, z * 1.3) for x, y, z in k.v]
 SETS['fauna'] = fauna
+
+def houses50():
+    """2050, on the same buildings: solar roofs, roof gardens, rain bowls, landing pads for parcels, hanging plants."""
+    import future; houses(); [city_block(*a) for a in BACK]; future.K.clear(); future.upgrades(dict(KW)); KW.clear(); KW.update({n: k for n, k in future.K.items() if k.f}); [k.__setattr__('lit', 0) for k in KW.values()]
+SETS['houses50'] = houses50
 
 # =============================================================================================== 11. THE GREAT LANDMARKS, each from the plan of the real one
 def lights(k, a, b, n, st=None):

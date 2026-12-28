@@ -33,10 +33,10 @@ def pad(k, x, y, z, r=1.5):
 
 # ------------------------------------------------------------ real buildings, upgraded: whatever the roof and front allow
 SKIP = {'tc4'}
-def upgrades():
-    names = [n for n in K if __import__('re').match(r'^(ma|ba|ch|mj|in|ko|mg|tc|mk|ml|my|hw)\d$|^toyshop$', n)]
+def upgrades(KS=None):
+    KS = KS or K; names = [n for n in KS if __import__('re').match(r'^(ma|ba|ch|mj|in|ko|mg|tc|mk|ml|my|hw|no|hs|bk)\d$|^toyshop$', n)]
     for q, n in enumerate(names):
-        src = K[n]; bv = BVHTree.FromPolygons(src.v, src.f); V = np.array(src.v); x0, x1 = V[:, 0].min(), V[:, 0].max(); y1 = V[:, 1].max(); top = V[:, 2].max(); k = kit('x_' + n, 900 + q); g = k.rng; H = {}
+        src = KS[n]; bv = BVHTree.FromPolygons(src.v, src.f); V = np.array(src.v); x0, x1 = V[:, 0].min(), V[:, 0].max(); y1 = V[:, 1].max(); top = V[:, 2].max(); k = kit('x_' + n, 900 + q); g = k.rng; H = {}
         for i in range(int(x0) + 1, int(x1)):
             for j in range(0, int(y1)):
                 h = bv.ray_cast(Vector((i + .01, j + .53, top + 5)), Vector((0, 0, -1))); H[i, j] = (h[0].z, h[1].z) if h[0] else (-1, 0)
