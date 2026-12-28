@@ -104,9 +104,11 @@ export class World {
     if (list) list.push(h); if ((name === 'lamp' || name === 'oldlamp' || name === 'flyover') && this.glow.userData.free.length) { const i = this.glow.userData.free.pop(); const k = name === 'lamp' ? 2 : 0; const c = Math.cos(ry), sn = Math.sin(ry); this.matrix(seg, x + sn * k, .05 + (x > 4.2 || x < -4.2 ? (Math.abs(x + sn * k) > 4.2 ? .16 : 0) : 0), s - c * k, 0, name === 'lamp' ? 11 : 6); this.glow.setMatrixAt(i, _m); this.glow.instanceMatrix.needsUpdate = true; h.glow = i; }
     return h;
   }
-  move(h, seg, x, y, s, ry = 0, sc = 1, rx = 0) { this.matrix(seg, x, y, s, ry, sc, rx); if (h.fl) _m.elements[3] = h.fl; for (const [b, id] of h.b) b.setMatrixAt(id, _m); }   // h.fl: how far through a stride a walker is, read by the vertex shader
+  move(h, seg, x, y, s, ry = 0, sc = 1, rx = 0) { this.matrix(seg, x, y, s, ry, sc, rx); if (h.fl) _m.elements[3] = h.fl; if (this.log) this.jot(h); for (const [b, id] of h.b) b.setMatrixAt(id, _m); }   // h.fl: how far through a stride a walker is, read by the vertex shader
+  /** For the replay: remember where this went. */
+  jot(h) { const f = this.log, n = f.h.length; if (n >= 160) return; f.h.push(h); f.m.set(_m.elements, n * 16); }
   /** Draw a thing that is turning freely. */
-  moveQ(h, seg, x, y, s, q, sc = 1) { _m.compose(_p.set(x, y, -s), q, typeof sc === 'number' ? _s.set(sc, sc, sc) : _s.set(...sc)); _m.premultiply(seg.M); if (h.fl) _m.elements[3] = h.fl; for (const [b, id] of h.b) b.setMatrixAt(id, _m); }
+  moveQ(h, seg, x, y, s, q, sc = 1) { _m.compose(_p.set(x, y, -s), q, typeof sc === 'number' ? _s.set(sc, sc, sc) : _s.set(...sc)); _m.premultiply(seg.M); if (h.fl) _m.elements[3] = h.fl; if (this.log) this.jot(h); for (const [b, id] of h.b) b.setMatrixAt(id, _m); }
   /** swap a placed model to its near / middle / far version */
   lod(h, lv) { if (!h || h.dead || h.lv === lv) return; h.lv = lv; for (const [b, id, p] of h.b) { const gi = p.ids[lv]; b.setVisibleAt(id, gi >= 0); if (gi >= 0) b.setGeometryIdAt(id, gi); } }
   lodAt(d) { const k = this.gfx.Q.lod * (this.lodBoost || 1); return d < 34 * k ? 0 : d < 92 * k ? 1 : 2; }
@@ -124,8 +126,10 @@ export class World {
     this.seed = seed % 2147483646 + 1; this.homeward = !!this.route && HOME.includes(this.route[this.route.length - 1]); for (const g of [this.seg, this.old, ...(this.arms || [])]) if (g) this.killSeg(g); this.old = null; this.arms = null; this.par = 1; this.turns = 0; this.seen = { [zone]: 1 }; this.prevZone = null; this.lastG = null;
     this.lv = 0; this.fest = festNow(this.festPick?.()); this.seg = (this.ri = 0, this.newSeg(zone, 0, 0, 0, true, this.route ? this.legs[0] : 17)); this.junctionDone = false; this.speed = 12; this.view = 210 * this.gfx.Q.view; this.fill(this.seg, 0, this.view);
   }
-  killSeg(g) { for (const c of g.chunks.values()) c.forEach((h) => this.del(h)); g.chunks.clear(); for (const o of g.obs) this.delOb(o); for (const it of g.items) this.freeItem(it); for (const d of g.dyn) { this.del(d.h); if (d.h2) this.del(d.h2); } g.obs = []; g.items = []; g.dyn = []; }
-  delOb(o) { if (o.h) this.del(o.h); if (o.ani) { o.ani.release(); o.ani = null; } }
+  killSeg(g) { this.hold = false; for (const c of g.chunks.values()) c.forEach((h) => this.del(h)); g.chunks.clear(); for (const o of g.obs) this.delOb(o); for (const o of g.past || []) this.delOb(o); g.past = null; for (const it of g.items) this.freeItem(it); for (const d of g.dyn) { this.del(d.h); if (d.h2) this.del(d.h2); } g.obs = []; g.items = []; g.dyn = []; }
+  /** While an ending plays, things it clears away are only put out of sight, so that the replay can still show them. */
+  hide(h, on) { for (const [b, id] of h.b) b.setVisibleAt(id, !on); }
+  delOb(o) { if (this.hold && o.h && !o.h.dead && !o.ani) { this.hide(o.h, true); o.hid = 1; (this.seg.past ||= []).push(o); return; } if (o.h) this.del(o.h); if (o.ani) { o.ani.release(); o.ani = null; } }
   fill(g, s, view, decorOnly) {
     while (g.next <= g.n && g.next * CH < s + view) { const l = []; g.chunks.set(g.next, l); this.fix('d', g.k, g.next); this.decor(g, g.next, l); g.next++; if (g.next > g.n) this.junction(g, l); }
     if (!decorOnly) while (g.row < Math.min(s + view - 25, g.L - 78)) this.rowGen(g);
@@ -168,12 +172,12 @@ export class World {
   }
   update(s, dt, speed) {
     const g = this.seg; this.speed = speed; this.fill(g, s, this.view);
-    if (!this.keep) for (const [i, l] of g.chunks) if ((i + 1) * CH < s - 16 && i !== g.n) { l.forEach((h) => this.del(h)); g.chunks.delete(i); }
+    if (!this.keep) for (const [i, l] of g.chunks) if ((i + 1) * CH < s - Math.max(16, this.back || 0) && i !== g.n) { l.forEach((h) => this.del(h)); g.chunks.delete(i); }
     for (const [i, l] of g.chunks) { const d = i === g.n + 0 && i * CH < s ? 0 : Math.max(0, i * CH - s, s - (i + 1) * CH), lv = this.lodAt(d); if (l.lv !== lv || l.n !== l.length || l.lb !== this.lodAt(d * 2.3)) { l.lv = lv; l.n = l.length; l.lb = this.lodAt(d * 2.3); const lb = this.lodAt(d * 2.3); for (const h of l) this.lod(h, HEAVY.has(h.name) ? lb : lv); } }
     if (this.arms) for (const a of this.arms) if (a) for (const [i, l] of a.chunks) { const lv = this.lodAt(Math.hypot(g.L - s, i * CH)); if (l.lv !== lv || l.n !== l.length) { l.lv = lv; l.n = l.length; for (const h of l) this.lod(h, lv); } }
     for (const o of g.obs) if (o.h) this.lod(o.h, this.lodAt(Math.max(0, o.s - (o.d || 1) - s - 8)));
     if (g.L - s < this.view * .95 && !this.arms) this.spawnArms(); if (this.arms) for (const a of this.arms) if (a && a.next < 1 + (this.view * .62) / CH) { this.fill(a, 0, Math.min(a.next * CH + 1, this.view * .62), true); break; }
-    if (this.old && s > 42) { this.killSeg(this.old); this.old = null; }
+    if (this.old && s > Math.max(42, this.back || 0)) { this.killSeg(this.old); this.old = null; }
     for (let i = g.obs.length - 1; i >= 0; i--) { const o = g.obs[i];
       o.ps = o.s; o.px = o.x; if (o.v && !o.fly) { if (o.s - s < 95) this.drive(g, o, s, dt); } else if (o.sw && !o.fly && o.s - s < 90) this.swing(g, o, dt);
       if (o.fly) { const f = o.fly, th = f.step(dt); if (th > 1.6) this.onThud?.(o.veh, th, this.toWorld(g, -f.p.z, f.p.x, .1, new THREE.Vector3())); f.foot(_v); if (o.h) this.moveQ(o.h, g, _v.x, _v.y, -_v.z, f.q); o.s = -f.p.z; o.x = f.p.x; if (o.s < s - 9 || f.t > 7) { this.delOb(o); g.obs.splice(i, 1); } continue; }
@@ -182,7 +186,8 @@ export class World {
       if (o.pull && !o.fly) { const q = o.pull; if (!q.on && o.s - o.d - s < Math.max(30, this.speed * 2.5)) { q.on = 1; o.sig = -q.side; this.onHorn?.(); } if (q.on && q.t < 1) { q.t = Math.min(1, q.t + dt / 1.15); const k = q.t * q.t * (3 - 2 * q.t); o.x = q.side * (5.7 - 3.3 * k); this.move(o.h, g, o.x, .12 * (1 - k), o.s, o.ry + q.side * .16 * Math.sin(Math.PI * k)); if (q.t >= 1) o.sig = 0; } }   // a bus leaving its bay
       if (o.wv) { o.wv.t += dt; const e = Math.sin(o.wv.t * 1.15); o.x = -9 + 6.7 * Math.max(-.2, e); o.up = e > .1; this.move(o.h, g, o.x, 0, o.s, 0); }
       if (o.ani) { o.ani.update(dt, o, s); }
-      if (o.s + (o.d || 1) < s - 9) { this.delOb(o); g.obs.splice(i, 1); } }
+      if (o.s + (o.d || 1) < s - 9) { if (this.back && o.h && !o.ani) (g.past ||= []).push(o); else this.delOb(o); g.obs.splice(i, 1); } }
+    if (g.past) for (let i = g.past.length - 1; i >= 0; i--) if (g.past[i].s < s - this.back - 8) { this.delOb(g.past[i]); g.past.splice(i, 1); }
     for (let i = g.items.length - 1; i >= 0; i--) { const it = g.items[i]; if (it.tv) { const car = it.tv; if (car.go0 - s < 55) { it.s += car.tv * dt; this.placeItem(g, it); } } if (it.s < s - 7) { this.freeItem(it); g.items.splice(i, 1); } }
     this.stroll(g, s, dt, this.fronts(g)); if (HOME.includes(g.zone)) this.skyway(g, s, dt, speed); this.passing(g, s, dt, speed);
     // trains on the MG Road viaduct, and on the tracks beside you

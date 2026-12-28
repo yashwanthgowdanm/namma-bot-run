@@ -10,7 +10,7 @@ export async function card(shot, r) {
   x.fillStyle = '#ffc800'; x.fillRect(70, 1216, W - 140, 4); t('Can you beat it?', 70, 1282, 40, 800, '#fff', 'left', 420); t(location.host + location.pathname.replace(/\/$/, ''), W - 70, 1280, 28, 500, '#cdbfe0', 'right', 520); return new Promise((ok) => c.toBlob(ok, 'image/png'));
 }
 /** Phones open their share sheet; elsewhere the picture is saved. */
-export async function send(blob, text) {
-  const f = new File([blob], 'namma-bot-run.png', { type: 'image/png' }); if (navigator.canShare?.({ files: [f] })) { try { await navigator.share({ files: [f], text }); return 'shared'; } catch (e) { if (e.name === 'AbortError') return 'closed'; } }
+export async function send(blob, text, name = 'namma-bot-run.png') {
+  const f = new File([blob], name, { type: blob.type || 'image/png' }); if (navigator.canShare?.({ files: [f] })) { try { await navigator.share({ files: [f], text }); return 'shared'; } catch (e) { if (e.name === 'AbortError') return 'closed'; } }
   const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = f.name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); return 'saved';
 }
