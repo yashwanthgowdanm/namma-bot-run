@@ -17,8 +17,11 @@ export class Post {
     this.u = { tDiffuse: { value: null }, tBloom: { value: null }, tRay: { value: null }, uBloom: { value: .4 }, uPx: { value: new THREE.Vector2() }, uExp: { value: 1 }, uSat: { value: 1 }, uTint: { value: new THREE.Color('#fff') }, uShd: { value: new THREE.Vector3() }, uHil: { value: new THREE.Vector3() }, uTime: U.uTime, uBlur: { value: 0 }, uCA: { value: 0 }, uHurt: { value: 0 }, uRay: { value: 0 }, uSunS: { value: new THREE.Vector3() }, uSunC: { value: new THREE.Color('#fff') }, tDepth: { value: null }, tAO: { value: null }, uAO: { value: 0 }, uDof: { value: 0 }, uFoc: { value: 5 }, uNF: { value: new THREE.Vector2(.1, 900) }, uFade: { value: 0 }, uBoost: { value: 0 }, uRainL: { value: 0 }, uAsp: { value: 1 } };
     this.final = mk(/* glsl */`
       varying vec2 vUv; uniform sampler2D tDiffuse, tBloom, tRay; uniform vec2 uPx; uniform float uBloom, uExp, uSat, uTime, uBlur, uCA, uHurt, uRay, uFade, uBoost, uRainL, uAsp; uniform vec3 uTint, uSunS, uSunC, uShd, uHil;
-      #ifdef DEPTH
-      uniform highp sampler2D tDepth; uniform sampler2D tAO; uniform float uAO, uDof, uFoc; uniform vec2 uNF;
+      #ifdef AO
+      uniform sampler2D tAO; uniform float uAO;
+      #endif
+      #ifdef DOF
+      uniform highp sampler2D tDepth; uniform float uDof, uFoc; uniform vec2 uNF;
       float zAt(vec2 u){ float d = texture2D(tDepth, u).r; return uNF.x * uNF.y / (uNF.y - d * (uNF.y - uNF.x)); }
       #endif
       vec3 aces(vec3 v){ const mat3 a = mat3(.59719, .076, .0284, .35458, .90834, .13383, .04823, .01566, .83777); const mat3 b = mat3(1.60475, -.10208, -.00327, -.53108, 1.10813, -.07276, -.07367, -.00605, 1.07602); v = a * v; v = (v * (v + .0245786) - .000090537) / (v * (.983729 * v + .4329510) + .238081); return clamp(b * v, 0., 1.); }
@@ -35,11 +38,12 @@ export class Post {
         if (uRainL > .01) { for (int i = 0; i < 2; i++) { vec2 g = vec2(uAsp, 1.) * u * (5. + float(i) * 4.); vec2 id = floor(g); float r = fract(sin(dot(id + float(i) * 5., vec2(12.98, 78.23))) * 43758.5); if (r > .8) { float t = fract(uTime * .22 + r * 7.); vec2 o = fract(g) - vec2(.25 + .5 * fract(r * 31.), .8 - t * .55); o.y *= .8; u -= o * smoothstep(.075, .03, length(o)) * smoothstep(1., .5, t) * 1.1 * uRainL; } } }
         vec3 col; float e = smoothstep(.12, .75, length(c));
         if (e > .001 && (uBlur > .003 || uCA > .0005)) { vec3 a = vec3(0.); for (int i = 0; i < 7; i++) { float t = (float(i) + jit) / 7.; vec2 s = u - c * t * uBlur * e; vec2 q = c * uCA * e; a += vec3(tap(s - q).r, tap(s).g, tap(s + q).b); } col = a / 7.; } else col = aa(u);
-        #ifdef DEPTH
-        float z0 = zAt(u);
-        if (uDof > .01) {   // a longer lens: whatever is away from the runner melts softly, and never bleeds over them
+        #ifdef DOF
+        float z0 = zAt(u); {   // a longer lens: whatever is away from the runner melts softly, and never bleeds over them
           float cc = clamp((1. - uFoc / z0) * uDof, -.5, 1.), R = abs(cc); if (R > .03) { vec3 a = col; float w = 1.; float an = fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(.06711056, .00583715)))) * .5; for (int i = 0; i < 48; i++) { float r = sqrt((float(i) + .5) / 48.); an += 2.39996; vec2 q = u + vec2(cos(an) / uAsp, sin(an)) * r * R * .0125; float zs = zAt(q), cs = clamp((1. - uFoc / zs) * uDof, -.5, 1.); float k = zs > z0 - .4 ? smoothstep(0., .1, abs(cs) - r * R * .5 + .05) : smoothstep(0., .2, abs(cs)); vec3 t = tap(q); a += t * k * (1. + dot(t, vec3(.12))); w += k * (1. + dot(t, vec3(.12))); } col = a / w; } }
-        if (uAO > .01) { float ao = texture2D(tAO, u).r; float lm = dot(col, vec3(.3, .59, .11)); col *= mix(1., mix(ao, 1., smoothstep(.9, 3.2, lm) * .75), uAO * smoothstep(75., 25., z0)); }
+        #endif
+        #ifdef AO
+        { vec2 az = texture2D(tAO, u).rg; float ao = az.r; float lm = dot(col, vec3(.3, .59, .11)); col *= mix(1., mix(ao, 1., smoothstep(.9, 3.2, lm) * .75), uAO * smoothstep(.94, .31, az.g)); }
         #endif
         col += texture2D(tBloom, u).rgb * uBloom;
         #if RAYS > 0
@@ -64,7 +68,7 @@ export class Post {
         vec3 s0 = texture2D(t, vec2(m.x, a.y)).rgb, s1 = texture2D(t, vec2(a.x, m.y)).rgb, s2 = texture2D(t, m).rgb, s3 = texture2D(t, vec2(d.x, m.y)).rgb, s4 = texture2D(t, vec2(m.x, d.y)).rgb;
         float a0 = w12.x * w0.y, a1 = w0.x * w12.y, a2 = w12.x * w12.y, a3 = w3.x * w12.y, a4 = w12.x * w3.y; vec3 o = (s0 * a0 + s1 * a1 + s2 * a2 + s3 * a3 + s4 * a4) / (a0 + a1 + a2 + a3 + a4);
         vec3 mn = min(s2, min(min(s0, s1), min(s3, s4))), mx = max(s2, max(max(s0, s1), max(s3, s4))); vec3 av = (s0 + s1 + s3 + s4) * .25; float am = sqrt(clamp(min(mn.g, 1. - mx.g) / max(mx.g, .001), 0., 1.)); o += (o - av) * am * k; gl_FragColor = vec4(clamp(o, mn, mx), 1.); }`, { t: { value: null }, res: { value: new THREE.Vector2() }, k: { value: .55 } });
-    this.fs = new FullScreenQuad(this.final); this.mips = [];
+    this.finalD = this.final.clone(); this.finalD.uniforms = this.u; this.fs = new FullScreenQuad(this.final); this.mips = [];
   }
   /** 11-11-10 float halves the memory traffic of half float; fall back if the driver refuses it. */
   pickType() { const gl = this.r.getContext(); try { if (!gl.getExtension('EXT_color_buffer_float')) return THREE.HalfFloatType; const t = gl.createTexture(), f = gl.createFramebuffer(); gl.bindTexture(gl.TEXTURE_2D, t); gl.texImage2D(gl.TEXTURE_2D, 0, gl.R11F_G11F_B10F, 4, 4, 0, gl.RGB, gl.UNSIGNED_INT_10F_11F_11F_REV, null); gl.bindFramebuffer(gl.FRAMEBUFFER, f); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, t, 0); const ok = gl.checkFramebufferStatus(gl.FRAMEBUFFER) === gl.FRAMEBUFFER_COMPLETE; gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.deleteTexture(t); gl.deleteFramebuffer(f); this.r.resetState(); return ok ? THREE.UnsignedInt101111Type : THREE.HalfFloatType; } catch { return THREE.HalfFloatType; } }
@@ -72,7 +76,7 @@ export class Post {
   small(w, h) { return new THREE.WebGLRenderTarget(w, h, { depthBuffer: false, stencilBuffer: false, generateMipmaps: false }); }
   setup(w, h, Q, W = w, H = h) {
     this.main?.dispose(); this.ldr?.dispose(); this.rayA?.dispose(); this.rayB?.dispose(); this.up2 = W > w + 1; this.ldr = this.up2 ? new THREE.WebGLRenderTarget(w, h, { depthBuffer: false, stencilBuffer: false, generateMipmaps: false }) : null; this.big.uniforms.res.value.set(w, h); const rw = Math.max(2, Math.ceil(w / 5)), rh = Math.max(2, Math.ceil(h / 5)); this.rayA = Q.rays ? this.target(rw, rh) : null; this.rayB = Q.rays ? this.target(rw, rh) : null; this.mips.forEach((m) => m.dispose()); this.main?.depthTexture?.dispose(); this.main = this.target(w, h, Q.msaa, true); this.aoA?.dispose(); this.aoC?.dispose(); this.aoA = this.aoC = null; if (Q.ao) { this.main.depthTexture = new THREE.DepthTexture(w, h, THREE.UnsignedIntType); const ak = Q.ao < 1 ? 3 : 2; this.aoA = this.small(Math.ceil(w / ak), Math.ceil(h / ak)); this.aoC = this.small(Math.ceil(w / ak), Math.ceil(h / ak)); const sn = Q.ao < 1 ? 7 : 14; if (this.ao.defines.SAMP !== sn) { this.ao.defines.SAMP = sn; this.ao.needsUpdate = true; } } this.u.tDepth.value = this.main.depthTexture || null; this.mips = []; let a = Math.max(2, Math.ceil(w / Q.bdiv)), b = Math.max(2, Math.ceil(h / Q.bdiv)); for (let i = 0; i < Q.bmips && a > 3 && b > 3; i++) { this.mips.push(this.target(a, b)); a = Math.ceil(a / 2); b = Math.ceil(b / 2); }
-    const d = { RAYS: Q.rays ? 1 : 0 }; if (Q.msaa < 4) d.FXAA = 1; if (Q.ao) d.DEPTH = 1; const key = JSON.stringify(d); if (key !== this.dk) { this.dk = key; this.final.defines = d; this.final.needsUpdate = true; } this.u.uPx.value.set(1 / w, 1 / h); this.u.uAsp.value = w / h; this.px = Q.bdiv;
+    const d = { RAYS: Q.rays ? 1 : 0 }; if (Q.msaa < 4) d.FXAA = 1; if (Q.ao) d.AO = 1; const key = JSON.stringify(d); if (key !== this.dk) { this.dk = key; this.final.defines = d; this.finalD.defines = { ...d, DOF: 1 }; this.finalD.needsUpdate = true; this.final.needsUpdate = true; } this.u.uPx.value.set(1 / w, 1 / h); this.u.uAsp.value = w / h; this.px = Q.bdiv;
   }
   pass(mat, target, clear) { this.fs.material = mat; this.r.setRenderTarget(target); if (clear) this.r.clear(true, false, false); this.fs.render(this.r); }
   render(scene, cam) {
@@ -82,6 +86,7 @@ export class Post {
     if (this.aoA) { const u = this.ao.uniforms, e = cam.projectionMatrix.elements; this.u.uNF.value.set(cam.near, cam.far); u.t.value = this.main.depthTexture; u.px.value.set(1 / this.main.width, 1 / this.main.height); u.pr.value.set(1 / e[0], 1 / e[5], e[8], e[9]); this.pass(this.ao, this.aoA); this.aoB.uniforms.t.value = this.aoA.texture; this.aoB.uniforms.px.value.set(1 / this.aoA.width, 1 / this.aoA.height); this.pass(this.aoB, this.aoC); this.u.tAO.value = this.aoC.texture; }
     this.u.tDiffuse.value = this.main.texture; this.u.tBloom.value = this.mips[0]?.texture || null;
     if (this.rayA && this.u.uRay.value > .01) { this.ray.uniforms.t.value = (this.mips[1] || this.mips[0]).texture; this.pass(this.ray, this.rayA); this.soft.uniforms.t.value = this.rayA.texture; this.soft.uniforms.px.value.set(1 / this.rayA.width, 1 / this.rayA.height); this.pass(this.soft, this.rayB); this.u.tRay.value = this.rayB.texture; }
-    if (this.up2) { this.pass(this.final, this.ldr); this.big.uniforms.t.value = this.ldr.texture; this.pass(this.big, null); } else this.pass(this.final, null); r.autoClear = au;
+    const F = this.u.uDof.value > .01 && this.main.depthTexture ? this.finalD : this.final;   // the lens blur is a separate shader, so runs never pay for it
+    if (this.up2) { this.pass(F, this.ldr); this.big.uniforms.t.value = this.ldr.texture; this.pass(this.big, null); } else this.pass(F, null); r.autoClear = au;
   }
 }
