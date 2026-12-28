@@ -76,7 +76,97 @@ def parcels():
     k = kit('pc_net', 2019); [k.tube([(s * .1, -.16, .24), (s * .11, -.05, .28), (s * .1, .06, .22), (s * .1, .1, -.2), (s * .11, -.06, -.25), (s * .1, -.16, -.2)], .012, strap, 6) for s in (1, -1)]
 
 
-ORDER = dict(helpers=helpers, parcels=parcels)
+def festivals():
+    """What goes up over the streets on a festival day. Everything that crosses the road stays above 4.9 m."""
+    WARM, RIBN = St('#ffc56a', e=5), St('#17140f', .6); MG = [P('#ff8c1a', .85), P('#ffd23f', .85), P('#fff6e6', .85)]; LEAF_ = P('#2f7d32', .6); LEAF2 = P('#4c9a3c', .6)
+    sag = lambda t, z, d: z - d * sin(pi * t)
+    def wire(k, z, d, n=24, w=6.): k.tube([(-w + 2 * w * i / n, 0, sag(i / n, z, d)) for i in range(n + 1)], .012, RIBN, 4)
+    # Dasara: a curtain of warm lamps across the street, like the lit avenues of Mysuru
+    k = kit('fl_lamps', 2101); wire(k, 7.1, .7)
+    for i in range(37):
+        t = i / 36; z = sag(t, 7.05, .7); m = 3 + round(3 * abs(sin(t * pi * 4)))
+        for j in range(m): k.sph(.05, (-6 + 12 * t, 0, z - .2 * j), WARM, 6)
+    # a lit arch on two posts
+    k = kit('fl_arch', 2102)
+    for s in (1, -1):
+        k.box((.34, .3, 5.3), (s * 5.05, 0, 2.65), St('#7a1f2b', .6), b=.03); k.box((.5, .46, .3), (s * 5.05, 0, .15), St('#d9a441', .4, .7), b=.04); k.lathe([(.26, 0), (.3, .1), (.16, .3), (.06, .52), (0, .6)], (s * 5.05, 0, 5.3), St('#d9a441', .35, .8), 18)
+        for j in range(25):
+            for q in (-.12, .12): k.sph(.036, (s * 5.05 + q, -.165, .45 + j * .195), St(['#ffc56a', '#ff5a4a', '#ffc56a', '#5affa0'][j % 4], e=5), 6)
+    pts = [(-5.05 + 10.1 * i / 40, 5.2 + 1.55 * sin(pi * i / 40) ** .8) for i in range(41)]
+    for o, r in ((0, .1), (.55, .07)): k.tube([(x, 0, z + o) for x, z in pts], r, St('#7a1f2b', .6), 8)
+    for i, (x, z) in enumerate(pts):
+        k.sph(.045, (x, -.11, z), WARM, 6); k.sph(.045, (x, -.08, z + .55), St(['#ff5a4a', '#ffc56a', '#5affa0', '#ffc56a'][i % 4], e=5), 6)
+        if i % 2 == 0 and 0 < i < 40: k.box((.03, .03, .5), (x, 0, z + .28), RIBN); k.sph(.036, (x, -.05, z + .28), WARM, 6)
+    # the stepped stand of dolls that homes put out for Dasara
+    k = kit('fl_dolls', 2103)
+    for i in range(5): k.box((1.7, 1.25 - i * .25, .22), (0, .12 * i, .11 + i * .22), P('#b3122f', .8), b=.01); k.box((1.71, .015, .05), (0, -.625 + i * .245, .2 + i * .22), St('#e0a92a', .35, .8))
+    pal = ['#ff8c1a', '#0d6b5e', '#ffd23f', '#1d3a78', '#c2185b', '#6a2a8a', '#2f8f3a']
+    for i in range(5):
+        for j in range(6 - i % 2):
+            x = -.7 + j * .28 + (i % 2) * .14; y = -.5 + i * .245; z = .22 + i * .22; c = pal[(i * 3 + j) % 7]
+            k.lathe([(0, 0), (.06, 0), (.055, .03), (.035, .1), (.045, .15), (.02, .17), (0, .17)], (x, y, z), P(c, .5), 12); k.sph(.03, (x, y, z + .195), P('#c98a5a', .6), 10); k.lathe([(.032, 0), (.03, .02), (.008, .05), (0, .055)], (x, y, z + .205), St('#e0a92a', .35, .8), 10)
+    for s in (1, -1): k.lathe([(0, 0), (.1, 0), (.03, .04), (.02, .5), (.09, .54), (.1, .57), (0, .55)], (s * .98, -.55, 0), St('#d9a441', .28, .9), 16); k.sph(.028, (s * .98, -.55, .62), St('#ffb347', e=6), 8, (1, 1, 1.7))
+    # Kannada Rajyotsava: the yellow and red flag on a slanting pole, tied to a lamp post
+    k = kit('fl_flag', 2104); d = Vector((0, -.55, .83)); a = Vector((0, 0, 3.0)); k.tube([a, a + d * 1.9], .022, St('#e8e4da', .4, .3), 8); k.cyl(.04, 3.1, (0, 0, 1.55), St('#4a4f57', .5, .4), 10); k.sph(.04, a + d * 1.92, St('#d9a441', .3, .9), 8)
+    for h, c in ((0, '#ffd100'), (1, '#e01b22')):   # yellow above, red below
+        n = 14; v = []; f = []
+        for i in range(n + 1):
+            for q in (0, 1): u = i / n; v.append((1.15 * u, -.55 * 1.85 + .1 * sin(u * 7) * u - .0 * q + .12 * (h + q) * .5, 3.0 + .83 * 1.85 - .02 - .37 * (h + q) - .1 * u * u))
+        for i in range(n): b = i * 2; f += [(b, b + 1, b + 3, b + 2), (b, b + 2, b + 3, b + 1)]
+        k.commit(v, f, P(c, .8))
+    # Deepavali: clay lamps along the kerb, and paper sky lanterns over the road
+    k = kit('fl_diyas', 2105)
+    for i in range(7):
+        x = -1.8 + i * .6; k.lathe([(0, 0), (.06, 0), (.11, .05), (.1, .055), (.05, .025), (0, .025)], (x, 0, 0), P('#a8512c', .9), 14, sy=.9); k.lathe([(0, .04), (.085, .04)], (x, 0, 0), St('#c98a2e', .2), 12); k.sph(.024, (x, -.075, .1), St('#ffb347', e=7), 8, (1, 1, 2))
+        for q in range(6): b = q * pi / 3; k.sph(.022, (x + .17 * cos(b), .17 * sin(b), .008), MG[q % 2], 6, (1, 1, .5))
+    k = kit('fl_lantern', 2106); wire(k, 7.2, .5)
+    for i, c in enumerate(('#ff7a2a', '#ffd23f', '#e2347a', '#ffd23f', '#ff7a2a')):
+        t = (i + .5) / 5; x = -6 + 12 * t; z = sag(t, 7.2, .5) - .55; k.tube([(x, 0, z + .5), (x, 0, z + .3)], .01, RIBN, 4)
+        k.lathe([(.05, -.3), (.24, -.12), (.24, .12), (.05, .3)], (x, 0, z), St(c, .7, e=1.5), 6); [k.tube([(x + .235 * cos(b), .235 * sin(b), z - .12), (x + .235 * cos(b), .235 * sin(b), z + .12)], .012, P('#fff6e6'), 4) for b in [q * pi / 3 for q in range(6)]]
+        for q in range(5): b = 2 * pi * q / 5; k.box((.035, .006, .5), (x + .08 * cos(b), .08 * sin(b), z - .55), P(['#fff6e6', c][q % 2], .8), (0, 0, math.degrees(b) + 90))
+    # Ugadi: mango leaves and marigolds
+    k = kit('fl_mango', 2107); wire(k, 6.3, .55)
+    for i in range(49):
+        t = i / 48; x = -6 + 12 * t; z = sag(t, 6.3, .55)
+        if i % 4 == 0: [k.sph(.075, (x, 0, z - .06 - j * .125), MG[(j + i // 4) % 2], 7) for j in range(5)]
+        else: k.loft([(-.44, .008, .006, 0, 0, 2), (-.3, .05, .01, 0, 0, 2), (-.14, .06, .012, 0, 0, 2), (0, .012, .008, 0, 0, 2)], [LEAF_, LEAF2][i % 2], 8, 2, T(x, 0, z) @ R(0, (i % 3 - 1) * 9, (i % 2) * 24 - 12))
+    # Sankranti: sugar cane, and a pot tied with turmeric
+    k = kit('fl_cane', 2108)
+    for i in range(6):
+        b = i * pi / 3; x, y = .2 * cos(b), .2 * sin(b); X, Y = -.09 * cos(b), -.09 * sin(b); pts = [(x + (X - x) * j / 8, y + (Y - y) * j / 8, 2.5 * j / 8) for j in range(9)]
+        k.tube(pts, .034, P(['#6d3b4e', '#7a4a3a'][i % 2], .5), 8); [k.torus(.036, .008, q, P('#c9b98a', .7), 10, 5) for q in pts[1:-1]]
+        for m in range(4): h = b + m * 1.6; k.loft([(0, .012, .006, 0, 0, 2), (.3, .03, .006, .0, 0, 2), (.8, .003, .003, 0, 0, 2)], [LEAF_, LEAF2][m % 2], 6, 2, T(X, Y, 2.42) @ R(0, 0, math.degrees(h)) @ R(0, 38, 0))
+    k.lathe([(0, 0), (.13, 0), (.22, .1), (.23, .18), (.15, .3), (.13, .32), (.17, .37), (.15, .37), (.11, .32), (0, .3)], (.62, -.1, 0), P('#b5502c', .8), 22); k.torus(.145, .016, (.62, -.1, .31), P('#ffc21f', .8), 20, 6); k.lathe([(0, .33), (.12, .33), (0, .4)], (.62, -.1, 0), P('#fff6e6', .9), 14)
+    # the groundnut fair at Basavanagudi: heaps on sacking under a cloth shade, with a measuring tin
+    k = kit('fl_nuts', 2109); g = k.rng; SACK, NUT = P('#b79a68', .95), [P(c, .9) for c in ('#c99a5c', '#b88446', '#d8b078')]
+    k.box((1.9, 1.35, .03), (0, 0, .02), SACK, b=.01)
+    for cx, cy, r, h in ((-.42, .05, .46, .42), (.5, .08, .4, .34)):
+        k.lathe([(0, h * .96), (r * .3, h * .78), (r * .7, h * .32), (r, .0)], (cx, cy, .03), NUT[1], 22)
+        for i in range(150): q = math.sqrt((i + .5) / 150); b = i * 2.4; k.sph(.032, (cx + r * q * cos(b), cy + r * q * sin(b), .045 + h * (1 - q) ** .9 * .98), NUT[i % 3], 5, (1.55, 1, .9), (0, 0, g.random() * 180))
+    k.lathe([(0, 0), (.09, 0), (.1, .16), (.09, .16), (.08, .02), (0, .02)], (.06, -.5, .04), St('#b9c0c7', .3, .8), 16); k.box((.3, .2, .34), (.8, -.5, .2), P('#f4efe4', .9), b=.05)
+    [k.tube([(x, y, 0), (x, y, 2.25 + .15 * (y > 0))], .03, WOOD, 6) for x in (-1.0, 1.0) for y in (-.62, .62)]; [k.box((2.2 / 6 + .004, 1.6, .02), (-1.1 + (i + .5) * 2.2 / 6, 0, 2.36), P(['#e4572e', '#fff6e6'][i % 2], .9), (5.4, 0, 0)) for i in range(6)]
+    [k.sph(.055, (-1.05 + 2.1 * i / 16, -.8, 2.26 - .1 * sin(pi * (i % 4) / 4)), MG[i % 2], 6) for i in range(17)]
+    # stars for Christmas and New Year, and crescents for Eid
+    def star(k, x, z, r, st, y=0): k.prism([(x + (r if i % 2 == 0 else r * .45) * sin(pi * i / 5), z + (r if i % 2 == 0 else r * .45) * cos(pi * i / 5)) for i in range(10)], .1, st, T(0, y, 0))
+    k = kit('fl_stars', 2110); wire(k, 7.0, .6)
+    for i in range(5): t = (i + .5) / 5; x = -6 + 12 * t; z = sag(t, 7.0, .6) - .62; k.tube([(x, 0, z + .6), (x, 0, z + .36)], .01, RIBN, 4); star(k, x, z, .4, St(['#ff4a3a', '#ffe08a', '#fff2d0', '#ffe08a', '#ff4a3a'][i], .6, e=2.2))
+    [k.sph(.045, (-6 + 12 * i / 30, 0, sag(i / 30, 6.95, .6)), St(['#ffe08a', '#ff5a4a', '#5affa0'][i % 3], e=5), 6) for i in range(31)]
+    k = kit('fl_moon', 2111); wire(k, 7.0, .6); GRN = St('#5affa0', e=4)
+    for i in range(5):
+        t = (i + .5) / 5; x = -6 + 12 * t; z = sag(t, 7.0, .6) - .62; k.tube([(x, 0, z + .6), (x, 0, z + (.34 if i % 2 == 0 else .24))], .01, RIBN, 4)
+        if i % 2 == 0:
+            for q in range(17): b = math.radians(50 + 260 * q / 16); w = .115 * sin(pi * q / 16) ** .7 + .012; k.sph(w, (x + (.36 - w) * cos(b), 0, z + (.36 - w) * sin(b)), St('#fff2c0', .6, e=2.4), 8, (1, .5, 1))
+        else: star(k, x, z, .24, St('#fff2c0', .6, e=2.4))
+    [k.sph(.045, (-6 + 12 * i / 30, 0, sag(i / 30, 6.95, .6)), [GRN, WARM][i % 2], 6) for i in range(31)]
+    # Ganesha festival: young banana plants tied to two posts, with flowers between them
+    k = kit('fl_banana', 2112)
+    for s in (1, -1):
+        k.tube([(s * 4.95, 0, 0), (s * 4.95, 0, 3.2)], [.13, .09], P('#8aa84a', .7), 12); k.box((.1, .1, 5.7), (s * 5.1, 0, 2.85), WOOD, b=.01)
+        for m in range(7): h = m * .9 + .3; k.loft([(0, .03, .01, 0, 0, 2), (.4, .2, .012, 0, 0, 2.2), (1.1, .22, .012, 0, 0, 2.2), (1.7, .02, .008, 0, 0, 2)], [LEAF_, LEAF2][m % 2], 10, 2, T(s * 4.95, 0, 3.1) @ R(0, 0, math.degrees(h)) @ R(0, 34 + 8 * (m % 3), 0))
+    for q in range(6): [k.sph(.09, (-5.1 + 1.7 * q + 1.7 * i / 10, 0, 5.7 - .4 * sin(pi * i / 10)), MG[(i + q) % 3], 7) for i in range(11)]
+
+
+ORDER = dict(helpers=helpers, parcels=parcels, festivals=festivals)
 if __name__ == '__main__':
     import time; t0 = time.time(); args = sys.argv[1:]; pv = 'preview' in args; pick = [a for a in args if a in ORDER] or list(ORDER); reset(); K.clear()
     for n in pick: ORDER[n]()

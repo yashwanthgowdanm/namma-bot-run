@@ -7,6 +7,7 @@ export { ZONES, HOME, AWAY };
 
 import { hash } from './save.js';
 import { Loose } from './tumble.js';
+import { Street } from './street.js'; import { dress, festNow } from './fest.js';
 export const LANE = 2.4, CH = 20;
 // t: jump | slide | block; h top height, b clear height underneath, d half depth
 const OB = {
@@ -34,7 +35,7 @@ const WIDE = { hillgreen: 40, hillrock: 19.5, hillfort: 25, boulders3: 10.6, bou
 // buildings that carry light strips, and old ones that are lit warmly instead
 const LIT = /^(ma|ba|ch|mj|in|ko|mg|tc|mk|hw|ml|my|no|hs)\d$|^(viaduct|flyover|doubledeck|footbridge|station|portal|skyblock1|toyshop|factory)$/, OLD = /^(vidhana|church|mysorepalace|krmarket|gopuram|hgopuram|citystation|redcourt|bandstand|fortwall|fortgate|mygate|hoysala|mantapa|glasshouse|chariot|bpalace|tipupalace|stmarks|library|hilltemple|golgumbaz|ibrahim|suvarna|univ|murugopura|udupimath)$/;
 // scenery that hangs over the road: a head that meets it knows about it. Cloth, flowers and lights only brush past.
-const HANG = /^(catenary|gantry|traffic|arrow[LR]|bendtop|platroof|hubboard|footbridge|portal|banngate|dvhgate|fortgate|belgate|expboard|mygate|sgn_\w+|stringlights|bunting|marigoldarch)$/, SOFT = /^(stringlights|bunting|marigoldarch)$/;
+const HANG = /^(catenary|gantry|traffic|arrow[LR]|bendtop|platroof|hubboard|footbridge|portal|banngate|dvhgate|fortgate|belgate|expboard|mygate|sgn_\w+|stringlights|bunting|marigoldarch|fl_(lamps|arch|lantern|mango|stars|moon|banana))$/, SOFT = /^(stringlights|bunting|marigoldarch|fl_(lamps|lantern|mango|stars|moon|banana))$/;
 const HOLO = { mg: [11, 2, 4, 10], church: [9, 2, 10, 3], park: [6, 11], market: [6, 10, 1, 3], majestic: [4, 8, 12, 9, 1], malles: [5, 6, 2, 12], basava: [5, 1, 6, 2], lalbagh: [6, 11], koram: [2, 9, 8, 3, 7], indira: [9, 2, 3, 8, 12], silk: [12, 7, 8, 3], tech: [7, 3, 8, 4], hebbal: [12, 7, 8, 3], kia: [4, 8, 12, 9], white: [7, 3, 8, 4], yesh: [5, 6, 2, 12], jaya: [5, 2, 6, 9], hsr: [2, 9, 8, 3], ecity: [7, 3, 8, 4], banner: [6, 11], ulsoor: [9, 2, 11, 6], raja: [5, 6, 2, 12], bell: [7, 3, 8, 4], jp: [5, 2, 6, 9] };
 const FACE = { mg: [9, 0], market: [6.9, 6.9], majestic: [9, 9], malles: [8.1, 8.1], basava: [8.1, 8.1], koram: [8.1, 8.1], indira: [9, 0], church: [7.6, 7.6], tech: [12.2, 0], silk: [0, 0], yesh: [8.1, 8.1], jaya: [8.1, 8.1], hsr: [8.1, 8.1], white: [0, 0], ulsoor: [9, 0], raja: [8.1, 8.1], bell: [0, 0], jp: [8.1, 8.1] };   // where the shopfronts stand, right and left
 const NEWER = /^(ho|nt|gt|hum|sky|police|bigscreen|sidescreen|drone|flykit|airtaxi)/;
@@ -103,14 +104,16 @@ export class World {
     if (list) list.push(h); if ((name === 'lamp' || name === 'oldlamp' || name === 'flyover') && this.glow.userData.free.length) { const i = this.glow.userData.free.pop(); const k = name === 'lamp' ? 2 : 0; const c = Math.cos(ry), sn = Math.sin(ry); this.matrix(seg, x + sn * k, .05 + (x > 4.2 || x < -4.2 ? (Math.abs(x + sn * k) > 4.2 ? .16 : 0) : 0), s - c * k, 0, name === 'lamp' ? 11 : 6); this.glow.setMatrixAt(i, _m); this.glow.instanceMatrix.needsUpdate = true; h.glow = i; }
     return h;
   }
-  move(h, seg, x, y, s, ry = 0, sc = 1, rx = 0) { this.matrix(seg, x, y, s, ry, sc, rx); for (const [b, id] of h.b) b.setMatrixAt(id, _m); }
+  move(h, seg, x, y, s, ry = 0, sc = 1, rx = 0) { this.matrix(seg, x, y, s, ry, sc, rx); if (h.fl) _m.elements[3] = h.fl; for (const [b, id] of h.b) b.setMatrixAt(id, _m); }   // h.fl: how far through a stride a walker is, read by the vertex shader
   /** Draw a thing that is turning freely. */
-  moveQ(h, seg, x, y, s, q, sc = 1) { _m.compose(_p.set(x, y, -s), q, typeof sc === 'number' ? _s.set(sc, sc, sc) : _s.set(...sc)); _m.premultiply(seg.M); for (const [b, id] of h.b) b.setMatrixAt(id, _m); }
+  moveQ(h, seg, x, y, s, q, sc = 1) { _m.compose(_p.set(x, y, -s), q, typeof sc === 'number' ? _s.set(sc, sc, sc) : _s.set(...sc)); _m.premultiply(seg.M); if (h.fl) _m.elements[3] = h.fl; for (const [b, id] of h.b) b.setMatrixAt(id, _m); }
   /** swap a placed model to its near / middle / far version */
   lod(h, lv) { if (!h || h.dead || h.lv === lv) return; h.lv = lv; for (const [b, id, p] of h.b) { const gi = p.ids[lv]; b.setVisibleAt(id, gi >= 0); if (gi >= 0) b.setGeometryIdAt(id, gi); } }
   lodAt(d) { const k = this.gfx.Q.lod * (this.lodBoost || 1); return d < 34 * k ? 0 : d < 92 * k ? 1 : 2; }
   del(h) { if (!h || h.dead) return; h.dead = 1; for (const [b, id] of h.b) b.deleteInstance(id); if (h.glow !== undefined) { this.glow.setMatrixAt(h.glow, ZERO); this.glow.instanceMatrix.needsUpdate = true; this.glow.userData.free.push(h.glow); } }
 
+  /** How far out the footpath goes before the shopfronts. */
+  fronts(g) { return FACE[g.zone] || [8.6, 8.6]; }
   // ---------------------------------------------------------------- segments
   newSeg(zone, ox, oz, yaw, first, len) {
     const ix = first ? 0 : this.turns + 1; this.fix('s', ix, zone); const n = len ?? (this.drill === 'turn' ? 11 : 22 + Math.floor(this.rnd() * 6)); const g = { ix, k: ix + zone, zone, ox, oz, yaw, chunks: new Map(), obs: [], items: [], n, L: (n + 1) * CH + COR, first, next: first ? -8 : 1, bl: first ? -150 : 21, br: first ? -150 : 21, row: first ? 62 : 54, par: this.par = 1 - (this.par || 0), dyn: [], trainT: 2, last: -1, batt: 120, food: 60, power: 150, sp: 0 };
@@ -119,7 +122,7 @@ export class World {
   toWorld(seg, s, x, y, out) { return out.set(seg.ox + seg.f.x * s + seg.r.x * x, y, seg.oz + seg.f.y * s + seg.r.y * x); }
   reset(zone = 'mg', seed = (Math.random() * 1e9) | 0) {
     this.seed = seed % 2147483646 + 1; this.homeward = !!this.route && HOME.includes(this.route[this.route.length - 1]); for (const g of [this.seg, this.old, ...(this.arms || [])]) if (g) this.killSeg(g); this.old = null; this.arms = null; this.par = 1; this.turns = 0; this.seen = { [zone]: 1 }; this.prevZone = null; this.lastG = null;
-    this.lv = 0; this.seg = (this.ri = 0, this.newSeg(zone, 0, 0, 0, true, this.route ? this.legs[0] : 17)); this.junctionDone = false; this.speed = 12; this.view = 210 * this.gfx.Q.view; this.fill(this.seg, 0, this.view);
+    this.lv = 0; this.fest = festNow(this.festPick?.()); this.seg = (this.ri = 0, this.newSeg(zone, 0, 0, 0, true, this.route ? this.legs[0] : 17)); this.junctionDone = false; this.speed = 12; this.view = 210 * this.gfx.Q.view; this.fill(this.seg, 0, this.view);
   }
   killSeg(g) { for (const c of g.chunks.values()) c.forEach((h) => this.del(h)); g.chunks.clear(); for (const o of g.obs) this.delOb(o); for (const it of g.items) this.freeItem(it); for (const d of g.dyn) { this.del(d.h); if (d.h2) this.del(d.h2); } g.obs = []; g.items = []; g.dyn = []; }
   delOb(o) { if (o.h) this.del(o.h); if (o.ani) { o.ani.release(); o.ani = null; } }
@@ -177,7 +180,7 @@ export class World {
       if (o.ani) { o.ani.update(dt, o, s); }
       if (o.s + (o.d || 1) < s - 9) { this.delOb(o); g.obs.splice(i, 1); } }
     for (let i = g.items.length - 1; i >= 0; i--) { const it = g.items[i]; if (it.tv) { const car = it.tv; if (car.go0 - s < 55) { it.s += car.tv * dt; this.placeItem(g, it); } } if (it.s < s - 7) { this.freeItem(it); g.items.splice(i, 1); } }
-    if (HOME.includes(g.zone)) this.skyway(g, s, dt, speed); this.passing(g, s, dt, speed);
+    this.stroll(g, s, dt, this.fronts(g)); if (HOME.includes(g.zone)) this.skyway(g, s, dt, speed); this.passing(g, s, dt, speed);
     // trains on the MG Road viaduct, and on the tracks beside you
     if (g.zone === 'mg' || g.zone === 'indira' || g.zone === 'white') { g.trainT -= dt; if (g.trainT < 0) { g.trainT = 13 + this.rnd() * 8; const dir = this.rnd() < .5 ? 1 : -1; for (let k = 0; k < 4; k++) { const h = this.add(null, g, k === 0 ? 'metro_front' : 'metro_mid', 0, -60, 0); g.dyn.push({ h, s: s + (dir > 0 ? 190 + k * 12.3 : -70 - k * 12.3), v: dir > 0 ? -16 : speed + 17, x: dir > 0 ? -13.7 : -10.5, y: 9.3, ry: dir > 0 ? 0 : Math.PI, ttl: 22 }); } } }
     for (let i = g.dyn.length - 1; i >= 0; i--) { const d = g.dyn[i]; d.s += d.v * dt; d.ttl -= dt; if (d.up) d.y += d.up * dt * Math.min(1, (d.t = (d.t || 0) + dt) / 2); const y = d.bob === undefined ? d.y : d.y + Math.sin(d.ttl * 2.1 + d.bob) * .22; this.move(d.h, g, d.x, y, d.s, d.ry, d.sc || 1); if (d.h2) this.move(d.h2, g, d.x, y, d.s, d.ry); if (d.ttl < 0 || d.s > (d.lim || g.L) - 20 || d.s < s - 90) { this.del(d.h); if (d.h2) this.del(d.h2); g.dyn.splice(i, 1); } }
@@ -243,7 +246,7 @@ export class World {
       if (!near) for (const sd of [1, -1]) { if ((i + (sd > 0 ? 1 : 0)) % 2 === 0) A('skyblock1', sd * (24 + R() * 6), -11, s0 + (sd > 0 ? 12 : 4), sd > 0 ? -H * (R() < .5 ? 1 : 2) * 0 : 0); A(this.pick(['raintree', 'palm', 'gulmohar', 'neem']), sd * (12 + R() * 6), -11, s0 + R() * 20, R() * 6, 1.15 + R() * .4); A('raintree', sd * (38 + R() * 14), -11, s0 + R() * 20, R() * 6, 1.3); if (R() < .2) A(this.pick(['tc1', 'tc4', 'tc2']), sd * (58 + R() * 10), -11, s0 + 10, face(sd)); if (R() < .16) A('gopuram', sd * 20, -11, s0 + 6, face(sd), 1.2); }
       if (this.fut && !near) { if (i % 2) A('gt' + (1 + Math.floor(R() * 4)), (R() < .5 ? 1 : -1) * (32 + R() * 22), -11, s0 + 8, (R() - .5) * 1.2, .9 + R() * .3); if (i % 9 === 3) A('bigscreen', (R() < .5 ? 1 : -1) * 17, -6, s0 + 12, 0); if (i % 9 === 6) A('skyisle', (R() < .5 ? 1 : -1) * 40, 30, s0 + 10, R() * 6, .9); }
     }
-    this.future(A, g, i, s0, z, near);
+    this.future(A, g, i, s0, z, near); if (this.fest && !kind && z !== 'metro' && !isRoad(z) && s0 > -40 && s0 < g.L - 32) dress(this.fest, z, i, s0, A, R);
   }
   /** What 2050 adds to a street: garden towers behind it, bridges and guide lights above it, holograms on it. */
   future(A, g, i, s0, z, near) {
@@ -360,17 +363,18 @@ export class World {
     this.px = x; this.now = t;
     for (let c = Math.floor((s - 14) / CH); c <= Math.floor((s + 24) / CH); c++) for (const h of g.chunks.get(c) || []) {
       if (h.dead) continue; if (h.name.startsWith('butterfly')) { const q = h.s * 9.1; this.move(h, g, h.x + Math.sin(t * 1.3 + q) * .8, h.y + Math.sin(t * 2.9 + q) * .35, h.s + Math.cos(t * 1.1 + q) * .8, h.ry + Math.sin(t * .9 + q) * 2, [h.sc * (.25 + .75 * Math.abs(Math.sin(t * 13 + q))), h.sc, h.sc]); continue; }
-      if (!h.name.startsWith('ppl')) continue; const d = h.s - s; if (d > 22 || d < -14) continue; const sd = Math.sign(h.x) || 1, id = (h.s * 7.3) % 3;
-      if (!h.leap && d < this.speed * .42 && d > 0 && Math.abs(h.x - x) < 3.5 && Math.abs(h.x) > 3.2 && this.speed > 10) { h.leap = { t: 0, a: Math.max(.12, Math.min(.7 + (h.s * 3.7 % 1) * .4, ((FACE[g.zone] || [])[h.x > 0 ? 0 : 1] || 9) - .5 - Math.abs(h.x))) }; if (t > (this.yellT || 0) || t < (this.yellT || 0) - 9) { this.yellT = t + 1.6; this.onYell?.(h, sd * .6); } }
+      if (!h.name.startsWith('ppl') || h.cr) continue; const d = h.s - s; if (d > 22 || d < -14) continue; const sd = Math.sign(h.x) || 1, id = h.wk || h.shop ? .99 : (h.s * 7.3) % 3, on = h.wk && !h.leap, turn = on ? .16 : h.shop ? .45 : 1;
+      if (h.leap && h.wk) h.fl = 0; if (!h.leap && d < this.speed * .42 && d > 0 && Math.abs(h.x - x) < 3.5 && Math.abs(h.x) > 3.2 && this.speed > 10) { h.leap = { t: 0, a: Math.max(.12, Math.min(.7 + (h.s * 3.7 % 1) * .4, ((FACE[g.zone] || [])[h.x > 0 ? 0 : 1] || 9) - .5 - Math.abs(h.x))) }; if (t > (this.yellT || 0) || t < (this.yellT || 0) - 9) { this.yellT = t + 1.6; this.onYell?.(h, sd * .6); } }
       const q = Math.atan2(x - h.x, d), k = Math.min(1, Math.max(0, (22 - d) / 9)); let a = q - h.ry; a = Math.atan2(Math.sin(a), Math.cos(a)); let ox = 0, oy = 0, lean = 0, tw = 0;
       if (h.leap) { const L = h.leap; L.t += dt; const u = Math.min(1, L.t / .42), e = 1 - (1 - u) ** 2, back = L.t > 1.5 ? Math.min(1, (L.t - 1.5) / 1.4) : 0, bk = back * back * (3 - 2 * back); ox = sd * L.a * e * (1 - bk); oy = 1.5 * u * (1 - u) + (bk > 0 && bk < 1 ? Math.abs(Math.sin(L.t * 9)) * .05 : 0); const w = Math.max(0, L.t - .42); lean = -sd * (.3 * Math.sin(Math.PI * Math.min(1, u * 1.15)) + (w > 0 && w < 1 ? -.16 * Math.exp(-w * 5) * Math.sin(w * 13) : 0)); tw = w > 0 && w < 1.2 ? Math.sin(w * 11) * .1 * Math.exp(-w * 3) : 0; }
-      else oy = id < 1 ? Math.abs(Math.sin(t * 7 + h.s)) * .1 * k : id < 2 ? Math.sin(t * 3 + h.s) * .012 : 0;
-      _q2.setFromAxisAngle(_z, lean).multiply(_q3.setFromAxisAngle(_y, h.ry + a * k + tw + (id >= 1 && !h.leap ? Math.sin(t * 2.2 + h.s) * .12 * k : 0))); this.moveQ(h, g, h.x + ox, h.y + oy, h.s, _q2, h.sc);
+      else if (on || h.shop) { if (h.shop === 2) tw = Math.sin(t * 1.7 + h.s * 5) * .05; } else oy = id < 1 ? Math.abs(Math.sin(t * 7 + h.s)) * .1 * k : id < 2 ? Math.sin(t * 3 + h.s) * .012 : 0;
+      _q2.setFromAxisAngle(_z, lean).multiply(_q3.setFromAxisAngle(_y, h.ry + a * k * turn + tw + (id >= 1 && !h.leap ? Math.sin(t * 2.2 + h.s) * .12 * k : 0))); this.moveQ(h, g, h.x + ox, h.y + oy, h.s, _q2, h.sc);
     }
   }
   low(g, lane, s, Z) { this.ob(g, this.pick(R2(this) ? Z.jump : Z.slide), lane, s) || this.ob(g, 'barricade', lane, s); }
   /** knock an obstacle flying (coffee / auto / shield). Animals simply trot aside. */
   knock(o, side, k = 1) { if (o.fly || o.away) return; if (o.ani) { o.away = 1; o.ani.flee(side || (this.rnd() < .5 ? 1 : -1)); o.t = 'none'; return; } o.t = 'none'; const O = OB[o.name] || {}, sd = side || (this.rnd() < .5 ? 1 : -1), hv = O.veh ? .5 : o.d > .8 ? .75 : 1, r = () => this.rnd() - .5, hy = Math.min(1.9, Math.max(.15, (O.top ? Math.max(...O.top) : o.ht || 1) / 2)), v = Math.max(8, this.speed || 14); o.fly = new Loose(Math.max(.2, o.hw || .8), hy, Math.max(.15, O.zb || o.d || .4), o.x, o.y || 0, o.s, o.ry || 0, new THREE.Vector3(sd * (2.4 + this.rnd() * 3) * k * (hv < 1 ? 1.25 : 1), (hv < 1 ? 3.4 : 5.2 + this.rnd() * 2) * k, -v * (hv < 1 ? .75 : .85) * k), new THREE.Vector3(-(2 + this.rnd() * 5) * hv, r() * 7, -sd * (1.5 + this.rnd() * 5) * hv).multiplyScalar(k)); o.v = 0; }
 }
+Object.assign(World.prototype, Street);
 const R2 = (w) => w.rnd() < .5;
 export { OB };

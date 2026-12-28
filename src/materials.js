@@ -44,6 +44,14 @@ export function noiseTexture() {
   const t = new THREE.DataTexture(data, N, N); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.magFilter = THREE.LinearFilter; t.minFilter = THREE.LinearMipmapLinearFilter; t.generateMipmaps = true; t.anisotropy = 8; t.needsUpdate = true; return t;
 }
 
+/** People on foot: legs swing from the hip and bend at the knee, arms swing against them. The stride comes in an unused corner of the matrix. */
+const WALK = `
+        #ifdef USE_BATCHING
+          float fl = batchingMatrix[0][3]; if (fl > .0005) { float lg = step(.0105, fl), ph = (fl - .001 - lg * .01) * 1000., y = transformed.y, sd = clamp(transformed.x / .07, -1., 1.), sw = sin(ph) * sd;
+            if (y < .9) { float q = .9 - y, a = sw * mix(.46, .15, lg); transformed.z += q * sin(a); transformed.y += q * (1. - cos(a)); float kn = max(0., cos(ph) * sd) * max(0., .52 - y) * (1. - lg); transformed.z -= kn * .55; transformed.y += kn * .28; }
+            else if (y < 1.34) { float w = smoothstep(.17, .215, abs(transformed.x)); transformed.z += (1.32 - y) * sin(-sw * mix(.5, .3, lg)) * w; }
+            transformed.y += abs(cos(ph)) * .022; }
+        #endif`;
 /** Patch a standard/physical material with curved world, packed attributes, AO, wetness and fog. */
 export function patch(mat, kind, opt = {}) {
   mat.vertexColors = opt.vc !== false;
@@ -55,11 +63,12 @@ export function patch(mat, kind, opt = {}) {
       .replace('#include <beginnormal_vertex>', `#include <beginnormal_vertex>
         ${opt.spin ? `float sa = uTime * 3.2 + instanceMatrix[3].z * .35 + instanceMatrix[3].x * .35; mat2 sm = mat2(cos(sa), -sin(sa), sin(sa), cos(sa)); objectNormal.xz = sm * objectNormal.xz;` : ''}`)
       .replace('#include <begin_vertex>', `#include <begin_vertex>
-        vPk = uv; ${opt.spin ? 'transformed.xz = sm * transformed.xz; transformed.y += sin(uTime * 2.6 + instanceMatrix[3].z * .6) * .07;' : ''}`)
+        vPk = uv; ${opt.spin ? 'transformed.xz = sm * transformed.xz; transformed.y += sin(uTime * 2.6 + instanceMatrix[3].z * .6) * .07;' : ''}
+        ${kind === 'uber' && !opt.spin ? WALK : ''}`)
       .replace('#include <project_vertex>', `
         vec4 mvPosition = vec4(transformed, 1.); vSeed = 0.;
         #ifdef USE_BATCHING
-          mvPosition = batchingMatrix * mvPosition; vSeed = fract(dot(floor(batchingMatrix[3].xz), vec2(.1371, .7133)));
+          mvPosition = batchingMatrix * mvPosition; mvPosition.w = 1.; vSeed = fract(dot(floor(batchingMatrix[3].xz), vec2(.1371, .7133)));
         #endif
         #ifdef USE_INSTANCING
           mvPosition = instanceMatrix * mvPosition;

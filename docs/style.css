@@ -304,3 +304,5 @@ input[type=range]{accent-color:var(--yellow);width:190px;height:34px}
 .duopart #hud [data-a=pause],.duopart #offer,.duopart #upd,.duopart #toasts{display:none!important}
 @media (prefers-reduced-motion:reduce){.dcount.on{animation:none;opacity:1}}
 .up em i{min-width:0}
+
+.logo .fday{font-size:15px;line-height:1.2;margin:9px 0 0;color:#ffe08a;font-weight:700;text-shadow:0 1px 5px rgba(18,8,32,.9)}.fests{margin:-4px 0 6px}

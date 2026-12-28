@@ -1,12 +1,10 @@
 {
- "n": 28,
+ "n": 29,
  "date": "2026-12-27",
  "news": [
-  "Forty rescue missions in five sets. They are longer, and get harder as you go.",
-  "Ten levels for everything in the Workshop. As your robot gets stronger, the city gets busier and points count for more.",
-  "Dabba's orders are tougher: runners dodge more and find Filter Coffee.",
-  "Kiran's Mysuru peta is wound the real way.",
-  "\"Ayyo\" is now said the Kannada way."
+  "The streets are alive. People walk, shop, stop to talk, and cross the road well ahead of you.",
+  "Festival days on their real dates, from Sankranti to New Year. Dasara lights up Mysuru, and the groundnut fair fills Basavanagudi.",
+  "Want to see one today? Pick any festival in Settings."
  ],
  "before": {
   "13": [
@@ -90,6 +88,13 @@
    "Two Players, on computers: race on a split screen, or let one player drive Dabba.",
    "Weekly Event: a new rule every Monday, with three goals.",
    "High graphics draw faster on ordinary laptops."
+  ],
+  "28": [
+   "Forty rescue missions in five sets. They are longer, and get harder as you go.",
+   "Ten levels for everything in the Workshop. As your robot gets stronger, the city gets busier and points count for more.",
+   "Dabba's orders are tougher: runners dodge more and find Filter Coffee.",
+   "Kiran's Mysuru peta is wound the real way.",
+   "\"Ayyo\" is now said the Kannada way."
   ]
  }
 }
