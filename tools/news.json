@@ -1,9 +1,8 @@
 {
- "n": 34,
+ "n": 35,
  "date": "2026-12-28",
  "news": [
-  "The game is lighter to draw and looks the same, so ordinary laptops and phones run smoother.",
-  "Auto picture quality now judges each device better, and often picks a higher level."
+  "Sarees move better: shoes no longer show through the cloth, and knees bend fully in slides."
  ],
  "before": {
   "13": [
@@ -121,6 +120,10 @@
   ],
   "33": [
    "The street sellers' computer-made voices are gone. Markets and stations keep their bells, horns and birds."
+  ],
+  "34": [
+   "The game is lighter to draw and looks the same, so ordinary laptops and phones run smoother.",
+   "Auto picture quality now judges each device better, and often picks a higher level."
   ]
  }
 }
