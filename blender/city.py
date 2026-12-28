@@ -595,7 +595,8 @@ def coast():
 SURF = dict(asphalt=0, paver=1, slab=2, grass=3, polish=4, ballast=5, concrete=6, water=7, sand=8)
 def g(k, x0, x1, y0, y1, z, surf, col, h=0, sub=2):
     st = St(col, mat='road'); st.r, st.m = SURF[surf], 0; ny = max(1, int((y1 - y0) / 5))
-    v = [(x0 + (x1 - x0) * i / sub, y0 + (y1 - y0) * j / ny, z) for j in range(ny + 1) for i in range(sub + 1)]; f = [(j * (sub + 1) + i, j * (sub + 1) + i + 1, (j + 1) * (sub + 1) + i + 1, (j + 1) * (sub + 1) + i) for j in range(ny) for i in range(sub)]
+    xs = sorted({round(x0 + (x1 - x0) * i / sub, 3) for i in range(sub + 1)} | {e * q for e in (-1, 1) for q in (4.35, 4.76) if x0 < e * q < x1}); sub = len(xs) - 1   # two extra lines beside the road, where the ground drops away under a flyover or rises beside an underpass
+    v = [(x, y0 + (y1 - y0) * j / ny, z) for j in range(ny + 1) for x in xs]; f = [(j * (sub + 1) + i, j * (sub + 1) + i + 1, (j + 1) * (sub + 1) + i + 1, (j + 1) * (sub + 1) + i) for j in range(ny) for i in range(sub)]
     k.commit(v, f, st, uvs=[[(SURF[surf], v[q][0]) for q in ff] for ff in f])   # second value = distance across the road
 def kerb(k, x, L, c1, c2, z=.16, sides=(1, -1)):
     n = int(L / 1.0)

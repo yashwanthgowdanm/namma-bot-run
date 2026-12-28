@@ -10,6 +10,7 @@ import sys, os
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from nbk import *
 import nbk
+from math import degrees
 from cast import sign, SG
 
 # =============================================================================================== 1. TOOLKIT
@@ -866,6 +867,80 @@ def umb(k, x, y, c, r=1.7): [k.commit([(x + r * cos(a), y + r * sin(a), 2.2), (x
 def kite(k, x, y, z, c): k.commit([(x, y, z - 1.2), (x + .9, y, z), (x, y, z + .9), (x - .9, y, z)], [(0, 1, 2, 3), (3, 2, 1, 0)], P(c, .6)); k.tube([(x, y, z - 1.2), (x + .4, y, z - 2.2), (x - .1, y, z - 3.2)], .05, P(c), 4); k.tube([(x, y, z), (x - 1, y - 2, z * .5), (x - 1.6, y - 3, 1.2)], .01, BLK, 3)
 def camel(k, x, y, z, s=1., ry=0): M = T(x, y, z) @ R(0, 0, ry) @ S(s); C = P('#c9a06a', .85); k.loft([(-1., .2, .3, 0, 0, 2), (-.6, .42, .46, 0, 0, 2.2), (.5, .44, .5, 0, 0, 2.2), (.95, .26, .32, 0, .05, 2)], C, 12, 2, M=M @ T(0, 0, 1.75) @ R(90, 0, 0)); k.sph(.42, (0, .1, 2.2), C, 10, (.8, 1.1, 1.1), M=M); [k.tube([M @ Vector((a * .24, b, 1.6)), M @ Vector((a * .24, b, .8)), M @ Vector((a * .24, b, 0))], [.14 * s, .09 * s, .1 * s], C, 7) for a in (-1, 1) for b in (-.7, .7)]; k.tube([M @ Vector(p) for p in ((0, -.85, 1.8), (0, -1.4, 1.7), (0, -1.65, 2.3), (0, -1.7, 2.8))], [.24 * s, .18 * s, .14 * s, .13 * s], C, 8); k.loft([(0, .14, .15, 0, 0, 2.2), (.3, .13, .13, 0, 0, 2.2), (.6, .09, .09, 0, 0, 2)], C, 10, 1, M=M @ T(0, -1.62, 2.85) @ R(84, 0, 0)); k.box((.8, .8, .1), (0, .1, 2.6), P('#b3123f'), M=M, b=.03)
 SETS['ktk3'] = ktk3
+
+# =============================================================================================== 7. STREETS: ramps, signals, circles, the city behind
+def strip(k, x0, z0, x1, z1, st, L=10., n=2):
+    """A wall along the road between two heights. The graphics chip moves the far edge (beyond 4.75 m) up or down with the ground, so one piece fits every point of a ramp."""
+    v = [(x, -L / 2 + L * i / n, z) for i in range(n + 1) for x, z in ((x0, z0), (x1, z1))]; H_ = abs(z1 - z0) * 1.45; W_ = lambda i, e: (-L / 2 + L * i / n, H_ if e else 0.); f = [(2 * i, 2 * i + 1, 2 * i + 3, 2 * i + 2) for i in range(n)]; k.commit(v, f + [tuple(reversed(q)) for q in f], st)
+def parapet_(k, s, L=10., rail=True):
+    """The concrete edge of a flyover, painted black and yellow, with a steel rail on top."""
+    p = [(4.02, 0), (4.34, 0), (4.34, .86), (4.22, .86), (4.16, .4), (4.02, .22)]; st = X('concrete', '#cfcac0'); n = 5
+    for i in range(n): y0, y1 = -L / 2 + L * i / n, -L / 2 + L * (i + 1) / n; q = P(['#1c1d20', '#ffcf3a'][i % 2], .7); [k.commit([(s * a[0], y0, a[1]), (s * b[0], y0, b[1]), (s * b[0], y1, b[1]), (s * a[0], y1, a[1])], [(0, 1, 2, 3)], q if j == 5 else st, flip=s < 0) for j, (a, b) in enumerate(zip(p, p[1:] + p[:1]))]
+    if rail: k.bar((s * 4.28, -L / 2, 1.12), (s * 4.28, L / 2, 1.12), .045, STEEL); [k.bar((s * 4.28, y, .84), (s * 4.28, y, 1.12), .03, STEEL) for y in np.arange(-L / 2 + 1, L / 2, 2)]
+MURAL = ['#e4572e', '#f2b632', '#2e86ab', '#3f8f7a', '#d81b60', '#f7f3e3', '#27406b', '#e8743b']
+def city_block(n, seed, w, d, h, col, tint, kind):
+    """A building of the row behind: seen over the roofs and through the gaps, so only its outline, windows and roof matter."""
+    k = new(n, seed, 1); g = k.rng; fl = max(2, int(h / 3.2)); wall = X('plaster' if kind != 'glass' else 'panel', col); fh = h / fl
+    for (a, b, ry) in (((-w / 2, 0), (w / 2, 0), 0), ((w / 2, 0), (w / 2, d), 90), ((-w / 2, d), (-w / 2, 0), 270)):
+        ln = w if ry == 0 else d; M = T(a[0], a[1], 0) @ R(0, 0, ry); m = max(2, int(ln / 3.4)); k.commit([(0, 0, 0), (ln, 0, 0), (ln, 0, h), (0, 0, h)], [(0, 1, 2, 3)], wall, M=M)
+        for f in range(fl):
+            z0, z1 = f * fh + (.95 if kind != 'glass' else .5), f * fh + (2.4 if kind != 'glass' else fh - .15)
+            if kind == 'glass': k.commit([(.3, -.05, z0), (ln - .3, -.05, z0), (ln - .3, -.05, z1), (.3, -.05, z1)], [(0, 1, 2, 3)], G(tint), M=M); continue
+            for i in range(m): x = (i + .5) * ln / m; ww = ln / m * .27; k.commit([(x - ww, -.04, z0), (x + ww, -.04, z0), (x + ww, -.04, z1), (x - ww, -.04, z1)], [(0, 1, 2, 3)], G(tint), M=M)
+            if kind == 'flat' and ry == 0: [k.slab((i + .5) * ln / m - ln / m * .4 + a[0], (i + .5) * ln / m + ln / m * .4 + a[0], -1.1, 0, f * fh + .05, f * fh + .95, P(['#ffffff', '#e8743b', '#3f7f8a', '#efe2c4'][seed % 4], .7), False) for i in range(0, m, 2)]
+        if kind != 'glass' and ry == 0: [k.slab(-w / 2 - .1, w / 2 + .1, -.18, 0, f * fh - .1, f * fh + .1, P('#efe9dc', .7), False) for f in range(1, fl, 2)]
+    k.commit([(-w / 2, 0, h), (w / 2, 0, h), (w / 2, d, h), (-w / 2, d, h)], [(0, 1, 2, 3)], X('concrete', '#a8a296')); [k.slab(x0, x1, y0, y1, h, h + .9, wall, False) for x0, x1, y0, y1 in ((-w / 2, w / 2, 0, .2), (-w / 2, -w / 2 + .2, .2, d), (w / 2 - .2, w / 2, .2, d))]
+    tank(k, w * .25, d * .5, h + .1, 1.2); k.slab(-w * .3, -w * .3 + 3, d * .4, d * .4 + 3, h, h + 2.6, wall); (g.random() < .6 and solar(k, 0, d * .3, h + .1)); (kind == 'glass' and k.bar((-w * .2, d * .5, h + 2.6), (-w * .2, d * .5, h + 9), .09, STEEL))
+def compound(n, seed, w, col, top):
+    k = new(n, seed); k.slab(-w / 2, w / 2, 0, .22, 0, 1.5, X('plaster', col)); k.slab(-w / 2 - .05, w / 2 + .05, -.05, .27, 1.5, 1.62, P(top, .7)); [k.slab(x - .2, x + .2, -.08, .3, 0, 1.9, X('plaster', col)) for x in (-w / 2 + .2, 0, w / 2 - .2)]
+def street():
+    CN, CN2 = X('concrete', '#b9b4a8'), X('concrete', '#a39e93')
+    k = new('rw_wall', 900); [(strip(k, s * 4.34, .05, s * 4.78, -11.5, CN), parapet_(k, s), [strip(k, s * 4.37, .02, s * 4.81, -11.5, CN2, .5, 1)]) for s in (-1, 1)]
+    k = new('rw_deck', 901); [(parapet_(k, s), k.slab(min(s * 3.2, s * 4.34), max(s * 3.2, s * 4.34), -5, 5, -.55, 0, CN), k.slab(min(s * 2.2, s * 3.2), max(s * 2.2, s * 3.2), -5, 5, -1.7, -.5, CN2)) for s in (-1, 1)]; k.slab(-2.2, 2.2, -5, 5, -1.7, -1.5, CN2)
+    k = new('rw_pier', 902); k.slab(-3.4, 3.4, -.8, .8, -2.5, -1.7, CN); k.lathe([(.95, -6.9), (.85, -6.2), (.8, -3.4), (1.5, -2.5)], (0, 0, 0), CN, 16)
+    k = new('rw_dip', 903)
+    for s in (-1, 1): strip(k, s * 4.34, -9.5, s * 4.78, .1, X('concrete', '#c4beb0')); k.slab(min(s * 4.77, s * 5.0), max(s * 4.77, s * 5.0), -5, 5, 0, .5, P('#efe9dc', .7)); k.bar((s * 4.88, -5, 1.1), (s * 4.88, 5, 1.1), .04, STEEL); [k.bar((s * 4.88, y, .5), (s * 4.88, y, 1.1), .03, STEEL) for y in np.arange(-4.5, 5, 1.5)]
+    for v in (1, 2):   # painted walls, as in the underpasses of the city
+        k = new(f'rw_mural{v}', 904 + v)
+        for s in (-1, 1):
+            M = T(s * 4.3, 0, 0) @ R(0, 0, -90 if s > 0 else 90); k.commit([(-5, 0, .1), (5, 0, .1), (5, 0, 2.7), (-5, 0, 2.7)], [(0, 1, 2, 3), (3, 2, 1, 0)], P(['#f4ecd8', '#2e4a6b'][v - 1], .8), M=M); k.commit([(-5, -.02, .1), (5, -.02, .1), (5, -.02, .45), (-5, -.02, .45)], [(0, 1, 2, 3), (3, 2, 1, 0)], P('#1c1d20', .8), M=M)
+            for i in range(5):
+                x = -4 + i * 2; c = MURAL[(i * 3 + v + (s > 0)) % 8]; c2 = MURAL[(i * 5 + 2 * v) % 8]
+                def disc(cx, cz, r, col, y, m=12, a0=0., a1=2 * pi): p = [(cx, y, cz)] + [(cx + r * cos(a0 + (a1 - a0) * q / m), y, cz + r * sin(a0 + (a1 - a0) * q / m)) for q in range(m + 1)]; f = [(0, q + 1, q + 2) for q in range(m)]; k.commit(p, f + [tuple(reversed(q)) for q in f], P(col, .8), M=M)
+                if v == 1: disc(x, 1.5, .8, c, -.03); disc(x, 1.5, .5, c2, -.05); [disc(x + .8 * cos(a), 1.5 + .8 * sin(a), .22, c2, -.04, 7) for a in np.linspace(0, 2 * pi, 9)[:-1]]
+                else: disc(x, .5, .95, c, -.03, 10, 0, pi); disc(x, .5, .6, c2, -.05, 10, 0, pi); disc(x + 1, 2.1, .26, '#ffd34a', -.03, 8)
+    k = new('rw_slab', 907); [k.commit([(s * 4.34, -10, 4.7), (s * 5.1, -10, -.5), (s * 5.1, 10, -.5), (s * 4.34, 10, 4.7), (s * 4.34, -10, 5.18), (s * 5.1, -10, .02), (s * 5.1, 10, .02), (s * 4.34, 10, 5.18)], [(0, 1, 2, 3), (3, 2, 1, 0), (4, 5, 6, 7), (7, 6, 5, 4), (0, 1, 5, 4), (4, 5, 1, 0), (3, 2, 6, 7), (7, 6, 2, 3)], CN) for s in (-1, 1)]; k.slab(-4.34, 4.34, -10, 10, 4.7, 5.18, CN); [k.slab(-4.34, 4.34, y - .25, y + .25, 4.35, 4.72, CN2) for y in np.arange(-9.7, 10, 2.77)]; [k.slab(-4.34, 4.34, y - .06, y + .06, 4.3, 5.3, P('#ffcf3a', .6)) for y in (-10, 10)]; [k.slab(-4.2 + i * .84, -3.78 + i * .84, y - .075, y + .075, 4.34, 4.66, P('#1c1d20', .6)) for i in range(10) for y in (-10, 10)]
+    [k.slab(s * 2.6 - .09, s * 2.6 + .09, y - .7, y + .7, 4.26, 4.36, COOL) for s in (-1, 1) for y in (-6.9, -1.4, 4.1)]
+    # ---- signals, with lamps that the game switches
+    k = new('sig', 908); k.lathe([(.16, 0), (.12, .3), (.1, 6.1), (0, 6.15)], (0, 0, 0), P('#ffcf3a', .5), 12); k.tube([(0, 0, 5.2), (-.4, 0, 5.75), (-1.4, 0, 6.02), (-3.6, 0, 6.05)], .06, P('#ffcf3a', .5), 8); k.box((.5, .36, .7), (0, .3, 1.1), P('#7b848d', .5), b=.03)
+    for x, z in ((0, 3.4), (-3.3, 5.35)): k.box((.4, .26, 1.18), (x, -.12, z), BLK, b=.05); [(k.lathe([(.15, 0), (.17, .16), (.15, .17), (.13, .02)], (x, -.25, z + .37 - i * .37), BLK, 10, (90, 0, 0), arc=360), k.sph(.115, (x, -.26, z + .37 - i * .37), P(['#4a0f0c', '#4a3308', '#0c3a1c'][i], .3), 10, (1, .4, 1))) for i in range(3)]
+    for i, (n, c) in enumerate((('sigR', '#ff2a1a'), ('sigA', '#ffae1a'), ('sigG', '#1aff6a'))): k = new(n, 909); [k.sph(.13, (x, -.3, z + .37 - i * .37), St(c, e=4.), 10, (1, .4, 1)) for x, z in ((0, 3.4), (-3.3, 5.35))]
+    # ---- circles: a round garden with something at its heart, and the ring road of the city around it
+    def isle(n, seed):
+        k = new(n, seed); m = 40; [k.box((1.06, .26, .3), (7. * cos(a), 7. * sin(a), .1), P(['#1c1d20', '#ffffff'][i % 2], .8), (0, 0, degrees(a) + 90), b=.03) for i, a in enumerate(np.linspace(0, 2 * pi, 42, endpoint=False))]; k.lathe([(6.9, 0), (6.9, .22), (5., .34), (0, .42)], (0, 0, 0), X('turf', '#5a9a44'), m)
+        k.torus(3.5, .16, (0, 0, .42), X('ashlar', '#cbbd9c'), 30, 6); [k.leaves((5.3 * cos(a), 5.3 * sin(a), .6), (.62, .62, .34), 26, .3, c, flat=.3) for a, c in zip(np.linspace(0, 2 * pi, 16, endpoint=False), [('#e4572e', '#3f8f3a'), ('#f2b632', '#3f8f3a'), ('#d81b60', '#2f7a37'), ('#ffffff', '#4c9c3e')] * 4)]
+        return k
+    k = isle('cr_fountain', 912); k.lathe([(3.2, .3), (3.2, .9), (2.9, .9), (2.85, .5), (0, .5)], (0, 0, 0), X('ashlar', '#d9cdb0'), 28); k.lathe([(.5, .5), (.3, 1.2), (.34, 1.7), (1.5, 2.), (1.55, 2.12), (.2, 2.06), (.18, 2.9), (.8, 3.1), (.82, 3.2), (.1, 3.16), (.08, 3.7), (0, 3.8)], (0, 0, 0), X('ashlar', '#e6dcc4'), 20); k.commit([(2.86 * cos(a), 2.86 * sin(a), .74) for a in np.linspace(0, 2 * pi, 24, endpoint=False)], [list(range(24))], St('#3f8f9a', .05, .3)); [k.tube([(.7 * cos(a), .7 * sin(a), 3.15), (1.2 * cos(a), 1.2 * sin(a), 3.0), (1.5 * cos(a), 1.5 * sin(a), 2.1), (2.1 * cos(a), 2.1 * sin(a), .8)], [.03, .04, .04, .06], St('#dff4fb', .2), 5) for a in np.linspace(0, 2 * pi, 12, endpoint=False)]
+    k = isle('cr_canopy', 913); S_ = X('ashlar', '#efe6d0'); k.lathe([(3., .3), (3., .7), (2.6, .7), (2.6, 1.1), (0, 1.1)], (0, 0, 0), S_, 8); [k.lathe([(.2, 1.1), (.16, 1.4), (.14, 4.2), (.24, 4.5)], (1.8 * cos(a), 1.8 * sin(a), 0), S_, 10) for a in np.linspace(pi / 4, 2 * pi + pi / 4, 4, endpoint=False)]; k.box((3.6, 3.6, .3), (0, 0, 4.62), S_, b=.05); dome(k, 0, 0, 4.76, 1.5, P('#c9a53a', .35, m=.6)); k.box((1., 1., 1.), (0, 0, 1.6), S_, b=.04); figure(k, 0, 0, 2.1, 0, '#f4f1e8', '#f4f1e8', '#f4f1e8', '#e9e4d6', None, 1.1)
+    k = isle('cr_clock', 914); B_ = X('brick', '#a8492f'); k.slab(-1.3, 1.3, -1.3, 1.3, .3, 1.2, X('ashlar', '#d9cdb0')); k.slab(-1., 1., -1., 1., 1.2, 7.4, B_); [k.slab(-1.15, 1.15, -1.15, 1.15, z, z + .2, WHITE) for z in (1.2, 4.2, 7.4, 9.6)]; k.slab(-1., 1., -1., 1., 7.6, 9.6, WHITE); [k.lathe([(.72, 0), (.72, .05), (0, .05)], (1.02 * sx, 1.02 * sy, 8.6), St('#fff6dc', e=1.4, night=True), 18, (90, 0, rz)) for sx, sy, rz in ((0, -1, 0), (1, 0, 90), (0, 1, 180), (-1, 0, 270))]; [k.bar((0, -1.09, 8.6), (x, -1.09, z), .035, BLK) for x, z in ((.0, 9.15), (.36, 8.4))]; k.lathe([(1.5, 0), (.9, .9), (.12, 1.9), (0, 2.2)], (0, 0, 9.8), X('tiles', '#b5472a'), 4, (0, 0, 45)); [glass(k, 0, -1.02, z, .6, 1.4, arch=.3) for z in (2., 5.)]
+    k = isle('cr_nandi', 915); k.slab(-1.7, 1.7, -2., 2., .3, 1.5, X('ashlar', '#a89a84')); nandi(k, 0, .2, 1.5, .8, P('#2b2b30', .35)); [coconut(k, 4.4 * cos(a), 4.4 * sin(a), .3, 6.4, .4, int(a * 9)) for a in (.6, 2.5, 4.)]
+    k = isle('cr_lamp', 916); k.lathe([(.9, .3), (.9, .8), (.34, .9), (.2, 3), (.15, 13), (0, 13)], (0, 0, 0), STEEL, 12); k.torus(1.2, .08, (0, 0, 12.8), STEEL, 20, 6); [k.box((.5, .34, .16), (1.3 * cos(a), 1.3 * sin(a), 12.7), COOL, (0, 0, degrees(a)), b=.03) for a in np.linspace(0, 2 * pi, 8, endpoint=False)]; [tree(k, 4.2 * cos(a), 4.2 * sin(a), .3, 4.2, 1.6, ('#8a4fc7', '#a56fd8', '#7a3fb5') if i % 2 else ('#e4442e', '#f2622e', '#3f8f3a')) for i, a in enumerate(np.linspace(.4, 2 * pi + .4, 5, endpoint=False))]
+    k = new('g_ring', 917)   # the same asphalt and paving as every street
+    import city
+    def fan(r0, r1, z, surf, col, a0=0., a1=2 * pi, m=36):
+        st = St(col, mat='road'); st.r, st.m = nbk_surf(surf), 0; v = [(r * cos(a0 + (a1 - a0) * i / m), r * sin(a0 + (a1 - a0) * i / m), z) for i in range(m + 1) for r in (r0, r1)]; f = [(2 * i, 2 * i + 1, 2 * i + 3, 2 * i + 2) for i in range(m)]; k.commit(v, f, st, uvs=[[(st.r, 9.) for q in ff] for ff in f])
+    city.GR(k, -45, 45, 13.4, 34, .16, 'paver', '#b98a72', sub=6); fan(6.8, 12.4, .175, 'asphalt', '#73757b'); fan(12.4, 12.7, .2, 'concrete', '#efe9dc'); city.GR(k, -45, 45, -13.1, 13.4, .165, 'paver', '#b98a72', sub=6)
+    # ---- the row behind
+    for i, (w, d, h, c, t, kd) in enumerate(((14, 11, 16, '#efd9a7', '#24323c', 'plain'), (12, 11, 22, '#d9e2e4', '#2f5666', 'glass'), (15, 12, 19, '#c98a6a', '#24323c', 'flat'), (12, 10, 13, '#b9cdb0', '#2a3a3c', 'plain'), (16, 12, 27, '#e8e2d6', '#27506b', 'flat'), (13, 12, 32, '#aebcc4', '#1f4a5a', 'glass'), (13, 10, 12, '#e0b0a0', '#24323c', 'plain'), (14, 11, 24, '#f1ece0', '#24323c', 'flat'))): city_block(f'bk{i + 1}', 920 + i, w, d, h, c, t, kd)
+    for i, (c, t) in enumerate((('#efd9a7', '#a8462c'), ('#d9e2d0', '#ffffff'), ('#c98a6a', '#efe2c4'))): compound(f'cw{i + 1}', 930 + i, 10, c, t)
+    # ---- things on the footpath
+    k = new('xform', 940); [k.lathe([(.14, 0), (.11, 8.4), (0, 8.45)], (x, 0, 0), X('concrete', '#c4beb0'), 8) for x in (-1.1, 1.1)]; [k.slab(-1.5, 1.5, y - .05, y + .05, z, z + .1, STEEL) for z in (3.1, 6.6, 7.9) for y in (-.16, .16)]; k.box((1.3, .8, 1.1), (0, 0, 3.8), P('#7f8f92', .5, m=.3), b=.05); [k.slab(-.6 + i * .17, -.54 + i * .17, -.56, .56, 3.4, 4.2, P('#6c7a7e', .5)) for i in range(8)]; [k.lathe([(.05, 0), (.1, .1), (.05, .2), (.1, .3), (.04, .42)], (x, 0, 4.35), P('#7a3a24', .4), 8) for x in (-.4, 0, .4)]; [k.wire((x, 0, 4.75), (x * 1.6, 0, 7.9), .1, .012) for x in (-.4, 0, .4)]; [k.wire((-8, 0, 8.1), (8, 0, 8.1), .5, .014)]; k.slab(-.28, .28, -.35, -.14, 1.5, 2.1, P('#c0392b', .5))
+    k = new('ebbox', 941); k.box((1.2, .5, 1.4), (0, 0, .82), P('#9fb0a0', .5), b=.03); k.slab(-.7, .7, -.35, .35, 0, .12, X('concrete', '#a39e93')); [k.slab(-.02 + s * .3 - .24, .02 + s * .3 + .2, -.27, -.24, .3, 1.4, P('#8fa090', .5)) for s in (-1, 1)]; k.slab(-.16, .16, -.29, -.27, .9, 1.2, P('#ffcf3a', .5))
+    k = new('booth', 942); k.slab(-.9, .9, -.9, .9, 0, .25, X('concrete', '#a39e93')); k.slab(-.8, .8, -.8, .8, .25, 1.2, P('#27507a', .6)); k.slab(-.8, .8, -.8, .8, 1.2, 1.35, WHITE); [k.slab(a - .05, a + .05, b - .05, b + .05, 1.3, 2.5, WHITE) for a in (-.75, .75) for b in (-.75, .75)]; k.lathe([(1.5, 0), (1.42, .1), (.2, .8), (0, .82)], (0, 0, 2.45), P('#c0392b', .6), 4, (0, 0, 45)); figure(k, 0, 0, .25, 0, '#f4f1e8', '#8a7a5a', '#8a5a3c', '#8a7a5a', None, 1.)
+    k = new('manhole', 943); k.lathe([(.42, .0), (.42, .03), (0, .035)], (0, 0, 0), IRON, 16)
+    k = new('cyclestand', 944); [(k.torus(.32, .022, (x, y, .34), BLK, 14, 5, (90, 0, 90)),) for x in (-1.2, -.4, .4, 1.2) for y in (-.5, .5)]; [(k.bar((x, -.5, .34), (x, -.15, .82), .018, P(c, .4)), k.bar((x, -.15, .82), (x, .5, .34), .018, P(c, .4)), k.bar((x, -.1, .34), (x, .28, .85), .018, P(c, .4)), k.bar((x - .2, -.5, .98), (x + .2, -.5, .98), .015, STEEL), k.bar((x, -.5, .34), (x, -.5, .98), .018, P(c, .4)), k.box((.13, .24, .05), (x, .3, .9), BLK, b=.02)) for x, c in ((-1.2, '#c0392b'), (-.4, '#2e86ab'), (.4, '#1c1d20'), (1.2, '#3f8f3a'))]; k.bar((-1.7, .75, .45), (1.7, .75, .45), .025, STEEL)
+def nbk_surf(s): import city; return city.SURF[s]
+SETS['street'] = street
 
 # =============================================================================================== LAST. BUILD
 def main():
