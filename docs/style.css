@@ -352,7 +352,7 @@ html[lang=kn] .foot{flex-wrap:wrap}html[lang=kn] .foot .btn{min-width:min-conten
 .kinds{flex-basis:100%}.duor small{font-size:15px;opacity:.95}.pr{border-radius:12px;background:rgba(255,255,255,.09);padding:13px 16px;display:grid;gap:9px}.pr b{font-size:20px;color:var(--yellow)}.pr p{margin:0}.pr .btn{justify-self:start}
 .kinds button:disabled{opacity:.45}
 .hname button.nx{min-height:40px;gap:8px;padding:5px 16px 2px;background:rgba(20,10,34,.66);box-shadow:none;color:#fff;font-size:16px;max-width:100%}.nx small{font-size:14px;color:#ffe4a0}.nx b{display:inline!important;font-size:16px!important;font-weight:700!important}
-#goal .pips i.up{animation:pipup 1s ease-out}@keyframes pipup{0%{transform:scale(2.4);background:#6be39a}60%{transform:scale(1);background:#6be39a}}@media (prefers-reduced-motion:reduce){#goal .pips i.up{animation:none}}
+#goal .pips i.regain{animation:pipup 1s ease-out}@keyframes pipup{0%{transform:scale(1.5);background:#6be39a}60%{transform:scale(1);background:#6be39a}}@media (prefers-reduced-motion:reduce){#goal .pips i.regain{animation:none}}
 @media (max-aspect-ratio:1/1) and (max-height:620px){.hname{flex-wrap:wrap;justify-content:center;gap:4px 12px}.hname button.nx{flex:0 1 auto}}
 @media (max-width:360px){.hname button.nx{padding:5px 12px 2px;gap:6px}.nx b{font-size:15px!important}}
 .hname button{white-space:nowrap}@media (max-width:640px) and (min-aspect-ratio:1/1){.nx small{display:none}.hname{gap:8px}.hname button.nx{padding:4px 11px 1px}}
