@@ -1,11 +1,9 @@
 {
- "n": 42,
+ "n": 43,
  "date": "2026-12-29",
  "news": [
-  "Seven clear choices instead of fourteen. Every mode is still there, and your scores and stars stay.",
-  "Bengaluru Traffic: get through a spot without a fall to win back a life. Each spot has three goals.",
-  "Road Trip: pick one place or several stops, and turn the timer off if you like.",
-  "The home page suggests what to play next. Practice is now in How to Play, and the Day Challenge is under Missions."
+  "Runners stay on their feet: no more tilted poses that seem to float, and Kavya's saree sweeps the road.",
+  "The picture rolls far less on bends. With Camera Shake off, it does not roll at all."
  ],
  "before": {
   "13": [
@@ -157,6 +155,12 @@
   ],
   "41": [
    "Bengaluru Traffic now gives you five lives."
+  ],
+  "42": [
+   "Seven clear choices instead of fourteen. Every mode is still there, and your scores and stars stay.",
+   "Bengaluru Traffic: get through a spot without a fall to win back a life. Each spot has three goals.",
+   "Road Trip: pick one place or several stops, and turn the timer off if you like.",
+   "The home page suggests what to play next. Practice is now in How to Play, and the Day Challenge is under Missions."
   ]
  }
 }

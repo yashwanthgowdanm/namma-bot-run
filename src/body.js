@@ -46,6 +46,11 @@ export class Body {
     const s = clamp(this.sink.to(0, dt), -.2, .035); this.low = s;
   }
   /** Lower the hips and solve both legs so the feet stay put. Needs world matrices of the pose above. */
+  /** On the ground means on the ground: after a stumble or a landing, the lowest part of the body comes down to the road. A run keeps its small hops. */
+  settle(dt, floor, slack) {
+    const L = this.lowest ||= ['footL', 'footR', 'toeL', 'toeR', 'shinL', 'shinR', 'hips', 'head', 'handL', 'handR'].map((n) => this.at[n]).filter(Boolean); let y = 9; if (this.ground) for (const b of L) y = Math.min(y, b.matrixWorld.elements[13]); const over = this.ground ? clamp(y - floor - slack, 0, .8) : 0; this.dn = (this.dn || 0) + (over - (this.dn || 0)) * Math.min(1, dt * 22); if (this.dn < .004) return;
+    const H = this.at.hips; H.parent.matrixWorld.decompose(v2, q1, v3); H.position.add(v1.set(0, -this.dn, 0).applyQuaternion(q1.invert()).divide(v3)); H.updateMatrixWorld(true);
+  }
   plant() {
     const s = this.low; if (!s || Math.abs(s) < .004) return; const H = this.at.hips, L = this.leg, up = v1.set(0, s, 0);
     for (let i = 0; i < 2; i++) { this.F[i].setFromMatrixPosition(L[i][2].matrixWorld); L[i][2].matrixWorld.decompose(v2, this.FQ[i], v3); }

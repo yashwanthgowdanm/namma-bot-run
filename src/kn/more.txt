@@ -284,3 +284,5 @@ Seven clear choices instead of fourteen. Every mode is still there, and your sco
 Bengaluru Traffic: get through a spot without a fall to win back a life. Each spot has three goals.|ಬೆಂಗಳೂರು ಟ್ರಾಫಿಕ್: ಒಂದು ಜಾಗವನ್ನು ಬೀಳದೆ ದಾಟಿದರೆ ಒಂದು ಅವಕಾಶ ಮರಳಿ ಸಿಗುತ್ತದೆ. ಪ್ರತಿ ಜಾಗಕ್ಕೂ ಮೂರು ಗುರಿಗಳಿವೆ.
 Road Trip: pick one place or several stops, and turn the timer off if you like.|ಊರಿಂದೂರಿಗೆ: ಒಂದು ಊರು ಅಥವಾ ಹಲವು ಊರು ಆರಿಸಿ. ಬೇಕಿದ್ದರೆ ಟೈಮರ್ ನಿಲ್ಲಿಸಿ.
 The home page suggests what to play next. Practice is now in How to Play, and the Day Challenge is under Missions.|ಮುಂದೇನು ಆಡಬೇಕೆಂದು ಮುಖಪುಟ ಸೂಚಿಸುತ್ತದೆ. ಅಭ್ಯಾಸ ಈಗ ‘ಆಡುವುದು ಹೇಗೆ’ಯಲ್ಲಿದೆ, ದಿನದ ಸವಾಲು ‘ಗುರಿಗಳು’ ಪರದೆಯಲ್ಲಿದೆ.
+Runners stay on their feet: no more tilted poses that seem to float, and Kavya's saree sweeps the road.|ಓಟಗಾರರ ಕಾಲು ಈಗ ನೆಲದ ಮೇಲೇ ಇರುತ್ತದೆ: ತೇಲುವಂತೆ ಕಾಣುತ್ತಿದ್ದ ವಾಲಿದ ಭಂಗಿಗಳು ಇಲ್ಲ, ಕಾವ್ಯಾಳ ಸೀರೆ ರಸ್ತೆಯನ್ನು ಸವರುತ್ತದೆ.
+The picture rolls far less on bends. With Camera Shake off, it does not roll at all.|ತಿರುವುಗಳಲ್ಲಿ ಚಿತ್ರ ಈಗ ಬಹಳ ಕಡಿಮೆ ವಾಲುತ್ತದೆ. ಕ್ಯಾಮೆರಾ ಅಲುಗಾಟ ನಿಲ್ಲಿಸಿದರೆ ಸ್ವಲ್ಪವೂ ವಾಲುವುದಿಲ್ಲ.
