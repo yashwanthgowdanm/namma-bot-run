@@ -13,7 +13,7 @@ export const CHAPTERS = [
     [['Station Master', 'I know this picture. It was taken here, on Platform One. They promised to meet again, and each kept a piece of a secret.'], [Y, 'Four friends, and a code with four digits.']]),
   S('c4', 'Under the Founder', 'majestic malles hebbal kia', { rows: 1.12 }, 4, [[Y, 'The Creator flew out this morning. Maybe she left something at the airport.'], [D, 'Kempegowda will be watching us, so no cheating.']],
     [['Airport Guard', 'A letter was left at the foot of the statue. It says: start in Mysuru, with the doll maker.'], [D, 'Mysuru! That is not in my delivery area.']]),
-  S('c5', 'The Doll Maker', 'market ram cha man srp mysuru', {}, 1, [[D, 'I have asked for a bigger delivery area. They are thinking about it.'], [Y, 'Try to keep up.']],
+  S('c5', 'The Doll Maker', 'market ram cha mdr man srp mysuru', {}, 1, [[D, 'I have asked for a bigger delivery area. They are thinking about it.'], [Y, 'Try to keep up.']],
     [['Doll Maker', 'Savitri painted these with me when we were girls. Look under the smallest doll.'], [Y, 'A number one, carved in the wood.'], ['Doll Maker', 'The first digit is one. The next friend went up into the hills.']], 1),
   S('c6', 'Coffee and Cloud', 'mysuru kush mad', { sky: 'rainy', lv: .5 }, 5, [[Y, 'The road climbs from here.'], [D, 'I do not have a gear for up.']],
     [['Coffee Grower', 'Thimmaiah? He planted half this hill, and then took a job with the post. Ask in Chikkamagaluru.']]),

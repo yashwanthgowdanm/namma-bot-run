@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { save } from './save.js';
+import { Mood, known } from './moods.js';
 /** Continuous clock plus random weather. Everything visual is a blend of these palettes.
  *  Day (6:00 to 18:00): sunny, clear, cloudy or rainy. Night: clear, cloudy or rainy. */
 const C = (h) => new THREE.Color(h);
@@ -32,7 +33,7 @@ const DAY_SECONDS = 360;      // three minutes of day (6:00 to 18:00), three of 
 const smooth = (a, b, x) => { x = Math.min(1, Math.max(0, (x - a) / (b - a))); return x * x * (3 - 2 * x); };
 
 export class DayNight {
-  constructor(hour = 16.8) { this.h = hour; this.w = { cloudy: 0, rainy: 0, sunny: 0 }; this.kind = 'clear'; this.left = 40; this.cur = {}; for (const k in NOON) this.cur[k] = NOON[k].isColor ? NOON[k].clone() : NOON[k]; this.dir = new THREE.Vector3(0, 1, 0); this.moon = false; this.envW = []; this.wetT = 0; this.update(0); }
+  constructor(hour = 16.8) { this.h = hour; this.w = { cloudy: 0, rainy: 0, sunny: 0 }; this.kind = 'clear'; this.left = 40; this.cur = {}; for (const k in NOON) this.cur[k] = NOON[k].isColor ? NOON[k].clone() : NOON[k]; this.dir = new THREE.Vector3(0, 1, 0); this.moon = false; this.envW = []; this.wetT = 0; this.air = new Mood(); this.zone = 'mg'; this.update(0); }
   /** The Daily Run gives everyone the same weather: a seed set from the date takes the place of chance. */
   luck() { if (!this.seed) return Math.random(); this.seed = this.seed * 16807 % 2147483647; return this.seed / 2147483647; }
   get isDay() { return this.h >= 6 && this.h < 18; }
@@ -40,7 +41,7 @@ export class DayNight {
   clock() { const m = Math.floor(this.h * 60 / 5) * 5, H = Math.floor(m / 60) % 24, M = m % 60; return `${H % 12 || 12}:${String(M).padStart(2, '0')} ${H < 12 ? 'AM' : 'PM'}`; }
   options() { return this.isDay ? ['sunny', 'clear', 'cloudy', 'rainy'] : ['clear', 'cloudy', 'rainy']; }
   setWeather(k, now) { if (k === 'sunny' && !this.isDay) k = 'clear'; const ch = k !== this.kind; this.kind = k; this.soon = null; this.left = 34 + this.luck() * 34; if (this.live?.() === k) this.left *= 1.7; if (now) { this.w = { cloudy: +(k === 'cloudy'), rainy: +(k === 'rainy'), sunny: +(k === 'sunny') }; this.wetT = +(k === 'rainy'); } return ch; }
-  next() { const L = this.live?.(); if (L && L !== this.kind && this.options().includes(L) && this.luck() < .75) return L; const o = this.options().filter((k) => k !== this.kind); return o[Math.floor(this.luck() * o.length)]; }
+  next() { const W = !this.seed && known(this.zone, this.isDay); if (W && W !== this.kind && this.options().includes(W) && this.luck() < .5) return W; const L = this.live?.(); if (L && L !== this.kind && this.options().includes(L) && this.luck() < .75) return L; const o = this.options().filter((k) => k !== this.kind); return o[Math.floor(this.luck() * o.length)]; }
   /** returns true a moment before the weather changes; `soon` says what is coming */
   update(dt) {
     this.h = (this.h + dt * 24 / DAY_SECONDS ) % 24; let ch = false; this.left -= dt; if (this.left <= LEAD && !this.soon) { this.soon = this.next(); ch = true; } if (this.left <= 0) this.setWeather(this.soon); if (this.kind === 'sunny' && !this.isDay) this.kind = 'clear';
@@ -51,7 +52,7 @@ export class DayNight {
     c.wet = Math.max(c.wet * .4, this.wetT * .98, .3 * (1 - day) * (this.wetT > .05 ? 1 : .5)); const sn = smooth(0, 1, this.w.sunny) * day; c.sunI *= 1 + .16 * sn; c.cloud *= 1 - .9 * sn; c.sat += .05 * sn; c.exp += .03 * sn; if (rw > .3) c.wet = Math.max(c.wet, rw);
     // sun from east to west, then the moon; light fades out while they swap at the horizon
     const sd = (h - 5.9) / (18.2 - 5.9), sun = sd > -.03 && sd < 1.03; const p = sun ? sd : ((h - 18.57 + 24) % 24) / 10.96; const el = (sun ? 62 : 48) * Math.sin(Math.PI * Math.min(1, Math.max(0, p))), az = (sun ? -78 + 156 * p : -60 + 120 * p) * Math.PI / 180, e = Math.max(sun ? 3 : 7, el) * Math.PI / 180;
-    this.dir.set(Math.sin(az) * Math.cos(e), Math.sin(e), -Math.cos(az) * Math.cos(e)); this.moon = !sun; const fade = sun ? smooth(-.03, .05, sd) * (1 - smooth(.95, 1.03, sd)) : smooth(0, .06, p) * (1 - smooth(.94, 1, p)); c.sunI *= fade; c.disc = sun ? smooth(-.03, .02, sd) * (1 - smooth(.985, 1.03, sd)) : fade; c.moon = this.moon ? 1 : 0;
+    this.dir.set(Math.sin(az) * Math.cos(e), Math.sin(e), -Math.cos(az) * Math.cos(e)); this.moon = !sun; const fade = sun ? smooth(-.03, .05, sd) * (1 - smooth(.95, 1.03, sd)) : smooth(0, .06, p) * (1 - smooth(.94, 1, p)); c.sunI *= fade; this.air.step(this.zone, h, Math.min(1, c.night), dt || null); this.air.lay(c, rw); c.disc = sun ? smooth(-.03, .02, sd) * (1 - smooth(.985, 1.03, sd)) : fade; c.moon = this.moon ? 1 : 0;
     this.envW = W.map(([p, w]) => [nameOf.get(p), w / tot]).sort((a, b) => b[1] - a[1]).slice(0, 4); return ch;
   }
 }

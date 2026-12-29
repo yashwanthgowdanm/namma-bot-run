@@ -20,6 +20,7 @@ export const FACTS = {
   nandi: ['Nandi Hills', 'People drive up before dawn to stand above the clouds. Tipu Sultan spent his summers here, 1,478 m above the sea.'],
   kol: ['Kolaramma Temple', 'The Cholas built it about a thousand years ago. Nearby are the Kolar Gold Fields, among the deepest mines in the world.'],
   srp: ['Srirangapatna', 'The Kaveri flows all around this island town, which was the capital of Hyder Ali and Tipu Sultan.'],
+  mdr: ['Maddur Vada', 'In 1917 a train came early to Maddur station and the pakoras were not ready. Ramachandra Budhya flattened his dough into quick, crisp vadas instead, and passengers have asked for them ever since.'],
   mysuru: ['Mysuru Palace', 'The palace was finished in 1912, after a fire destroyed the wooden one. On Sundays, nearly a lakh of bulbs light it up.'],
   kush: ['The Golden Temple', 'Namdroling Monastery at Bylakuppe was founded in 1963 by Tibetans who had left their homeland.'],
   mad: ['Raja\'s Seat', 'The kings of Kodagu came to this garden with their queens to watch the sun go down over the valley.'],

@@ -128,4 +128,6 @@ export const SITES = [
   ["tipupalace",["market"],"Tipu's Summer Palace","Teak pillars and balconies, finished in 1791. Tipu Sultan called it a home of happiness.",[-11.8,11.8,-0.6,11.8]],
   ["freedom",["majestic"],"Freedom Park","Once the Central Jail, where freedom fighters were held. Now it is a park for walking and for speaking up.",[-3.4,3.4,-3.4,3.4]],
   ["theatre",["jp"],"Ranga Shankara","A theatre built in memory of the actor Shankar Nag. It opened in 2004, and a play is on almost every day.",[-12,12,-2.1,15]],
+  ["a_kokkare",["mdr"],"Kokkare Bellur","Painted storks and pelicans nest in the tamarind trees of this village every winter. The families here have looked after them for generations.",[-13,13,0,13]],
+  ["a_alemane",["mdr"],"The Alemane","Sugar cane goes into the crusher, and its juice boils in a wide pan until it is ready to set into blocks of jaggery.",[-9,9,0,11]],
 ];

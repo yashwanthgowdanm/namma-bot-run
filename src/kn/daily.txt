@@ -1,0 +1,98 @@
+Mute Music|ಸಂಗೀತ ನಿಲ್ಲಿಸಿ
+Turn Music On|ಸಂಗೀತ ಹಾಕಿ
+Daily Gift, ready|ಇಂದಿನ ಉಡುಗೊರೆ ಸಿದ್ಧ
+Daily Gift|ದಿನದ ಉಡುಗೊರೆ
+Open Today's Gift|ಇಂದಿನ ಉಡುಗೊರೆ ತೆರೆಯಿರಿ
+You got # coins|ನಿಮಗೆ # ನಾಣ್ಯ ಸಿಕ್ಕಿತು
+You got # Metro Tokens|ನಿಮಗೆ # ಮೆಟ್ರೋ ಟೋಕನ್ ಸಿಕ್ಕಿತು
+You got # coins and # Metro Tokens|ನಿಮಗೆ # ನಾಣ್ಯ ಮತ್ತು # ಮೆಟ್ರೋ ಟೋಕನ್ ಸಿಕ್ಕಿತು
+You missed a day, and that is fine.|ಒಂದು ದಿನ ತಪ್ಪಿತು, ಪರವಾಗಿಲ್ಲ.
+Your streak goes on.|ನಿಮ್ಮ ಸರಣಿ ಮುಂದುವರಿಯುತ್ತದೆ.
+# days in a row.|ಸತತ # ದಿನ.
+If you miss one day, your streak still goes on.|ಒಂದು ದಿನ ತಪ್ಪಿದರೂ ಸರಣಿ ಮುಂದುವರಿಯುತ್ತದೆ.
+You get a new spare day with the seventh gift.|ಏಳನೇ ಉಡುಗೊರೆಯ ಜೊತೆ ಹೊಸ ಬಿಡುವಿನ ದಿನ ಸಿಗುತ್ತದೆ.
+Today's Tasks|ಇಂದಿನ ಕೆಲಸಗಳು
+Each task pays # coins.|ಪ್ರತಿ ಕೆಲಸಕ್ಕೆ # ನಾಣ್ಯ.
+This Week|ಈ ವಾರ
+Mon|ಸೋಮ
+Tue|ಮಂಗಳ
+Wed|ಬುಧ
+Thu|ಗುರು
+Fri|ಶುಕ್ರ
+Sat|ಶನಿ
+Sun|ಭಾನು
+You have won the whole week.|ಈ ವಾರ ಪೂರ್ತಿ ಗೆದ್ದಿದ್ದೀರಿ.
+Finish all three tasks on # days for # coins and # Metro Tokens.|#1 ದಿನ ಮೂರೂ ಕೆಲಸ ಮುಗಿಸಿದರೆ #2 ನಾಣ್ಯ ಮತ್ತು #3 ಮೆಟ್ರೋ ಟೋಕನ್.
+Finish all three tasks on # days for # coins, and on # days for # more.|#1 ದಿನ ಮೂರೂ ಕೆಲಸ ಮುಗಿಸಿದರೆ #2 ನಾಣ್ಯ, #3 ದಿನ ಮುಗಿಸಿದರೆ ಇನ್ನೂ #4.
+Place of the Month|ಈ ತಿಂಗಳ ಜಾಗ
+Places of the Month|ತಿಂಗಳ ಜಾಗಗಳು
+Visited this month|ಈ ತಿಂಗಳು ನೋಡಿದ್ದೀರಿ
+Run through it for # coins|ಇಲ್ಲಿ ಓಡಿದರೆ # ನಾಣ್ಯ
+Last day|ಕೊನೆಯ ದಿನ
+Run There, Free Ticket|ಅಲ್ಲಿ ಓಡಿ, ಟಿಕೆಟ್ ಉಚಿತ
+All Three Tasks Done|ಮೂರೂ ಕೆಲಸ ಮುಗಿದವು
+Daily Task Done|ದಿನದ ಕೆಲಸ ಮುಗಿಯಿತು
+Week Rewards|ವಾರದ ಬಹುಮಾನಗಳು
+Week Reward|ವಾರದ ಬಹುಮಾನ
+New Outfits|ಹೊಸ ಉಡುಪುಗಳು
+New Outfit|ಹೊಸ ಉಡುಪು
+# coins|# ನಾಣ್ಯ
+The harvest is in: sugar cane, fresh jaggery and storks nesting over the village.|ಸುಗ್ಗಿ ಬಂದಿದೆ: ಕಬ್ಬು, ಹೊಸ ಬೆಲ್ಲ, ಊರ ಮೇಲೆ ಗೂಡು ಕಟ್ಟುವ ಕೊಕ್ಕರೆಗಳು.
+Hampi Utsava|ಹಂಪಿ ಉತ್ಸವ
+Music and lights among the ruins.|ಅವಶೇಷಗಳ ನಡುವೆ ಸಂಗೀತ ಮತ್ತು ದೀಪಗಳು.
+Pink Trumpet Season|ಗುಲಾಬಿ ಹೂಗಳ ಕಾಲ
+The tabebuia trees are in full bloom.|ಟಬೂಬಿಯಾ ಮರಗಳು ಹೂ ತುಂಬಿ ನಿಂತಿವೆ.
+Mango leaves over every door for the new year.|ಹೊಸ ವರ್ಷಕ್ಕೆ ಪ್ರತಿ ಬಾಗಿಲಿಗೂ ಮಾವಿನ ತೋರಣ.
+Mango Season|ಮಾವಿನ ಕಾಲ
+Kolar sends its mangoes to the whole country.|ಕೋಲಾರದ ಮಾವು ದೇಶಕ್ಕೆಲ್ಲ ಹೋಗುತ್ತದೆ.
+First Rains|ಮೊದಲ ಮಳೆ
+The four falls are waking up.|ನಾಲ್ಕೂ ಧಾರೆಗಳು ಮತ್ತೆ ಧುಮುಕುತ್ತಿವೆ.
+Monsoon in Coorg|ಕೊಡಗಿನ ಮುಂಗಾರು
+Mist, coffee and full streams.|ಮಂಜು, ಕಾಫಿ, ತುಂಬಿ ಹರಿವ ತೊರೆಗಳು.
+Flower Show|ಫಲಪುಷ್ಪ ಪ್ರದರ್ಶನ
+The Glass House fills with flowers for Independence Day.|ಸ್ವಾತಂತ್ರ್ಯ ದಿನಕ್ಕೆ ಗಾಜಿನ ಮನೆ ಹೂಗಳಿಂದ ತುಂಬುತ್ತದೆ.
+Music every evening, and lamps down the whole street.|ಪ್ರತಿ ಸಂಜೆ ಸಂಗೀತ, ಬೀದಿ ತುಂಬಾ ದೀಪಗಳು.
+The palace is lit with a hundred thousand lamps.|ಅರಮನೆ ಲಕ್ಷ ದೀಪಗಳಿಂದ ಬೆಳಗುತ್ತದೆ.
+Yellow and red flags on every street.|ಪ್ರತಿ ಬೀದಿಯಲ್ಲೂ ಹಳದಿ ಕೆಂಪು ಬಾವುಟಗಳು.
+Star lanterns over the cafes and bookshops.|ಕೆಫೆ ಮತ್ತು ಪುಸ್ತಕದಂಗಡಿಗಳ ಮೇಲೆ ನಕ್ಷತ್ರ ದೀಪಗಳು.
+Race a Friend|ಗೆಳೆಯರ ಜೊತೆ ಓಟ
+Run a road, then send it as a link. Your friend runs the same road against your ghost.|ಒಂದು ದಾರಿಯಲ್ಲಿ ಓಡಿ, ಅದನ್ನು ಲಿಂಕ್ ಆಗಿ ಕಳಿಸಿ. ನಿಮ್ಮ ಗೆಳೆಯರು ಅದೇ ದಾರಿಯಲ್ಲಿ ನಿಮ್ಮ ನೆರಳಿನ ಜೊತೆ ಓಡುತ್ತಾರೆ.
+a new road|ಹೊಸ ದಾರಿ
+Against|ಎದುರಾಳಿ
+New Road Instead|ಬದಲಿಗೆ ಹೊಸ ದಾರಿ
+New Road|ಹೊಸ ದಾರಿ
+Your Road|ನಿಮ್ಮ ದಾರಿ
+Paste a friend's link|ಗೆಳೆಯರ ಲಿಂಕ್ ಇಲ್ಲಿ ಹಾಕಿ
+That link does not work|ಆ ಲಿಂಕ್ ಕೆಲಸ ಮಾಡುತ್ತಿಲ್ಲ
+Open Everything Now|ಈಗಲೇ ಎಲ್ಲ ತೆರೆಯಿರಿ
+A Race for You|ನಿಮಗೊಂದು ಓಟದ ಸವಾಲು
+Score more to win.|ಹೆಚ್ಚು ಅಂಕ ಗಳಿಸಿದರೆ ಗೆಲುವು ನಿಮ್ಮದು.
+A friend|ಗೆಳೆಯರು
+Send This Race|ಈ ಓಟ ಕಳಿಸಿ
+The link holds the road, your score of # and your ghost. Nothing is stored anywhere else.|ಲಿಂಕ್‌ನಲ್ಲಿ ದಾರಿ, ನಿಮ್ಮ # ಅಂಕ ಮತ್ತು ನಿಮ್ಮ ನೆರಳು ಇರುತ್ತದೆ. ಬೇರೆಲ್ಲೂ ಏನೂ ಉಳಿಯುವುದಿಲ್ಲ.
+Your Name|ನಿಮ್ಮ ಹೆಸರು
+Share Link|ಲಿಂಕ್ ಹಂಚಿ
+Copy Link|ಲಿಂಕ್ ನಕಲಿಸಿ
+That run was too short to send. Run a little further and try again.|ಈ ಓಟ ಕಳಿಸಲು ತುಂಬಾ ಚಿಕ್ಕದು. ಇನ್ನೂ ಸ್ವಲ್ಪ ದೂರ ಓಡಿ ಪ್ರಯತ್ನಿಸಿ.
+Can you beat me in Namma Bot Run?|ನಮ್ಮ ಬಾಟ್ ರನ್‌ನಲ್ಲಿ ನನ್ನನ್ನು ಸೋಲಿಸ್ತೀರಾ?
+Sent|ಕಳಿಸಲಾಗಿದೆ
+Link copied. Paste it in a message to your friend.|ಲಿಂಕ್ ನಕಲಾಗಿದೆ. ಗೆಳೆಯರಿಗೆ ಕಳಿಸುವ ಸಂದೇಶದಲ್ಲಿ ಹಾಕಿ.
+You Won the Race!|ಓಟ ಗೆದ್ದಿರಿ!
+Your Friend Is Ahead|ನಿಮ್ಮ ಗೆಳೆಯರು ಮುಂದಿದ್ದಾರೆ
+Ahead of Your Friend|ಗೆಳೆಯರಿಗಿಂತ ಮುಂದೆ
+Send to a Friend|ಗೆಳೆಯರಿಗೆ ಕಳಿಸಿ
+Sets|ಗುಚ್ಛಗಳು
+See every landmark in a set and an outfit that cannot be bought is yours.|ಒಂದು ಗುಚ್ಛದ ಎಲ್ಲ ಹೆಗ್ಗುರುತು ನೋಡಿದರೆ, ಕೊಳ್ಳಲು ಸಿಗದ ಉಡುಪು ನಿಮ್ಮದಾಗುತ್ತದೆ.
+Temples in Stone|ಕಲ್ಲಿನ ದೇಗುಲಗಳು
+Forts and Domes|ಕೋಟೆ ಮತ್ತು ಗುಮ್ಮಟಗಳು
+By the Sea|ಕಡಲ ತೀರ
+Hills and Falls|ಬೆಟ್ಟ ಮತ್ತು ಜಲಪಾತ
+Old Bengaluru|ಹಳೆಯ ಬೆಂಗಳೂರು
+Temple Border Silk|ದೇಗುಲದಂಚಿನ ರೇಷ್ಮೆ
+Lalbagh Bloom|ಲಾಲ್‌ಬಾಗ್ ಹೂವು
+Bidri Silver|ಬಿದರಿ ಬೆಳ್ಳಿ
+Fishing Boat Blue|ಮೀನು ದೋಣಿ ನೀಲಿ
+Coffee Estate|ಕಾಫಿ ತೋಟ
+The list is in your Passport.|ಪಟ್ಟಿ ನಿಮ್ಮ ಪಾಸ್‌ಪೋರ್ಟ್‌ನಲ್ಲಿದೆ.
+Maddur Vada|ಮದ್ದೂರು ವಡೆ
+In # a train came early to Maddur station and the pakoras were not ready. Ramachandra Budhya flattened his dough into quick, crisp vadas instead, and passengers have asked for them ever since.|# ರಲ್ಲಿ ಮದ್ದೂರು ನಿಲ್ದಾಣಕ್ಕೆ ರೈಲು ಬೇಗ ಬಂತು, ಪಕೋಡ ಇನ್ನೂ ಸಿದ್ಧವಿರಲಿಲ್ಲ. ರಾಮಚಂದ್ರ ಬುಧ್ಯ ಹಿಟ್ಟನ್ನು ತಟ್ಟಿ ಗರಿಗರಿ ವಡೆ ಮಾಡಿದರು. ಅಂದಿನಿಂದ ಪ್ರಯಾಣಿಕರು ಅದನ್ನೇ ಕೇಳುತ್ತಾರೆ.

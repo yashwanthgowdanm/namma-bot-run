@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { U, BEND, FOG } from './materials.js';
+import { drift } from './moods.js';
 const quad = () => { const g = new THREE.InstancedBufferGeometry(); const p = new THREE.PlaneGeometry(1, 1); g.index = p.index; g.setAttribute('position', p.attributes.position); g.setAttribute('uv', p.attributes.uv); return g; };
 
 /** All short-lived particles: sparks, dust, splashes, petals, crumbs, confetti. */
@@ -30,7 +31,7 @@ export class Weather {
   set(q) { this.k = q; this.rain.geometry.instanceCount = 1700 * q | 0; this.splash.geometry.instanceCount = 420 * q | 0; this.motes.geometry.instanceCount = 260 * q | 0; }
   update(dt, cam, zone, mood, indoor, onThunder) {
     const r = indoor ? 0 : U.uRain.value; for (const m of [this.rain, this.splash, this.motes, this.birds]) m.material.uniforms.uCam.value.copy(cam.position); this.rain.material.uniforms.uAmt.value = r; this.splash.material.uniforms.uAmt.value = r; this.rain.visible = this.splash.visible = r > .02;
-    const u = this.motes.material.uniforms; const petals = zone === 'park' || zone === 'mg'; const fly = mood === 'night'; u.uMode.value = petals && !fly ? 1 : fly && zone === 'park' ? 2 : 0; u.uCol.value.set(petals && !fly ? (zone === 'park' ? '#ff7a4a' : '#ff9ecb') : fly ? '#d8ff6a' : '#ffe7bf'); u.uAmt.value = (mood === 'rain' ? .3 : petals ? .9 : .35) * (this.k > 0 ? 1 : 0); this.birds.visible = mood !== 'night' && mood !== 'rain';
+    const u = this.motes.material.uniforms; const D = drift(zone, mood === 'night'); if (this.dk !== D[1] + D[0]) { this.dv = Math.max(0, (this.dv ?? 0) - dt * 1.5); if (!this.dv) { this.dk = D[1] + D[0]; u.uMode.value = D[0]; u.uCol.value.set(D[1]); } } else this.dv = Math.min(1, (this.dv ?? 0) + dt * 1.2); u.uAmt.value = (mood === 'rain' ? .3 : 1) * D[2] * (this.dv ?? 0) * (this.k > 0 ? 1 : 0) * (indoor ? .3 : 1);   // the old kind fades away before the new one appears this.birds.visible = mood !== 'night' && mood !== 'rain';
     if (U.uRain.value > .6) { this.next -= dt; if (this.next < 0) { this.next = 7 + Math.random() * 11; this.flash = 1; onThunder?.(); } } this.flash = Math.max(0, this.flash - dt * 2.4); U.uFlash.value = this.flash > .72 || (this.flash > .3 && this.flash < .5) ? this.flash * .9 : this.flash * .12;
   }
 }

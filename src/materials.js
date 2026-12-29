@@ -5,6 +5,22 @@ import * as THREE from 'three';
 { const C = THREE.ShaderChunk, k = 'shadowmap_pars_fragment', m = C[k].match(/shadow = \(\s*texture\( shadowMap, vec3\( shadowCoord\.xy \+ vogelDiskSample\( 0, 5, phi \)[\s\S]*?\) \* 0\.2;/);
   if (m) C[k] = C[k].replace(m[0], `float cp = cos(phi), sp = sin(phi); mat2 rt = mat2(cp, sp, -sp, cp); shadow = (${[0, 1, 2, 3, 4].map((i) => { const r = Math.sqrt((i + .5) / 5), a = i * 2.399963229728653; return `textureLod(shadowMap, vec3(shadowCoord.xy + rt * vec2(${(r * Math.cos(a)).toFixed(7)}, ${(r * Math.sin(a)).toFixed(7)}) * radius, shadowCoord.z), 0.)`; }).join(' + ')}) * 0.2;`); else console.warn('shadow samples: library changed'); }
 
+/* Sums whose answer is already known are left out; the picture stays the same to the last digit: light that does not reach a point, and the shine of metal on things that are not metal. */
+{ const C = THREE.ShaderChunk, k = 'lights_physical_pars_fragment', cut = (a, b) => { if (C[k].includes(a)) C[k] = C[k].replace(a, b); else console.warn('light sums: library changed'); };
+  cut('vec3 irradiance = dotNL * directLight.color;', `vec3 irradiance = dotNL * directLight.color;
+#if !defined( USE_CLEARCOAT ) && !defined( USE_SHEEN )
+	if ( irradiance.x + irradiance.y + irradiance.z <= 0. ) return;
+#endif`);
+  cut('computeMultiscattering( material.dfg, material.diffuseColor, material.specularF90, singleScatteringMetallic, multiScatteringMetallic );', `#ifndef DULL
+computeMultiscattering( material.dfg, material.diffuseColor, material.specularF90, singleScatteringMetallic, multiScatteringMetallic );
+#endif`);
+  cut('vec3 singleScattering = mix( singleScatteringDielectric, singleScatteringMetallic, material.metalness );', `#ifdef DULL
+	vec3 singleScattering = singleScatteringDielectric, multiScattering = multiScatteringDielectric;
+#else
+	vec3 singleScattering = mix( singleScatteringDielectric, singleScatteringMetallic, material.metalness );`);
+  cut('vec3 multiScattering = mix( multiScatteringDielectric, multiScatteringMetallic, material.metalness );', `vec3 multiScattering = mix( multiScatteringDielectric, multiScatteringMetallic, material.metalness );
+#endif`); }
+
 // Uniforms shared by every material in the world.
 export const U = {
   uTime: { value: 0 }, uBend: { value: new THREE.Vector2(0, 0.0011) }, uFlip: { value: 1 },
@@ -36,7 +52,7 @@ vec3 applyFog(vec3 c, vec3 wp){
   vec3 v = wp - cameraPosition; float d = length(v); vec3 r = v / max(d, .001);
   float h = exp(-max(wp.y, 0.) * uFog.z);
   float f = min(uFog.y, 1. - exp(-pow(max(0., d - uFog.w) * uFog.x, 1.35) * (.35 + .65 * h)));
-  float s = pow(max(dot(r, normalize(uSunDir)), 0.), 6.);
+  float s = max(dot(r, uSunDir), 0.); s *= s; s *= s * s;
   return mix(c, mix(uFogCol, uFogSun, s * .85), f); }
 `;
 const HASH = /* glsl */`
@@ -171,6 +187,7 @@ export function patch(mat, kind, opt = {}) {
       if (opt.silk) f = f.replace('diffuseColor.rgb *= vColor.rgb; pkAO = vColor.a;', `pkAO = vColor.a; vec2 su = vPk; float ed = texture2D(map, su).r; vec3 gold = vec3(.95, .62, .16); ${opt.weave ? 'vec3 wv = texture2D(map, su).rgb; ed = wv.r; vec3 cl = mix(mix(diffuse, uC2, wv.g), uC3, wv.b) * vColor.rgb; { vec2 th = su * vec2(230., 205.); float fw = max(fwidth(th.x), fwidth(th.y)), k = smoothstep(.55, .12, fw); cl *= 1. + k * .16 * (sin(th.x * 6.283) * .6 + sin(th.y * 6.283) * .4); }' : 'vec3 cl = diffuse * vColor.rgb;'} diffuseColor.rgb = mix(cl, gold, ed); float silkG = ed;`)
         .replace('#include <map_fragment>', '').replace('#include <metalnessmap_fragment>', 'float metalnessFactor = mix(.12, .95, silkG); roughnessFactor = mix(roughnessFactor, .26, silkG);').replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n totalEmissiveRadiance = totalEmissiveRadiance - emissive * (1. - silkG * uNeon * (.06 + .8 * uNight * uNight));'); if (opt.trim) f = f.replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n totalEmissiveRadiance = totalEmissiveRadiance - emissive * (1. - uNeon * (.08 + uNight * uNight));');
     }
+    if (['tex', 'road', 'leaf', 'window', 'sign'].includes(kind)) f = '#define DULL\n' + f;
     f = f.replace('#include <logdepthbuf_fragment>', 'if (uFlip < 0. && vWP.y < -.03) discard;');
     f = f.replace('#include <aomap_fragment>', `
         reflectedLight.indirectDiffuse *= pkAO; reflectedLight.indirectSpecular *= mix(pkAO, 1., .25) * smoothstep(0., .6, pkAO + .1); reflectedLight.directDiffuse *= mix(1., pkAO, .4);
