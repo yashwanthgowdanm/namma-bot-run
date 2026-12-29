@@ -99,7 +99,7 @@ export function where(z, back) { const q = ZONES[z]; if (q.city) return KM_.has(
 /** Places the road runs right through. */
 export const INSIDE = { hall: 2, mall: 2, term: 2 };
 const STRETCH = { market: [['hall', 7, 10]], koram: [['mall', 8, 11]], white: [['mall', 9, 12]], kia: [['term', 6, 10]], srp: [['bridge', 6, 9]], smg: [['bridge', 6, 9]], kolh: [['bridge', 6, 9]], kar: [['bridge', 4, 7], ['beach', 10, -5]], ecity: [['exp', 4, -5]], hub: [['plat', 7, -6]], udu: [['beach', 8, -5]], mur: [['beach', 7, -5]], gok: [['beach', 5, -5]] };
-export function stretch(g, i) { for (const [k, a, b] of STRETCH[g.zone] || []) if (i >= a && i <= (b < 0 ? g.n + b : b)) return k; return ''; }
+export function stretch(g, i) { if (g.flat) return ''; for (const [k, a, b] of STRETCH[g.zone] || []) if (i >= a && i <= (b < 0 ? g.n + b : b)) return k; return ''; }
 
 const J = 'jump', V_ = ['bus', 'bus2', 'tanker']; void J;
 const HW = (x) => ({ jump: ['log', 'pothole', 'sacks', 'barricade', 'dogsleep', ...(x.jump || [])], slide: ['boom', 'branch', 'scaffold', ...(x.slide || [])], block: ['jersey', 'auto', 'coconutcart', 'car', 'cowlie', 'cow', ...(x.block || [])], long: ['tanker', 'bus2', 'tanker'], move: ['car', 'scooter', 'taxi', 'auto', ...(x.move || [])] });

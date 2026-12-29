@@ -10,7 +10,7 @@ export { ZONES, HOME, AWAY };
 import { hash, save } from './save.js';
 import { Loose } from './tumble.js';
 import { Street } from './street.js'; import { dress, festNow } from './fest.js'; import { monthNow } from './today.js';
-import { survey, lay, sinkAt } from './terrain.js';
+import { survey, lay, sinkAt } from './terrain.js'; import { NOJAM } from './jam.js';
 export const LANE = 2.4, CH = 20;
 // t: jump | slide | block; h top height, b clear height underneath, d half depth
 const OB = {
@@ -25,7 +25,7 @@ const OB = {
   baggage: { t: 'jump', h: .92, d: .36 }, trolleys: { t: 'block', h: 1.72, d: 1.2 }, scanarch: { t: 'slide', b: 1.2, h: 2.7, d: .28 }, sandcastle: { t: 'jump', h: 1.05, d: .4 }, volleynet: { t: 'slide', b: 1.12, h: 2.5, d: .1 }, surfboards: { t: 'block', h: 2.2, d: .3 },
   hovertruck: { t: 'slide', b: 1.26, h: 3.0, d: 1.6 },
   handcart: { t: 'block', h: 1.4, d: .6 }, sprinkler: { t: 'slide', b: 1.15, h: 2.3, d: .12 }, rockfall: { t: 'jump', h: .85, d: .6 }, rollstone: { t: 'block', h: 2, d: 1, soft: 1 },
-  roofbeam: { t: 'slide', b: 4.78, h: 8, d: .16 },
+  roofbeam: { t: 'slide', b: 4.78, h: 8, d: .16 }, lorry: { t: 'block', h: 2.8, d: 3.4, veh: 1 }, j_bundles: { t: 'jump', h: .8, d: .42 }, j_ac: { t: 'jump', h: .8, d: .46 }, j_tanks: { t: 'jump', h: .85, d: .46 }, j_boxes: { t: 'jump', h: .8, d: .42 },
   cow: { t: 'block', h: 1.7, d: .95, ani: 'cow' }, cowlie: { t: 'block', h: 1.7, d: .8, ani: 'cow' }, dogsleep: { t: 'jump', h: .4, d: .3, ani: 'dog' },
 };
 const _m = new THREE.Matrix4(), _q = new THREE.Quaternion(), _e = new THREE.Euler(), _p = new THREE.Vector3(), _s = new THREE.Vector3();
@@ -131,6 +131,7 @@ export class World {
     for (let i = 0; i < A.length; i += 3) { const u = A[i] * S[0], h = A[i + 1] * S[1] + y, w = A[i + 2] * S[2]; if (h < 1.9 || h > 8.4) continue; const X = x + u * c + w * n, l = Math.round(X / LANE); if (Math.abs(l) > 1 || Math.abs(X - l * LANE) > .27) continue; const f = u * n - w * c, q = L[l + 1] ||= { lo: h, hi: h, a: f, b: f }; q.lo = Math.min(q.lo, h); q.hi = Math.max(q.hi, h); q.a = Math.min(q.a, f); q.b = Math.max(q.b, f); any = 1; }
     return (this.hangs[key] = any ? L : null);
   }
+  halfOf(n) { return OB[n].d; }
   /** Highest point of obstacle o between a and b metres past its middle. */
   topAt(o, a, b) { const O = OB[o.name] || OB.metro_front; if (!O.top || O.soft || o.name === 'metro_mid' || o.name === 'dbldeck' || o.name === 'skydeck') return o.ht; const n = O.top.length, f = Math.cos(o.ry) >= 0 ? 1 : -1, ix = (u) => Math.floor((-u * f / O.zb + 1) / 2 * n); let c0 = ix(a), c1 = ix(b), m = -1; if (c0 > c1) [c0, c1] = [c1, c0]; for (let c = Math.max(0, c0); c <= Math.min(n - 1, c1); c++) m = Math.max(m, O.top[c]); return m; }
   /** On a Daily Run every piece of road draws its luck from the date and its own place, so it is the same for everyone. */
@@ -153,6 +154,7 @@ export class World {
   /** How far a model reaches to the left and right of its place, turned by ry. */
   span(n, s, ry) { let a = -.2, b = .2; const c = Math.cos(ry), d = Math.sin(ry); for (const p of this.parts(n, s) || []) if (p.box) for (const u of [0, 2]) for (const v of [1, 3]) { const x = p.box[u] * c + p.box[v] * d; a = Math.min(a, x); b = Math.max(b, x); } return [a, b]; }
   add(list, seg, name, x, y, s, ry = 0, sc = 1, lv = 0) {
+    if (this.jam && seg.flat && s < seg.L - 40 && NOJAM.test(name)) return null;
     if (seg.P?.ramp && (x = this.offRamp(seg, name, x, s, sc, ry)) === null) return null;
     const ps = this.parts(name, s); if (!ps) { if (this.fut || !NEWER.test(name)) console.warn('no prefab', name); return null; } const h = { b: [], name, lv, x, s, y, ry, sc }; this.matrix(seg, x, y, s, ry, sc);
     for (const p of ps) { const b = this.batch[p.mat]; try { const gi = p.ids[lv]; const id = b.addInstance(gi < 0 ? p.id : gi); if (gi < 0) b.setVisibleAt(id, false); b.setMatrixAt(id, _m); h.b.push([b, id, p]); } catch (e) { if (!this.warned) { this.warned = 1; console.warn('batch full', p.mat); } } }
@@ -174,8 +176,8 @@ export class World {
   fronts(g) { return FACE[g.zone] || [8.6, 8.6]; }
   // ---------------------------------------------------------------- segments
   newSeg(zone, ox, oz, yaw, first, len) {
-    const ix = first ? 0 : this.turns + 1; this.fix('s', ix, zone); const n = len ?? (this.drill === 'turn' ? 11 : 22 + Math.floor(this.rnd() * 6)); const g = { ix, k: ix + zone, zone, ox, oz, yaw, chunks: new Map(), obs: [], items: [], n, L: (n + 1) * CH + COR, first, next: first ? -8 : 1, bl: first ? -150 : 21, br: first ? -150 : 21, row: first ? 62 : 54, par: this.par = 1 - (this.par || 0), dyn: [], trainT: 2, last: -1, batt: 120, food: 60, power: 150, sp: 0 };
-    g.M = new THREE.Matrix4().compose(new THREE.Vector3(ox, 0, oz), new THREE.Quaternion().setFromEuler(new THREE.Euler(0, yaw, 0)), new THREE.Vector3(1, 1, 1)); g.f = new THREE.Vector2(-Math.sin(yaw), -Math.cos(yaw)); g.r = new THREE.Vector2(Math.cos(yaw), -Math.sin(yaw)); g.plain = !!this.drill; g.P = survey(g, this.daily ? hash(this.daily, 'land') : this.land0 ||= 1 + Math.floor(Math.random() * 9999)); const T = this.daily ? (this.tourD ||= {}) : (this.tour ||= {}); T[zone] ??= this.siteFix ?? (this.daily ? 0 : Math.floor(Math.random() * 99)); g.showN = planSights(g, T[zone]); g.showT = T; if (first) T[zone] += g.showN; return g;
+    const ix = first ? 0 : this.turns + 1; this.fix('s', ix, zone); const n = len ?? (this.jam ? 30 : this.drill === 'turn' ? 11 : 22 + Math.floor(this.rnd() * 6)); const g = { ix, k: ix + zone, zone, ox, oz, yaw, chunks: new Map(), obs: [], items: [], n, L: (n + 1) * CH + COR, first, next: first ? -8 : 1, bl: first ? -150 : 21, br: first ? -150 : 21, row: first ? 62 : 54, par: this.par = 1 - (this.par || 0), dyn: [], trainT: 2, last: -1, batt: 120, food: 60, power: 150, sp: 0 };
+    g.M = new THREE.Matrix4().compose(new THREE.Vector3(ox, 0, oz), new THREE.Quaternion().setFromEuler(new THREE.Euler(0, yaw, 0)), new THREE.Vector3(1, 1, 1)); g.f = new THREE.Vector2(-Math.sin(yaw), -Math.cos(yaw)); g.r = new THREE.Vector2(Math.cos(yaw), -Math.sin(yaw)); g.plain = !!(this.drill || this.jam); g.flat = !!this.jam; g.P = survey(g, this.daily ? hash(this.daily, 'land') : this.land0 ||= 1 + Math.floor(Math.random() * 9999)); const T = this.daily ? (this.tourD ||= {}) : (this.tour ||= {}); T[zone] ??= this.siteFix ?? (this.daily ? 0 : Math.floor(Math.random() * 99)); g.showN = planSights(g, T[zone]); g.showT = T; if (first) T[zone] += g.showN; return g;
   }
   /** How far a model reaches from its middle, in metres. */
   reach(n) { const R = this.rad ||= {}; if (R[n] !== undefined) return R[n]; let r = 1; for (const p of this.pre[n] || []) { const b = p.box; if (b) r = Math.max(r, Math.hypot(Math.max(-b[0], b[2]), Math.max(-b[1], b[3])) * .8); } return R[n] = r; }
@@ -185,7 +187,7 @@ export class World {
   reset(zone = 'mg', seed = (Math.random() * 1e9) | 0) {
     this.land0 = this.landFix || 0; this.tourD = null;
     this.seed = seed % 2147483646 + 1; this.homeward = !!this.route && HOME.includes(this.route[this.route.length - 1]); for (const g of [this.seg, this.old, ...(this.arms || [])]) if (g) this.killSeg(g); this.old = null; this.arms = null; this.par = 1; this.turns = 0; this.seen = { [zone]: 1 }; this.prevZone = null; this.lastG = null;
-    this.lv = 0; this.busT = 0; this.lastGy = 0; this.lastG = null; this.via = null; this.fest = festNow(this.festPick?.()); this.seg = (this.ri = 0, this.newSeg(zone, 0, 0, 0, true, this.route ? this.legs[0] : 17)); this.junctionDone = false; this.speed = 12; this.view = 210 * this.gfx.Q.view; this.fill(this.seg, 0, this.view);
+    this.lv = 0; this.busT = 0; this.lastGy = 0; this.lastG = null; this.via = null; this.fest = festNow(this.festPick?.()); this.seg = (this.ri = 0, this.newSeg(zone, 0, 0, 0, true, this.route ? this.legs[0] : this.jam ? 26 : 17)); this.junctionDone = false; this.speed = 12; this.view = 210 * this.gfx.Q.view; this.fill(this.seg, 0, this.view);
   }
   /** Chance for things that only decorate: never touches the numbers that lay out the street. */
   life() { return Math.random(); }
@@ -195,10 +197,10 @@ export class World {
   delOb(o) { if (this.hold && o.h && !o.h.dead && !o.ani) { this.hide(o.h, true); o.hid = 1; (this.seg.past ||= []).push(o); return; } if (o.h) this.del(o.h); if (o.ani) { o.ani.release(); o.ani = null; } }
   fill(g, s, view, decorOnly) {
     while (g.next <= g.n && g.next * CH < s + view) { const l = []; g.chunks.set(g.next, l); this.fix('d', g.k, g.next); this.decor(g, g.next, l); g.next++; if (g.next > g.n) this.junction(g, l); }
-    if (!decorOnly) while (g.row < Math.min(s + view - 25, g.L - 78)) this.rowGen(g);
+    if (!decorOnly) while (g.row < Math.min(s + (this.jam ? Math.min(view, 145) : view) - 25, g.L - 78)) this.jam ? this.jam.row(g) : this.rowGen(g);
   }
   /** One or two ways on from here, always real neighbours. A single way on is a sharp bend. */
-  options(z) { this.fix('o', this.turns, z); if (z === 'gully') return this.outOf(this.jseg); if (this.route) { const k = this.route[this.ri + 1] || null; return this.rnd() < .5 ? [k, null] : [null, k]; } const seen = this.seen || (this.seen = {}); const c = ways(z, this.prevZone, this.homeward, this.trip).map((k) => [k, (seen[k] || 0) + (k === this.prevZone ? 1.5 : 0) + this.rnd() * .9]).sort((a, b) => a[1] - b[1]).map((e) => e[0]).slice(0, 2); for (const k of c) seen[k] = (seen[k] || 0) + (c.length > 1 ? .5 : 1); if (this.gullies && !this.route && !this.drill && z !== 'gully' && z !== 'metro' && z !== 'silk' && HOME.includes(z) && this.pre.gy1 && this.turns > 0 && !this.lastGy && c.length && this.rnd() < .34) { this.lastGy = 1; this.via = c[1] && c[1] !== 'metro' ? c[1] : c[0]; const o = c[0] === this.via ? null : c[0]; return this.rnd() < .5 ? ['gully', o] : [o, 'gully']; } this.lastGy = 0; if (c.length === 1) return this.rnd() < .5 ? [c[0], null] : [null, c[0]]; return this.rnd() < .5 ? c : [c[1], c[0]]; }
+  options(z) { if (this.jam) return this.jam.next(z); this.fix('o', this.turns, z); if (z === 'gully') return this.outOf(this.jseg); if (this.route) { const k = this.route[this.ri + 1] || null; return this.rnd() < .5 ? [k, null] : [null, k]; } const seen = this.seen || (this.seen = {}); const c = ways(z, this.prevZone, this.homeward, this.trip).map((k) => [k, (seen[k] || 0) + (k === this.prevZone ? 1.5 : 0) + this.rnd() * .9]).sort((a, b) => a[1] - b[1]).map((e) => e[0]).slice(0, 2); for (const k of c) seen[k] = (seen[k] || 0) + (c.length > 1 ? .5 : 1); if (this.gullies && !this.route && !this.drill && z !== 'gully' && z !== 'metro' && z !== 'silk' && HOME.includes(z) && this.pre.gy1 && this.turns > 0 && !this.lastGy && c.length && this.rnd() < .34) { this.lastGy = 1; this.via = c[1] && c[1] !== 'metro' ? c[1] : c[0]; const o = c[0] === this.via ? null : c[0]; return this.rnd() < .5 ? ['gully', o] : [o, 'gully']; } this.lastGy = 0; if (c.length === 1) return this.rnd() < .5 ? [c[0], null] : [null, c[0]]; return this.rnd() < .5 ? c : [c[1], c[0]]; }
   /** The way out of a side street: the area it was leading to. */
   outOf(g) { const z = g.via && HOME.includes(g.via) ? g.via : 'mg'; return this.rnd() < .5 ? [z, null] : [null, z]; }
   junction(g, l) {
@@ -239,10 +241,10 @@ export class World {
     if (!this.keep) for (const [i, l] of g.chunks) if ((i + 1) * CH < s - Math.max(16, this.back || 0) && i !== g.n) { l.forEach((h) => this.del(h)); g.chunks.delete(i); }
     for (const [i, l] of g.chunks) { const d = i === g.n + 0 && i * CH < s ? 0 : Math.max(0, i * CH - s, s - (i + 1) * CH), lv = this.lodAt(d); if (l.lv !== lv || l.n !== l.length || l.lb !== this.lodAt(d * 2.3) || l.lm !== this.lodAt(d * 1.7)) { l.lv = lv; l.n = l.length; l.lb = this.lodAt(d * 2.3); l.lm = this.lodAt(d * 1.7); const lb = l.lb, lm = l.lm; for (const h of l) this.lod(h, HEAVY.has(h.name) ? lb : (h.mid ??= MIDDLE.test(h.name)) ? lm : lv); } }
     if (this.arms) for (const a of this.arms) if (a) for (const [i, l] of a.chunks) { const e = Math.hypot(g.L - s, i * CH), lv = this.lodAt(e), lb = this.lodAt(e * 2.3), lm = this.lodAt(e * 1.7); if (l.lv !== lv || l.lb !== lb || l.lm !== lm || l.n !== l.length) { l.lv = lv; l.lb = lb; l.lm = lm; l.n = l.length; for (const h of l) this.lod(h, HEAVY.has(h.name) ? lb : (h.mid ??= MIDDLE.test(h.name)) ? lm : lv); } }
-    for (const o of g.obs) if (o.h) this.lod(o.h, this.lodAt(Math.max(0, o.s - (o.d || 1) - s - 8) * (MIDDLE.test(o.name) ? 1.5 : 1)));
+    for (const o of g.obs) if (o.h) this.lod(o.h, this.lodAt(Math.max(0, o.s - (o.d || 1) - s - 8) * (o.S !== undefined ? 2.6 : MIDDLE.test(o.name) ? 1.5 : 1)));
     if (g.L - s < this.view * .95 && !this.arms) this.spawnArms(); if (this.arms) for (const a of this.arms) if (a && a.next < 1 + (this.view * .62) / CH) { this.fill(a, 0, Math.min(a.next * CH + 1, this.view * .62), true); break; }
     if (this.old && s > Math.max(42, this.back || 0)) { this.killSeg(this.old); this.old = null; }
-    for (let i = g.obs.length - 1; i >= 0; i--) { const o = g.obs[i];
+    if (this.jam) this.jam.move(g, s, dt); for (let i = g.obs.length - 1; i >= 0; i--) { const o = g.obs[i];
       o.ps = o.s; o.px = o.x; if (o.v && !o.fly) { if (o.s - s < 95) this.drive(g, o, s, dt); } else if (o.sw && !o.fly && o.s - s < 90) this.swing(g, o, dt);
       if (o.fly) { const f = o.fly, th = f.step(dt); if (th > 1.6) this.onThud?.(o.veh, th, this.toWorld(g, -f.p.z, f.p.x, .1, new THREE.Vector3())); f.foot(_v); if (o.h) this.moveQ(o.h, g, _v.x, _v.y, -_v.z, f.q); o.s = -f.p.z; o.x = f.p.x; if (o.s < s - 9 || f.t > 7) { this.delOb(o); g.obs.splice(i, 1); } continue; }
       if (o.jolt) { const J = o.jolt; J.t += dt; const e = Math.exp(-J.t * 4.5) * J.k; this.move(o.h, g, o.x, o.y || 0, o.s + .12 * e, o.ry + (o.yw || 0) + .03 * e * Math.sin(J.t * 9), 1, -.07 * e * Math.cos(J.t * 16)); if (J.t > 1.4) o.jolt = null; continue; }

@@ -38,7 +38,7 @@ export const setOf = (k) => { const [n, L, who, id] = SETS[k]; const M = L.map((
 export const setDone = (k) => { const s = setOf(k); return s.got >= s.of; };
 
 /** The modes open one after another, one more with each finished run, so that the first minute has a single button. Anyone who has played before keeps everything. */
-export const ORDER = ['endless', 'daily', 'practice', 'clock', 'race', 'state', 'rescue', 'week', 'story', 'tour', 'day', 'dabba', 'duo'];
+export const ORDER = ['endless', 'jam', 'daily', 'practice', 'clock', 'race', 'state', 'rescue', 'week', 'story', 'tour', 'day', 'dabba', 'duo'];
 export const openAll = () => save.all || save.runs > ORDER.length;
 export const isOpen = (k) => openAll() || ORDER.indexOf(k) < Math.max(1, save.runs);
 /** What a player with this many runs behind them sees on the home page. */

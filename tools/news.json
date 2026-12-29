@@ -1,9 +1,9 @@
 {
- "n": 39,
+ "n": 40,
  "date": "2026-12-28",
  "news": [
-  "Two players who run the same distance now share a draw.",
-  "Kannada: Race is now simply called ಓಟ."
+  "New mode, Bengaluru Traffic: run on the roofs of a stop-and-go jam at Silk Board, Bellandur, Hebbal, Majestic and KR Market.",
+  "Hop from car to auto to bus top, slide under signals, cables and beams, and stay off the road. Two falls are forgiven."
  ],
  "before": {
   "13": [
@@ -144,6 +144,10 @@
    "A new place, Maddur, with its vadas, jaggery makers and storks. One place is in season each month.",
    "Complete a landmark set in the Passport to win an outfit that cannot be bought.",
    "Mute the music from the home page."
+  ],
+  "39": [
+   "Two players who run the same distance now share a draw.",
+   "Kannada: Race is now simply called ಓಟ."
   ]
  }
 }
