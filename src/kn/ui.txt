@@ -44,7 +44,7 @@ Daily Run|ಇಂದಿನ ಓಟ
 One road, the same for everyone, new every day. Run each day to build your streak.|ಎಲ್ಲರಿಗೂ ಒಂದೇ ದಾರಿ, ಪ್ರತಿದಿನ ಹೊಸದು. ದಿನವೂ ಓಡಿ, ಸರಣಿ ಬೆಳೆಸಿ.
 Two Players|ಇಬ್ಬರು ಆಟಗಾರರು
 Side by side on one keyboard. Race the same road, or one of you is Dabba.|ಒಂದೇ ಕೀಬೋರ್ಡ್‌ನಲ್ಲಿ ಅಕ್ಕಪಕ್ಕ. ಒಂದೇ ದಾರಿಯಲ್ಲಿ ಓಡಿ, ಇಲ್ಲವೇ ನಿಮ್ಮಲ್ಲೊಬ್ಬರು ಡಬ್ಬ ಆಗಿ.
-Race|ಪಂದ್ಯ
+Race|ಓಟ
 Runner Against Dabba|ಓಟಗಾರ ಮತ್ತು ಡಬ್ಬ
 Player 1|ಆಟಗಾರ 1
 Player 2|ಆಟಗಾರ 2

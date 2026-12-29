@@ -1,14 +1,9 @@
 {
- "n": 38,
+ "n": 39,
  "date": "2026-12-28",
  "news": [
-  "Something new every day: a gift, three small tasks and a weekly reward. Miss a day and your streak still goes on.",
-  "Race a friend: send a link, and they run the same road beside your ghost. No account needed.",
-  "Stalls, obstacles, market halls, the mall, the airport and many landmarks are rebuilt.",
-  "Every area has its own air: mist in Malleshwaram, golden dust in Hampi, neon rain in Koramangala.",
-  "A new place, Maddur, with its vadas, jaggery makers and storks. One place is in season each month.",
-  "Complete a landmark set in the Passport to win an outfit that cannot be bought.",
-  "Mute the music from the home page."
+  "Two players who run the same distance now share a draw.",
+  "Kannada: Race is now simply called ಓಟ."
  ],
  "before": {
   "13": [
@@ -140,6 +135,15 @@
   "37": [
    "No more dark stripes across the road on phones. The painted road lines no longer blink either.",
    "The pause menu has one Quit button. It keeps your score and coins."
+  ],
+  "38": [
+   "Something new every day: a gift, three small tasks and a weekly reward. Miss a day and your streak still goes on.",
+   "Race a friend: send a link, and they run the same road beside your ghost. No account needed.",
+   "Stalls, obstacles, market halls, the mall, the airport and many landmarks are rebuilt.",
+   "Every area has its own air: mist in Malleshwaram, golden dust in Hampi, neon rain in Koramangala.",
+   "A new place, Maddur, with its vadas, jaggery makers and storks. One place is in season each month.",
+   "Complete a landmark set in the Passport to win an outfit that cannot be bought.",
+   "Mute the music from the home page."
   ]
  }
 }

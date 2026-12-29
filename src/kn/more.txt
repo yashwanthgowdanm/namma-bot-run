@@ -93,7 +93,7 @@ Start|ಶುರು ಮಾಡಿ
 Go|ಓಡಿ
 A Draw|ಸಮಬಲ
 Player # Wins!|ಆಟಗಾರ # ಗೆದ್ದರು!
-Rematch|ಮತ್ತೊಂದು ಪಂದ್ಯ
+Rematch|ಮತ್ತೊಂದು ಓಟ
 Side by side|ಅಕ್ಕಪಕ್ಕ
 Player # leads by # m|ಆಟಗಾರ # ಮುಂದೆ, # ಮೀ
 Player # ran # m, Player # ran # m.|ಆಟಗಾರ # ಓಡಿದ್ದು # ಮೀ, ಆಟಗಾರ # ಓಡಿದ್ದು # ಮೀ.
@@ -188,7 +188,7 @@ Buguri has to stay free for # seconds.|ಬುಗುರಿ # ಸೆಕೆಂಡ�
 Bhadra has to stay free for # seconds.|ಭದ್ರ # ಸೆಕೆಂಡ್ ಸಿಕ್ಕಿಬೀಳಬಾರದು.
 Dabba has to catch up, and can throw parcels.|ಡಬ್ಬ ಹಿಡಿಯಬೇಕು, ಪಾರ್ಸೆಲ್ ಎಸೆಯಬಹುದು.
 Side by side on one keyboard.|ಒಂದೇ ಕೀಬೋರ್ಡ್‌ನಲ್ಲಿ ಅಕ್ಕಪಕ್ಕ.
-Race, or let one player drive Dabba.|ಪಂದ್ಯ ಓಡಿ, ಅಥವಾ ಒಬ್ಬರು ಡಬ್ಬನನ್ನು ಓಡಿಸಿ.
+Race, or let one player drive Dabba.|ಜೊತೆಯಾಗಿ ಓಡಿ, ಅಥವಾ ಒಬ್ಬರು ಡಬ್ಬನನ್ನು ಓಡಿಸಿ.
 # MB|# ಎಂಬಿ
 # KB|# ಕೆಬಿ
 # min|# ನಿಮಿಷ
@@ -232,9 +232,11 @@ Versions now start with zero, because the game is still growing.|ಆಟ ಇನ�
 No more dark stripes across the road on phones. The painted road lines no longer blink either.|ಫೋನ್‌ಗಳಲ್ಲಿ ರಸ್ತೆಯ ಮೇಲೆ ಕಾಣುತ್ತಿದ್ದ ಅಡ್ಡ ಪಟ್ಟಿಗಳು ಈಗ ಇಲ್ಲ. ರಸ್ತೆಯ ಬಿಳಿ, ಹಳದಿ ಗೆರೆಗಳೂ ಮಿನುಗುವುದಿಲ್ಲ.
 The pause menu has one Quit button. It keeps your score and coins.|ವಿರಾಮದ ಪರದೆಯಲ್ಲಿ ಈಗ ‘ಓಟ ನಿಲ್ಲಿಸಿ’ ಎಂಬ ಒಂದೇ ಗುಂಡಿ ಇದೆ. ಅಂಕ ಮತ್ತು ನಾಣ್ಯ ಉಳಿಯುತ್ತವೆ.
 Something new every day: a gift, three small tasks and a weekly reward. Miss a day and your streak still goes on.|ಪ್ರತಿದಿನ ಹೊಸದು: ಒಂದು ಉಡುಗೊರೆ, ಮೂರು ಸಣ್ಣ ಕೆಲಸ, ವಾರದ ಬಹುಮಾನ. ಒಂದು ದಿನ ತಪ್ಪಿದರೂ ಸರಣಿ ಮುಂದುವರಿಯುತ್ತದೆ.
-Race a friend: send a link, and they run the same road beside your ghost. No account needed.|ಗೆಳೆಯರ ಜೊತೆ ಸ್ಪರ್ಧೆ: ಲಿಂಕ್ ಕಳುಹಿಸಿ, ಅವರು ನಿಮ್ಮ ನೆರಳಿನ ಪಕ್ಕದಲ್ಲೇ ಅದೇ ದಾರಿಯಲ್ಲಿ ಓಡುತ್ತಾರೆ. ಖಾತೆ ಬೇಡ.
+Race a friend: send a link, and they run the same road beside your ghost. No account needed.|ಗೆಳೆಯರ ಜೊತೆ ಓಟ: ಲಿಂಕ್ ಕಳುಹಿಸಿ, ಅವರು ನಿಮ್ಮ ನೆರಳಿನ ಪಕ್ಕದಲ್ಲೇ ಅದೇ ದಾರಿಯಲ್ಲಿ ಓಡುತ್ತಾರೆ. ಖಾತೆ ಬೇಡ.
 Stalls, obstacles, market halls, the mall, the airport and many landmarks are rebuilt.|ಅಂಗಡಿ, ಅಡೆತಡೆ, ಮಾರುಕಟ್ಟೆ, ಮಾಲ್, ವಿಮಾನ ನಿಲ್ದಾಣ ಮತ್ತು ಹಲವು ಹೆಗ್ಗುರುತುಗಳನ್ನು ಹೊಸದಾಗಿ ಕಟ್ಟಿದ್ದೇವೆ.
 Every area has its own air: mist in Malleshwaram, golden dust in Hampi, neon rain in Koramangala.|ಪ್ರತಿ ಜಾಗಕ್ಕೂ ಅದರದೇ ಹವೆ: ಮಲ್ಲೇಶ್ವರದಲ್ಲಿ ಮಂಜು, ಹಂಪಿಯಲ್ಲಿ ಹೊನ್ನಿನ ಧೂಳು, ಕೋರಮಂಗಲದಲ್ಲಿ ಬಣ್ಣದ ಮಳೆ.
 A new place, Maddur, with its vadas, jaggery makers and storks. One place is in season each month.|ಹೊಸ ಊರು ಮದ್ದೂರು: ವಡೆ, ಆಲೆಮನೆ ಮತ್ತು ಕೊಕ್ಕರೆಗಳು. ಪ್ರತಿ ತಿಂಗಳೂ ಒಂದು ಊರಿಗೆ ವಿಶೇಷ ಕಾಲ.
 Complete a landmark set in the Passport to win an outfit that cannot be bought.|ಪಾಸ್‌ಪೋರ್ಟ್‌ನಲ್ಲಿ ಹೆಗ್ಗುರುತುಗಳ ಒಂದು ಗುಚ್ಛ ಮುಗಿಸಿದರೆ, ಕೊಳ್ಳಲು ಸಿಗದ ಉಡುಪು ನಿಮ್ಮದು.
 Mute the music from the home page.|ಮುಖಪುಟದಿಂದಲೇ ಸಂಗೀತ ನಿಲ್ಲಿಸಿ.
+Two players who run the same distance now share a draw.|ಇಬ್ಬರೂ ಒಂದೇ ದೂರ ಓಡಿದರೆ ಈಗ ಫಲಿತಾಂಶ ಸಮಬಲ.
+Kannada: Race is now simply called ಓಟ.|ಕನ್ನಡದಲ್ಲಿ ಈಗ ಎಲ್ಲೆಡೆ ‘ಓಟ’ ಎಂಬ ಸರಳ ಪದ.
