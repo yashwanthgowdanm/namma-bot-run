@@ -78,7 +78,8 @@ export class Game {
   gpuName() { try { const gl = this.gfx.r.getContext(), e = gl.getExtension('WEBGL_debug_renderer_info'); return String(gl.getParameter(e ? e.UNMASKED_RENDERER_WEBGL : gl.RENDERER)); } catch { return 'unknown'; } }
   /** Compile every shader and upload every model before play, so nothing hitches mid-run. */
   async warm() {
-    const g = this.gfx, S = g.scene, hid = []; S.traverse((o) => { if (!o.visible && !o.isLight) { hid.push(o); o.visible = true; } }); try { await Promise.race([g.r.compileAsync(S, g.cam), new Promise((r) => setTimeout(r, 15000))]); g.fresh = 2; g.render(0.001, {}); if (g.refl) { const w = U.uWet.value; U.uWet.value = 1; g.reflect(true); U.uWet.value = w; } if (g.Q.lamps) { const was = g.lon; g.lit(!was); await Promise.race([g.r.compileAsync(S, g.cam), new Promise((r) => setTimeout(r, 9000))]); g.render(.001, {}); g.lit(was); } } finally { hid.forEach((o) => (o.visible = false)); }
+    const g = this.gfx, S = g.scene, hid = [], ready = () => { g.r.setRenderTarget(g.post.main); try { return g.r.compileAsync(S, g.cam); } finally { g.r.setRenderTarget(null); } };   // for the picture they will really be drawn into: prepared for the bare screen, every shader had to be made a second time
+    S.traverse((o) => { if (!o.visible && !o.isLight) { hid.push(o); o.visible = true; } }); try { await Promise.race([ready(), new Promise((r) => setTimeout(r, 15000))]); g.fresh = 2; g.render(0.001, {}); if (g.refl) { await Promise.race([g.readyMirror(), new Promise((r) => setTimeout(r, 9000))]); const w = U.uWet.value; U.uWet.value = 1; g.reflect(true); U.uWet.value = w; } if (g.Q.lamps) { const was = g.lon; g.lit(!was); await Promise.race([ready(), new Promise((r) => setTimeout(r, 9000))]); g.render(.001, {}); g.lit(was); } } finally { hid.forEach((o) => (o.visible = false)); }
   }
   /** Ladder of quality steps, best first. Auto walks it by measuring real frame time on this device. */
   async tune() {

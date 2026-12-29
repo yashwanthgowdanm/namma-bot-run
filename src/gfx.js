@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { Post } from './post.js';
-import { U, BEND } from './materials.js';
+import { U, BEND, CUT, M } from './materials.js';
 import { ENV_KEYS } from './daynight.js';
 import { FullScreenQuad } from 'three/examples/jsm/postprocessing/Pass.js';
 
@@ -32,7 +32,7 @@ void main(){
 export class Gfx {
   constructor(canvas) {
     const r = this.r = new THREE.WebGLRenderer({ canvas, antialias: false, powerPreference: 'high-performance', preserveDrawingBuffer: false });
-    r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFShadowMap; r.toneMapping = THREE.NoToneMapping; r.info.autoReset = false;
+    this.cutter = r.getContext().getExtension('WEBGL_clip_cull_distance'); this.cut = CUT; CUT.on = !!this.cutter; r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFShadowMap; r.toneMapping = THREE.NoToneMapping; r.info.autoReset = false;
     this.scene = new THREE.Scene(); this.cam = new THREE.PerspectiveCamera(64, 1, .1, 900);
     this.sun = new THREE.DirectionalLight('#fff', 3); this.sun.castShadow = true; const sc = this.sun.shadow.camera; sc.near = 1; sc.far = 190; sc.left = -34; sc.right = 34; sc.top = 52; sc.bottom = -30; this.sun.shadow.bias = -.0004; this.sun.shadow.normalBias = .035;
     this.hemi = new THREE.HemisphereLight('#fff', '#888', .6); this.scene.add(this.sun, this.sun.target, this.hemi);
@@ -79,12 +79,18 @@ export class Gfx {
   }
   /** Mirror the scene in the road plane (with the world bend flipped so curved roads still line up). */
   reflect(polish) {
-    if (!this.refl || (U.uWet.value < .12 && !polish)) { U.uReflOn.value = 0; return; }
-    const c = this.cam; this.mc = this.mc || new THREE.PerspectiveCamera(); const m = this.mc; m.fov = c.fov; m.projectionMatrix.copy(c.projectionMatrix); m.isMirror = true; m.projectionMatrixInverse.copy(c.projectionMatrixInverse); c.updateMatrixWorld();
+    if (!this.refl || (U.uWet.value < .12 && !polish)) { U.uReflOn.value = 0; this.mo = 0; return; }
+    const c = this.cam; c.updateMatrixWorld(); if (this.Q.refl < .3) {   // the small mirror of modest chips is made anew every second picture while the view is steady: ripples hide the difference
+      const e = c.matrixWorld.elements, l = this.mv || (this.mv = [9, 9, 9, 0, 0, 0]), dot = e[8] * l[0] + e[9] * l[1] + e[10] * l[2], far = Math.hypot(e[12] - l[3], e[13] - l[4], e[14] - l[5]); if (this.mo && !this.fresh && dot > .99995 && far < 1) { this.mo = 0; U.uReflOn.value = 1; return; } l[0] = e[8]; l[1] = e[9]; l[2] = e[10]; l[3] = e[12]; l[4] = e[13]; l[5] = e[14]; this.mo = 1; }
+    this.mc = this.mc || new THREE.PerspectiveCamera(); const m = this.mc; m.fov = c.fov; m.projectionMatrix.copy(c.projectionMatrix); m.isMirror = true; m.projectionMatrixInverse.copy(c.projectionMatrixInverse); c.updateMatrixWorld();
     m.matrixAutoUpdate = false; const F = new THREE.Matrix4().makeScale(1, -1, 1); m.matrixWorld.copy(F).multiply(c.matrixWorld); m.matrixWorldInverse.copy(m.matrixWorld).invert(); m.matrixWorldAutoUpdate = false;
     U.uFlip.value = -1; U.uReflOn.value = 0; const hid = this.noReflect.filter((o) => o.visible); hid.forEach((o) => (o.visible = false)); const r = this.r, au = r.shadowMap.autoUpdate; r.shadowMap.autoUpdate = false;
-    r.setRenderTarget(this.refl); this.winding(true); r.autoClear = true; r.render(this.scene, m); this.winding(false); r.setRenderTarget(null); r.shadowMap.autoUpdate = au; U.uFlip.value = 1; hid.forEach((o) => (o.visible = true)); U.uReflOn.value = 1;
+    const gl = r.getContext(), K = this.cutter; if (K) gl.enable(K.CLIP_DISTANCE0_WEBGL); else this.under(true); r.setRenderTarget(this.refl); this.winding(true); r.autoClear = true; r.render(this.scene, m); this.winding(false); if (K) gl.disable(K.CLIP_DISTANCE0_WEBGL); else this.under(false); r.setRenderTarget(null); r.shadowMap.autoUpdate = au; U.uFlip.value = 1; hid.forEach((o) => (o.visible = true)); U.uReflOn.value = 1;
   }
+  /** For chips that cannot cut at a plane: the street wears materials that leave out whatever lies under the road, for the mirror picture only. */
+  under(on) { if (M.low && this.town) for (const k in M.low) this.town[k].material = on ? M.low[k] : M[k]; }
+  /** Prepare those materials before the first rain. */
+  async readyMirror() { if (!M.low || !this.town || !this.refl) return; const r = this.r; this.under(true); r.setRenderTarget(this.refl); let p; try { p = r.compileAsync(this.scene, this.cam); } finally { r.setRenderTarget(null); this.under(false); } await p; }
   winding(inv) {   // mirrored view flips triangle winding; swap it at the GL level
     if (!this._ff) { const gl = this.r.getContext(), o = gl.frontFace.bind(gl); let v = false, last = gl.CCW; const set = (m) => { last = m; o(v ? (m === gl.CW ? gl.CCW : gl.CW) : m); }; gl.frontFace = set; this._ff = (i) => { v = i; set(last); }; }
     this._ff(inv);

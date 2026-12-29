@@ -81,10 +81,12 @@ const WALK = `
             else if (y < 1.34) { float w = smoothstep(.17, .215, abs(transformed.x)); transformed.z += (1.32 - y) * sin(-sw * mix(.5, .3, lg)) * w; }
             transformed.y += abs(cos(ph)) * .022; }
         #endif`;
+/** Whether the graphics chip can cut at a plane by itself (set in gfx.js before the first material is made). */
+export const CUT = { on: false };
 /** Patch a standard/physical material with curved world, packed attributes, AO, wetness and fog. */
-export function patch(mat, kind, opt = {}) {
+export function patch(mat, kind, opt = {}) { if (CUT.on) mat.extensions = { clipCullDistance: true };
   mat.vertexColors = opt.vc !== false;
-  mat.customProgramCacheKey = () => 'nbr-' + kind + (opt.spin ? 's' : '') + (opt.vc === false ? 'n' : '') + (opt.world === false ? 'w' : '') + (opt.weave ? 'v' : '');
+  mat.customProgramCacheKey = () => 'nbr-' + kind + (opt.spin ? 's' : '') + (opt.vc === false ? 'n' : '') + (opt.world === false ? 'w' : '') + (opt.weave ? 'v' : '') + (opt.cut ? 'c' : '');
   mat.onBeforeCompile = (s) => {
     for (const k in U) s.uniforms[k] = U[k]; if (opt.weave) { s.uniforms.uC2 = { value: new THREE.Color(opt.weave[0]) }; s.uniforms.uC3 = { value: new THREE.Color(opt.weave[1]) }; }
     s.vertexShader = s.vertexShader.replace('#include <common>', `#include <common>
@@ -188,7 +190,8 @@ export function patch(mat, kind, opt = {}) {
         .replace('#include <map_fragment>', '').replace('#include <metalnessmap_fragment>', 'float metalnessFactor = mix(.12, .95, silkG); roughnessFactor = mix(roughnessFactor, .26, silkG);').replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n totalEmissiveRadiance = totalEmissiveRadiance - emissive * (1. - silkG * uNeon * (.06 + .8 * uNight * uNight));'); if (opt.trim) f = f.replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n totalEmissiveRadiance = totalEmissiveRadiance - emissive * (1. - uNeon * (.08 + uNight * uNight));');
     }
     if (['tex', 'road', 'leaf', 'window', 'sign'].includes(kind)) f = '#define DULL\n' + f;
-    f = f.replace('#include <logdepthbuf_fragment>', 'if (uFlip < 0. && vWP.y < -.03) discard;');
+    // Only the mirror picture must lose what lies under the road. The chip cuts it off itself where it can: a "discard" anywhere in a shader keeps it from skipping hidden points early. Chips that cannot get a second set of materials (M.low) for the mirror alone.
+    if (CUT.on) s.vertexShader = s.vertexShader.replace('gl_Position = projectionMatrix * mvPosition;', 'gl_Position = projectionMatrix * mvPosition; gl_ClipDistance[0] = vWP.y + .03;'); else if (opt.cut) f = f.replace('#include <logdepthbuf_fragment>', 'if (vWP.y < -.03) discard;');
     f = f.replace('#include <aomap_fragment>', `
         reflectedLight.indirectDiffuse *= pkAO; reflectedLight.indirectSpecular *= mix(pkAO, 1., .25) * smoothstep(0., .6, pkAO + .1); reflectedLight.directDiffuse *= mix(1., pkAO, .4);
         #ifdef USE_CLEARCOAT
@@ -239,6 +242,7 @@ export function buildMaterials(signs, silk, holo, weave) {
   M.uber = patch(new Std({ roughness: 1, metalness: 1 }), 'uber'); M.sign = patch(new Std({ map: signs, roughness: .42 }), 'sign');
   M.window = patch(new Std({ roughness: .06, envMapIntensity: 1.7 }), 'window'); M.leaf = patch(new Std({ side: THREE.DoubleSide, roughness: .6 }), 'leaf'); M.road = patch(new Std({ roughness: .9 }), 'road'); M.tex = patch(new Std({ roughness: .9 }), 'tex');
   M.uberSpin = patch(new Std({ roughness: 1, metalness: 1, envMapIntensity: 1.5 }), 'uber', { spin: true }); M.signSpin = patch(new Std({ map: signs, roughness: .4 }), 'sign', { spin: true });
+  M.low = CUT.on ? null : { uber: patch(new Std({ roughness: 1, metalness: 1 }), 'uber', { cut: 1 }), sign: patch(new Std({ map: signs, roughness: .42 }), 'sign', { cut: 1 }), window: patch(new Std({ roughness: .06, envMapIntensity: 1.7 }), 'window', { cut: 1 }), leaf: patch(new Std({ side: THREE.DoubleSide, roughness: .6 }), 'leaf', { cut: 1 }), tex: patch(new Std({ roughness: .9 }), 'tex', { cut: 1 }) };
   M.silkTex = silk; M.weave = weave.image; M.wv = {}; M.signs = signs;
 }
 /** Material set for one runner skin. studio = showroom (no fog or weather). */
