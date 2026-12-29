@@ -28,7 +28,8 @@ export class Body {
   /** Take the pose as it is on screen now, wherever it came from: the next clip starts from there. */
   take() { const B = this.b; for (let i = 0; i < B.length; i++) this.q[i].copy(B[i].quaternion); this.p[0].copy(B[0].position); this.p[1].copy(B[1].position); this.ready = true; for (const k of ['pitch', 'roll', 'yaw', 'sink', 'jolt', 'side']) this[k].zero(); }
   /** Give the clip its own clean pose back: it only rewrites the bones that it moves, so additions would pile up. */
-  restore() { const B = this.b; for (let i = 0; i < B.length; i++) B[i].quaternion.copy(this.rq[i]); B[0].position.copy(this.rp[0]); B[1].position.copy(this.rp[1]); }
+  restore() { if (this.fresh) { this.fresh = false; return; }   // a new clip has just put every bone in its rest place, and it does not write a bone that stays there: bringing the old pose back here left a standing runner leaning
+    const B = this.b; for (let i = 0; i < B.length; i++) B[i].quaternion.copy(this.rq[i]); B[0].position.copy(this.rp[0]); B[1].position.copy(this.rp[1]); }
   update(dt) {
     const B = this.b, n = B.length; for (let i = 0; i < n; i++) this.rq[i].copy(B[i].quaternion); this.rp[0].copy(B[0].position); this.rp[1].copy(B[1].position); if (dt <= 0) return;
     if (this.pend) { this.pend = false; for (let i = 0; i < n; i++) { const o = this.o[i].copy(B[i].quaternion).invert().premultiply(this.q[i]); if (o.w < 0) o.set(-o.x, -o.y, -o.z, -o.w); } for (let i = 0; i < 2; i++) this.op[i].copy(this.p[i]).sub(B[i].position); }

@@ -156,6 +156,7 @@ const S=[
 ['chev',512,64,'','','#ffd500','#111','chev'],['chevb',512,64,'','','#1746a2','#fff','chev'],
 ['gully',512,128,'ಸಣ್ಣ ಓಣಿ','SIDE STREET','#7a3b8f','#ffffff','shop'],['h_hall',512,128,'ಮಾರುಕಟ್ಟೆ','MARKET HALL','#7a1f2b','#ffe2a8','shop'],['h_mall',512,128,'ಮಾಲ್','CITY MALL','#1d1630','#ffd27a','shop'],['h_term',512,128,'ನಿರ್ಗಮನ','DEPARTURES','#14202c','#ffc56a','shop'],
 // later signs: each has a fixed empty spot (last two numbers), so that no other sign moves and no model has to be made again
+['ug_krm',436,122,'ಕೆ.ಆರ್. ಮಾರುಕಟ್ಟೆ','KR MARKET','#0b6b38','#ffffff','shop',1607,423],['ug_ckp',416,104,'ಚಿಕ್ಕಪೇಟೆ','CHICKPETE','#0b6b38','#ffffff','shop',792,4616],['ug_maj',384,104,'ಮೆಜೆಸ್ಟಿಕ್','MAJESTIC','#0b6b38','#ffffff','shop',5,1200],['s_tube',396,88,'ಹಸಿರು ಮಾರ್ಗ','GREEN LINE','#0a8f4a','#ffffff','shop',5,4328],['ug_exit',352,88,'ನಿರ್ಗಮನ','WAY OUT','#ffcf1a','#17191d','shop',820,4503],
 ['s_mdr',384,120,'ಮದ್ದೂರು','MADDUR','#0b57a4','#ffffff','road',2,4606],['vadas',384,120,'ಮದ್ದೂರು ವಡೆ','MADDUR VADA','#7a1f2b','#ffe9b8','shop',398,4606],['bella',384,120,'ಆಲೆಮನೆ ಬೆಲ್ಲ','FRESH JAGGERY','#5a3414','#ffd98a','shop',1610,4590],['stork',384,120,'ಕೊಕ್ಕರೆ ಬೆಳ್ಳೂರು','KOKKARE BELLUR','#1f6b3a','#ffffff','road',1214,4590],
 ];
 const W=2048; let x=0,y=0,rh=0; const rects={}; const P=5;

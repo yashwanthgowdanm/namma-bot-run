@@ -286,3 +286,13 @@ Road Trip: pick one place or several stops, and turn the timer off if you like.|
 The home page suggests what to play next. Practice is now in How to Play, and the Day Challenge is under Missions.|ಮುಂದೇನು ಆಡಬೇಕೆಂದು ಮುಖಪುಟ ಸೂಚಿಸುತ್ತದೆ. ಅಭ್ಯಾಸ ಈಗ ‘ಆಡುವುದು ಹೇಗೆ’ಯಲ್ಲಿದೆ, ದಿನದ ಸವಾಲು ‘ಗುರಿಗಳು’ ಪರದೆಯಲ್ಲಿದೆ.
 Runners stay on their feet: no more tilted poses that seem to float, and Kavya's saree sweeps the road.|ಓಟಗಾರರ ಕಾಲು ಈಗ ನೆಲದ ಮೇಲೇ ಇರುತ್ತದೆ: ತೇಲುವಂತೆ ಕಾಣುತ್ತಿದ್ದ ವಾಲಿದ ಭಂಗಿಗಳು ಇಲ್ಲ, ಕಾವ್ಯಾಳ ಸೀರೆ ರಸ್ತೆಯನ್ನು ಸವರುತ್ತದೆ.
 The picture rolls far less on bends. With Camera Shake off, it does not roll at all.|ತಿರುವುಗಳಲ್ಲಿ ಚಿತ್ರ ಈಗ ಬಹಳ ಕಡಿಮೆ ವಾಲುತ್ತದೆ. ಕ್ಯಾಮೆರಾ ಅಲುಗಾಟ ನಿಲ್ಲಿಸಿದರೆ ಸ್ವಲ್ಪವೂ ವಾಲುವುದಿಲ್ಲ.
+Green Line|ಹಸಿರು ಮಾರ್ಗ
+Platform|ಪ್ಲಾಟ್‌ಫಾರ್ಮ್
+Run up the ramp|ಇಳಿಜಾರಿನ ಮೇಲೆ ಓಡಿ
+Ticket Gates|ಟಿಕೆಟ್ ಗೇಟ್
+Take the green one, or jump|ಹಸಿರು ಗೇಟ್ ಹಿಡಿಯಿರಿ, ಇಲ್ಲವೇ ಜಿಗಿಯಿರಿ
+Three of its stations lie under the old city: Majestic, Chickpete and KR Market. This part opened in June 2017.|ಇದರ ಮೂರು ನಿಲ್ದಾಣಗಳು ಹಳೆಯ ನಗರದ ಕೆಳಗಿವೆ: ಮೆಜೆಸ್ಟಿಕ್, ಚಿಕ್ಕಪೇಟೆ ಮತ್ತು ಕೆ.ಆರ್. ಮಾರುಕಟ್ಟೆ. ಈ ಭಾಗ 2017ರ ಜೂನ್‌ನಲ್ಲಿ ಶುರುವಾಯಿತು.
+Green Line: in Endless: Bengaluru, stairs at Majestic and KR Market lead down to the underground metro. Slide down the handrail, run along the platforms and train roofs, and follow your own lamp when the power goes.|ಹಸಿರು ಮಾರ್ಗ: ‘ಕೊನೆಯಿಲ್ಲದ ಓಟ: ಬೆಂಗಳೂರು’ ಆಟದಲ್ಲಿ ಮೆಜೆಸ್ಟಿಕ್ ಮತ್ತು ಕೆ.ಆರ್. ಮಾರುಕಟ್ಟೆಯ ಮೆಟ್ಟಿಲುಗಳು ಸುರಂಗ ಮೆಟ್ರೋಗೆ ಕರೆದೊಯ್ಯುತ್ತವೆ. ಕೈಪಿಡಿ ಕಂಬಿಯ ಮೇಲೆ ಜಾರಿ, ಪ್ಲಾಟ್‌ಫಾರ್ಮ್ ಮತ್ತು ರೈಲಿನ ಮೇಲೆ ಓಡಿ. ಕರೆಂಟ್ ಹೋದರೆ ನಿಮ್ಮದೇ ದೀಪದ ಬೆಳಕಿನಲ್ಲಿ ಮುಂದೆ ಸಾಗಿ.
+New underground: take the stairs at Majestic or KR Market and run the Green Line through Chickpete.|ಹೊಸ ಸುರಂಗ ಮಾರ್ಗ: ಮೆಜೆಸ್ಟಿಕ್ ಅಥವಾ ಕೆ.ಆರ್. ಮಾರುಕಟ್ಟೆಯಲ್ಲಿ ಮೆಟ್ಟಿಲಿಳಿದು, ಚಿಕ್ಕಪೇಟೆ ಮೂಲಕ ಹಸಿರು ಮಾರ್ಗದಲ್ಲಿ ಓಡಿ.
+Ticket gates, platforms, trains to run on, and one stretch with no power.|ಟಿಕೆಟ್ ಗೇಟ್, ಪ್ಲಾಟ್‌ಫಾರ್ಮ್, ಮೇಲೆ ಓಡಬಹುದಾದ ರೈಲುಗಳು, ಮತ್ತು ಕರೆಂಟ್ ಇಲ್ಲದ ಒಂದು ಭಾಗ.
+Runners stand straight again on the home page and after a run.|ಮುಖಪುಟದಲ್ಲಿ ಮತ್ತು ಓಟ ಮುಗಿದ ಮೇಲೆ ಓಟಗಾರರು ಈಗ ನೆಟ್ಟಗೆ ನಿಲ್ಲುತ್ತಾರೆ.

@@ -29,6 +29,7 @@ void main(){
     vec3 cc = mix(cloudD, cloudC, lit) + sun * pow(sd, 8.) * .45 * lit * day + flash * vec3(.8, .9, 1.2) * n; c = mix(c, cc, k * smoothstep(.015, .16, y) * .92); }
   c = mix(c, gnd, smoothstep(.0, -.08, y)); c += flash * .25; gl_FragColor = vec4(c, 1.); }`;
 
+const COLD = new THREE.Color('#dcebea'), STONE = new THREE.Color('#5a6360'), MURK = new THREE.Color('#0d1614');
 export class Gfx {
   constructor(canvas) {
     const r = this.r = new THREE.WebGLRenderer({ canvas, antialias: false, powerPreference: 'high-performance', preserveDrawingBuffer: false });
@@ -59,7 +60,11 @@ export class Gfx {
   applyDay(dn, dt = 0, force = false) {
     const c = this.cur = dn.cur; this.dir = dn.dir; this.applySky(c, dn.dir, dn.moon); this.ld = this.ld || new THREE.Vector3(); this.ld.copy(dn.dir); this.ld.y = Math.max(this.ld.y, .26); this.ld.normalize();
     U.uFogCol.value.copy(c.fog); U.uFogSun.value.copy(c.fogS); U.uFog.value.set(c.fd * (1 + (1 - (this.Q?.view ?? 1)) * 1.3), c.fm, c.fh, 16); U.uNight.value = c.night; U.uWet.value = c.wet; U.uRain.value = c.rain; U.uWind.value = c.wind; U.uSunDir.value.copy(dn.dir); { const cl = 1 - Math.min(1, dn.w.cloudy + dn.w.rainy * 1.2); U.uCloud.value = (this.Q?.parts ?? 1) > .4 ? cl * (1 - Math.min(1, c.night * 2.5)) * (.5 - .22 * dn.w.sunny) : 0; } U.uSunCol.value.copy(c.sun).multiplyScalar(c.sunI * .3);
+    const dp = this.deep || 0;
     this.sun.color.copy(c.sun); this.sun.intensity = c.sunI; this.hemi.color.copy(c.hemi); this.hemi.groundColor.copy(c.hemiG); this.hemi.intensity = c.hemiI * (this.inner || 1); this.scene.environmentIntensity = c.env;
+    if (dp > 0) {   // under the ground: no sun, no rain, the same white lamps day and night
+      const mix = (a, b) => a + (b - a) * dp; this.sun.intensity *= 1 - dp; U.uSunCol.value.multiplyScalar(1 - dp); this.hemi.color.lerp(COLD, dp); this.hemi.groundColor.lerp(STONE, dp); this.hemi.intensity = mix(this.hemi.intensity, 1.5); this.scene.environmentIntensity = mix(c.env, .32); U.uNight.value = mix(c.night, 1); U.uRain.value *= 1 - dp; U.uWet.value *= 1 - dp; U.uCloud.value *= 1 - dp; U.uFogCol.value.lerp(MURK, dp); U.uFogSun.value.lerp(MURK, dp); U.uFog.value.x = mix(U.uFog.value.x, .0065); U.uFog.value.y = mix(U.uFog.value.y, .97);
+    }
     this.scene.environment = this.envMix.texture; const n = this.envMix.texture.mipmaps.length; if (force) { this.mixW(dn); for (let l = 0; l < n; l++) this.mixLod(l); this.envL = 0; } else if (dt > 0 && (this.envF = (this.envF || 0) + 1) % 3 === 0) { if (!this.envL) this.mixW(dn); this.mixLod(this.envL); this.envL = (this.envL + 1) % n; }   // one mip every third frame: no visible cost, no visible step
   }
   mixW(dn) { const E = dn.envW, u = this.mixQ.material.uniforms, n0 = this.moodEnv[E[0][0]]; ['a', 'b', 'c', 'd'].forEach((k, i) => (u[k].value = E[i] ? this.moodEnv[E[i][0]] : n0)); u.w.value.set(E[0]?.[1] || 0, E[1]?.[1] || 0, E[2]?.[1] || 0, E[3]?.[1] || 0); }

@@ -1,9 +1,10 @@
 {
- "n": 43,
+ "n": 44,
  "date": "2026-12-29",
  "news": [
-  "Runners stay on their feet: no more tilted poses that seem to float, and Kavya's saree sweeps the road.",
-  "The picture rolls far less on bends. With Camera Shake off, it does not roll at all."
+  "New underground: take the stairs at Majestic or KR Market and run the Green Line through Chickpete.",
+  "Ticket gates, platforms, trains to run on, and one stretch with no power.",
+  "Runners stand straight again on the home page and after a run."
  ],
  "before": {
   "13": [
@@ -161,6 +162,10 @@
    "Bengaluru Traffic: get through a spot without a fall to win back a life. Each spot has three goals.",
    "Road Trip: pick one place or several stops, and turn the timer off if you like.",
    "The home page suggests what to play next. Practice is now in How to Play, and the Day Challenge is under Missions."
+  ],
+  "43": [
+   "Runners stay on their feet: no more tilted poses that seem to float, and Kavya's saree sweeps the road.",
+   "The picture rolls far less on bends. With Camera Shake off, it does not roll at all."
   ]
  }
 }

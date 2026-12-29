@@ -17,7 +17,7 @@ export const Street = {
   },
   /** Decide, once for each piece of street, who walks, who shops and who has met a friend. */
   wake(g, c, l, face) {
-    l.wk = 1; if (g.zone === 'metro' || g.zone === 'gully' || stretch(g, c) || c < -1) return; const lite = this.gfx.Q.view < .75;
+    l.wk = 1; if (g.zone === 'metro' || g.zone === 'tube' || g.zone === 'gully' || stretch(g, c) || c < -1) return; const lite = this.gfx.Q.view < .75;
     for (const h of [...l]) {
       if (h.dead) continue; const r = luck(h.s + h.x * 3.1), sd = Math.sign(h.x), ax = Math.abs(h.x);
       if (SHOP.test(h.name) && ax < 7.8 && ax > 5 && !lite && r < .72) { const n = r < .3 ? 2 : 1; for (let k = 0; k < n; k++) { const s = h.s + (n > 1 ? (k ? .5 : -.55) : (r - .5) * .6), x = Math.max(4.5, ax - 1.25); const q = this.add(l, g, 'ppl' + (1 + Math.floor(luck(h.s + k * 7 + ax) * 14)), sd * x, h.y, s, sd * H + (k ? .25 : -.2), .96 + r * .08); if (q) q.shop = 1; } continue; }
@@ -40,7 +40,7 @@ export const Street = {
   crossing(g, s, dt) {
     const v0 = Math.max(8, this.speed || 12); for (const C of g.cross || []) { if (C.done) continue; const left = Math.abs(C.to - C.h.x), time = (C.h.s - s - 9) / v0; C.v += (Math.min(6.5, Math.max(2.3, left / Math.max(.25, time - .6))) - C.v) * Math.min(1, dt * 5); C.wait -= dt; if (C.wait > 0) continue;
       C.h.x += Math.sign(C.to - C.h.x) * Math.min(left, C.v * dt); C.ph += C.v * dt * STEP * .8; C.h.fl = gait(C.h, C.ph); C.h.y = Math.abs(C.h.x) > 4.3 ? .15 : .02; if (left < .02) { C.done = 1; C.h.fl = 0; C.h.cr = 0; C.h.ry = -Math.sign(C.h.x) * H; } this.move(C.h, g, C.h.x, C.h.y, C.h.s, C.h.ry, C.h.sc); }
-    if ((g.crossT = (g.crossT ?? 3) - dt) > 0 || v0 < 9 || isRoad(g.zone) || g.zone === 'metro' || g.zone === 'hampi' || g.zone === 'gully' || this.still) return; g.crossT = .5;
+    if ((g.crossT = (g.crossT ?? 3) - dt) > 0 || v0 < 9 || isRoad(g.zone) || g.zone === 'metro' || g.zone === 'tube' || g.zone === 'hampi' || g.zone === 'gully' || this.still) return; g.crossT = .5;
     const cs = s + v0 * 4.4 + 22 + Math.random() * 14, c = Math.floor(cs / CH), l = g.chunks.get(c); if (!l || g.P?.ramp && cs > g.P.ramp.s - 4 && cs < g.P.ramp.e + 4 || cs > g.L - 36 || cs > s + this.view * .9 || stretch(g, c)) return;
     for (const o of g.obs) { if (o.t === 'none' || o.fly) continue; const m = Math.abs(o.v || 0) * 7.5 + (o.v ? 4 : 0) + (o.tv || 0) * 6; if (o.s + (o.d || 1) + m > cs - 3.5 && o.s - (o.d || 1) - m < cs + 3.5) return; }
     const sd = Math.random() < .5 ? 1 : -1; if (!this.strip(g, sd, 4.85, cs - 1.6, cs + 1.6) || !this.strip(g, -sd, 4.85, cs - 1.6, cs + 1.6)) return;

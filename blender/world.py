@@ -1109,8 +1109,8 @@ def foodtruck_(n='foodtruck', seed=1):
     k.slab(-1.35, 1.35, -1.075, -1.04, 1.38, 2.36, BLK); k.slab(-1.3, 1.3, -1.078, -1.06, 1.42, 2.32, WARM); [k.slab(-1.2, 1.2, -1.1, -1.06, z, z + .03, X('planks', '#a87443')) for z in (1.72, 2.02)]; [k.lathe([(.05, 0), (.05, .13), (.03, .16), (0, .17)], (-1.1 + i * .17, -1.13, 1.75), P(choose(k.rng, MURAL), .5), 8) for i in range(6)]; k.slab(-1.3, 1.3, -1.42, -1.06, 1.34, 1.4, St('#c9ced6', .3, .9)); k.M = k.M @ T(0, -1.0, 0); canopy(k, 0, 2.56, 2.8, 1.1, '#ffd83b', '#ffffff'); sitter(k, .5, -.14, 1.3, '#ffffff', legs=False, cap='#f4f1e8'); [k.lathe([(.09, 0), (.1, .05), (0, .05)], (x, -.34, 1.4), P('#f7f3e3'), 9) for x in (-.9, -.6, -.3)]; k.M = T(0, .4, 0) @ R(0, 0, 90); k.panel(2.6, .5, (0, -1.09, 1.06), sign('truck'))
     k.M = Matrix.Identity(4); k.box((.7, .7, .3), (0, 1.2, 2.66), STEEL, b=.05); k.lathe([(.12, 0), (.12, .3), (.2, .32), (0, .46)], (-.5, 0, 2.52), STEEL, 10); return k
 
-def metro_(n, front):
-    k = new(n, 1000 + front); SL, PU, WH_ = St('#d3d8e0', .22, .7), St('#6a2fa0', .3), St('#f4f5f8', .3); L, w = 12., 1.2; y0 = -L / 2 + (1.5 if front else .06); GL_ = G('#2a3a46')
+def metro_(n, front, col='#6a2fa0'):
+    k = new(n, 1000 + front); SL, PU, WH_ = St('#d3d8e0', .22, .7), St(col, .3), St('#f4f5f8', .3); L, w = 12., 1.2; y0 = -L / 2 + (1.5 if front else .06); GL_ = G('#2a3a46')
     if front:
         k.loft([(-6.0, .68, .66, 0, 1.72, 3), (-5.86, 1.0, 1.04, 0, 1.84, 3.4), (-5.3, w, 1.32, 0, 1.98, 4.6), (-4.5, w, 1.38, 0, 2.02, 6)], WH_, 40, 3, M=SWP); k.box((1.8, .16, 1.06), (0, -5.86, 2.34), St('#16212a', .04, .4), (-13, 0, 0), b=.06, seg=2, taper=.9); k.loft([(-5.99, .72, .16, 0, 1.36, 3), (-5.84, 1.03, .2, 0, 1.36, 3.4), (-5.3, 1.225, .2, 0, 1.36, 5), (-4.5, 1.21, .2, 0, 1.36, 6)], PU, 30, 3, M=SWP); [(k.box((.36, .08, .11), (s * .66, -5.97, 1.62), HEAD_, b=.04), k.box((.3, .06, .05), (s * .66, -5.97, 1.12), TAIL_, b=.02), k.tube([(s * .1, -6.04, 1.84), (s * .5, -5.94, 2.3)], .012, BLK, 5)) for s in (-1, 1)]; k.panel(1.1, .2, (0, -5.83, 3.0), St('#ffffff', mat='sign', rect=SG['busmkt']), tilt=-16); k.box((.5, .3, .3), (0, -6.0, .72), BLK, b=.06)
     k.loft([(y0, w, 1.38, 0, 2.02, 6), (6.0 - .06, w, 1.38, 0, 2.02, 6)], SL, 30, 1, M=SWP); doors = (-2.6, .6, 3.8) if front else (-4, 0, 4)
@@ -1875,6 +1875,82 @@ def roofs():
     for x, y, z, w, h, a, c in ((-.5, 0, 0, .84, .44, 3, CB), (.46, .02, 0, .86, .4, -4, X('planks', '#8a5a34')), (.0, 0, .43, .74, .3, 2, CB)): k.box((w, .66, h), (x, y, z + h / 2 + .02), c, (0, 0, a), b=.015); k.box((.09, .668, h + .004), (x, y, z + h / 2 + .02), P('#e8d2a0', .3), (0, 0, a))
     rope(k, .9, .44, .74); k.slab(-.98, .98, -.44, .44, 0, .03, STEEL); k.slab(-.3, .3, -.03, .03, .78, .82, AM)
 SETS['roofs'] = roofs
+
+# ---------------------------------------------------------------- 27. The Green Line under the old city: Majestic, Chickpete, KR Market.
+def under():
+    GRN, DGR, YEL, LED, GLO = P('#12934a', .4), P('#0b5a30', .45), P('#ffcf1a', .55), St('#eafaff', e=3.2, night=True), St('#5dffa8', e=2.6, night=True)
+    FLR, FL2, CEI, WAL, CON, DRK, STL = St('#c3c8c6', .16, .05), St('#a9b0ad', .2, .05), P('#e9ece9', .7), X('panel', '#eef1ec'), X('concrete', '#8f9592'), P('#2a2f31', .8), St('#aeb6ba', .25, .85)
+    A_ = lambda s, a, b: (min(s * a, s * b), max(s * a, s * b))
+    def quad(k, p, st): k.commit(p, [(0, 1, 2, 3)], st)
+    def shell(k, w, h, wall, L=10.): [k.slab(*A_(s, w, w + .3), -L, L, 0, h, wall) for s in (-1, 1)]; k.slab(-w - .3, w + .3, -L, L, h, h + .25, CEI)
+    def lamps(k, xs, z, n=4, w=.09, L=20.): [(k.slab(x - w, x + w, -L / 2 + i * L / n + .4, -L / 2 + (i + 1) * L / n - .4, z - .05, z, LED), k.slab(x - w - .05, x + w + .05, -L / 2 + i * L / n + .3, -L / 2 + (i + 1) * L / n - .3, z, z + .07, STL)) for x in xs for i in range(n)]
+    def rails(k, z=0.):
+        for l in (-2.4, 0, 2.4): [k.slab(l + s * .72 - .035, l + s * .72 + .035, -10, 10, z, z + .13, STEEL) for s in (-1, 1)]; [k.slab(l - 1.02, l + 1.02, y - .13, y + .13, z, z + .045, P('#6d716e', .85)) for y in np.arange(-9.6, 10, .8)]
+    # the way down from the street
+    k = new('ug_entry', 2701); ST_ = X('ashlar', '#d9d2c0')
+    [k.slab(*A_(s, 4.9, 12.5), 0, 1.2, 0, 8.6, ST_) for s in (-1, 1)]; k.slab(-4.9, 4.9, 0, 1.2, 5.3, 8.6, ST_); k.slab(-12.8, 12.8, -.2, 1.4, 8.6, 9., CON); [k.slab(*A_(s, 4.75, 5.05), -.12, 1.3, 0, 5.4, GRN) for s in (-1, 1)]; k.slab(-5.05, 5.05, -.12, 1.3, 5.2, 5.5, GRN)
+    k.slab(-6.4, 6.4, -4.2, 0, 5.62, 5.78, G('#9fc7bd')); [k.bar((x, -4.2, 5.6), (x, 0, 5.9), .05, STL) for x in np.arange(-6.4, 6.5, 1.6)]; [k.bar((-6.4, y, 5.6), (6.4, y, 5.6), .05, STL) for y in (-4.2, -2.1)]; [k.lathe([(.2, 0), (.2, .1), (.1, .3), (.09, 5.6)], (s * 6.1, -3.9, 0), STL, 14) for s in (-1, 1)]
+    k.slab(-6.4, 6.4, -4.24, -4.18, 5.5, 5.62, GLO); sgn(k, 's_tube', 5.6, (0, -.12, 7.1), back=DGR); [k.slab(*A_(s, 6.6, 11.6), -.06, 0, 1.2, 4.6, WD2 if False else GRN) for s in (-1, 1)]; [k.slab(*A_(s, 6.8, 11.4), -.1, -.05, 1.4, 4.4, St('#ffe9b0', .3, e=.7, night=True)) for s in (-1, 1)]; [k.bar((s * (6.8 + i * .92), -.12, 1.4), (s * (6.8 + i * .92), -.12, 4.4), .035, STL) for s in (-1, 1) for i in range(6)]
+    for s in (-1, 1): k.slab(*A_(s, 5.4, 7.4), -3.4, -2.6, 0, .5, X('planks', '#8a5a34')); k.leaves((s * 9.6, -1.2, .9), (1.6, .5, .7), 90, .2, ['#3f8f3a', '#57a043', '#8ccf5a'], .3, .7); k.slab(*A_(s, 8, 11.2), -1.7, -.7, 0, .5, CON); k.cyl(.5, .12, (s * 8.6, -.2, 6.6), GRN, 28, (90, 0, 0)); k.torus(.36, .06, (s * 8.6, -.3, 6.6), St('#ffffff', .4, e=1.2, night=True), 24, 6, (90, 0, 0))
+    # stairs: every tread climbs a little in the model, because the road itself falls away underneath
+    k = new('ug_stairs', 2702); n = 40; q = .5; r = .0875
+    for i in range(n): y = -10 + i * q; k.commit([(-3.75, y, 0), (3.75, y, 0), (3.75, y + q, r), (-3.75, y + q, r)], [(0, 1, 2, 3)], FLR if i % 2 else FL2); k.commit([(-3.75, y + q, 0), (3.75, y + q, 0), (3.75, y + q, r), (-3.75, y + q, r)], [(0, 1, 2, 3), (3, 2, 1, 0)], P('#6d7472', .7)); k.commit([(-3.75, y + q - .06, r + .004), (3.75, y + q - .06, r + .004), (3.75, y + q, r + .006), (-3.75, y + q, r + .006)], [(0, 1, 2, 3)], YEL)
+    for s in (-1, 1):
+        k.slab(*A_(s, 3.75, 5.4), -10, 10, 0, .5, STL); [k.slab(*A_(s, 4.05, 5.05), -10 + j * .4, -9.72 + j * .4, .5, .56, DRK) for j in range(50)]; [(k.slab(*A_(s, x, x + .05), -10, 10, .5, 1.25, G('#a8cfc4')), k.tube([(s * (x + .025), y, 1.3) for y in (-10, 0, 10)], .055, BLK, 8), k.slab(*A_(s, x - .01, x + .06), -10, 10, .52, .57, GLO)) for x in (3.82, 5.18)]
+    shell(k, 5.4, 6., WAL); [k.slab(*A_(s, 5.36, 5.41), -10, 10, 2.3, 2.75, GRN) for s in (-1, 1)]; [k.slab(*A_(s, 5.33, 5.4), -10, 10, z, z + .05, STL) for s in (-1, 1) for z in (1.6, 3.4)]; lamps(k, (-2.6, 2.6), 5.95)
+    for i, nm in enumerate(('b_coffee', 'b_silk', 'b_dosa', 'b_robot')): s = -1 if i % 2 else 1; sgn(k, nm, 2.3, (s * 5.28, -7 + i * 4.6, 4.3), -90 if s > 0 else 90, back=STL)
+    # ticket hall
+    for v in range(2):
+        k = new(f'ug_hall{v + 1}', 2703 + v); [quad(k, [(x, y, 0), (x + 2.5, y, 0), (x + 2.5, y + 2.5, 0), (x, y + 2.5, 0)], FLR if (i + j) % 2 else FL2) for i, x in enumerate(np.arange(-10, 10, 2.5)) for j, y in enumerate(np.arange(-10, 10, 2.5))]; shell(k, 10, 5.8, WAL)
+        for x in (-.15,): [k.slab(q - .15, q + .15, -10, 10, .002, .02, YEL) for q in (-3.9, 3.9)]
+        [k.slab(-10, 10, y - .06, y + .06, 5.35, 5.8, P('#d8e2dc', .6)) for y in np.arange(-9.5, 10, 1.)]; lamps(k, (-6.6, -2.3, 2.3, 6.6), 5.36, 5); [k.slab(*A_(s, 9.94, 10.), -10, 10, 2.9, 3.4, GRN) for s in (-1, 1)]
+        for s in (-1, 1):
+            for y in (-5, 5): k.lathe([(.5, 0), (.5, .3), (.36, .36), (.34, 4.6), (.62, 5.4), (.62, 5.8)], (s * 6., y, 0), P('#f4f6f3', .3), 24); k.lathe([(.365, 0), (.365, .5)], (s * 6., y, 2.2), GRN, 24, cap=False); k.torus(.4, .03, (s * 6., y, 2.74), GLO, 24, 6)
+            for j, y in enumerate((-7.4, -5.9, 2.6, 4.1)):
+                if (s > 0) == (v == 0): M = T(s * 9.55, y, 0) @ R(0, 0, 90 if s < 0 else -90); k.box((1., .8, 2.), (0, 0, 1.), P('#f1f4f1', .35), M=M, b=.05); k.box((.94, .06, .5), (0, -.41, 1.72), GRN, M=M); k.box((.5, .05, .42), (-.1, -.42, 1.2), St('#7fe8ff', .2, e=1.7, night=True), (-12, 0, 0), M=M); [k.box((.16, .04, .1), (.32, -.42, z), DRK, M=M) for z in (1.3, 1.1, .8)]
+                else: sgn(k, ('b_silk', 'b_rain', 'b_startup', 'b_coffee')[j], 2.6, (s * 9.9, y, 4.45 if False else 1.75), -90 if s > 0 else 90, back=STL)
+            if (s > 0) != (v == 0): k.slab(*A_(s, 8.7, 9.7), -2, 1., 0, 1.05, X('planks', '#8a5a34')); k.slab(*A_(s, 8.6, 9.8), -2.1, 1.1, 1.05, 1.12, STL); k.box((.06, 2.6, .5), (s * 8.62, -.5, 2.5), GLO); [k.bar((s * 8.62, y, 2.7), (s * 8.62, y, 5.4), .02, STL) for y in (-1.6, .6)]
+    # a wall with an arch between two parts
+    k = new('ug_mouth', 2705); m = 22; ar = [(4.75 * cos(pi * i / m), 4.4 + 2.3 * sin(pi * i / m)) for i in range(m + 1)]; tp = [(4.75 - 9.5 * i / m, 8.7) for i in range(m + 1)]; [k.slab(*A_(s, 4.75, 11.), -.35, .35, 0, 8.7, CON) for s in (-1, 1)]
+    for y, f in ((-.35, 0), (.35, 1)): k.commit([(x, y, z) for x, z in ar + tp], [((i, m + 1 + i, m + 2 + i, i + 1) if not f else (i + 1, m + 2 + i, m + 1 + i, i)) for i in range(m)], CON)
+    k.commit([(x, -.35, z) for x, z in ar] + [(x, .35, z) for x, z in ar], [(i, i + 1, m + 2 + i, m + 1 + i) for i in range(m)] + [(m + 1 + i, m + 2 + i, i + 1, i) for i in range(m)], GRN); [k.slab(*A_(s, 4.7, 4.95), -.42, .42, 0, 4.4, GRN) for s in (-1, 1)]; k.tube([(x * .985, -.4, z * .99) for x, z in ar], .05, GLO, 6)
+    # a station: three tracks between two platforms
+    for v in range(2):
+        k = new(f'ug_plat{v + 1}', 2706 + v); quad(k, [(-4.3, -10, 0), (4.3, -10, 0), (4.3, 10, 0), (-4.3, 10, 0)], X('concrete', '#767c7a')); rails(k)
+        for s in (-1, 1):
+            k.slab(*A_(s, 4.3, 10.6), -10, 10, .78, 1., FLR); k.slab(*A_(s, 4.75, 10.6), -10, 10, 0, .78, DRK); k.slab(*A_(s, 4.28, 4.46), -10, 10, .8, 1.012, P('#ffffff', .5)); k.slab(*A_(s, 4.62, 5.), -10, 10, 1., 1.02, YEL); k.slab(*A_(s, 4.5, 4.56), -10, 10, .62, .68, GLO); [k.slab(*A_(s, 6.2 + i * 1.5, 6.24 + i * 1.5), -10, 10, 1., 1.006, STL) for i in range(3)]
+            k.slab(*A_(s, 10.6, 10.9), -10, 10, 0, 7.8, WAL); k.slab(*A_(s, 10.52, 10.6), -10, 10, 1., 1.5, DGR); k.slab(*A_(s, 10.52, 10.6), -10, 10, 4.3, 4.8, GRN); k.slab(*A_(s, 10.5, 10.53), -10, 10, 4.5, 4.58, P('#ffffff', .4)); [k.cyl(.13, .04, (s * 10.5, y, 4.54), P('#ffffff', .4), 14, (0, 90, 0)) for y in np.arange(-8, 9, 4)]
+            for y in (-5, 5): k.lathe([(.42, 0), (.42, .2), (.31, .28), (.3, 4.6), (.52, 5.7), (1.3, 6.5)], (s * 7., y, 1.), P('#eef2ee', .3), 24); k.lathe([(.315, 0), (.315, .8)], (s * 7., y, 2.6), GRN, 24, cap=False)
+            for i, y in enumerate((-7.5, 0, 7.5)): nm = ('b_rain', 'b_dosa', 'b_startup', 'b_robot', 'b_silk', 'b_coffee')[(i + v * 3 + (s > 0) * 2) % 6]; sgn(k, nm, 3., (s * 10.42, y, 2.95), -90 if s > 0 else 90, back=STL)
+            y = 1.5 if v else -1.5; k.slab(*A_(s, 9.4, 9.95), y - 1.2, y + 1.2, 1.42, 1.5, STL); [k.slab(*A_(s, 9.5, 9.85), y + e - .05, y + e + .05, 1., 1.42, STL) for e in (-1, 1)]; k.slab(*A_(s, 9.9, 9.96), y - 1.2, y + 1.2, 1.6, 2., GRN)
+            k.box((.12, 1.9, .5), (s * 6., (4 if v else -4), 4.7), DRK, b=.03); [k.box((.03, 1.7, .34), (s * 6. + e * .07, (4 if v else -4), 4.7), St('#ffb52e', .4, e=1.5, night=True)) for e in (-1, 1)]; [k.bar((s * 6., (4 if v else -4) + e, 4.95), (s * 6., (4 if v else -4) + e, 7.2), .025, STL) for e in (-.7, .7)]
+        m = 16; pr = [(-10.9 + 21.8 * i / m, 7.2 + 1.1 * sin(pi * i / m)) for i in range(m + 1)]; [k.commit([(a[0], -10, a[1]), (b[0], -10, b[1]), (b[0], 10, b[1]), (a[0], 10, a[1])], [(3, 2, 1, 0), (0, 1, 2, 3)], CEI) for a, b in zip(pr, pr[1:])]; [k.tube([(x, y, z - .05) for x, z in pr], .07, GRN, 6) for y in (-7.5, -2.5, 2.5, 7.5)]; lamps(k, (-5.4, 0, 5.4), 7.1, 4, .12)
+    for n, sg, w in (('ug_bmaj', 'ug_maj', 4.2), ('ug_bckp', 'ug_ckp', 4.4), ('ug_bkrm', 'ug_krm', 4.2)): k = new(n, 2710); sgn(k, sg, w, (0, -.05, 0), back=DGR); sgn(k, sg, w, (0, .05, 0), 180, back=DGR); [k.bar((x, 0, .5), (x, 0, 1.6), .03, STL) for x in (-1.5, 1.5)]
+    k = new('ug_bexit', 2711); sgn(k, 'ug_exit', 3., (0, -.05, 0), back=BLK); [k.bar((x, 0, .4), (x, 0, 1.6), .03, STL) for x in (-1.1, 1.1)]
+    # the tunnel
+    for v in range(2):
+        k = new(f'ug_tun{v + 1}', 2712 + v); m = 18; W_, z0, hh = 5.9, 3.6, 4.5; pr = [(W_, 0)] + [(W_ * cos(pi * i / m), z0 + hh * sin(pi * i / m)) for i in range(m + 1)] + [(-W_, 0)]; quad(k, [(-W_, -10, 0), (W_, -10, 0), (W_, 10, 0), (-W_, 10, 0)], X('concrete', '#6f7573')); rails(k)
+        for j in range(5):
+            y0, y1 = -10 + j * 4, -6 + j * 4; [k.commit([(a[0], y0, a[1]), (b[0], y0, b[1]), (b[0], y1, b[1]), (a[0], y1, a[1])], [(0, 1, 2, 3)], CON, uvs=[[(i * 1.1, y0), (i * 1.1 + 1.1, y0), (i * 1.1 + 1.1, y1), (i * 1.1, y1)]]) for i, (a, b) in enumerate(zip(pr, pr[1:]))]; k.tube([(x * .985, y0 + .04, max(.02, z * .99)) for x, z in pr], .1, P('#7d8482', .8), 6)
+        for s in (-1, 1):
+            [k.tube([(s * 5.72, y, z - .03 * (1 if y % 4 else 0)) for y in np.arange(-10, 10.1, 2)], rr, c, 6, cap=False) for z, rr, c in ((2.2, .06, BLK), (2.42, .045, P('#1f4f8a')), (2.6, .05, BLK), (2.8, .035, P('#b3261e')))]; [k.box((.3, .06, .9), (s * 5.72, y, 2.5), STL) for y in np.arange(-8, 9, 4)]
+            [(k.box((.1, 1.5, .1), (s * 5.42, y, 3.9), LED), k.box((.2, 1.7, .08), (s * 5.5, y, 4.), STL)) for y in ((-7.5, -2.5, 2.5, 7.5) if s > 0 else (-5, 0, 5, 10 - .8))]
+        k.slab(4.5, 5.9, -10, 10, 0, .7, CON); k.slab(4.46, 4.52, -10, 10, .62, .7, YEL); [k.bar((4.7, y, .7), (4.7, y, 1.7), .03, YEL) for y in np.arange(-10, 10, 2)]; [k.bar((4.7, -10, z), (4.7, 10, z), .025, YEL) for z in (1.25, 1.7)]
+        if v: k.slab(-5.8, -5.3, -.7, .7, 0, 2.2, P('#d8d3c4', .6)); k.slab(-5.3, -5.27, -.55, .55, .3, 2., GRN); k.sph(.09, (-5.24, 0, 2.4), GLO, 10); sgn(k, 'ug_exit', 1.5, (-5.2, 3.2, 2.0), 90)
+        else: k.bar((-5.2, 4, 0), (-5.2, 4, 3.1), .05, STL); k.box((.32, .26, .8), (-5.2, 3.9, 3.3), BLK, b=.04); [k.cyl(.1, .03, (-5.2, 3.75, z), St(c, e=e), 14, (90, 0, 0)) for z, c, e in ((3.52, '#5a1410', .1), (3.12, '#38ff8a', 3.))]
+    # things in the way
+    for op in (0, 1):
+        k = new(f'ug_gate{op}', 2714 + op); BD = P('#eef2ee', .3)
+        for s in (-1, 1): k.box((.26, 1.7, 1.), (s * 1.2, 0, .5), BD, b=.07, seg=2); k.slab(s * 1.2 - .135, s * 1.2 + .135, -.6, .6, .5, .56, GRN); k.box((.2, .34, .03), (s * 1.2, -.55, 1.02), BLK, b=.01); k.box((.14, .22, .02), (s * 1.2, -.55, 1.04), St('#38ff8a' if op else '#ff3b30', .3, e=2.4)); k.cyl(.075, .02, (s * 1.2, -.86, .74), St('#38ff8a' if op else '#ff3b30', .3, e=3.), 14, (90, 0, 0))
+        [k.box((.86, .05, .62), (s * .62, 0, .66), St('#ff6a5a', .2, e=.9), b=.02) for s in (-1, 1)] if not op else [k.box((.05, .5, .62), (s * 1.04, .2, .66), St('#7dffb4', .2, e=.5), b=.02) for s in (-1, 1)]
+        if op: k.commit([(-.34, -.9, .015), (.34, -.9, .015), (0, .1, .015)], [(0, 1, 2)], St('#38ff8a', .4, e=2.)); k.slab(-.12, .12, -1.8, -.9, .01, .015, St('#38ff8a', .4, e=2.))
+    k = new('ug_slab', 2716); k.slab(-1.15, 1.95, -5, 5, .8, 1., FLR); k.slab(-1.05, 1.95, -5, 5, 0, .8, X('panel', '#8d9693')); k.slab(-1.17, -1., -5, 5, .82, 1.012, P('#ffffff', .5)); k.slab(-.9, -.6, -5, 5, 1., 1.015, YEL); k.slab(-1.09, -1.05, -5, 5, .5, .58, GLO); [k.slab(-1.08, -1.05, y - .04, y + .04, 0, .8, STL) for y in np.arange(-4.5, 5, 1.5)]
+    k = new('ug_ramp', 2717); [k.commit([(-1.12, -2 + i * .5, i * .125), (1.95, -2 + i * .5, i * .125), (1.95, -1.5 + i * .5, i * .125 + .125), (-1.12, -1.5 + i * .5, i * .125 + .125)], [(0, 1, 2, 3)], [YEL, P('#23272a', .6)][i % 2]) for i in range(8)]; [k.commit([(x, -2, 0), (x, 2, 1.), (x, 2, 0)], [(0, 1, 2), (2, 1, 0)], STL) for x in (-1.12, 1.95)]; [k.commit([(x - .3, y, z), (x + .3, y, z), (x, y + .5, z + .125)], [(0, 1, 2)], St('#5dffa8', e=2.4)) for x, y, z in ((0, -1.4, .16), (0, -.4, .41), (0, .6, .66))]
+    k = new('ug_drum', 2718); WD_ = X('planks', '#a87443'); [k.cyl(.82, .1, (x, 0, .84), WD_, 26, (0, 90, 0)) for x in (-.62, .62)]; k.cyl(.56, 1.1, (0, 0, .84), P('#1b1d21', .5), 24, (0, 90, 0)); [k.torus(.57, .035, (x, 0, .84), P('#24282d', .45), 24, 5, (0, 90, 0)) for x in np.arange(-.5, .55, .09)]; [k.box((.2, .3, .16), (x, y, .08), YEL, b=.02) for x in (-.62, .62) for y in (-.6, .6)]; k.slab(-.68, .68, -.86, -.83, 1.2, 1.42, St('#ffab2e', e=2.))
+    k = new('ug_cart', 2719); k.slab(-.95, .95, -1.3, 1.3, .42, .56, YEL); [k.cyl(.22, .09, (s * .74, y, .25), IRON, 16, (0, 90, 0)) for s in (-1, 1) for y in (-.85, .85)]; k.box((.8, .7, .6), (-.42, .55, .86), P('#c2371f', .5), b=.03); k.box((.7, 1., .45), (.45, .5, .78), P('#1769aa', .5), b=.03); [k.lathe([(.16, 0), (.17, .02), (.1, .36), (.04, .4)], (x, -.7, .56), P('#ff7a1e', .6), 14) for x in (-.6, 0)]; [k.bar((s * .9, -1.25, .5), (s * .9, -1.25, 1.55), .035, STL) for s in (-1, 1)]; k.bar((-.9, -1.25, 1.55), (.9, -1.25, 1.55), .035, STL); k.slab(-.92, .92, -1.29, -1.26, 1.16, 1.34, St('#ffab2e', e=2.)); k.sph(.1, (.75, 1.1, 1.15), St('#ff8a1e', e=3.), 10)
+    k = new('sgn_tube', 2720); sgn(k, 's_tube', 3.9, (0, -.06, .0), back=P('#0b7a3b', .5))
+    metro_('ug_front', True, '#12934a'); metro_('ug_mid', False, '#12934a')
+SETS['under'] = under
 
 # =============================================================================================== LAST. BUILD
 def main():

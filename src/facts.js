@@ -5,6 +5,7 @@ export const FACTS = {
   market: ['KR Market', 'The market opened in 1921 and took the name Krishnarajendra Market in 1946. The flower sellers start long before sunrise.'],
   basava: ['The Bull Temple', 'Its bull, Nandi, is carved from a single rock. The groundnut fair, Kadalekai Parishe, fills these streets every year.'],
   majestic: ['The City Station', 'It is named after Sangolli Rayanna, a freedom fighter from Belagavi district.'],
+  tube: ['Green Line', 'Three of its stations lie under the old city: Majestic, Chickpete and KR Market. This part opened in June 2017.'],
   metro: ['Namma Metro', 'The first trains ran in October 2011, between Baiyappanahalli and MG Road. Namma means our.'],
   hebbal: ['Bangalore Palace', 'Wooden towers and arched windows make it look like an English castle. It belongs to the royal family of Mysuru.'],
   ulsoor: ['Someshwara Temple', 'It is one of the oldest temples in the city, begun by the Cholas and enlarged by the family of Kempe Gowda.'],

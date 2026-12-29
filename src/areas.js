@@ -1,3 +1,4 @@
+import { WAYS } from './tube.js';
 // Where everything is. Bengaluru areas connect only to true neighbours or by a real Namma Metro line,
 // and the three highways leave from the correct side of the city and pass the towns in order.
 const B = 'Bengaluru';
@@ -6,7 +7,7 @@ export const ZONES = {
   mg: { name: 'MG Road', city: B, kn: 'ಎಂ.ಜಿ. ರಸ್ತೆ', ground: 'g_mg' }, church: { name: 'Church Street', city: B, kn: 'ಚರ್ಚ್ ಸ್ಟ್ರೀಟ್', ground: 'g_church' }, park: { name: 'Cubbon Park', city: B, kn: 'ಕಬ್ಬನ್ ಉದ್ಯಾನ', ground: 'g_park' },
   market: { name: 'KR Market', city: B, kn: 'ಕೆ.ಆರ್. ಮಾರುಕಟ್ಟೆ', ground: 'g_market' }, majestic: { name: 'Majestic', city: B, kn: 'ಮೆಜೆಸ್ಟಿಕ್', ground: 'g_maj' }, malles: { name: 'Malleshwaram', city: B, kn: 'ಮಲ್ಲೇಶ್ವರಂ', ground: 'g_old' },
   basava: { name: 'Basavanagudi', city: B, kn: 'ಬಸವನಗುಡಿ', ground: 'g_old' }, lalbagh: { name: 'Lalbagh', city: B, kn: 'ಲಾಲ್‌ಬಾಗ್', ground: 'g_park' }, koram: { name: 'Koramangala', city: B, kn: 'ಕೋರಮಂಗಲ', ground: 'g_old' },
-  indira: { name: 'Indiranagar', city: B, kn: 'ಇಂದಿರಾನಗರ', ground: 'g_mg' }, silk: { name: 'Silk Board', city: B, kn: 'ಸಿಲ್ಕ್ ಬೋರ್ಡ್', ground: 'g_tech' }, tech: { name: 'Outer Ring Road', city: B, kn: 'ಹೊರ ವರ್ತುಲ ರಸ್ತೆ', ground: 'g_tech' }, metro: { name: 'Namma Metro', city: B, kn: 'ನಮ್ಮ ಮೆಟ್ರೋ', ground: 'g_metro' },
+  indira: { name: 'Indiranagar', city: B, kn: 'ಇಂದಿರಾನಗರ', ground: 'g_mg' }, silk: { name: 'Silk Board', city: B, kn: 'ಸಿಲ್ಕ್ ಬೋರ್ಡ್', ground: 'g_tech' }, tech: { name: 'Outer Ring Road', city: B, kn: 'ಹೊರ ವರ್ತುಲ ರಸ್ತೆ', ground: 'g_tech' }, metro: { name: 'Namma Metro', city: B, kn: 'ನಮ್ಮ ಮೆಟ್ರೋ', ground: 'g_metro' }, tube: { name: 'Green Line', city: B, kn: 'ಹಸಿರು ಮಾರ್ಗ', ground: 'g_mg' },
   hebbal: { name: 'Hebbal', city: B, kn: 'ಹೆಬ್ಬಾಳ', ground: 'g_tech' }, kia: { name: 'Kempegowda Airport', city: B, kn: 'ಕೆಂಪೇಗೌಡ ವಿಮಾನ ನಿಲ್ದಾಣ', ground: 'g_tech' }, white: { name: 'Whitefield', city: B, kn: 'ವೈಟ್‌ಫೀಲ್ಡ್', ground: 'g_mg' }, yesh: { name: 'Yeshwanthpur', city: B, kn: 'ಯಶವಂತಪುರ', ground: 'g_old' },
   jaya: { name: 'Jayanagar', city: B, kn: 'ಜಯನಗರ', ground: 'g_old' }, ecity: { name: 'Electronic City', city: B, kn: 'ಎಲೆಕ್ಟ್ರಾನಿಕ್ ಸಿಟಿ', ground: 'g_tech' }, hsr: { name: 'HSR Layout', city: B, kn: 'ಎಚ್.ಎಸ್.ಆರ್. ಲೇಔಟ್', ground: 'g_old' }, banner: { name: 'Bannerghatta', city: B, kn: 'ಬನ್ನೇರುಘಟ್ಟ', ground: 'g_park' },
   ulsoor: { name: 'Ulsoor', city: B, kn: 'ಹಲಸೂರು', ground: 'g_mg' }, raja: { name: 'Rajajinagar', city: B, kn: 'ರಾಜಾಜಿನಗರ', ground: 'g_old' }, gully: { name: 'Side Street', city: B, kn: 'ಸಣ್ಣ ಓಣಿ', ground: 'g_old' }, bell: { name: 'Bellandur', city: B, kn: 'ಬೆಳ್ಳಂದೂರು', ground: 'g_tech' }, jp: { name: 'JP Nagar', city: B, kn: 'ಜೆ.ಪಿ. ನಗರ', ground: 'g_old' },
@@ -37,7 +38,7 @@ export const FREE = new Set();
 export const FARE = (z) => z === 'mg' || GATEWAY.includes(z) || FREE.has(z) ? 0 : AWAY.includes(z) ? 150 : ROADS.includes(z) ? 100 : 50;
 export const HOME = ['mg', 'church', 'park', 'market', 'majestic', 'malles', 'basava', 'lalbagh', 'koram', 'indira', 'silk', 'tech', 'metro', 'hebbal', 'kia', 'white', 'yesh', 'jaya', 'ecity', 'hsr', 'banner', 'ulsoor', 'raja', 'bell', 'jp'], AWAY = ['nandi', 'kol', 'mysuru', 'mad', 'ckm', 'jog', 'mlr', 'udu', 'mur', 'gok', 'kar', 'hampi', 'bad', 'hub', 'dwd', 'bel', 'vij', 'klb', 'bid'], ROADS = Object.keys(ZONES).filter((k) => ZONES[k].road);
 export const isRoad = (z) => !!ZONES[z].road;
-const NEAR = { mg: ['church', 'park', 'ulsoor', 'indira', 'metro'], church: ['mg', 'park'], park: ['mg', 'church', 'market', 'majestic', 'metro'], market: ['majestic', 'basava', 'lalbagh', 'park', 'metro', 'ram'], majestic: ['market', 'malles', 'park', 'raja', 'metro'], malles: ['majestic', 'yesh', 'raja', 'hebbal', 'metro', 'nel'], basava: ['lalbagh', 'market', 'jaya', 'metro'], lalbagh: ['basava', 'market', 'koram', 'jaya', 'metro'], koram: ['indira', 'silk', 'lalbagh', 'jaya', 'hsr'], indira: ['ulsoor', 'mg', 'koram', 'tech', 'white', 'metro'], silk: ['koram', 'bell', 'hsr', 'ecity', 'metro'], tech: ['bell', 'indira', 'white', 'hebbal'],
+const NEAR = { mg: ['church', 'park', 'ulsoor', 'indira', 'metro'], church: ['mg', 'park'], park: ['mg', 'church', 'market', 'majestic', 'metro'], market: ['majestic', 'basava', 'lalbagh', 'park', 'metro', 'tube', 'ram'], majestic: ['market', 'malles', 'park', 'raja', 'metro', 'tube'], malles: ['majestic', 'yesh', 'raja', 'hebbal', 'metro', 'nel'], basava: ['lalbagh', 'market', 'jaya', 'metro'], lalbagh: ['basava', 'market', 'koram', 'jaya', 'metro'], koram: ['indira', 'silk', 'lalbagh', 'jaya', 'hsr'], indira: ['ulsoor', 'mg', 'koram', 'tech', 'white', 'metro'], silk: ['koram', 'bell', 'hsr', 'ecity', 'metro'], tech: ['bell', 'indira', 'white', 'hebbal'],
   hebbal: ['malles', 'yesh', 'tech', 'kia'], kia: ['hebbal'], white: ['tech', 'indira', 'metro'], yesh: ['malles', 'raja', 'hebbal', 'metro'], jaya: ['basava', 'lalbagh', 'koram', 'jp', 'metro'], hsr: ['koram', 'silk', 'bell', 'ecity'], ecity: ['silk', 'hsr', 'banner', 'metro'], banner: ['jp', 'ecity'], ulsoor: ['mg', 'indira', 'metro'], raja: ['malles', 'yesh', 'majestic', 'metro'], bell: ['tech', 'hsr', 'silk'], jp: ['jaya', 'banner', 'metro'] };
 // stations you can reach without a change, by the line you boarded
 const LINES = { Purple: ['majestic', 'park', 'mg', 'ulsoor', 'indira', 'white'], Green: ['yesh', 'raja', 'malles', 'majestic', 'market', 'basava', 'lalbagh', 'jaya', 'jp'], Yellow: ['silk', 'ecity'] };
@@ -87,6 +88,7 @@ export function ways(z, prev, back, trip) {
 }
 export const NEARBY = (z) => NEAR[z] || [];
 function near(z, prev) {
+  if (z === 'tube') return WAYS[prev] || WAYS.majestic;
   if (z === 'metro') { if (YL.includes(prev)) return [...YL.filter((k) => k !== prev), ...RV]; const l = Object.values(LINES).filter((a) => a.includes(prev)); const s = new Set((l.length ? l : [LINES.Purple]).flat()); s.delete(prev); if (RV.includes(prev)) for (const k of YL) s.add(k); return [...s]; } const o = NEAR[z].filter((k) => k !== prev); return o.length ? o : [...NEAR[z]];
 }
 export const line = (a, b) => YL.includes(a) && YL.includes(b) ? 'Yellow' : YL.includes(a) ? 'Yellow Line, then Green' : YL.includes(b) ? 'Green Line, then Yellow' : Object.keys(LINES).find((k) => LINES[k].includes(a) && LINES[k].includes(b));
@@ -109,6 +111,7 @@ export const ZOB = {
   mall: { jump: ['luggage', 'planter', 'barricade', 'planter'], slide: ['scaffold', 'garland'], block: ['kiosk', 'trolleys', 'kiosk'], long: [], move: [] },
   term: { jump: ['baggage', 'luggage', 'baggage', 'planter'], slide: ['scanarch', 'scanarch'], block: ['trolleys', 'kiosk', 'trolleys'], long: [], move: [] },
   mg: { jump: ['barricade', 'pothole', 'barricade', 'planter', 'dogsleep'], slide: ['boom', 'scaffold', 'garland'], block: ['cowlie', 'auto', 'jersey', 'hoardblock', 'kiosk', 'coconutcart', 'taxi', 'cow'], long: V_, move: ['auto', 'scooter', 'taxi'] },
+  tube: { jump: ['trackbox', 'luggage', 'barricade'], slide: ['pipe'], block: ['ug_cart', 'ug_drum'], long: ['metro_front'], move: ['metro_front'] },
   metro: { jump: ['trackbox', 'luggage', 'trackbox', 'barricade'], slide: ['pipe', 'boom', 'scaffold'], block: ['hoardblock', 'jersey'], long: ['metro_front'], move: ['metro_front'] },
   park: { jump: ['log', 'planter', 'dogsleep', 'log'], slide: ['branch', 'garland', 'boom'], block: ['cowlie', 'coconutcart', 'kiosk', 'cow', 'jersey'], long: ['bus', 'tanker'], move: ['scooter', 'auto'] },
   market: { jump: ['crates', 'sacks', 'pothole', 'dogsleep'], slide: ['laundry', 'garland', 'scaffold'], block: ['cowlie', 'dosacart', 'flowerstall', 'fruitstall', 'cow', 'auto', 'coconutcart'], long: ['tanker', 'bus2'], move: ['scooter', 'auto'] },
