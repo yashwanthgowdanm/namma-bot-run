@@ -1,9 +1,8 @@
 {
- "n": 40,
+ "n": 41,
  "date": "2026-12-28",
  "news": [
-  "New mode, Bengaluru Traffic: run on the roofs of a stop-and-go jam at Silk Board, Bellandur, Hebbal, Majestic and KR Market.",
-  "Hop from car to auto to bus top, slide under signals, cables and beams, and stay off the road. Two falls are forgiven."
+  "Bengaluru Traffic now gives you five lives."
  ],
  "before": {
   "13": [
@@ -148,6 +147,10 @@
   "39": [
    "Two players who run the same distance now share a draw.",
    "Kannada: Race is now simply called ಓಟ."
+  ],
+  "40": [
+   "New mode, Bengaluru Traffic: run on the roofs of a stop-and-go jam at Silk Board, Bellandur, Hebbal, Majestic and KR Market.",
+   "Hop from car to auto to bus top, slide under signals, cables and beams, and stay off the road."
   ]
  }
 }

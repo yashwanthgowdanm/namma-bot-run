@@ -2,7 +2,7 @@
  *  Every lane can be run from end to end on its own, whatever the others do, so there is always a way through. The lanes creep forward with the runner's own progress, so what will be under a beam when you get there is known when the road is laid. */
 const LANE = 2.4, STEP = 2, GRAV = 33, JUMP = 11.6, CLIMB = .72, LEDGE = 1.25, GRAB = .32, CLOSE = 1.3;   // CLOSE: bumper to bumper, a gap you run across
 /** The five spots in a ring along real roads: the Outer Ring Road, Ballari Road, the old city and Hosur Road. */
-export const SPOTS = ['silk', 'bell', 'hebbal', 'majestic', 'market'], FALLS = 3;
+export const SPOTS = ['silk', 'bell', 'hebbal', 'majestic', 'market'], LIVES = 5;
 /** Not wanted over the heads of people on roofs. */
 export const NOJAM = /^(f_)?(traffic|footbridge|stringlights|fl_stars|bunting|marigoldarch|garland|arch\w*)$/;
 const OVER = [['j_signal', 0], ['j_gantry', 0], ['j_beam', 0], ['j_cable', 0], ['j_branch', 0]], CARGO = ['j_bundles', 'j_ac', 'j_tanks', 'j_boxes'], TALL = ['bus', 'bus2', 'bus'];
@@ -97,13 +97,13 @@ export class Jam {
   }
 
   // ---------------------------------------------------------------- falls
-  /** Two falls are forgiven; the third is where Dabba is waiting. */
+  /** Five lives. The last fall is where Dabba is waiting. */
   fell(kind, o) {
-    const G = this.G, p = G.p, J = G.world.seg.jam; if (p.vt || G.state !== 'run') return; const free = kind === 'climb' || p.inv > 0; if (!free) { if (G.pw.shield > 0) { G.pw.shield = 0; G.endPower('shield'); G.snd.play('clatter'); G.ui.bonus('Shield Holds!'); } else this.falls++; G.combo = 0; G.run.clean = 0; G.shake = .34; G.kick.v -= 22; navigator.vibrate?.(40); G.R.body.hit(2.4, Math.random() * 2 - 1); G.snd.play('stumble'); G.snd.play('horn', { vol: .45, rate: 1.05 }); const left = FALLS - 1 - this.falls; if (left < 0) { p.vt = null; G.gfx.fx.fade = 1; G.crash(null, true, 'jam'); this.part(); return; } G.ui.big(left ? 'One Fall Left' : 'Last Chance', left ? 'ಇನ್ನೊಂದೇ ಅವಕಾಶ!' : 'ಕೊನೆಯ ಅವಕಾಶ!', 'warn'); }
+    const G = this.G, p = G.p, J = G.world.seg.jam; if (p.vt || G.state !== 'run') return; const free = kind === 'climb' || p.inv > 0; if (!free) { if (G.pw.shield > 0) { G.pw.shield = 0; G.endPower('shield'); G.snd.play('clatter'); G.ui.bonus('Shield Holds!'); } else this.falls++; G.combo = 0; G.run.clean = 0; G.shake = .34; G.kick.v -= 22; navigator.vibrate?.(40); G.R.body.hit(2.4, Math.random() * 2 - 1); G.snd.play('stumble'); G.snd.play('horn', { vol: .45, rate: 1.05 }); const left = LIVES - this.falls; if (left < 1) { p.vt = null; G.gfx.fx.fade = 1; G.crash(null, true, 'jam'); this.part(); return; } G.ui.big(left > 1 ? `${left} Lives Left` : 'Last Life', left > 1 ? '' : 'ಕೊನೆಯ ಅವಕಾಶ!', 'warn'); }
     G.v = Math.min(G.v, 8.5); if (kind === 'head' || kind === 'cargo') { p.inv = 1.3; p.vy = Math.min(p.vy, 0); if (p.st !== 'air') { p.st = 'run'; G.R.play('stumble', .06, { once: true, speed: 1.35, restart: true }); p.anim = .46; } return; }
     const to = o || this.inside(J, p.lane, p.s); if (!to) return; p.lane = to.lane; p.vt = { t: 0, d: free ? .62 : .95, s: p.s, x: p.x, y: p.y, o: to, free }; p.st = 'run'; p.vy = 0; p.slide = 0; if (!free) { G.R.play('roll', .06, { once: true, restart: true, speed: 1.5 }); G.puff(8); } p.anim = 1.2;
   }
-  /** The third fall: in a blink the drivers around have made room, so that Dabba can get through. */
+  /** The last fall: in a blink the drivers around have made room, so that Dabba can get through. */
   part() { const W = this.G.world, g = W.seg, s = this.G.p.s; g.obs = g.obs.filter((o) => { if (o.S === undefined || o.s + o.d < s - 26 || o.s - o.d > s + 17) return true; W.delOb(o); return false; }); for (let k = 0; k < 3; k++) if (g.jam) g.jam.v[k] = g.jam.v[k].filter((o) => g.obs.includes(o)); }
   /** Back up on to the next roof, with a push of steam. */
   vault(dt) {

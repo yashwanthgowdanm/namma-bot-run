@@ -97,19 +97,19 @@ The list is in your Passport.|ಪಟ್ಟಿ ನಿಮ್ಮ ಪಾಸ್‌ಪ
 Maddur Vada|ಮದ್ದೂರು ವಡೆ
 In # a train came early to Maddur station and the pakoras were not ready. Ramachandra Budhya flattened his dough into quick, crisp vadas instead, and passengers have asked for them ever since.|# ರಲ್ಲಿ ಮದ್ದೂರು ನಿಲ್ದಾಣಕ್ಕೆ ರೈಲು ಬೇಗ ಬಂತು, ಪಕೋಡ ಇನ್ನೂ ಸಿದ್ಧವಿರಲಿಲ್ಲ. ರಾಮಚಂದ್ರ ಬುಧ್ಯ ಹಿಟ್ಟನ್ನು ತಟ್ಟಿ ಗರಿಗರಿ ವಡೆ ಮಾಡಿದರು. ಅಂದಿನಿಂದ ಪ್ರಯಾಣಿಕರು ಅದನ್ನೇ ಕೇಳುತ್ತಾರೆ.
 Bengaluru Traffic|ಬೆಂಗಳೂರು ಟ್ರಾಫಿಕ್
-The jam is on, so take the roofs. Hop from car to auto to bus top, slide under what hangs low, and stay off the road. The third fall ends the run.|ಟ್ರಾಫಿಕ್ ಜಾಮ್ ಆಗಿದೆ, ಹಾಗಾಗಿ ಮೇಲಿನ ದಾರಿ ಹಿಡಿಯಿರಿ. ಕಾರಿನಿಂದ ಆಟೋಗೆ, ಆಟೋದಿಂದ ಬಸ್ಸಿನ ಮೇಲೆ ಜಿಗಿಯಿರಿ. ತಲೆಗೆ ತಾಗುವುದರ ಕೆಳಗೆ ಜಾರಿ. ಮೂರನೇ ಸಲ ಬಿದ್ದರೆ ಓಟ ಮುಗಿಯುತ್ತದೆ.
-Falls Left|ಉಳಿದ ಅವಕಾಶ
+The jam is on, so take the roofs. Hop from car to auto to bus top, slide under what hangs low, and stay off the road. You have five lives.|ಟ್ರಾಫಿಕ್ ಜಾಮ್ ಆಗಿದೆ, ಹಾಗಾಗಿ ಮೇಲಿನ ದಾರಿ ಹಿಡಿಯಿರಿ. ಕಾರಿನಿಂದ ಆಟೋಗೆ, ಆಟೋದಿಂದ ಬಸ್ಸಿನ ಮೇಲೆ ಜಿಗಿಯಿರಿ. ತಲೆಗೆ ತಾಗುವುದರ ಕೆಳಗೆ ಜಾರಿ. ನಿಮಗೆ ಐದು ಅವಕಾಶ.
+Lives|ಅವಕಾಶ
 Roofs Crossed|ದಾಟಿದ ವಾಹನಗಳು
 Most Roofs in One Run|ಒಂದು ಓಟದಲ್ಲಿ ಅತಿ ಹೆಚ್ಚು ವಾಹನ
-One Fall Left|ಇನ್ನೊಂದೇ ಅವಕಾಶ
-Last Chance|ಕೊನೆಯ ಅವಕಾಶ
+# Lives Left|ಇನ್ನು # ಅವಕಾಶ
+Last Life|ಕೊನೆಯ ಅವಕಾಶ
 Low Overhead|ತಲೆ ಜೋಪಾನ
 On a bus, slide under it|ಬಸ್ಸಿನ ಮೇಲಿದ್ದರೆ ಕೆಳಗೆ ಜಾರಿ
 Tied to the Roof|ಮೇಲೆ ಕಟ್ಟಿದ ಸಾಮಾನು
 Jump over it|ಅದರ ಮೇಲೆ ಜಿಗಿಯಿರಿ
 Bus Top|ಬಸ್ಸಿನ ಮೇಲೆ
 Under It|ಕೆಳಗಿನಿಂದ ಪಾರು
-Fell into the traffic three times|ಮೂರು ಸಲ ಕೆಳಗೆ ಬಿದ್ದಿರಿ
+Fell into the traffic five times|ಐದು ಸಲ ಕೆಳಗೆ ಬಿದ್ದಿರಿ
 Get Up There|ಮೇಲೆ ಹತ್ತಿ
 Jump on to the first car|ಮೊದಲ ಕಾರಿನ ಮೇಲೆ ಜಿಗಿಯಿರಿ
 Land Sooner|ಬೇಗ ಇಳಿಯಿರಿ

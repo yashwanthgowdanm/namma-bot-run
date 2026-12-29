@@ -241,4 +241,5 @@ Mute the music from the home page.|ಮುಖಪುಟದಿಂದಲೇ ಸಂ�
 Two players who run the same distance now share a draw.|ಇಬ್ಬರೂ ಒಂದೇ ದೂರ ಓಡಿದರೆ ಈಗ ಫಲಿತಾಂಶ ಸಮಬಲ.
 Kannada: Race is now simply called ಓಟ.|ಕನ್ನಡದಲ್ಲಿ ಈಗ ಎಲ್ಲೆಡೆ ‘ಓಟ’ ಎಂಬ ಸರಳ ಪದ.
 New mode, Bengaluru Traffic: run on the roofs of a stop-and-go jam at Silk Board, Bellandur, Hebbal, Majestic and KR Market.|ಹೊಸ ಆಟ, ಬೆಂಗಳೂರು ಟ್ರಾಫಿಕ್: ಸಿಲ್ಕ್ ಬೋರ್ಡ್, ಬೆಳ್ಳಂದೂರು, ಹೆಬ್ಬಾಳ, ಮೆಜೆಸ್ಟಿಕ್ ಮತ್ತು ಕೆ.ಆರ್. ಮಾರುಕಟ್ಟೆಯ ಜಾಮ್‌ನಲ್ಲಿ ವಾಹನಗಳ ಮೇಲೆ ಓಡಿ.
-Hop from car to auto to bus top, slide under signals, cables and beams, and stay off the road. Two falls are forgiven.|ಕಾರಿನಿಂದ ಆಟೋಗೆ, ಬಸ್ಸಿನ ಮೇಲೆ ಜಿಗಿಯಿರಿ. ಸಿಗ್ನಲ್, ಕೇಬಲ್, ಕಂಬಿಗಳ ಕೆಳಗೆ ಜಾರಿ. ಎರಡು ಸಲ ಬಿದ್ದರೆ ಪರವಾಗಿಲ್ಲ.
+Hop from car to auto to bus top, slide under signals, cables and beams, and stay off the road.|ಕಾರಿನಿಂದ ಆಟೋಗೆ, ಬಸ್ಸಿನ ಮೇಲೆ ಜಿಗಿಯಿರಿ. ಸಿಗ್ನಲ್, ಕೇಬಲ್, ಕಂಬಿಗಳ ಕೆಳಗೆ ಜಾರಿ.
+Bengaluru Traffic now gives you five lives.|ಬೆಂಗಳೂರು ಟ್ರಾಫಿಕ್‌ನಲ್ಲಿ ಈಗ ಐದು ಅವಕಾಶ.
