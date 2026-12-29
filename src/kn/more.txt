@@ -132,7 +132,7 @@ Charging the robots|ರೋಬೋಟ್‌ಗಳು ಚಾರ್ಜ್ ಆಗು�
 Packing your order|ನಿಮ್ಮ ಆರ್ಡರ್ ಕಟ್ಟುತ್ತಿದ್ದೇವೆ
 The graphics driver restarted.|ಗ್ರಾಫಿಕ್ಸ್ ಮತ್ತೆ ಶುರುವಾಯಿತು.
 Reload the Game|ಆಟವನ್ನು ಮತ್ತೆ ತೆರೆಯಿರಿ
-Swipe to steer and jump. Tap the parcel button to throw a parcel, straight ahead in your lane. A hit slows the runner down. You fit under low things.|ತಿರುಗಲು ಮತ್ತು ಜಿಗಿಯಲು ಸ್ವೈಪ್ ಮಾಡಿ. ಪಾರ್ಸೆಲ್ ಗುಂಡಿ ತಟ್ಟಿದರೆ ನಿಮ್ಮ ಸಾಲಿನಲ್ಲಿ ನೇರವಾಗಿ ಎಸೆಯುತ್ತೀರಿ. ತಗುಲಿದರೆ ಓಟಗಾರ ನಿಧಾನವಾಗುತ್ತಾರೆ. ತಗ್ಗಿನ ವಸ್ತುಗಳ ಕೆಳಗೆ ನೀವು ಹೋಗಬಹುದು.
+Swipe to steer and jump. Tap the parcel button to throw, straight ahead in your lane. A hit slows the runner down. You fit under low things.|ತಿರುಗಲು ಮತ್ತು ಜಿಗಿಯಲು ಸ್ವೈಪ್ ಮಾಡಿ. ಪಾರ್ಸೆಲ್ ಗುಂಡಿ ತಟ್ಟಿದರೆ ನಿಮ್ಮ ಸಾಲಿನಲ್ಲಿ ನೇರವಾಗಿ ಎಸೆಯುತ್ತೀರಿ. ತಗುಲಿದರೆ ಓಟಗಾರ ನಿಧಾನವಾಗುತ್ತಾರೆ. ತಗ್ಗಿನ ವಸ್ತುಗಳ ಕೆಳಗೆ ನೀವು ಹೋಗಬಹುದು.
 Steer and jump as usual. Press E or Shift to throw a parcel, straight ahead in your lane. A hit slows the runner down. You fit under low things.|ಎಂದಿನಂತೆ ತಿರುಗಿ, ಜಿಗಿಯಿರಿ. E ಅಥವಾ Shift ಒತ್ತಿದರೆ ನಿಮ್ಮ ಸಾಲಿನಲ್ಲಿ ನೇರವಾಗಿ ಪಾರ್ಸೆಲ್ ಎಸೆಯುತ್ತೀರಿ. ತಗುಲಿದರೆ ಓಟಗಾರ ನಿಧಾನವಾಗುತ್ತಾರೆ. ತಗ್ಗಿನ ವಸ್ತುಗಳ ಕೆಳಗೆ ನೀವು ಹೋಗಬಹುದು.
 Order # in #, # direct hits.|ಆರ್ಡರ್ #, # ಸಮಯದಲ್ಲಿ, # ನೇರ ಹೊಡೆತ.
 Order # in #, one direct hit.|ಆರ್ಡರ್ #, # ಸಮಯದಲ್ಲಿ, ಒಂದು ನೇರ ಹೊಡೆತ.
@@ -153,8 +153,7 @@ Bonus banked|ಬೋನಸ್ ಜೋಪಾನ
 goal reached|ಗುರಿ ತಲುಪಿದಿರಿ
 # points is the next goal|# ಅಂಕ ಮುಂದಿನ ಗುರಿ
 Dabba Delivered Order #|ಡಬ್ಬ ಆರ್ಡರ್ # ತಲುಪಿಸಿತು
-# km Journey|# ಕಿ.ಮೀ ಪ್ರಯಾಣ
-Outlasted Dabba|ಡಬ್ಬನಿಗಿಂತ ಹೆಚ್ಚು ಓಡಿದಿರಿ
+# km Road Trip|# ಕಿ.ಮೀ ಪ್ರಯಾಣ
 I scored # in Namma Bot Run.|ನಮ್ಮ ಬಾಟ್ ರನ್‌ನಲ್ಲಿ ನನಗೆ # ಅಂಕ ಬಂದಿದೆ.
 Can you beat it?|ನೀವು ಮೀರಿಸ್ತೀರಾ?
 Owned|ನಿಮ್ಮದು
@@ -243,3 +242,45 @@ Kannada: Race is now simply called ಓಟ.|ಕನ್ನಡದಲ್ಲಿ ಈಗ
 New mode, Bengaluru Traffic: run on the roofs of a stop-and-go jam at Silk Board, Bellandur, Hebbal, Majestic and KR Market.|ಹೊಸ ಆಟ, ಬೆಂಗಳೂರು ಟ್ರಾಫಿಕ್: ಸಿಲ್ಕ್ ಬೋರ್ಡ್, ಬೆಳ್ಳಂದೂರು, ಹೆಬ್ಬಾಳ, ಮೆಜೆಸ್ಟಿಕ್ ಮತ್ತು ಕೆ.ಆರ್. ಮಾರುಕಟ್ಟೆಯ ಜಾಮ್‌ನಲ್ಲಿ ವಾಹನಗಳ ಮೇಲೆ ಓಡಿ.
 Hop from car to auto to bus top, slide under signals, cables and beams, and stay off the road.|ಕಾರಿನಿಂದ ಆಟೋಗೆ, ಬಸ್ಸಿನ ಮೇಲೆ ಜಿಗಿಯಿರಿ. ಸಿಗ್ನಲ್, ಕೇಬಲ್, ಕಂಬಿಗಳ ಕೆಳಗೆ ಜಾರಿ.
 Bengaluru Traffic now gives you five lives.|ಬೆಂಗಳೂರು ಟ್ರಾಫಿಕ್‌ನಲ್ಲಿ ಈಗ ಐದು ಅವಕಾಶ.
+Endless|ಕೊನೆಯಿಲ್ಲದ ಓಟ
+Story|ಕಥೆ
+Friends|ಗೆಳೆಯರು
+Play Next|ಮುಂದೆ ಆಡಿ
+Today's Road Is New|ಇಂದಿನ ದಾರಿ ಹೊಸದು
+Chapter # Is Waiting|ಅಧ್ಯಾಯ # ಕಾಯುತ್ತಿದೆ
+Rescue # Is Waiting|ನೆರವು # ಕಾಯುತ್ತಿದೆ
+# Goal Left|# ಗುರಿ ಬಾಕಿ
+# Goals Left|# ಗುರಿ ಬಾಕಿ
+One Place|ಒಂದೇ ಊರು
+Several Stops|ಹಲವು ಊರು
+Timer|ಟೈಮರ್
+No rush, for half the reward|ಅವಸರವಿಲ್ಲ, ಬಹುಮಾನ ಅರ್ಧ
+Arrive in time for the full reward|ಸಮಯಕ್ಕೆ ತಲುಪಿದರೆ ಪೂರ್ತಿ ಬಹುಮಾನ
+No timer, so half the reward|ಟೈಮರ್ ಇಲ್ಲ, ಅದಕ್ಕೆ ಅರ್ಧ ಬಹುಮಾನ
+No timer, so half the reward: # coins|ಟೈಮರ್ ಇಲ್ಲ, ಅದಕ್ಕೆ ಅರ್ಧ ಬಹುಮಾನ: # ನಾಣ್ಯ
+You took #.|# ಸಮಯ ತೆಗೆದುಕೊಂಡಿರಿ.
+Run back home for # more.|ಮನೆಗೆ ಓಡಿದರೆ ಇನ್ನೂ # ಸಿಗುತ್ತದೆ.
+Finish Chapter # to play as Dabba.|ಡಬ್ಬ ಆಗಿ ಆಡಲು ಅಧ್ಯಾಯ # ಮುಗಿಸಿ.
+You can now play as Dabba.|ಈಗ ನೀವು ಡಬ್ಬ ಆಗಿ ಆಡಬಹುದು.
+Look under Story.|‘ಕಥೆ’ಯಲ್ಲಿ ನೋಡಿ.
+Get through without a fall|ಒಮ್ಮೆಯೂ ಬೀಳದೆ ದಾಟಿ
+Cross # Roofs|# ವಾಹನಗಳ ಮೇಲೆ ಓಡಿ
+Slide under # things|# ಸಲ ಕೆಳಗೆ ಜಾರಿ ದಾಟಿ
+Land on # Autos|# ಆಟೋಗಳ ಮೇಲೆ ಇಳಿಯಿರಿ
+Jump up on to # Bus Tops|# ಬಸ್ಸುಗಳ ಮೇಲೆ ಜಿಗಿಯಿರಿ
+# of # goals|# ರಲ್ಲಿ # ಗುರಿ
+One Life Back|ಒಂದು ಅವಕಾಶ ಮರಳಿತು
+Goal Done|ಗುರಿ ಮುಗಿಯಿತು
+Goals Reached|ಮುಟ್ಟಿದ ಗುರಿಗಳು
+Goal Reached|ಮುಟ್ಟಿದ ಗುರಿ
+New Modes|ಹೊಸ ಆಟಗಳು
+New Mode|ಹೊಸ ಆಟ
+Last One Day|ಒಂದು ದಿನ ಉಳಿಯಿರಿ
+Last # Days|# ದಿನ ಉಳಿಯಿರಿ
+Start Practice|ಅಭ್ಯಾಸ ಶುರು
+Local Legend|ಟ್ರಾಫಿಕ್ ಹುಲಿ
+Finish all fifteen goals in Bengaluru Traffic|ಬೆಂಗಳೂರು ಟ್ರಾಫಿಕ್‌ನ ಎಲ್ಲ ಹದಿನೈದು ಗುರಿ ಮುಗಿಸಿ
+Seven clear choices instead of fourteen. Every mode is still there, and your scores and stars stay.|ಹದಿನಾಲ್ಕರ ಬದಲು ಏಳೇ ಆಯ್ಕೆಗಳು. ಎಲ್ಲ ಆಟಗಳೂ ಇವೆ, ನಿಮ್ಮ ಅಂಕ ಮತ್ತು ನಕ್ಷತ್ರಗಳೂ ಉಳಿದಿವೆ.
+Bengaluru Traffic: get through a spot without a fall to win back a life. Each spot has three goals.|ಬೆಂಗಳೂರು ಟ್ರಾಫಿಕ್: ಒಂದು ಜಾಗವನ್ನು ಬೀಳದೆ ದಾಟಿದರೆ ಒಂದು ಅವಕಾಶ ಮರಳಿ ಸಿಗುತ್ತದೆ. ಪ್ರತಿ ಜಾಗಕ್ಕೂ ಮೂರು ಗುರಿಗಳಿವೆ.
+Road Trip: pick one place or several stops, and turn the timer off if you like.|ಊರಿಂದೂರಿಗೆ: ಒಂದು ಊರು ಅಥವಾ ಹಲವು ಊರು ಆರಿಸಿ. ಬೇಕಿದ್ದರೆ ಟೈಮರ್ ನಿಲ್ಲಿಸಿ.
+The home page suggests what to play next. Practice is now in How to Play, and the Day Challenge is under Missions.|ಮುಂದೇನು ಆಡಬೇಕೆಂದು ಮುಖಪುಟ ಸೂಚಿಸುತ್ತದೆ. ಅಭ್ಯಾಸ ಈಗ ‘ಆಡುವುದು ಹೇಗೆ’ಯಲ್ಲಿದೆ, ದಿನದ ಸವಾಲು ‘ಗುರಿಗಳು’ ಪರದೆಯಲ್ಲಿದೆ.

@@ -27,10 +27,10 @@ Stay away from Dabba and his OTP for as long as you can, anywhere in the city.|�
 Endless: Karnataka|ಕೊನೆಯಿಲ್ಲದ ಓಟ: ಕರ್ನಾಟಕ
 Start on the highway just outside Bengaluru and run through the whole state for as long as you can.|ಬೆಂಗಳೂರಿನ ಹೊರಗಿನ ಹೆದ್ದಾರಿಯಿಂದ ಶುರು ಮಾಡಿ, ಸಾಧ್ಯವಾದಷ್ಟು ಹೊತ್ತು ಇಡೀ ರಾಜ್ಯ ಸುತ್ತಿ.
 Beat the Clock|ಸಮಯದ ಸವಾಲು
-Stay ahead of Dabba for two minutes and the order times out.|ಎರಡು ನಿಮಿಷ ಡಬ್ಬನಿಗಿಂತ ಮುಂದಿರಿ, ಆರ್ಡರ್ ರದ್ದಾಗುತ್ತದೆ.
-Take the real highway through every town on the way and reach the famous sight before time runs out.|ನಿಜವಾದ ಹೆದ್ದಾರಿಯಲ್ಲಿ ಪ್ರತಿ ಊರನ್ನೂ ದಾಟಿ, ಸಮಯ ಮುಗಿಯುವ ಮೊದಲು ಆ ಪ್ರಸಿದ್ಧ ಸ್ಥಳ ತಲುಪಿ.
-Journey|ಪ್ರವಾಸ
-Plan your own road trip across Karnataka and run it, stop by stop, along the real highways.|ಕರ್ನಾಟಕದಲ್ಲಿ ನಿಮ್ಮದೇ ಪ್ರವಾಸ ಯೋಜಿಸಿ, ನಿಜವಾದ ಹೆದ್ದಾರಿಗಳಲ್ಲಿ ಒಂದೊಂದೇ ಊರು ಓಡಿ.
+Stay ahead of Dabba for two minutes in Bengaluru and the order times out.|ಬೆಂಗಳೂರಲ್ಲೇ ಎರಡು ನಿಮಿಷ ಡಬ್ಬನಿಗಿಂತ ಮುಂದಿರಿ, ಆರ್ಡರ್ ರದ್ದಾಗುತ್ತದೆ.
+Take the real highway through every town on the way to a famous sight.|ನಿಜವಾದ ಹೆದ್ದಾರಿಯಲ್ಲಿ ಪ್ರತಿ ಊರನ್ನೂ ದಾಟಿ ಒಂದು ಪ್ರಸಿದ್ಧ ಸ್ಥಳ ತಲುಪಿ.
+Road Trip|ಊರಿಂದೂರಿಗೆ
+Plan your own trip across Karnataka and run it, stop by stop, along the real highways.|ಕರ್ನಾಟಕದಲ್ಲಿ ನಿಮ್ಮದೇ ಪ್ರವಾಸ ಯೋಜಿಸಿ, ನಿಜವಾದ ಹೆದ್ದಾರಿಗಳಲ್ಲಿ ಒಂದೊಂದೇ ಊರು ಓಡಿ.
 Rescue|ನೆರವು
 Carry something precious across town. Every stumble shakes it, so run gently.|ಅಮೂಲ್ಯವಾದ ಒಂದು ವಸ್ತುವನ್ನು ಊರಿನಾಚೆ ತಲುಪಿಸಿ. ಎಡವಿದರೆ ಅದು ಅಲುಗಾಡುತ್ತದೆ, ಜೋಪಾನವಾಗಿ ಓಡಿ.
 Play as Dabba|ಡಬ್ಬ ಆಗಿ ಆಡಿ
@@ -38,7 +38,7 @@ You have the order, and somebody has the OTP. Catch them before the dosa goes co
 Practice|ಅಭ್ಯಾಸ
 Pick one thing and try it as often as you like. Nothing can end the run, and nothing is lost.|ಒಂದು ವಿಷಯ ಆರಿಸಿ, ಎಷ್ಟು ಬೇಕಾದರೂ ಅಭ್ಯಾಸ ಮಾಡಿ. ಓಟ ನಿಲ್ಲುವುದಿಲ್ಲ, ಏನೂ ಕಳೆದುಹೋಗುವುದಿಲ್ಲ.
 Day Challenge|ದಿನದ ಸವಾಲು
-The meeting keeps getting longer. Last one day, then three, then seven.|ಮೀಟಿಂಗ್ ಮುಗಿಯುತ್ತಲೇ ಇಲ್ಲ. ಮೊದಲು ಒಂದು ದಿನ, ಆಮೇಲೆ ಮೂರು, ನಂತರ ಏಳು ದಿನ ಉಳಿಯಿರಿ.
+The meeting keeps getting longer. How long can you last in one Endless run? A day takes six minutes.|ಮೀಟಿಂಗ್ ಮುಗಿಯುತ್ತಲೇ ಇಲ್ಲ. ಒಂದೇ ‘ಕೊನೆಯಿಲ್ಲದ ಓಟ’ದಲ್ಲಿ ಎಷ್ಟು ದಿನ ಉಳಿಯಬಲ್ಲಿರಿ? ಒಂದು ದಿನ ಎಂದರೆ ಆರು ನಿಮಿಷ.
 Weekly Event|ವಾರದ ವಿಶೇಷ
 Daily Run|ಇಂದಿನ ಓಟ
 One road, the same for everyone, new every day. Run each day to build your streak.|ಎಲ್ಲರಿಗೂ ಒಂದೇ ದಾರಿ, ಪ್ರತಿದಿನ ಹೊಸದು. ದಿನವೂ ಓಡಿ, ಸರಣಿ ಬೆಳೆಸಿ.
@@ -112,7 +112,7 @@ Plan on the Map|ನಕ್ಷೆಯಲ್ಲಿ ಯೋಜಿಸಿ
 # km, about # minutes|# ಕಿ.ಮೀ, ಸುಮಾರು # ನಿಮಿಷ
 # km|# ಕಿ.ಮೀ
 About # minutes|ಸುಮಾರು # ನಿಮಿಷ
-Plan a Journey|ಪ್ರವಾಸ ಯೋಜಿಸಿ
+Plan a Road Trip|ಪ್ರಯಾಣ ಯೋಜಿಸಿ
 Map|ನಕ್ಷೆ
 List|ಪಟ್ಟಿ
 View|ನೋಟ
@@ -126,7 +126,7 @@ Start Over|ಮತ್ತೆ ಶುರು ಮಾಡಿ
 Add|ಸೇರಿಸಿ
 Stop #|ನಿಲ್ದಾಣ #
 Stop # and #|ನಿಲ್ದಾಣ # ಮತ್ತು #
-Journey Complete!|ಪ್ರವಾಸ ಮುಗಿಯಿತು!
+Road Trip Complete!|ಪ್ರಯಾಣ ಮುಗಿಯಿತು!
 Settings|ಸೆಟ್ಟಿಂಗ್ಸ್
 Difficulty|ಕಷ್ಟದ ಮಟ್ಟ
 Points x# change it any time|ಅಂಕ x# ಯಾವಾಗ ಬೇಕಾದರೂ ಬದಲಿಸಿ
@@ -454,13 +454,7 @@ Pushes one obstacle aside, once every # seconds|ಒಂದು ಅಡೆತಡೆ�
 Order Timer|ಆರ್ಡರ್ ಸಮಯ
 Time Left|ಉಳಿದ ಸಮಯ
 Late|ತಡ
-One Day Done!|ಒಂದು ದಿನ ಮುಗಿಯಿತು!
-Three Days Done!|ಮೂರು ದಿನ ಮುಗಿಯಿತು!
-Seven Days Done!|ಏಳು ದಿನ ಮುಗಿಯಿತು!
 Order Cancelled!|ಆರ್ಡರ್ ರದ್ದಾಯ್ತು!
-Nobody has ever outrun Dabba for longer. Take your bonus.|ಇದಕ್ಕಿಂತ ಹೆಚ್ಚು ಹೊತ್ತು ಡಬ್ಬನಿಂದ ಯಾರೂ ತಪ್ಪಿಸಿಕೊಂಡಿಲ್ಲ. ಬೋನಸ್ ತೆಗೆದುಕೊಳ್ಳಿ.
-Bank # coins now, or run on to day # for #|ಈಗಲೇ #1 ನಾಣ್ಯ ತೆಗೆದುಕೊಳ್ಳಿ, ಇಲ್ಲವೇ #2 ನೇ ದಿನದವರೆಗೆ ಓಡಿ #3 ಗೆಲ್ಲಿ
-Bank # coins now, or run on to day # for #.|ಈಗಲೇ #1 ನಾಣ್ಯ ತೆಗೆದುಕೊಳ್ಳಿ, ಇಲ್ಲವೇ #2 ನೇ ದಿನದವರೆಗೆ ಓಡಿ #3 ಗೆಲ್ಲಿ.
 Bank # coins now, or outrun one more order for #.|ಈಗಲೇ #1 ನಾಣ್ಯ ತೆಗೆದುಕೊಳ್ಳಿ, ಇಲ್ಲವೇ ಇನ್ನೊಂದು ಆರ್ಡರ್ ತಪ್ಪಿಸಿ #2 ಗೆಲ್ಲಿ.
 If Dabba catches you first, the bonus is gone.|ಅಷ್ಟರಲ್ಲಿ ಡಬ್ಬ ಹಿಡಿದರೆ ಬೋನಸ್ ಹೋಯ್ತು.
 Bank #|# ಪಡೆಯಿರಿ
@@ -493,7 +487,6 @@ Save Photo|ಫೋಟೊ ಉಳಿಸಿ
 No OTP, No Dosa|OTP ಇಲ್ಲ, ದೋಸೆ ಇಲ್ಲ
 New Best Run|ಹೊಸ ದಾಖಲೆ
 Best of the Week|ವಾರದ ಅತ್ಯುತ್ತಮ
-You Outlasted Dabba!|ಡಬ್ಬನೇ ಸೋತ!
 Best Score|ಅತ್ಯುತ್ತಮ ಅಂಕ
 Best #|ಅತ್ಯುತ್ತಮ #
 Run Again|ಮತ್ತೆ ಓಡಿ

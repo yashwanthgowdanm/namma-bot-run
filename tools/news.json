@@ -1,8 +1,11 @@
 {
- "n": 41,
- "date": "2026-12-28",
+ "n": 42,
+ "date": "2026-12-29",
  "news": [
-  "Bengaluru Traffic now gives you five lives."
+  "Seven clear choices instead of fourteen. Every mode is still there, and your scores and stars stay.",
+  "Bengaluru Traffic: get through a spot without a fall to win back a life. Each spot has three goals.",
+  "Road Trip: pick one place or several stops, and turn the timer off if you like.",
+  "The home page suggests what to play next. Practice is now in How to Play, and the Day Challenge is under Missions."
  ],
  "before": {
   "13": [
@@ -151,6 +154,9 @@
   "40": [
    "New mode, Bengaluru Traffic: run on the roofs of a stop-and-go jam at Silk Board, Bellandur, Hebbal, Majestic and KR Market.",
    "Hop from car to auto to bus top, slide under signals, cables and beams, and stay off the road."
+  ],
+  "41": [
+   "Bengaluru Traffic now gives you five lives."
   ]
  }
 }

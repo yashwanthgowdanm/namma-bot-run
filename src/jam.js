@@ -1,8 +1,14 @@
 /** Bengaluru Traffic: an endless jam at the city's five famous spots. The runner hops from roof to roof while the lanes stop and go, slides under what hangs over the road and jumps what is tied to the roofs.
  *  Every lane can be run from end to end on its own, whatever the others do, so there is always a way through. The lanes creep forward with the runner's own progress, so what will be under a beam when you get there is known when the road is laid. */
+import { save, store } from './save.js';
 const LANE = 2.4, STEP = 2, GRAV = 33, JUMP = 11.6, CLIMB = .72, LEDGE = 1.25, GRAB = .32, CLOSE = 1.3;   // CLOSE: bumper to bumper, a gap you run across
 /** The five spots in a ring along real roads: the Outer Ring Road, Ballari Road, the old city and Hosur Road. */
 export const SPOTS = ['silk', 'bell', 'hebbal', 'majestic', 'market'], LIVES = 5;
+/** Three goals for each spot: [what is counted in one pass through it, how many, words]. The first is the same everywhere, because it also wins back a life. */
+const CLEAN = ['clean', 1, 'Get through without a fall'];
+export const JAMGOALS = { silk: [CLEAN, ['coins', 60, 'Collect 60 Gold Coins'], ['roofs', 40, 'Cross 40 Roofs']], bell: [CLEAN, ['under', 3, 'Slide under 3 things'], ['autos', 5, 'Land on 5 Autos']], hebbal: [CLEAN, ['bus', 8, 'Jump up on to 8 Bus Tops'], ['coins', 90, 'Collect 90 Gold Coins']], majestic: [CLEAN, ['tricks', 5, 'Land 5 Tricks in the Air'], ['roofs', 50, 'Cross 50 Roofs']], market: [CLEAN, ['under', 4, 'Slide under 4 things'], ['tricks', 8, 'Land 8 Tricks in the Air']] };
+export const JAMPAY = 60, JAMTOK = 10;
+export const jamGot = (z, i) => !!((save.jamG?.[z] || 0) >> i & 1), jamCount = (z) => [0, 1, 2].filter((i) => jamGot(z, i)).length;
 /** Not wanted over the heads of people on roofs. */
 export const NOJAM = /^(f_)?(traffic|footbridge|stringlights|fl_stars|bunting|marigoldarch|garland|arch\w*)$/;
 const OVER = [['j_signal', 0], ['j_gantry', 0], ['j_beam', 0], ['j_cable', 0], ['j_branch', 0]], CARGO = ['j_bundles', 'j_ac', 'j_tanks', 'j_boxes'], TALL = ['bus', 'bus2', 'bus'];
@@ -10,7 +16,7 @@ const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 
 export class Jam {
   constructor(G) { this.G = G; this.on = false; this.cam = 0; }
-  begin() { this.on = true; this.G.gfx.fx.fade = 0; this.falls = 0; this.hops = 0; this.cam = 0; this.was = null; this.i = 0; this.G.world.jam = this; }
+  begin() { this.on = true; this.G.gfx.fx.fade = 0; this.falls = 0; this.back_ = 0; this.at = null; this.hops = 0; this.cam = 0; this.was = null; this.i = 0; this.G.world.jam = this; }
   end() { this.on = false; this.G.world.jam = null; this.G.p && (this.G.p.vt = null); }
   /** One way on at every junction: the next spot in the ring. */
   next(z) { const k = SPOTS[(SPOTS.indexOf(z) + 1) % SPOTS.length]; return this.G.world.rnd() < .5 ? [k, null] : [null, k]; }
@@ -82,7 +88,7 @@ export class Jam {
   /** Is the runner between the first and the last vehicle of this lane? */
   inside(J, l, s) { const L = J.v[l + 1]; if (!L.length) return null; const D = this.D(J, l, s); return L.find((o) => o.S + D - o.d > s - .6 && o.S + D - o.d < s + 16) || null; }
   contacts(dt, g) {
-    const G = this.G, p = G.p, J = g.jam; p.floor = 0; if (!J || p.arc || p.vt) return; const turbo = G.pw.sprint > 0 || G.pw.coffee > 0, h = p.st === 'slide' ? 1.02 : 1.72, x0 = p.px ?? p.x; let on = null, block = null;
+    const G = this.G, p = G.p, J = g.jam; p.floor = 0; this.tally(g); if (!J || p.arc || p.vt) return; const turbo = G.pw.sprint > 0 || G.pw.coffee > 0, h = p.st === 'slide' ? 1.02 : 1.72, x0 = p.px ?? p.x; let on = null, block = null;
     if (G.pw.fly > 0) return;
     for (const l of [-1, 0, 1]) { const q = this.sup(J, l, p.s); if (!q) continue; const [t, o] = q, w = (o.hw || 1) + .16, lx = l * LANE; if (Math.abs(p.x - lx) > w) continue; if (t <= p.y + CLIMB) { if (t > p.floor) { p.floor = t; on = o; } } else block = [t, o, Math.abs(x0 - lx) > w - .03, lx, w]; }
     if (block && p.floor < block[0]) { const [t, o, side, lx, w] = block; if (p.y > t - LEDGE && p.y > .5 || turbo || p.inv > 0) { p.floor = t; p.y = Math.max(p.y, t - .25); if (p.st === 'air' && p.vy < 0 || p.y < t) { p.y = t; } on = o; if (!turbo) G.v *= .94; } else if (side) { p.lane = clamp(Math.round((lx + Math.sign(x0 - lx) * LANE) / LANE), -1, 1); p.x = lx + Math.sign(x0 - lx) * (w + .01); p.nudge = 0; if (G.time > (this.pk || 0)) { this.pk = G.time + .4; G.snd.play('ponk', { vol: .5 }); G.R.body.hit(.5, Math.sign(x0 - lx) * 2); } } else { this.fell(p.y < .4 && (o.first || p.s < J.a + 14) ? 'climb' : 'bump', o); return; } }
@@ -90,16 +96,26 @@ export class Jam {
     if (on) { this.back = p.floor; this.cam += (p.floor - this.cam) * Math.min(1, dt * 5); if (on !== this.was && p.y < p.floor + .3 && p.vy <= 0) this.landed(on); }
     else if (p.y <= .05 && p.vy <= 0) { const n = this.inside(J, clamp(Math.round(p.x / LANE), -1, 1), p.s), L = J.n?.[p.lane + 1]; if (n && !n.first && L && p.s > J.a) { this.fell('gap', n); return; } this.cam += (0 - this.cam) * Math.min(1, dt * 4); this.was = null; }
     // what hangs over the road, and what is tied to the roofs
-    for (const o of g.obs) { if (o.fly || o.hit || !(o.over || o.on)) continue; const a = p.ps - (o.ps ?? o.s), b = p.s - o.s, r = o.d + .22; if (b < -r || a > r) continue; if (o.over) { if (p.y + h > o.b && p.y < o.ht) { o.hit = 1; if (turbo || p.inv > 0) continue; G.fx.burst(G.headAt(), 16, 5, { life: .5, size: .12, col: [3, 2, .7], type: 1, grav: 12, add: true }); G.snd.play('ponk', { vol: .9, rate: .8 }); this.fell('head', null); return; } if (b > 0 && p.y > 2) { o.hit = 1; if (p.st === 'slide') G.bonus('Under It', 40); } } else if (Math.abs(p.x - o.x) < o.hw + .1 && p.y < o.y + o.ht - .24) { o.hit = 1; G.world.del(o.h); o.h = null; o.t = 'none'; G.fx.burst(G.headAt(.5), 22, 5, { life: 1, size: .16, type: 4, grav: 14, cols: [[.76, .1, .36], [.12, .44, .68], [.88, .63, .12], [.75, .54, .32]] }, 1.2); G.snd.play('clatter', { vol: .7 }); if (turbo) { G.run.smash++; G.stat('smash'); continue; } if (p.inv > 0) continue; this.fell('cargo', null); return; } }
+    for (const o of g.obs) { if (o.fly || o.hit || !(o.over || o.on)) continue; const a = p.ps - (o.ps ?? o.s), b = p.s - o.s, r = o.d + .22; if (b < -r || a > r) continue; if (o.over) { if (p.y + h > o.b && p.y < o.ht) { o.hit = 1; if (turbo || p.inv > 0) continue; G.fx.burst(G.headAt(), 16, 5, { life: .5, size: .12, col: [3, 2, .7], type: 1, grav: 12, add: true }); G.snd.play('ponk', { vol: .9, rate: .8 }); this.fell('head', null); return; } if (b > 0 && p.y > 2) { o.hit = 1; if (p.st === 'slide') { this.c.under++; G.bonus('Under It', 40); } } } else if (Math.abs(p.x - o.x) < o.hw + .1 && p.y < o.y + o.ht - .24) { o.hit = 1; G.world.del(o.h); o.h = null; o.t = 'none'; G.fx.burst(G.headAt(.5), 22, 5, { life: 1, size: .16, type: 4, grav: 14, cols: [[.76, .1, .36], [.12, .44, .68], [.88, .63, .12], [.75, .54, .32]] }, 1.2); G.snd.play('clatter', { vol: .7 }); if (turbo) { G.run.smash++; G.stat('smash'); continue; } if (p.inv > 0) continue; this.fell('cargo', null); return; } }
   }
   landed(o) {
-    const G = this.G; if (this.was !== undefined && o !== this.was) { if (!o.seen) { o.seen = 1; this.hops++; G.run.score += 15 * G.pts; } const tall = o.d > 4, wasTall = this.was && this.was.d > 4; o.dip = { t: 0, k: tall ? .025 : .06 }; if (tall && !wasTall && this.was) G.bonus('Bus Top', 60); if (G.R.g.visible && G.time > (this.sn || 0)) { this.sn = G.time + .1; G.snd.play('thump', { vol: tall ? .3 : .22, rate: tall ? .8 : 1.15 }); if (Math.random() < .12) G.world.onHorn?.(o, o.x / 4); } } this.was = o;
+    const G = this.G; if (this.was !== undefined && o !== this.was) { if (!o.seen) { o.seen = 1; this.hops++; this.c.roofs++; if (o.name === 'auto') this.c.autos++; G.run.score += 15 * G.pts; } const tall = o.d > 4, wasTall = this.was && this.was.d > 4; o.dip = { t: 0, k: tall ? .025 : .06 }; if (tall && !wasTall && this.was) { this.c.bus++; G.bonus('Bus Top', 60); } if (G.R.g.visible && G.time > (this.sn || 0)) { this.sn = G.time + .1; G.snd.play('thump', { vol: tall ? .3 : .22, rate: tall ? .8 : 1.15 }); if (Math.random() < .12) G.world.onHorn?.(o, o.x / 4); } } this.was = o;
   }
+
+  // ---------------------------------------------------------------- goals, and lives won back
+  /** What has been done since this spot began. Called on every step. */
+  tally(g) {
+    const G = this.G, R = G.run, J = g.jam; if (this.at !== g) { this.at = g; this.c = { roofs: 0, autos: 0, bus: 0, under: 0, f: this.falls, c0: R.coins, t0: R.tricks || 0 }; } if (!J || !JAMGOALS[g.zone]) return; const c = this.c;
+    c.coins = R.coins - c.c0; c.tricks = (R.tricks || 0) - c.t0;
+    if (!J.clear && G.p.s > J.e + 13 && !G.p.vt) { J.clear = 1; if (c.f === this.falls) { c.clean = 1; if (this.falls > 0) { this.falls--; c.f--; this.back_ = 1; G.ui.bonus('One Life Back'); G.snd.play('fanfare', { vol: .5 }); navigator.vibrate?.(30); } } }
+    JAMGOALS[g.zone].forEach(([k, n], i) => { if ((c[k] || 0) >= n && !jamGot(g.zone, i)) this.won(g.zone, i); });
+  }
+  won(z, i) { const G = this.G; save.jamG[z] = (save.jamG[z] || 0) | 1 << i; save.coins += JAMPAY; if (jamCount(z) > 2) save.tokens += JAMTOK; store(); (G.ui.got.goal ||= []).push(JAMGOALS[z][i][2]); G.ui.bonus('Goal Done', 200); G.run.score += 200; G.snd.play('token', { vol: .6 }); if (SPOTS.every((k) => jamCount(k) > 2)) G.ach('jam'); }
 
   // ---------------------------------------------------------------- falls
   /** Five lives. The last fall is where Dabba is waiting. */
   fell(kind, o) {
-    const G = this.G, p = G.p, J = G.world.seg.jam; if (p.vt || G.state !== 'run') return; const free = kind === 'climb' || p.inv > 0; if (!free) { if (G.pw.shield > 0) { G.pw.shield = 0; G.endPower('shield'); G.snd.play('clatter'); G.ui.bonus('Shield Holds!'); } else this.falls++; G.combo = 0; G.run.clean = 0; G.shake = .34; G.kick.v -= 22; navigator.vibrate?.(40); G.R.body.hit(2.4, Math.random() * 2 - 1); G.snd.play('stumble'); G.snd.play('horn', { vol: .45, rate: 1.05 }); const left = LIVES - this.falls; if (left < 1) { p.vt = null; G.gfx.fx.fade = 1; G.crash(null, true, 'jam'); this.part(); return; } G.ui.big(left > 1 ? `${left} Lives Left` : 'Last Life', left > 1 ? '' : 'ಕೊನೆಯ ಅವಕಾಶ!', 'warn'); }
+    const G = this.G, p = G.p, J = G.world.seg.jam; if (p.vt || G.state !== 'run') return; const free = kind === 'climb' || p.inv > 0; if (!free) { if (G.pw.shield > 0) { G.pw.shield = 0; G.endPower('shield'); G.snd.play('clatter'); G.ui.bonus('Shield Holds!'); } else { this.falls++; this.back_ = 0; } G.combo = 0; G.run.clean = 0; G.shake = .34; G.kick.v -= 22; navigator.vibrate?.(40); G.R.body.hit(2.4, Math.random() * 2 - 1); G.snd.play('stumble'); G.snd.play('horn', { vol: .45, rate: 1.05 }); const left = LIVES - this.falls; if (left < 1) { p.vt = null; G.gfx.fx.fade = 1; G.crash(null, true, 'jam'); this.part(); return; } G.ui.big(left > 1 ? `${left} Lives Left` : 'Last Life', left > 1 ? '' : 'ಕೊನೆಯ ಅವಕಾಶ!', 'warn'); }
     G.v = Math.min(G.v, 8.5); if (kind === 'head' || kind === 'cargo') { p.inv = 1.3; p.vy = Math.min(p.vy, 0); if (p.st !== 'air') { p.st = 'run'; G.R.play('stumble', .06, { once: true, speed: 1.35, restart: true }); p.anim = .46; } return; }
     const to = o || this.inside(J, p.lane, p.s); if (!to) return; p.lane = to.lane; p.vt = { t: 0, d: free ? .62 : .95, s: p.s, x: p.x, y: p.y, o: to, free }; p.st = 'run'; p.vy = 0; p.slide = 0; if (!free) { G.R.play('roll', .06, { once: true, restart: true, speed: 1.5 }); G.puff(8); } p.anim = 1.2;
   }

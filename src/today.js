@@ -37,10 +37,22 @@ export const SETS = { stone: ['Temples in Stone', ['a_belur', 'a_halebidu', 'a_v
 export const setOf = (k) => { const [n, L, who, id] = SETS[k]; const M = L.map((q) => ({ id: q, n: SITE[q][2], z: SITE[q][1][0], seen: !!save.sights[q] })); return { n, who, id, M, got: M.filter((q) => q.seen).length, of: M.length }; };
 export const setDone = (k) => { const s = setOf(k); return s.got >= s.of; };
 
-/** The modes open one after another, one more with each finished run, so that the first minute has a single button. Anyone who has played before keeps everything. */
-export const ORDER = ['endless', 'jam', 'daily', 'practice', 'clock', 'race', 'state', 'rescue', 'week', 'story', 'tour', 'day', 'dabba', 'duo'];
-export const openAll = () => save.all || save.runs > ORDER.length;
-export const isOpen = (k) => openAll() || ORDER.indexOf(k) < Math.max(1, save.runs);
+/** Seven cards, each a small family of modes: [name, modes]. A card remembers which of its modes was played last. */
+export const CARDS = { endless: ['Endless', ['endless', 'state']], jam: ['Bengaluru Traffic', ['jam']], story: ['Story', ['story', 'dabba']], today: ['Today', ['daily', 'week']], trip: ['Road Trip', ['clock', 'tour']], rescue: ['Rescue', ['rescue']], friends: ['Friends', ['race', 'duo']] };
+/** The cards open one after another, one more with each finished run, so that the first minute has a single button. After six runs everything is open. Anyone who has played before keeps everything. */
+export const ORDER = Object.keys(CARDS);
+export const cardOf = (md) => ORDER.find((k) => CARDS[k][1].includes(md)) || 'endless';
+export const openAll = () => save.all || save.runs >= ORDER.length - 1;
+/** Is this card open, or the card that holds this mode? */
+export const isOpen = (k) => openAll() || ORDER.indexOf(CARDS[k] ? k : cardOf(k)) <= save.runs;
 /** What a player with this many runs behind them sees on the home page. */
 export const step = () => openAll() ? 9 : save.runs;
-export const nextOpen = () => openAll() ? null : ORDER[Math.max(1, save.runs)];
+export const nextOpen = () => openAll() ? null : ORDER[save.runs + 1];
+/** Driving Dabba is a reward for the first five chapters of the story. */
+export const DABBA = 5;
+export const dabbaOpen = () => !!(save.all || save.hunt > 0 || save.chaps['c' + DABBA]);
+
+/** The Day Challenge: how many days to last in one Endless run, and what it pays, once each. A day is six minutes. */
+export const DAYS = [[1, 300, 'shift'], [3, 1000, 'long'], [7, 3000, 'week']];
+/** Called while an Endless run goes on, with its time in seconds. Returns the step that has just been reached. */
+export function dayDone(el) { const q = DAYS.find(([d]) => (save.days || 0) < d); if (!q || el < q[0] * 360) return null; save.days = q[0]; save.coins += q[1]; store(); return q; }

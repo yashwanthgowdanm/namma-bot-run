@@ -26,16 +26,21 @@ Robots do not eat. Hot dosas, idlis and vadas give off steam, and a turbine in t
 
 ## Ways to play
 
-- **Endless: Bengaluru**: run as far as you can, anywhere in the city.
-- **Endless: Karnataka**: start on the highway just outside Bengaluru and run through the whole state. It keeps its own best score.
-- **Beat the Clock**: pick one of nineteen destinations and reach it before time runs out, along the real highway, through the real towns in order. Nandi Hills and Kolar take about a minute and a half, Mysuru two, Bidar nearly six. A bar shows the towns still to come and the time left. Arrive late and Dabba is right behind you, for half the reward. Every trip ends at a famous sight, and running back home in time pays double. Or stay in Bengaluru and outlast the order for two minutes. A passport keeps a stamp for each place outside the city.
-- **Daily Run**: the same road, start, hour and weather for everyone on the same date, always at Normal. The first one each day pays coins, and more for every day in a row.
+Seven cards hold every mode (`src/today.js`). They open one after another, one with each finished run, and all of them are open after six.
+
+- **Endless**: run as far as you can, in Bengaluru or through the whole of Karnataka. Each keeps its own best score.
+- **Bengaluru Traffic**: run on the roofs of a stop-and-go jam at five famous spots (`src/jam.js`). Five lives; getting through a spot without a fall wins one back, and each spot has three goals.
+- **Story**: The Four Digits, in twenty chapters. Finish chapter five to play as Dabba.
+- **Today**: the Daily Run, with the same road, start, hour and weather for everyone on the same date, always at Normal, and the Weekly Event.
+- **Road Trip**: pick one of nineteen destinations or plan several stops, along the real highways, through the real towns in order. Nandi Hills and Kolar take about a minute and a half, Mysuru two, Bidar nearly six. A bar shows the towns still to come and the time left. Arrive late and Dabba is right behind you, for half the reward. Every trip ends at a famous sight, and running back home in time pays double. Or stay in Bengaluru and outlast the order for two minutes. A passport keeps a stamp for each place outside the city. Turn the timer off for a calm run at half the reward. Two Minutes stays in Bengaluru: outlast the order, then bank the bonus or keep going for a bigger one.
+- **Rescue**: carry something precious across town without shaking it.
+- **Friends**: send a race as a link, or play side by side on one keyboard.
+
+Practice is in How to Play. The Day Challenge (last one, three and seven days in one Endless run) is under Missions.
+
 - **Difficulty**: Easy, Normal, Hard and Expert, in Settings and on the pause screen, also during a run. Harder levels are faster and busier, and points are worth more.
 
 Every few minutes Dabba races ahead for a chase of about twenty seconds: Parcel Storm, Laser Gates or Dabba Dash (`src/boss.js`). Stunts in a row build a combo worth up to double points. A see-through runner replays your best run of each kind (`src/ghost.js`, kept in the browser). Places are chosen on two maps (`src/atlas.js`): the outline of Karnataka comes from Natural Earth, which is in the public domain. After a run, Share makes a picture of the result (`src/share.js`).
-- **Day Challenge**: last one day, then three, then seven.
-
-After a win, bank the bonus or keep going for a bigger one. If Dabba catches you first, it is gone.
 
 Dabba stays out of sight until you get into trouble: a stumble, a splash into a dig, or brushing past a cow or a dog. He then stays close for eight seconds, and a stumble in that time ends the run. The battery never runs out: at Low you slow down and Dabba creeps closer, a Battery Cell turns up within about ten seconds, and missing them all for 45 seconds gets you caught. Other ways a run can end: a crash, a missed turn, a closed gate, or Stop and Talk in the pause menu.
 
@@ -79,7 +84,7 @@ Auto starts at High and measures the device. If frames are late it lowers wet-ro
 
 ## The map
 
-Junctions lead only to areas that are truly next to each other. Endless: Bengaluru and Day Challenge stay in the city; the highways belong to Endless: Karnataka and the destinations in Beat the Clock. Namma Metro connects stations on its real Purple and Green lines, and Silk Board by the Yellow Line with a change at RV Road. Mysuru Road starts at KR Market and passes Ramanagara, Channapatna, Mandya and Srirangapatna. Tumakuru Road starts at Malleshwaram; at Nelamangala it divides into the road to Tumakuru, Chitradurga, Hosapete and Hampi, and the road to Hassan, Sakleshpur, Shiradi Ghat and Mangaluru. Hassan also leads to Belur and Chikkamagaluru, Tumakuru to Shivamogga and Jog Falls, Mysuru to Kushalnagar and Coorg, and Hosapete to Kushtagi, from where the road divides for Badami and for Jevargi, Kalaburagi, Humnabad and Bidar. Two short roads leave the city on their own: Ballari Road from Hebbal to Devanahalli and Nandi Hills, and Old Madras Road from Indiranagar to Hoskote and Kolar. From Mysuru and Mangaluru you can run back or take the train to KSR Bengaluru; Hampi has no station, so a bus takes you to Hosapete Junction first.
+Junctions lead only to areas that are truly next to each other. Endless: Bengaluru stays in the city; the highways belong to Endless: Karnataka and Road Trip. Namma Metro connects stations on its real Purple and Green lines, and Silk Board by the Yellow Line with a change at RV Road. Mysuru Road starts at KR Market and passes Ramanagara, Channapatna, Mandya and Srirangapatna. Tumakuru Road starts at Malleshwaram; at Nelamangala it divides into the road to Tumakuru, Chitradurga, Hosapete and Hampi, and the road to Hassan, Sakleshpur, Shiradi Ghat and Mangaluru. Hassan also leads to Belur and Chikkamagaluru, Tumakuru to Shivamogga and Jog Falls, Mysuru to Kushalnagar and Coorg, and Hosapete to Kushtagi, from where the road divides for Badami and for Jevargi, Kalaburagi, Humnabad and Bidar. Two short roads leave the city on their own: Ballari Road from Hebbal to Devanahalli and Nandi Hills, and Old Madras Road from Indiranagar to Hoskote and Kolar. From Mysuru and Mangaluru you can run back or take the train to KSR Bengaluru; Hampi has no station, so a bus takes you to Hosapete Junction first.
 
 ## Install
 

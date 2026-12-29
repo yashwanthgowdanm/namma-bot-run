@@ -12,7 +12,7 @@ const R = [
   [/^(\d+)\. (.+)$/, (t, n, x) => t(x) && `${n}. ${t(x)}`], [/^(\d+), locked$/, (t, n) => `${n}, ಬೀಗ ಹಾಕಿದೆ`],
   [/^from (.+)$/, (t, x) => t(x) && `ಶುರು: ${t(x)}`], [/^to (.+)$/, (t, x) => { const y = t(x) || t(x.replace(/^the /, 'The ')); return y && `${y} ಕಡೆಗೆ`; }], [/^two minutes from (.+)$/, (t, x) => t(x) && `ಎರಡು ನಿಮಿಷ, ${t(x)}`],
   [/^(.+) today$/, (t, x) => t(x) && (/^ಇಂದಿನ/.test(t(x)) ? t(x) : `ಇಂದು ${t(x)}`)], [/^order (\d+)$/, (t, n) => `ಆರ್ಡರ್ ${n}`], [/^after (Kavya|Kiran|Buguri|Bhadra)$/, (t, x) => `${t(x)} ಹಿಂದೆ`],
-  [/^Next: (.+)$/, (t, x) => t(x) && `ಮುಂದೆ: ${t(x)}`], [/^Welcome to (.+?)(!?)$/, (t, x, e) => t(x) && `ಸ್ವಾಗತ, ${t(x)}${e}`], [/^You Reached (.+)!$/, (t, x) => t(x) && `${t(x)} ತಲುಪಿದಿರಿ!`],
+  [/^Road Trip to (.+)$/, (t, x) => t(x) && `${t(x)} ಕಡೆಗೆ ಪ್ರಯಾಣ`], [/^Next: (.+)$/, (t, x) => t(x) && `ಮುಂದೆ: ${t(x)}`], [/^Welcome to (.+?)(!?)$/, (t, x, e) => t(x) && `ಸ್ವಾಗತ, ${t(x)}${e}`], [/^You Reached (.+)!$/, (t, x) => t(x) && `${t(x)} ತಲುಪಿದಿರಿ!`],
   [/^Caught on the Way to (.+)$/, (t, x) => t(x) && `${t(x)} ದಾರಿಯಲ್ಲಿ ಸಿಕ್ಕಿಬಿದ್ದಿರಿ`], [/^Caught on the Way Home$/, () => 'ಮನೆಯ ದಾರಿಯಲ್ಲಿ ಸಿಕ್ಕಿಬಿದ್ದಿರಿ'], [/^Caught Near (.+)$/, (t, x) => t(x) && `${t(x)} ಹತ್ತಿರ ಸಿಕ್ಕಿಬಿದ್ದಿರಿ`],
   [/^(.+) at (.+), (\d+) of (\d+) towns done$/, (t, w, p, a, b) => t(w) && t(p) && `${t(p)}: ${t(w)}, ${b} ರಲ್ಲಿ ${a} ಊರು ಮುಗಿದವು`], [/^(.+) at (.+), after ([\d,]+) of ([\d,]+) km$/, (t, w, p, a, b) => t(w) && t(p) && `${t(p)}: ${t(w)}, ${b} ರಲ್ಲಿ ${a} ಕಿ.ಮೀ ಆಗಿತ್ತು`],
   [/^(Stopped by .+|Stumbled .+|Missed a turn|You quit|Too low .+|Stopped to .+) at (.+)$/, (t, w, p) => t(w) && t(p) && `${t(p)}: ${t(w)}`], [/^Your (.+) reward is safe$/, (t, x) => t(x) && `${t(x)} ಬಹುಮಾನ ಜೋಪಾನವಾಗಿದೆ`],
