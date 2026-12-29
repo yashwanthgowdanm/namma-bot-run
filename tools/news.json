@@ -1,8 +1,9 @@
 {
- "n": 36,
+ "n": 37,
  "date": "2026-12-28",
  "news": [
-  "Versions now start with zero, because the game is still growing."
+  "No more dark stripes across the road on phones. The painted road lines no longer blink either.",
+  "The pause menu has one Quit button. It keeps your score and coins."
  ],
  "before": {
   "13": [
@@ -127,6 +128,9 @@
   ],
   "35": [
    "Sarees move better: shoes no longer show through the cloth, and knees bend fully in slides."
+  ],
+  "36": [
+   "Versions now start with zero, because the game is still growing."
   ]
  }
 }

@@ -229,3 +229,5 @@ The game is lighter to draw and looks the same, so ordinary laptops and phones r
 Auto picture quality now judges each device better, and often picks a higher level.|ಆಟೋ ಚಿತ್ರ ಗುಣಮಟ್ಟ ಈಗ ಪ್ರತಿ ಸಾಧನವನ್ನು ಇನ್ನೂ ಸರಿಯಾಗಿ ಅಳೆಯುತ್ತದೆ, ಹಲವು ಸಲ ಮೇಲಿನ ಮಟ್ಟವನ್ನು ಆರಿಸುತ್ತದೆ.
 Sarees move better: shoes no longer show through the cloth, and knees bend fully in slides.|ಸೀರೆ ಈಗ ಇನ್ನೂ ಚೆನ್ನಾಗಿ ಚಲಿಸುತ್ತದೆ: ಬಟ್ಟೆಯ ಮೂಲಕ ಶೂ ಕಾಣುವುದಿಲ್ಲ, ಜಾರುವಾಗ ಮೊಣಕಾಲು ಪೂರ್ತಿ ಮಡಚುತ್ತದೆ.
 Versions now start with zero, because the game is still growing.|ಆಟ ಇನ್ನೂ ಬೆಳೆಯುತ್ತಿದೆ, ಹಾಗಾಗಿ ಆವೃತ್ತಿಗಳು ಈಗ ಸೊನ್ನೆಯಿಂದ ಶುರುವಾಗುತ್ತವೆ.
+No more dark stripes across the road on phones. The painted road lines no longer blink either.|ಫೋನ್‌ಗಳಲ್ಲಿ ರಸ್ತೆಯ ಮೇಲೆ ಕಾಣುತ್ತಿದ್ದ ಅಡ್ಡ ಪಟ್ಟಿಗಳು ಈಗ ಇಲ್ಲ. ರಸ್ತೆಯ ಬಿಳಿ, ಹಳದಿ ಗೆರೆಗಳೂ ಮಿನುಗುವುದಿಲ್ಲ.
+The pause menu has one Quit button. It keeps your score and coins.|ವಿರಾಮದ ಪರದೆಯಲ್ಲಿ ಈಗ ‘ಓಟ ನಿಲ್ಲಿಸಿ’ ಎಂಬ ಒಂದೇ ಗುಂಡಿ ಇದೆ. ಅಂಕ ಮತ್ತು ನಾಣ್ಯ ಉಳಿಯುತ್ತವೆ.

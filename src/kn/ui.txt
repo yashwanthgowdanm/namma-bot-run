@@ -485,9 +485,8 @@ Pay #|# ಕೊಡಿ
 End Run|ಓಟ ಮುಗಿಸಿ
 You have # Metro Tokens|ನಿಮ್ಮಲ್ಲಿ # ಮೆಟ್ರೋ ಟೋಕನ್ ಇವೆ
 You have # Gold Coins|ನಿಮ್ಮಲ್ಲಿ # ಚಿನ್ನದ ನಾಣ್ಯ ಇವೆ
-Stop and Talk|ನಿಂತು ಮಾತಾಡಿ
-Quit to Menu|ಮುಖಪುಟಕ್ಕೆ ಹೋಗಿ
-Stop and Talk ends the run politely and keeps your score and coins. Quit to Menu does not.|ನಿಂತು ಮಾತಾಡಿದರೆ ಓಟ ಮರ್ಯಾದೆಯಿಂದ ಮುಗಿಯುತ್ತದೆ, ಅಂಕ ಮತ್ತು ನಾಣ್ಯ ಉಳಿಯುತ್ತವೆ. ಮುಖಪುಟಕ್ಕೆ ಹೋದರೆ ಉಳಿಯುವುದಿಲ್ಲ.
+Quit|ಓಟ ನಿಲ್ಲಿಸಿ
+Quit keeps your score and coins.|ಓಟ ನಿಲ್ಲಿಸಿದರೂ ಅಂಕ, ನಾಣ್ಯ ಉಳಿಯುತ್ತವೆ.
 Zoom|ಹತ್ತಿರ
 Time|ಸಮಯ
 Save Photo|ಫೋಟೊ ಉಳಿಸಿ
@@ -503,7 +502,7 @@ Stumbled while Dabba was close|ಡಬ್ಬ ಹತ್ತಿರ ಇದ್ದಾ�
 Stopped by a closed gate|ಮುಚ್ಚಿದ ಗೇಟ್ ತಡೆಯಿತು
 Missed a turn|ತಿರುವು ತಪ್ಪಿತು
 Too low on battery to get away|ತಪ್ಪಿಸಿಕೊಳ್ಳಲು ಬ್ಯಾಟರಿ ಸಾಲಲಿಲ್ಲ
-Stopped to talk to Dabba|ಡಬ್ಬನ ಜೊತೆ ಮಾತಾಡಲು ನಿಂತಿರಿ
+You quit|ನೀವೇ ಓಟ ನಿಲ್ಲಿಸಿದಿರಿ
 Bonus banked: # coins|ಬೋನಸ್ ಸಿಕ್ಕಿತು: # ನಾಣ್ಯ
 On time: # coins|ಸಮಯಕ್ಕೆ ಸರಿಯಾಗಿ: # ನಾಣ್ಯ
 Late, so half the reward: # coins|ತಡ, ಅದಕ್ಕೆ ಅರ್ಧ ಬಹುಮಾನ: # ನಾಣ್ಯ
