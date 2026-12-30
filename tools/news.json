@@ -1,9 +1,9 @@
 {
- "n": 46,
+ "n": 47,
  "date": "2026-12-29",
  "news": [
-  "The stadium walkway is now one narrow lane, with the crowd close on both sides.",
-  "Slide under a giant cricket bat and a scoreboard, and jump to catch the six."
+  "MG Road is longer. After the stadium come the Public Utility Building, Mayo Hall and Trinity Church.",
+  "Jumps are now the same height on slow and fast phones."
  ],
  "before": {
   "13": [
@@ -176,6 +176,10 @@
    "A match under the floodlights after dark. Stand in the golden ring to catch a six.",
    "The Green Line is signed every time you reach Majestic or KR Market.",
    "One of each monument on every street, and 24 new real places."
+  ],
+  "46": [
+   "The stadium walkway is now one narrow lane, with the crowd close on both sides.",
+   "Slide under a giant cricket bat and a scoreboard, and jump to catch the six."
   ]
  }
 }
