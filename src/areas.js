@@ -101,7 +101,7 @@ export function where(z, back) { const q = ZONES[z]; if (q.city) return KM_.has(
 /** Places the road runs right through. */
 export const INSIDE = { hall: 2, mall: 2, term: 2 };
 const STRETCH = { mg: [['stin', 5, 6], ['stand', 7, 11], ['stin', 12, 13]], market: [['hall', 7, 10]], koram: [['mall', 8, 11]], white: [['mall', 9, 12]], kia: [['term', 6, 10]], srp: [['bridge', 6, 9]], smg: [['bridge', 6, 9]], kolh: [['bridge', 6, 9]], kar: [['bridge', 4, 7], ['beach', 10, -5]], ecity: [['exp', 4, -5]], hub: [['plat', 7, -6]], udu: [['beach', 8, -5]], mur: [['beach', 7, -5]], gok: [['beach', 5, -5]] };
-export function stretch(g, i) { if (g.flat || g.zone === 'mg' && (g.plain || g.n < 17)) return ''; for (const [k, a, b] of STRETCH[g.zone] || []) if (i >= a && i <= (b < 0 ? g.n + b : b)) return k; return ''; }
+export function stretch(g, i) { if (g.flat || g.zone === 'mg' && (g.plain || g.wide || g.n < 17)) return ''; for (const [k, a, b] of STRETCH[g.zone] || []) if (i >= a && i <= (b < 0 ? g.n + b : b)) return k; return ''; }
 
 const J = 'jump', V_ = ['bus', 'bus2', 'tanker']; void J;
 const HW = (x) => ({ jump: ['log', 'pothole', 'sacks', 'barricade', 'dogsleep', ...(x.jump || [])], slide: ['boom', 'branch', 'scaffold', ...(x.slide || [])], block: ['jersey', 'auto', 'coconutcart', 'car', 'cowlie', 'cow', ...(x.block || [])], long: ['tanker', 'bus2', 'tanker'], move: ['car', 'scooter', 'taxi', 'auto', ...(x.move || [])] });
@@ -111,8 +111,6 @@ export const ZOB = {
   mall: { jump: ['luggage', 'planter', 'barricade', 'planter'], slide: ['scaffold', 'garland'], block: ['kiosk', 'trolleys', 'kiosk'], long: [], move: [] },
   term: { jump: ['baggage', 'luggage', 'baggage', 'planter'], slide: ['scanarch', 'scanarch'], block: ['trolleys', 'kiosk', 'trolleys'], long: [], move: [] },
   mg: { jump: ['barricade', 'pothole', 'barricade', 'planter', 'dogsleep'], slide: ['boom', 'scaffold', 'garland'], block: ['cowlie', 'auto', 'jersey', 'hoardblock', 'kiosk', 'coconutcart', 'taxi', 'cow'], long: V_, move: ['auto', 'scooter', 'taxi'] },
-  stand: { jump: ['st_ice', 'st_drum', 'st_ice', 'st_dive'], slide: ['st_flag', 'st_flag'], block: ['st_cam', 'st_snack', 'st_cam', 'nutstall'], long: [], move: [] },
-  stin: { jump: ['st_ice', 'barricade'], slide: ['st_flag'], block: ['st_snack', 'jersey'], long: [], move: [] },
   tube: { jump: ['trackbox', 'luggage', 'barricade'], slide: ['pipe'], block: ['ug_cart', 'ug_drum'], long: ['metro_front'], move: ['metro_front'] },
   metro: { jump: ['trackbox', 'luggage', 'trackbox', 'barricade'], slide: ['pipe', 'boom', 'scaffold'], block: ['hoardblock', 'jersey'], long: ['metro_front'], move: ['metro_front'] },
   park: { jump: ['log', 'planter', 'dogsleep', 'log'], slide: ['branch', 'garland', 'boom'], block: ['cowlie', 'coconutcart', 'kiosk', 'cow', 'jersey'], long: ['bus', 'tanker'], move: ['scooter', 'auto'] },

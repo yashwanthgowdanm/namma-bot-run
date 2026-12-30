@@ -1978,75 +1978,75 @@ def around(k, a0, a1, d0, z0, d1, z1, st, n=72, both=False):
     """A strip round the ground from angle a0 to a1, between two distances outside the rope."""
     v = []; [v.extend([(*ell(a0 + (a1 - a0) * i / n, d0), z0), (*ell(a0 + (a1 - a0) * i / n, d1), z1)]) for i in range(n + 1)]; f = [(2 * i, 2 * i + 1, 2 * i + 3, 2 * i + 2) for i in range(n)]; k.commit(v, f, st)
     if both: k.commit(v, [q[::-1] for q in f], st)
+DN = [(1.68, -.3), (2.56, -.75), (3.42, -1.2), (4.88, 2.78), (5.8, 2.25), (6.72, 1.72), (7.64, 1.2)]; UPS = [(1.68, .28), (2.56, .7), (3.42, 1.12), (4.88, 6.1)]   # the rows beside the gangway: how far out, how high
 LOW = [(5 + r * 1.05, 1.1 + r * .42) for r in range(9)]; UPP = [(17 + r * 1.05, 8.4 + r * .62) for r in range(9)]; EDGE, EDG2 = 134 * pi / 180, 116 * pi / 180
 def stand():
     CN, C2, C3, WH, STL, DRK = X('concrete', '#cfcac0'), X('concrete', '#b7b2a8'), X('concrete', '#9a958c'), P('#f4f1e8', .5), St('#aeb6ba', .25, .85), P('#2a2f31', .8); LED, GLY, GLR = St('#eafaff', e=3.2, night=True), St('#ffd23c', e=2.4, night=True), St('#ff4a5c', e=2., night=True); FL = X('tilefloor', '#a9a294'); GLS = G('#a8cfc4')
     A_ = lambda s, a, b: (min(s * a, s * b), max(s * a, s * b)); up = lambda x, z: z + (HH if abs(x) > 4.5 else 0.)
     def quad(k, p, st, both=False): k.commit(p, [(0, 1, 2, 3)] + ([(3, 2, 1, 0)] if both else []), st)
+    GN = St('#1f7a4d', .5, e=.14, night=True); TL = P('#1f8f9a', .45)
     # ---- the gate on the street: a colonnade of brick and stone, with solar panels on its roof
     k = new('st_gate', 2801); BR = X('brick', '#b4553a'); ST_ = X('ashlar', '#e2d8c2')
-    for a, b in ((-7.6, -4.7), (4.7, 17.)): k.slab(a, b, 0, 1.6, 0, 11.6, BR)
-    k.slab(-4.7, 4.7, 0, 1.6, 6.2, 11.6, BR); n = 20; [k.slab(*A_(s, 4.25, 4.95), -.35, 1.7, 0, 6., ST_) for s in (-1, 1)]; ar = [(4.3 * cos(pi * i / n), 5. + 1.35 * sin(pi * i / n)) for i in range(n + 1)]; k.tube([(x, -.25, z) for x, z in ar], .3, ST_, 6); v = [(x, .02, z) for x, z in ar] + [(4.7 - 9.4 * i / n, .02, 6.6) for i in range(n + 1)]; k.commit(v, [(i, n + 1 + i, n + 2 + i, i + 1) for i in range(n)], BR)
+    for a, b in ((-7.6, -2.3), (2.3, 17.)): k.slab(a, b, 0, 1.6, 0, 11.6, BR)
+    k.slab(-2.3, 2.3, 0, 1.6, 5.9, 11.6, BR); n = 20; [k.slab(*A_(s, 1.8, 2.45), -.35, 1.7, 0, 4.7, ST_) for s in (-1, 1)]; ar = [(1.85 * cos(pi * i / n), 4.5 + 1.15 * sin(pi * i / n)) for i in range(n + 1)]; k.tube([(x, -.2, z) for x, z in ar], .22, ST_, 6); v = [(x, .02, z) for x, z in ar] + [(2.3 - 4.6 * i / n, .02, 6.) for i in range(n + 1)]; k.commit(v, [(i, n + 1 + i, n + 2 + i, i + 1) for i in range(n)], BR)
     for x in np.arange(6.6, 17, 2.55): k.slab(x - .3, x + .3, -.35, 0, 0, 10.2, ST_); [(k.commit([(x + .45, -.04, z), (x + 2.1, -.04, z), (x + 2.1, -.04, z + 2.3), (x + .45, -.04, z + 2.3)], [(0, 1, 2, 3)], G('#3a4a50')), k.torus(.83, .07, (x + 1.27, -.08, z + 2.3), ST_, 14, 5, (90, 0, 0), arc=180)) for z in (.9, 5.4) if x < 15]
-    for z, h, o in ((4.6, .22, .3), (6.5, .3, .42), (10.2, .45, .55), (11.5, .3, .35)): k.slab(-7.7, 17.1, -o, .1, z, z + h, ST_) if z > 6 else [k.slab(a, b, -o, .1, z, z + h, ST_) for a, b in ((-7.7, -4.9), (4.9, 17.1))]
-    sgn(k, 'stad', 8.2, (0, -.62, 8.6), back=P('#17191d', .5)); [k.slab(-4.5 + i * 1.5, -3.1 + i * 1.5, -.5, -.42, 6.85, 7.25, YL_ if i % 2 else RD_) for i in range(6)]; [flagk(k, (x, .6, 11.6), (x, .6, 15.4), 1.7, 1.1) for x in (-6.6, -3.4, 3.4, 8.2, 12.4, 16.2)]
+    for z, h, o in ((4.6, .22, .3), (6.5, .3, .42), (10.2, .45, .55), (11.5, .3, .35)): k.slab(-7.7, 17.1, -o, .1, z, z + h, ST_) if z > 6 else [k.slab(a, b, -o, .1, z, z + h, ST_) for a, b in ((-7.7, -2.45), (2.45, 17.1))]
+    for x in (-5.9, -3.6, 3.6, 5.6):   # ticket windows
+        k.slab(x - .8, x + .8, -.1, 0, .95, 3.1, ST_); k.commit([(x - .66, -.12, 1.15), (x + .66, -.12, 1.15), (x + .66, -.12, 2.9), (x - .66, -.12, 2.9)], [(0, 1, 2, 3)], St('#ffe2a0', .4, e=1.1, night=True)); [k.bar((x + q, -.15, 1.15), (x + q, -.15, 2.9), .018, IRON) for q in (-.44, -.22, 0, .22, .44)]; k.slab(x - .85, x + .85, -.42, 0, .98, 1.08, ST_); k.commit([(x - .95, -.9, 3.1), (x + .95, -.9, 3.1), (x + .95, 0, 3.6), (x - .95, 0, 3.6)], [(0, 1, 2, 3), (3, 2, 1, 0)], TL)
+    sgn(k, 'stad', 8.2, (0, -.62, 8.6), back=P('#17191d', .5)); [k.slab(-4.5 + i * 1.5, -3.1 + i * 1.5, -.5, -.42, 6.85, 7.25, GN if i % 2 else WH) for i in range(6)]; [flagk(k, (x, .6, 11.6), (x, .6, 15.4), 1.7, 1.1) for x in (-6.6, -3.4, 3.4, 8.2, 12.4, 16.2)]
     for i in range(8): x = -6.4 + i * 3.; quad(k, [(x, 1., 12.), (x + 2.7, 1., 12.), (x + 2.7, 3.6, 13.5), (x, 3.6, 13.5)], St('#14233f', .15, .4), True); [k.bar((x + 2.7 * j / 4, .98, 12.02), (x + 2.7 * j / 4, 3.58, 13.52), .02, STL) for j in range(5)]
-    for s in (-1, 1): k.lathe([(.42, 0), (.42, .5), (.3, .6), (.28, 1.5), (.36, 1.6)], (s * 5.9, -1., 0), ST_, 14); k.sph(.3, (s * 5.9, -1., 1.9), P('#c8102e', .4), 16); k.torus(.3, .018, (s * 5.9, -1., 1.9), WH, 20, 4, (0, 70, 20)); k.box((.5, .1, 1.1), (s * 4.6, -.45, 3.4), GLY, b=.03)
-    # ---- the way up: broad steps under the stand
+    for s in (-1, 1): k.lathe([(.42, 0), (.42, .5), (.3, .6), (.28, 1.5), (.36, 1.6)], (s * 5.9, -1., 0), ST_, 14); k.sph(.3, (s * 5.9, -1., 1.9), P('#c8102e', .4), 16); k.torus(.3, .018, (s * 5.9, -1., 1.9), WH, 20, 4, (0, 70, 20)); k.box((.3, .1, .9), (s * 2.12, -.42, 3.4), GLY, b=.03)
+    # steel queue rails that lead three lanes of road into one
+    k = new('st_queue', 2863); W0 = [(4.15, -19), (4.05, -14), (3.1, -9), (2.1, -4.5), (1.8, 0)]
+    for s in (-1, 1):
+        P_ = [Vector((s * (a[0] + (b[0] - a[0]) * j / 3), a[1] + (b[1] - a[1]) * j / 3, 0)) for a, b in zip(W0, W0[1:]) for j in range(3)] + [Vector((s * 1.8, 0, 0))]
+        for z, q in ((1.05, .035), (.72, .02), (.4, .02)): k.tube([p + Vector((0, 0, z)) for p in P_], q, STL, 6)
+        [(k.bar(p, p + Vector((0, 0, 1.05)), .028, STL), k.cyl(.15, .04, (p.x, p.y, .02), BLK, 12)) for p in P_]
+    for s in (-1, 1): k.box((.62, .06, .5), (s * 4.1, -19.05, 1.3), TL, b=.03); k.commit([(s * 4.1 + s * .2, -19.09, 1.13), (s * 4.1 + s * .2, -19.09, 1.47), (s * 4.1 - s * .2, -19.09, 1.3)], [(0, 1, 2), (2, 1, 0)], WH)
+    # ---- the way up: steps under the stand, as wide as the gangway
     for v_ in range(2):
         k = new(f'st_up{v_ + 1}', 2802 + v_, 1); n = 40; q = .5; r = .058
         for i in range(n):
-            y = -10 + i * q; quad(k, [(-4.3, y, r), (4.3, y, r), (4.3, y + q, 0), (-4.3, y + q, 0)], FL if i % 2 else C2); quad(k, [(-4.3, y, 0), (4.3, y, 0), (4.3, y, r), (-4.3, y, r)], C3); quad(k, [(-4.3, y, r + .004), (4.3, y, r + .004), (4.3, y + .06, r - .002), (-4.3, y + .06, r - .002)], YL_)
+            y = -10 + i * q; quad(k, [(-1.75, y, r), (1.75, y, r), (1.75, y + q, 0), (-1.75, y + q, 0)], FL if i % 2 else C2); quad(k, [(-1.75, y, 0), (1.75, y, 0), (1.75, y, r), (-1.75, y, r)], C3); quad(k, [(-1.75, y, r + .004), (1.75, y, r + .004), (1.75, y + .06, r - .002), (-1.75, y + .06, r - .002)], YL_)
         for s in (-1, 1):
-            for j in range(8): y = -10 + j * 2.5; k.face(*(((s * 4.2, y + 2.5), (s * 4.2, y)) if s > 0 else ((s * 4.2, y), (s * 4.2, y + 2.5))), 0, 4.8, X('brick', '#b4553a')); k.slab(*A_(s, 4.12, 4.2), y, y + 2.5, 1.1, 1.3, YL_); k.slab(*A_(s, 4.12, 4.2), y, y + 2.5, .9, 1.1, RD_)
-            k.tube([(s * 4.02, y, .95) for y in np.arange(-10, 10.1, 2.5)], .04, STL, 6); [k.bar((s * 4.18, y, .95), (s * 4.02, y, .95), .02, STL) for y in np.arange(-10, 10, 2.5)]
-        [quad(k, [(-4.3, y, 4.8), (-4.3, y + 2.5, 4.8), (4.3, y + 2.5, 4.8), (4.3, y, 4.8)], C2) for y in np.arange(-10, 10, 2.5)]; [k.slab(-4.2, 4.2, y - .14, y + .14, 4.45, 4.8, C3) for y in np.arange(-8.75, 10, 2.5)]; [k.slab(x - .07, x + .07, y - .9, y + .9, 4.38, 4.44, LED) for x in (-2.2, 2.2) for y in (-7.5, -2.5, 2.5, 7.5)]
-        for i, nm in enumerate(('b_coffee', 'b_dosa') if v_ else ('b_silk', 'b_robot')): s = 1 if (i + v_) % 2 else -1; sgn(k, nm, 2.4, (s * 4.12, -5 + i * 10, 2.7), -90 if s > 0 else 90, back=STL)
+            for j in range(8): y = -10 + j * 2.5; k.face(*(((s * 1.7, y + 2.5), (s * 1.7, y)) if s > 0 else ((s * 1.7, y), (s * 1.7, y + 2.5))), 0, 4.8, X('brick', '#b4553a')); k.slab(*A_(s, 1.63, 1.7), y, y + 2.5, .96, 1.3, GN); k.slab(*A_(s, 1.63, 1.7), y, y + 2.5, .9, .96, WH)
+            k.tube([(s * 1.54, y, .95) for y in np.arange(-10, 10.1, 2.5)], .04, STL, 6); [k.bar((s * 1.69, y, .95), (s * 1.54, y, .95), .02, STL) for y in np.arange(-10, 10, 2.5)]
+        [quad(k, [(-1.75, y, 4.8), (-1.75, y + 2.5, 4.8), (1.75, y + 2.5, 4.8), (1.75, y, 4.8)], C2) for y in np.arange(-10, 10, 2.5)]; [k.slab(-1.7, 1.7, y - .14, y + .14, 4.45, 4.8, C3) for y in np.arange(-8.75, 10, 2.5)]; [k.slab(x - .07, x + .07, y - .9, y + .9, 4.38, 4.44, LED) for x in (-.85, .85) for y in (-7.5, -2.5, 2.5, 7.5)]
+        for i, nm in enumerate(('b_coffee', 'b_dosa') if v_ else ('b_silk', 'b_robot')): s = 1 if (i + v_) % 2 else -1; sgn(k, nm, 2., (s * 1.62, -5 + i * 10, 2.7), -90 if s > 0 else 90, back=STL)
     # the ground on both sides, and the outer walls of the stand over the steps
     GS = P('#4f7f3f', .9); k = new('st_side1', 2860); quad(k, [(-70, -10, 0), (-7.9, -10, 0), (-7.9, 10, 0), (-70, 10, 0)], GS); quad(k, [(4.9, -10, 0), (90, -10, 0), (90, 10, 0), (4.9, 10, 0)], GS); k.face((17, -10), (17, 10), 0, 12.4, X('brick', '#b4553a')); k.face((-7.9, 10), (-7.9, -10), 0, 9.4, X('brick', '#b4553a')); quad(k, [(4.9, -10, 12.4), (17, -10, 12.4), (17, 10, 12.4), (4.9, 10, 12.4)], C3)
     [quad(k, [(17.02, y - 1.6, z), (17.02, y + 1.6, z), (17.02, y + 1.6, z + 2.2), (17.02, y - 1.6, z + 2.2)], G('#3a4a50')) for y in (-5, 5) for z in (2, 6.4)]
     k = new('st_side2', 2861); quad(k, [(-70, -10, 0), (-7.9, -10, 0), (-7.9, 10, 0), (-70, 10, 0)], GS)
     k = new('st_ring', 2862); k.torus(.95, .05, (0, 0, .06), GLY, 32, 6); k.torus(.6, .03, (0, 0, .06), GLY, 26, 5); [k.box((.08, .34, .02), (.95 * cos(a) * 1.18, .95 * sin(a) * 1.18, .05), GLY, (0, 0, math.degrees(a) + 90)) for a in np.linspace(0, 2 * pi, 5)[:-1]]
     # the wall round the inner end of the steps, with a wide arch
-    k = new('st_mouth', 2804); n = 24; ar = [(4.15 * cos(pi * i / n), 3.5 + 1.2 * sin(pi * i / n)) for i in range(n + 1)]; tp = [(4.15 - 8.3 * i / n, 8.) for i in range(n + 1)]
+    k = new('st_mouth', 2804); n = 24; ar = [(1.7 * cos(pi * i / n), 3.6 + 1.1 * sin(pi * i / n)) for i in range(n + 1)]; tp = [(4.15 - 8.3 * i / n, 8.) for i in range(n + 1)]
     for y, fl in ((-.4, 0), (.4, 1)): k.commit([(x, y, z) for x, z in ar + tp], [((i, n + 1 + i, n + 2 + i, i + 1) if not fl else (i + 1, n + 2 + i, n + 1 + i, i)) for i in range(n)], CN)
     k.commit([(x, -.4, z) for x, z in ar] + [(x, .4, z) for x, z in ar], [(i, i + 1, n + 2 + i, n + 1 + i) for i in range(n)] + [(n + 1 + i, n + 2 + i, i + 1, i) for i in range(n)], YL_)
     for s in (-1, 1):
         for y in (-.4, .4):
-            p = [(s * 4.15, y, 0), (s * 4.3, y, 0), (s * 4.3, y, 8.), (s * 4.15, y, 8.)]; quad(k, p, CN, True); p = [(s * 4.3, y, 0), (s * 4.82, y, HH), (s * 4.82, y, 8. + HH), (s * 4.3, y, 8.)]; quad(k, p, CN, True)
-        a, b = (4.82, 17.4) if s > 0 else (-7.9, -4.82); k.slab(a, b, -.4, .4, 0, 8. + HH, CN); [k.slab(a, b, e - .04 if e < 0 else e, e if e < 0 else e + .04, z + HH, z + HH + .5, st) for e in (-.42, .4) for z, st in ((5.6, YL_), (5.1, RD_))]; k.slab(a, b, -.6, .6, 8. + HH, 8.3 + HH, C3)
-    [k.slab(-4.15, 4.15, e - .04 if e < 0 else e, e if e < 0 else e + .04, z, z + .5, st) for e in (-.42, .4) for z, st in ((5.6, YL_), (5.1, RD_))]; k.tube([(x * .985, -.45, z * .985) for x, z in ar], .06, GLY, 6); k.tube([(x * .985, .45, z * .985) for x, z in ar], .06, GLY, 6)
+            quad(k, [(s * 1.7, y, -1.6), (s * 4.15, y, -1.6), (s * 4.15, y, 8.), (s * 1.7, y, 3.6)], CN, True); p = [(s * 4.15, y, -1.6), (s * 4.3, y, -1.6), (s * 4.3, y, 8.), (s * 4.15, y, 8.)]; quad(k, p, CN, True); p = [(s * 4.3, y, 0), (s * 4.82, y, HH), (s * 4.82, y, 8. + HH), (s * 4.3, y, 8.)]; quad(k, p, CN, True)
+        a, b = (4.82, 17.4) if s > 0 else (-7.9, -4.82); k.slab(a, b, -.4, .4, 0, 8. + HH, CN); [k.slab(a, b, e - .04 if e < 0 else e, e if e < 0 else e + .04, z + HH, z + HH + .5, st) for e in (-.42, .4) for z, st in ((5.6, WH), (5.1, GN))]; k.slab(a, b, -.6, .6, 8. + HH, 8.3 + HH, C3)
+    [k.slab(-4.15, 4.15, e - .04 if e < 0 else e, e if e < 0 else e + .04, z, z + .5, st) for e in (-.42, .4) for z, st in ((5.6, WH), (5.1, GN))]; k.tube([(x * .985, -.45, z * .985) for x, z in ar], .06, GLY, 6); k.tube([(x * .985, .45, z * .985) for x, z in ar], .06, GLY, 6)
     # ---- twenty metres of the walkway, with the seats that belong to it
     for v_ in range(2):
         k = new(f'st_walk{v_ + 1}', 2805 + v_)
-        for y in np.arange(-10, 10, 2.5): quad(k, [(-4.3, y, 0), (4.3, y, 0), (4.3, y + 2.5, 0), (-4.3, y + 2.5, 0)], FL); [quad(k, [(x - .05, y, .012), (x + .05, y, .012), (x + .05, y + 2.5, .012), (x - .05, y + 2.5, .012)], st) for x, st in ((-3.9, YL_), (3.9, YL_), (-3.72, RD_), (3.72, RD_))]; [quad(k, [(s * 4.3, y, 0), (s * 4.3, y + 2.5, 0), (s * 4.82, y + 2.5, 0), (s * 4.82, y, 0)], RD_, True) for s in (-1, 1)]
-        for x in (-1.2, 1.2): [quad(k, [(x - .06, y, .013), (x + .06, y, .013), (x + .06, y + 1.6, .013), (x - .06, y + 1.6, .013)], WH) for y in np.arange(-9.2, 10, 4)]
-        for s in (-1, 1): [k.bar((s * 4.2, y, 0), (s * 4.2, y, 1.02), .03, STL) for y in np.arange(-10, 10, 2.5)]; [k.bar((s * 4.2, -10, z), (s * 4.2, 10, z), .013, STL) for z in (.28, .47, .66, .85)]; k.tube([(s * 4.2, y, 1.05) for y in (-10, 0, 10)], .045, YL_, 8); k.slab(*A_(s, 4.16, 4.24), -10, 10, .06, .1, GLY)
-        # below: five rows down to the boards
-        for r in range(5):
-            x, z = 4.85 + r * .95, 4.42 - r * .6; k.slab(x, x + .95, -10, 10, z - .62, z, CN if r % 2 else C2, False)
+        for y in np.arange(-10, 10, 2.5): quad(k, [(-1.62, y, 0), (1.62, y, 0), (1.62, y + 2.5, 0), (-1.62, y + 2.5, 0)], FL); [quad(k, [(x - .05, y, .012), (x + .05, y, .012), (x + .05, y + 2.5, .012), (x - .05, y + 2.5, .012)], st) for x, st in ((-1.34, WH), (1.34, WH))]; [quad(k, [(s * 4.3, y, z0), (s * 4.3, y + 2.5, z0), (s * 4.86, y + 2.5, z1), (s * 4.86, y, z1)], C2, True) for s, z0, z1 in ((1, -1.3, 2.75), (-1, 1.14, 6.1))]
+        for s in (-1, 1): [k.bar((s * 1.56, y, 0), (s * 1.56, y, .92), .022, STL) for y in np.arange(-10, 10, 2.5)]; [k.bar((s * 1.56, -10, z), (s * 1.56, 10, z), .01, STL) for z in (.3, .6)]; k.tube([(s * 1.56, y, .94) for y in (-10, 0, 10)], .032, STL, 8); k.slab(*A_(s, 1.51, 1.56), -10, 10, .03, .06, St('#dff3ee', .4, e=.9, night=True))
+        # below, towards the ground; above, on the street side. Rows nearer than 4.3 are measured from the walkway, the rest from the street
+        for (x, z), d, q in [(p, 1, r) for r, p in enumerate(DN)] + [(p, -1, r) for r, p in enumerate(UPS)]:
+            k.slab(*A_(d, x, x + .9), -10, 10, z - 1., z, CN if q % 2 else C2, False)
             for y in np.arange(-9.7, 10, .56):
-                if abs(y) > .75: seat(k, x + .5, y, z, 90, YL_ if r < 2 else RD_)
-            [k.slab(x, x + .1, -.6, .6, z + .002, z + .014, YL_), k.slab(x, x + .5, -.6, .6, z, z + .17, C3)]
-        k.slab(9.55, 9.7, -10, 10, 0, 2.7, CN); k.slab(9.7, 9.74, -10, 10, 1.7, 2.3, YL_); k.slab(9.7, 9.74, -10, 10, 1.1, 1.7, RD_)
-        # above, on the street side: three rows and a wall
-        for r in range(3):
-            x, z = -4.85 - r * .95, 4.95 + r * .45; k.slab(x - .95, x, -10, 10, z - 1., z, CN if r % 2 else C2, False)
-            for y in np.arange(-9.7, 10, .56):
-                if abs(y) > .75: seat(k, x - .5, y, z, -90, RD_ if r < 1 else YL_)
-        k.slab(-7.9, -7.7, -10, 10, 0, 7.6, X('brick', '#b4553a')); k.slab(-7.95, -7.6, -10, 10, 7.6, 7.75, WH); [k.slab(-7.7, -7.64, y - .9, y + .9, 6.55, 7.4, YL_ if (i + v_) % 2 else RD_) for i, y in enumerate(np.arange(-8, 9, 4))]
+                if abs(y) > .75: seat(k, d * (x + .47), y, z, 90 * d, YL_ if (q < 3) == (d > 0) else RD_)
+            k.slab(*A_(d, x, x + .1), -.6, .6, z + .002, z + .014, WH); k.slab(*A_(d, x + (.45 if d < 0 else 0), x + (.9 if d < 0 else .45)), -.6, .6, z, z + .2, C3)
+        k.slab(8.66, 8.8, -10, 10, 0, 1.75, CN); k.slab(8.8, 8.84, -10, 10, .7, 1.55, GN)
+        k.slab(-7.9, -5.85, -10, 10, 0, 6.1, CN); k.slab(-7.9, -7.7, -10, 10, 0, 7.6, X('brick', '#b4553a')); k.slab(-7.95, -7.6, -10, 10, 7.6, 7.75, WH); [k.slab(-7.7, -7.64, y - .9, y + .9, 6.75, 7.4, GN) for y in np.arange(-8, 9, 4)]
     # ---- the crowd, ten metres at a time, so that a wave can run through it
     for v_ in range(3):
         k = new(f'st_fans{v_ + 1}', 2810 + v_); g = k.rng
-        for r in range(5):
-            x, z = 4.85 + r * .95, 4.42 - r * .6
+        for (x, z), d in [(p, 1) for p in DN] + [(p, -1) for p in UPS]:
             for y in np.arange(-4.7, 5, .56):
-                if g.random() < .9: fan(k, x + .5 + g.random() * .06, y + (g.random() - .5) * .1, z + .3, 90 + (g.random() - .5) * 30, g)
-        for r in range(3):
-            x, z = -4.85 - r * .95, 4.95 + r * .45
-            for y in np.arange(-4.7, 5, .56):
-                if g.random() < .92: fan(k, x - .5, y + (g.random() - .5) * .1, z + .3, -90 + (g.random() - .5) * 30, g)
-        flagk(k, (-5.9, -2.6 + v_, 6.6), (-5.6, -2.6 + v_, 8.), 1.2, .8); flagk(k, (6.6, 1.4 - v_, 4.8), (6.7, 1.4 - v_, 6.3), 1.2, .8); flagk(k, (8.4, 3. - v_ * 2, 2.8), (8.5, 3. - v_ * 2, 5.), 1.3, .85); six(k, -5.2, 2.2 - v_ * 2, 6.75, 90); six(k, 8.2, -3 + v_ * 2, 4.75, -90)
+                if g.random() < .9: fan(k, d * (x + .5 + g.random() * .06), y + (g.random() - .5) * .1, z + .3, 90 * d + (g.random() - .5) * 30, g)
+        flagk(k, (-4.2, -2.6 + v_, 2.2), (-4.15, -2.6 + v_, 3.7), 1.2, .8); flagk(k, (3.95, 1.4 - v_, -.2), (4., 1.4 - v_, 1.5), 1.1, .75); flagk(k, (7.2, 3. - v_ * 2, 2.8), (7.3, 3. - v_ * 2, 4.7), 1.3, .85); six(k, -3.1, 2.2 - v_ * 2, 2.15, 90); six(k, 6.3, -3 + v_ * 2, 4., -90)
     # ---- the ground and the far stands, seen from the walkway
     k = new('st_far', 2820, 1); GR = [St(c, .9, e=.62, night=True) for c in ('#3f9a3a', '#56b04a')]; m = 18; na = 10
     for i in range(m):   # mown in bands
@@ -2094,18 +2094,29 @@ def stand():
     k = folk1('st_keep', 73, 'tee', *YT, '#b97d55', dict(style='helmet', hair='#c8102e'), stripe='#c8102e', pose='carry', shoe='#f3f3f3'); pads(k); [k.box((.12, .09, .17), (s * .1, -.29, 1.04), P('#c8102e', .6), b=.03) for s in (-1, 1)]
     folk1('st_field', 74, 'tee', *YT, '#6f452c', dict(style='cap', hair='#c8102e'), stripe='#c8102e', pose='hip', shoe='#f3f3f3'); folk1('st_ump', 75, 'shirt', '#f7f7f2', '#20242c', '#a56b46', dict(style='cap', hair='#f4f1e8', tache=True), pose='side', shoe='#1c1d20')
     # ---- in the way
-    folk1('st_fielder', 76, 'tee', *YT, '#8d5a3b', dict(style='cap', hair='#c8102e'), stripe='#c8102e', pose='catch', shoe='#f3f3f3')
     k = folk1('st_dive', 77, 'tee', *YT, '#a56b46', dict(tache=True), stripe='#c8102e', pose='catch', shoe='#f3f3f3'); k.v = [(z - .95, x, y + .2) for x, y, z in k.v]; k.sph(.06, (.98, .0, .34), WH, 8)
     k = new('st_ball', 2850); k.sph(.17, (0, 0, .2), St('#fbfbf6', .35, e=1.1, night=True), 18); k.torus(.171, .012, (0, 0, .2), P('#c8102e', .5), 24, 4, (90, 0, 25)); k.torus(.171, .007, (0, 0, .2), P('#c8102e', .5), 24, 4, (90, 0, 33))
-    k = new('st_ice', 2851); k.box((1.5, .55, .5), (0, 0, .33), P('#c8102e', .4), b=.05); k.box((1.56, .6, .12), (0, 0, .62), WH, b=.04); k.tube([(-.6, -.3, .5), (-.6, -.42, .72), (.6, -.42, .72), (.6, -.3, .5)], .022, STL, 6); [k.cyl(.12, .05, (x, y, .06), BLK, 12, (0, 90, 0)) for x in (-.6, .6) for y in (-.2, .2)]; [k.lathe([(.045, 0), (.05, .12), (.02, .17), (.02, .2)], (-.45 + i * .3, .02, .67), P(['#2e86ab', '#ffc81e', '#3f8f7a', '#e8743b'][i], .2), 8) for i in range(4)]
-    k = new('st_drum', 2852)   # a dollu on its stand, and a pair of tamate drums
-    k.lathe([(.26, -.42), (.36, -.2), (.38, 0), (.36, .2), (.26, .42)], (-.35, 0, .42), P('#c8102e', .4), 18, (0, 90, 0)); [k.lathe([(.27, 0), (.27, .03), (0, .035)], (-.35 + s * .43, 0, .42), P('#f1e2c0', .7), 18, (0, 90 * s, 0)) for s in (-1, 1)]; [k.tube([(-.76, .26 * cos(a), .42 + .26 * sin(a)), (-.35, .385 * cos(a + .2), .42 + .385 * sin(a + .2)), (.06, .26 * cos(a + .4), .42 + .26 * sin(a + .4))], .01, P('#f4f1e8'), 4) for a in np.linspace(0, 2 * pi, 11)[:-1]]; k.slab(-.8, .1, -.3, .3, 0, .08, X('planks', '#6b3a1c')); [k.lathe([(.3, 0), (.32, .09), (.3, .1), (0, .1)], (.62 + i * .06, -.05 + i * .16, .32 + i * .08), P(['#ffc81e', '#f1e2c0'][i], .6), 18, (66, 0, 20 - i * 30)) for i in (0, 1)]; [k.bar((.5, y, 0), (.72, y, .5), .02, X('planks', '#6b3a1c')) for y in (-.2, .25)]
-    k = new('st_flag', 2853)   # a banner held across the way
-    for s in (-1, 1): k.bar((s * 1.12, 0, 0), (s * 1.12, 0, 2.7), .035, X('planks', '#a87443')); k.sph(.06, (s * 1.12, 0, 2.74), GOLD, 8); k.cyl(.22, .06, (s * 1.12, 0, .03), BLK, 14)
-    n = 14
-    for z0, z1, st in ((1.18, 1.72, RD_), (1.72, 2.26, YL_)): v = [(-1.1 + 2.2 * i / n, .07 * sin(i * 1.1), z + .05 * sin(i / n * pi) * -1) for i in range(n + 1) for z in (z0, z1)]; k.commit(v, [(2 * i, 2 * i + 2, 2 * i + 3, 2 * i + 1) for i in range(n)] + [(2 * i + 1, 2 * i + 3, 2 * i + 2, 2 * i) for i in range(n)], st)
-    k = new('st_cam', 2854); [k.bar((0, 0, 1.15), (.62 * cos(a), .62 * sin(a), 0), .035, DRK) for a in (0.5, 2.6, 4.7)]; k.box((.42, .8, .4), (0, -.05, 1.42), P('#2f343a', .5), b=.05); k.cyl(.15, .36, (0, -.6, 1.42), DRK, 16, (90, 0, 0)); k.cyl(.12, .02, (0, -.79, 1.42), P('#1c3a5a', .05, m=.3), 16, (90, 0, 0)); k.box((.3, .3, .2), (0, .42, 1.62), DRK, b=.03); k.sph(.03, (.16, -.42, 1.66), GLR, 6); k.tube([(0, .4, 1.3), (.25, .75, 1.12)], .02, DRK, 5); k.lathe([(.36, 0), (.36, .08), (0, .1)], (0, 0, 1.12), STL, 14); k.box((1.7, .1, .55), (0, -.95, .3), YL_, b=.03); k.box((1.72, .11, .14), (0, -.95, .3), RD_)
-    k = new('st_snack', 2855); k.box((1.5, .9, .85), (0, 0, .62), P('#c8102e', .45), b=.04); [k.slab(-.7 + i * .28, -.56 + i * .28, -.46, -.45, .25, 1., WH) for i in range(5)]; [(k.cyl(.2, .07, (s * .5, y, .2), BLK, 16, (0, 90, 0))) for s in (-1, 1) for y in (-.3, .3)]; k.slab(-.62, .62, -.36, .36, 1.05, 1.75, G('#bfe0e6')); [k.sph(.05 + .02 * (i % 3), (-.5 + (i * .37 % 1.), -.28 + (i * .23 % .56), 1.1 + .22 * (i * .61 % 1.)), P('#fff3cf', .8), 6) for i in range(60)]; [k.bar((sx * .64, sy * .38, 1.05), (sx * .64, sy * .38, 1.8), .02, GOLD) for sx in (-1, 1) for sy in (-1, 1)]; k.lathe([(.98, 0), (.6, .22), (0, .34)], (0, 0, 1.8), YL_, 4, (0, 0, 45)); k.lathe([(1., -.02), (.98, .02)], (0, 0, 1.8), RD_, 4, (0, 0, 45))
+    k = new('st_ice', 2851); k.box((1.5, .55, .5), (0, 0, .33), P('#2a6fb0', .4), b=.05); k.box((1.56, .6, .12), (0, 0, .62), WH, b=.04); k.tube([(-.6, -.3, .5), (-.6, -.42, .72), (.6, -.42, .72), (.6, -.3, .5)], .022, STL, 6); [k.cyl(.12, .05, (x, y, .06), BLK, 12, (0, 90, 0)) for x in (-.6, .6) for y in (-.2, .2)]; [k.lathe([(.045, 0), (.05, .12), (.02, .17), (.02, .2)], (-.45 + i * .3, .02, .67), P(['#2e86ab', '#ffc81e', '#3f8f7a', '#e8743b'][i], .2), 8) for i in range(4)]
+    k = new('st_kit', 2852); BG = P('#1f3a6a', .7)   # a kit bag, with the bats sticking out
+    k.loft([(-.78, .3, .3, 0, 0, 2.6), (-.7, .5, .5, 0, 0, 3), (.62, .5, .52, 0, 0, 3), (.74, .28, .3, 0, 0, 2.6)], BG, 16, 2, M=T(0, 0, .3) @ R(0, 90, 0)); [k.torus(.29, .025, (x, 0, .3), WH, 20, 5, (0, 90, 0)) for x in (-.42, .34)]; k.tube([(-.42, -.16, .52), (-.3, -.2, .7), (.22, -.2, .7), (.34, -.16, .52)], .025, WH, 6)
+    for i, y in enumerate((-.1, .08)): k.bar((-.7, y, .36 + i * .06), (-1.06, y * 1.6, .5 + i * .08), .035, P(['#1f7a4d', '#e8743b'][i], .8)); k.sph(.045, (-1.08, y * 1.6, .51 + i * .08), WD_ if False else WH, 8)
+    k.sph(.17, (.93, -.05, .17), P('#1f8f9a', .35), 16); k.slab(.86, 1.08, -.24, -.14, .06, .16, STL)
+    WD, SW = P('#d9b071', .55), P('#ecd5a2', .5)
+    k = new('st_bigbat', 2853)   # a giant bat, resting between two giant wickets: slide under it
+    for s in (-1, 1):
+        for x in (1.0, 1.11, 1.22): k.lathe([(.042, 0), (.042, 2.5), (.028, 2.56), (0, 2.57)], (s * x, .14, 0), WD, 10)
+        [k.lathe([(.022, -.1), (.04, -.04), (.03, 0), (.04, .04), (.022, .1)], (s * x, .14, 2.59), GOLD, 8, (0, 90, 0)) for x in (1.055, 1.165)]; k.cyl(.24, .07, (s * 1.11, .1, .035), P('#2f3a36', .6), 18)
+    bl = [(-1.08, 1.27), (-1.02, 1.2), (.3, 1.2), (.46, 1.34), (.52, 1.5), (.52, 1.62), (.46, 1.78), (.3, 1.92), (-1.02, 1.92), (-1.08, 1.85)]; n = len(bl)
+    k.commit([(x, -.09, z) for x, z in bl] + [(x, .09, z) for x, z in bl] + [(-.95, .2, 1.56), (.2, .17, 1.56)], [tuple(range(n))] + [(i, n + i, n + (i + 1) % n, (i + 1) % n) for i in range(n)] + [(n + 1, n, 2 * n), (n, 2 * n - 1, 2 * n), (2 * n - 1, 2 * n - 2, 2 * n), (n + 2, n + 1, 2 * n, 2 * n + 1), (2 * n - 2, 2 * n - 3, 2 * n + 1, 2 * n)] + [(n + i + 1, n + i, 2 * n + 1) for i in range(2, 7)], SW)
+    k.cyl(.075, .62, (.8, 0, 1.56), P('#1f7a4d', .8), 12, (0, 90, 0)); [k.torus(.077, .012, (.56 + i * .075, 0, 1.56), P('#17603b', .8), 12, 4, (0, 90, 0)) for i in range(8)]; k.slab(-.98, -.62, -.1, -.09, 1.26, 1.86, TL); k.slab(-.6, -.54, -.1, -.09, 1.26, 1.86, WH); k.slab(.02, .08, -.1, -.09, 1.24, 1.88, WH)
+    k = new('st_score', 2858)   # a scoreboard hung low across the lane: slide under it
+    [k.slab(*A_(s, 1.12, 1.22), -.05, .05, 0, 2.7, STL) for s in (-1, 1)]; [k.cyl(.24, .06, (s * 1.17, 0, .03), P('#2f3a36', .6), 16) for s in (-1, 1)]; k.slab(-1.22, 1.22, -.05, .05, 2.6, 2.7, STL); k.slab(-1.1, 1.1, -.09, .09, 1.18, 2.5, P('#0f1f1a', .7)); [k.slab(-1.1, 1.1, -.12, -.09, z, z + .05, GN) for z in (1.18, 2.45)]
+    AM = St('#ffe9a8', e=2.6); SEG = dict(zip('0123456789', ('abcdef', 'bc', 'abged', 'abgcd', 'fgbc', 'afgcd', 'afgedc', 'abc', 'abcdefg', 'abcdfg')))
+    def dig(c, x, z, w, h, st, q=.05):
+        for e in SEG[c]:
+            u = {'a': (0, h, 1), 'g': (0, h / 2, 1), 'd': (0, 0, 1), 'f': (0, h / 2, 0), 'b': (w, h / 2, 0), 'e': (0, 0, 0), 'c': (w, 0, 0)}[e]; k.slab(x + u[0] - (0 if u[2] else q / 2), x + (w if u[2] else u[0] + q / 2), -.115, -.09, z + u[1] - (q / 2 if u[2] else 0), z + (u[1] + q / 2 if u[2] else u[1] + h / 2), st)
+    [dig(c, -.86 + i * .42, 1.76, .27, .5, AM) for i, c in enumerate('186')]; k.commit([(.4, -.1, 1.72), (.46, -.1, 1.72), (.6, -.1, 2.3), (.54, -.1, 2.3)], [(0, 1, 2, 3)], AM); dig('4', .7, 1.76, .24, .5, AM); [dig(c, -.8 + i * .33, 1.34, .13, .22, St('#8ff0c0', e=1.8), .03) for i, c in enumerate('416021')]
+    k = new('st_cam', 2854); [k.bar((0, 0, 1.15), (.62 * cos(a), .62 * sin(a), 0), .035, DRK) for a in (0.5, 2.6, 4.7)]; k.box((.42, .8, .4), (0, -.05, 1.42), P('#2f343a', .5), b=.05); k.cyl(.15, .36, (0, -.6, 1.42), DRK, 16, (90, 0, 0)); k.cyl(.12, .02, (0, -.79, 1.42), P('#1c3a5a', .05, m=.3), 16, (90, 0, 0)); k.box((.3, .3, .2), (0, .42, 1.62), DRK, b=.03); k.sph(.03, (.16, -.42, 1.66), GLR, 6); k.tube([(0, .4, 1.3), (.25, .75, 1.12)], .02, DRK, 5); k.lathe([(.36, 0), (.36, .08), (0, .1)], (0, 0, 1.12), STL, 14); k.box((1.7, .1, .55), (0, -.95, .3), GN, b=.03); k.box((1.72, .11, .1), (0, -.95, .3), WH)
     # ---- by day: two nets for practice, and the heavy roller
     k = new('st_nets', 2856)
     for i in range(3): x = -4 + i * 4; [k.bar((x, y, 0), (x, y, 3.4), .05, STL) for y in (-10, -3.3, 3.3, 10)]; k.bar((x, -10, 3.4), (x, 10, 3.4), .04, STL); [k.bar((x, y, .1), (x, y, 3.4), .008, P('#1f4f2f')) for y in np.arange(-10, 10, .55)]; [k.bar((x, -10, z), (x, 10, z), .008, P('#1f4f2f')) for z in np.arange(.4, 3.4, .5)]
