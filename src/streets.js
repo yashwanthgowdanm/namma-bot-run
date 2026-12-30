@@ -14,7 +14,7 @@ const WING = /^(pigeon|myna|crow|hen|cat|monkey)/;
 export function streetDecor(W, g, i, s0, A, near, kind, R) {
   const flock = HERD[g.zone]; if (flock && !near && (!kind || kind === 'beach') && (i * 7 + g.ix * 3) % 5 < 2) { const sd = (i + g.ix) % 2 ? 1 : -1, s = s0 + 5 + (i * 37 % 11), small = WING.test(flock[0]); if (!small || !g.P?.ramp) flock.forEach((n, k) => A(n, sd * ((WING.test(n) ? 5.5 : 7.2) + (k * 7 % 5) * .42), WING.test(n) && !isRoad(g.zone) ? .15 : .03, s + (k * 3 % 4) * .8, k * 2.4 + i)); }
   const P = g.P, q = P?.ramp, z = g.zone;
-  if (q && s0 + 20 > q.s && s0 < q.e) {
+  if (q && !q.stad && s0 + 20 > q.s && s0 < q.e) {
     for (const c of [s0 + 5, s0 + 15]) { if (c < q.s + 5 || c > q.e - 5) continue; const y = Math.abs(sinkAt(P, c)); if (q.k > 0) { A(y > 4.4 ? 'rw_deck' : 'rw_wall', 0, 0, c); if (y > 6 && c === s0 + 5) A('rw_pier', 0, 0, s0 + 10); } else { A('rw_dip', 0, 0, c); if (y > 3.1) A(i % 2 ? 'rw_mural1' : 'rw_mural2', 0, 0, c); } }
     const m = (q.s + q.e) / 2; if (q.k < 0 && m >= s0 && m < s0 + 20) { A('rw_slab', 0, 0, m); (g.over = g.over || []).push({ s: m, h: 3.2, d: 10, in: 1 }); }
     if (q.k > 0) for (const sd of [1, -1]) if (Math.abs(sinkAt(P, s0 + 10)) > 3) A(['auto', 'car', 'taxi', 'bus', 'scooter', 'car'][Math.floor(R() * 6)], sd * (7.2 + R() * 1.2), .16, s0 + 4 + R() * 12, sd > 0 ? 0 : Math.PI);

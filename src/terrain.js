@@ -15,15 +15,16 @@ export const LAND = {
   ram: { c: 9, w: 220, h: 5, wh: 200 }, srp: { c: 9, w: 230, h: 1.4, wh: 240 }, chi: { c: 9, w: 200, h: 6, wh: 180 }, hos: { c: 9, w: 230, h: 4, wh: 190 }, hampi: { c: 12, w: 180, h: 4.6, wh: 150 }, bad: { c: 11, w: 180, h: 5, wh: 160 }, mysuru: { c: 4, w: 260, h: 1.8, wh: 240 }, skl: { ...GHAT, up: 10 }, shi: { ...GHAT, up: -30 }, yel: { ...GHAT, up: -26 }, mad: { ...GHAT, up: 24 }, ckm: { ...GHAT, up: 28 }, jog: { ...GHAT, c: 13, up: -14 }, nandi: { c: 17, w: 125, h: 2.4, wh: 160, up: 40 }, blu: { c: 8, w: 220, h: 4, wh: 190 },
   mlr: { c: 7, w: 230, h: 4, wh: 180 }, udu: { c: 8, w: 240, h: 1.4, wh: 220 }, mur: { c: 9, w: 230, h: 2.4, wh: 200 }, gok: { c: 11, w: 190, h: 5, wh: 170 }, kar: { c: 10, w: 220, h: 3.4, wh: 200 }, hub: { c: 4, w: 240, h: 1.6, wh: 220 }, dwd: { c: 5, w: 200, h: 4, wh: 180 }, bel: { c: 5, w: 220, h: 3, wh: 200 }, kolh: { c: 6, w: 280, h: 1.4, wh: 260 }, vij: { c: 4, w: 260, h: 1, wh: 260 }, klb: { c: 4, w: 260, h: 1.2, wh: 240 }, bid: { c: 5, w: 240, h: 2.4, wh: 220 }, dav: { c: 5, w: 250, h: 1, wh: 250 }, smg: { c: 8, w: 220, h: 2.4, wh: 210 }, kush: { c: 9, w: 220, h: 3, wh: 200 }, kol: { c: 7, w: 230, h: 4, wh: 180 },
 };
-import { DEEP, DOWN, UP } from './tube.js';
+import { DEEP, DOWN, UP } from './tube.js'; import { RISE } from './stadium.js';
 const FLY = 6.4, DIP = -5.2;
 /** Work out the profile of a street once, from its own number, so that a Daily Run is the same for everyone. */
 export function survey(g, seed = 1) {
   const D = LAND[g.zone] || (isRoad(g.zone) ? HWY : ZONES[g.zone]?.bends ? GHAT : CITY); let r = Math.abs(Math.floor(seed * 7919 + g.ix * 104729 + g.zone.charCodeAt(0) * 31 + g.zone.length * 977)) % 2147483646 + 1; const R = () => (r = (r * 16807) % 2147483647) / 2147483647;
   for (let i = 0; i < 4; i++) R(); const L = g.L, a = g.first ? 40 : 34, b = L - 66, P = { L, a, b, ok: b - a > 90, D, p1: R() * TAU, p2: R() * TAU, p3: R() * TAU, p4: R() * TAU, tube: g.zone === 'tube', k: .8 + R() * .4, sg: R() < .5 ? 1 : -1, cut: [], ramp: null };
   // a street that passes through a building or a station, or over a real bridge, is straight and level there
-  for (let i = 0; i <= g.n; i++) { const k = stretch(g, i); if (k && (INSIDE[k] || k === 'plat' || k === 'bridge')) { const c = P.cut[P.cut.length - 1]; if (c && c[1] >= i * 20 - 1) c[1] = (i + 1) * 20; else P.cut.push([i * 20, (i + 1) * 20]); } }
+  for (let i = 0; i <= g.n; i++) { const k = stretch(g, i); if (k && (INSIDE[k] || k === 'plat' || k === 'bridge' || k === 'stand' || k === 'stin')) { const c = P.cut[P.cut.length - 1]; if (c && c[1] >= i * 20 - 1) c[1] = (i + 1) * 20; else P.cut.push([i * 20, (i + 1) * 20]); } }
   if (P.tube) { P.a = 120; P.b = 495; P.cut = []; return P; }   // straight on the stairs and in the hall, gentle bends in the tunnel
+  if (stretch(g, 7) === 'stand') { P.ramp = RISE; return P; }   // up the steps to the walkway between the crowd, and down again
   const q = R(), kind = q < (D.fly || 0) ? 1 : q < (D.fly || 0) + (D.dip || 0) ? -1 : 0; if (kind && !g.plain) { const rp = kind > 0 ? 66 : 52, top = kind > 0 ? 46 : 22, len = rp * 2 + top, free = b - 24 - (a + 16) - len; if (free > 0) { const s = Math.round((a + 16 + R() * free) / 20) * 20; if (!P.cut.some(([x, y]) => x < s + len + 20 && y > s - 20)) P.ramp = { s, e: s + len, rp, k: kind, y: kind > 0 ? FLY : DIP }; } }
   return P;
 }

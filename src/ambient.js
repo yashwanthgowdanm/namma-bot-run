@@ -16,7 +16,7 @@ export class Ambient {
   list(z, day, wet) { return (AT[z] || (isRoad(z) ? HWY : TOWN)).filter((n) => (!S[n][1] || (S[n][1] === 'd') === day) && !(wet && ['koel', 'sparrow', 'crow', 'plane'].includes(n))); }
   tick(dt) {
     const G = this.G, snd = G.snd, on = snd.on && ['run', 'intro', 'menu'].includes(G.state); if (!on) { this.stop(); return; }
-    const z = G.world.seg.zone, day = G.sky.isDay, wet = G.sky.w.rainy > .4, night = G.gfx.cur.night > .6, b = BED[z], bed = b && (!b[2] || (b[2] === 'd') === day) && !(wet && b[0] === 'murmur') ? b : night && !wet && (QUIET.has(z) || isRoad(z)) ? ['cricket', .05] : null;
+    const z = G.world.seg.zone, day = G.sky.isDay, wet = G.sky.w.rainy > .4, night = G.gfx.cur.night > .6, st = G.world.seg.stad && G.world.seg.match && G.p.s > 90 && G.p.s < 290, b = st ? ['murmur', .5] : BED[z], bed = b && (!b[2] || (b[2] === 'd') === day) && !(wet && b[0] === 'murmur') ? b : night && !wet && (QUIET.has(z) || isRoad(z)) ? ['cricket', .05] : null;
     if (this.bn !== (bed ? bed[0] : '')) { this.bed?.stop(1.2); this.bed = bed ? snd.play(bed[0], { vol: 0, loop: true }) : null; this.bn = bed ? bed[0] : ''; this.bv = -1; } const k = (G.state === 'menu' ? .6 : 1) * (bed?.[1] || 0); if (this.bed && this.bv !== k) { this.bed.vol(k, 1); this.bv = k; }
     if ((this.t -= dt) > 0) return; this.t = rand(4.5, 10); if (G.boss?.on || G.busy()) return; const L = this.list(z, day, wet).filter((n) => n !== this.was); if (!L.length) return; const n = this.was = pick(L), [v, , a, c] = S[n], side = Math.random() < .5 ? -1 : 1; if (G.test) this.log.push([z, n]);
     snd.play(n, { vol: v * rand(.7, 1) * (G.state === 'menu' ? .6 : 1), rate: rand(a, c), pan: side * rand(.35, .85) });

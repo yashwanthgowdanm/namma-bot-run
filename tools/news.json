@@ -1,10 +1,11 @@
 {
- "n": 44,
+ "n": 45,
  "date": "2026-12-29",
  "news": [
-  "New underground: take the stairs at Majestic or KR Market and run the Green Line through Chickpete.",
-  "Ticket gates, platforms, trains to run on, and one stretch with no power.",
-  "Runners stand straight again on the home page and after a run."
+  "MG Road now runs through the cricket stadium: in one gate, between the crowd, and out of another.",
+  "A match under the floodlights after dark. Stand in the golden ring to catch a six.",
+  "The Green Line is signed every time you reach Majestic or KR Market.",
+  "One of each monument on every street, and 24 new real places."
  ],
  "before": {
   "13": [
@@ -166,6 +167,11 @@
   "43": [
    "Runners stay on their feet: no more tilted poses that seem to float, and Kavya's saree sweeps the road.",
    "The picture rolls far less on bends. With Camera Shake off, it does not roll at all."
+  ],
+  "44": [
+   "New underground: take the stairs at Majestic or KR Market and run the Green Line through Chickpete.",
+   "Ticket gates, platforms, trains to run on, and one stretch with no power.",
+   "Runners stand straight again on the home page and after a run."
   ]
  }
 }

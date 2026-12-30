@@ -1,27 +1,27 @@
 a_iskcon|raja|ISKCON Temple|ಇಸ್ಕಾನ್ ದೇವಾಲಯ|Steps lead up a small hill to a gold covered tower. The temple opened in 1997.|ಪುಟ್ಟ ಬೆಟ್ಟದ ಮೆಟ್ಟಿಲು ಹತ್ತಿದರೆ ಚಿನ್ನ ಹೊದಿಸಿದ ಗೋಪುರ. ದೇವಾಲಯ 1997ರಲ್ಲಿ ತೆರೆಯಿತು.
-a_vitm|park,mg|Visvesvaraya Museum|ವಿಶ್ವೇಶ್ವರಯ್ಯ ವಸ್ತುಸಂಗ್ರಹಾಲಯ|A museum of machines and science, named after the engineer Sir M. Visvesvaraya. An aircraft and a steam engine stand outside.|ಸರ್ ಎಂ. ವಿಶ್ವೇಶ್ವರಯ್ಯ ಅವರ ಹೆಸರಿನ ಯಂತ್ರ ಮತ್ತು ವಿಜ್ಞಾನದ ಸಂಗ್ರಹಾಲಯ. ಹೊರಗೆ ವಿಮಾನ ಮತ್ತು ಉಗಿಬಂಡಿ ಇವೆ.
-a_govmus|park,mg|Government Museum|ಸರ್ಕಾರಿ ವಸ್ತುಸಂಗ್ರಹಾಲಯ|One of the oldest museums in India, in a red building with white columns.|ಭಾರತದ ಅತಿ ಹಳೆಯ ಸಂಗ್ರಹಾಲಯಗಳಲ್ಲಿ ಒಂದು. ಕೆಂಪು ಕಟ್ಟಡಕ್ಕೆ ಬಿಳಿ ಕಂಬಗಳು.
+a_vitm|park|Visvesvaraya Museum|ವಿಶ್ವೇಶ್ವರಯ್ಯ ವಸ್ತುಸಂಗ್ರಹಾಲಯ|A museum of machines and science, named after the engineer Sir M. Visvesvaraya. An aircraft and a steam engine stand outside.|ಸರ್ ಎಂ. ವಿಶ್ವೇಶ್ವರಯ್ಯ ಅವರ ಹೆಸರಿನ ಯಂತ್ರ ಮತ್ತು ವಿಜ್ಞಾನದ ಸಂಗ್ರಹಾಲಯ. ಹೊರಗೆ ವಿಮಾನ ಮತ್ತು ಉಗಿಬಂಡಿ ಇವೆ.
+a_govmus|park|Government Museum|ಸರ್ಕಾರಿ ವಸ್ತುಸಂಗ್ರಹಾಲಯ|One of the oldest museums in India, in a red building with white columns.|ಭಾರತದ ಅತಿ ಹಳೆಯ ಸಂಗ್ರಹಾಲಯಗಳಲ್ಲಿ ಒಂದು. ಕೆಂಪು ಕಟ್ಟಡಕ್ಕೆ ಬಿಳಿ ಕಂಬಗಳು.
 a_planet|majestic|Nehru Planetarium|ನೆಹರು ತಾರಾಲಯ|Stars have crossed the inside of this dome since 1989.|1989ರಿಂದ ಈ ಗುಮ್ಮಟದ ಒಳಗೆ ನಕ್ಷತ್ರಗಳು ಚಲಿಸುತ್ತಿವೆ.
-a_stmary|church,ulsoor|St Mary's Basilica|ಸಂತ ಮೇರಿ ಬಸಿಲಿಕಾ|It began as a small chapel in 1818. The feast in September fills the streets of Shivajinagar.|1818ರಲ್ಲಿ ಪುಟ್ಟ ಪ್ರಾರ್ಥನಾ ಮಂದಿರವಾಗಿ ಶುರುವಾಯಿತು. ಸೆಪ್ಟೆಂಬರ್ ಹಬ್ಬದಲ್ಲಿ ಶಿವಾಜಿನಗರದ ಬೀದಿಗಳು ತುಂಬುತ್ತವೆ.
-a_trinity|mg,ulsoor|Trinity Church|ಟ್ರಿನಿಟಿ ಚರ್ಚ್|This church at the end of MG Road gave Trinity Circle its name.|ಎಂ.ಜಿ. ರಸ್ತೆಯ ತುದಿಯ ಈ ಚರ್ಚಿನಿಂದಲೇ ಟ್ರಿನಿಟಿ ವೃತ್ತಕ್ಕೆ ಆ ಹೆಸರು.
+a_stmary|church|St Mary's Basilica|ಸಂತ ಮೇರಿ ಬಸಿಲಿಕಾ|It began as a small chapel in 1818. The feast in September fills the streets of Shivajinagar.|1818ರಲ್ಲಿ ಪುಟ್ಟ ಪ್ರಾರ್ಥನಾ ಮಂದಿರವಾಗಿ ಶುರುವಾಯಿತು. ಸೆಪ್ಟೆಂಬರ್ ಹಬ್ಬದಲ್ಲಿ ಶಿವಾಜಿನಗರದ ಬೀದಿಗಳು ತುಂಬುತ್ತವೆ.
+a_trinity|mg|Trinity Church|ಟ್ರಿನಿಟಿ ಚರ್ಚ್|This church at the end of MG Road gave Trinity Circle its name.|ಎಂ.ಜಿ. ರಸ್ತೆಯ ತುದಿಯ ಈ ಚರ್ಚಿನಿಂದಲೇ ಟ್ರಿನಿಟಿ ವೃತ್ತಕ್ಕೆ ಆ ಹೆಸರು.
 a_gavi|basava|Gavi Gangadhareshwara|ಗವಿ ಗಂಗಾಧರೇಶ್ವರ|A temple inside a cave. For a few minutes each January, the evening sun reaches the shrine.|ಗುಹೆಯೊಳಗಿನ ದೇವಾಲಯ. ಪ್ರತಿ ಜನವರಿ ಕೆಲವು ನಿಮಿಷ ಸಂಜೆಯ ಸೂರ್ಯ ಗರ್ಭಗುಡಿಯನ್ನು ತಲುಪುತ್ತಾನೆ.
 a_ganesha|basava|Dodda Ganapathi|ದೊಡ್ಡ ಗಣಪತಿ|A very large Ganesha, cut from one rock, sits beside the Bull Temple.|ಒಂದೇ ಬಂಡೆಯಲ್ಲಿ ಕೆತ್ತಿದ ದೊಡ್ಡ ಗಣೇಶ, ದೊಡ್ಡ ಬಸವಣ್ಣನ ಪಕ್ಕದಲ್ಲೇ ಇದ್ದಾನೆ.
 a_kadu|malles|Kadu Malleshwara|ಕಾಡು ಮಲ್ಲೇಶ್ವರ|Malleshwaram took its name from this temple among the trees. It dates from the 17th century.|ಮರಗಳ ನಡುವಿನ ಈ ದೇವಾಲಯದಿಂದಲೇ ಮಲ್ಲೇಶ್ವರಂಗೆ ಹೆಸರು ಬಂತು. ಇದು 17ನೇ ಶತಮಾನದ್ದು.
-a_iisc|yesh,malles|Indian Institute of Science|ಭಾರತೀಯ ವಿಜ್ಞಾನ ಸಂಸ್ಥೆ|Founded in 1909. People here still call it the Tata Institute.|1909ರಲ್ಲಿ ಶುರುವಾಯಿತು. ಇಲ್ಲಿನವರು ಈಗಲೂ ಟಾಟಾ ಇನ್‌ಸ್ಟಿಟ್ಯೂಟ್ ಎನ್ನುತ್ತಾರೆ.
-a_hal|indira,bell|HAL Museum|ಎಚ್.ಎ.ಎಲ್. ಸಂಗ್ರಹಾಲಯ|India's first museum of flight, with aircraft that were built in this city.|ಭಾರತದ ಮೊದಲ ವೈಮಾನಿಕ ಸಂಗ್ರಹಾಲಯ. ಇದೇ ನಗರದಲ್ಲಿ ಕಟ್ಟಿದ ವಿಮಾನಗಳು ಇಲ್ಲಿವೆ.
-a_ubcity|mg,church|UB City|ಯುಬಿ ಸಿಟಿ|Stepped towers on Vittal Mallya Road, with a plaza in the middle.|ವಿಠಲ್ ಮಲ್ಯ ರಸ್ತೆಯ ಮೆಟ್ಟಿಲಿನಂಥ ಗೋಪುರಗಳು, ನಡುವೆ ತೆರೆದ ಅಂಗಳ.
+a_iisc|malles|Indian Institute of Science|ಭಾರತೀಯ ವಿಜ್ಞಾನ ಸಂಸ್ಥೆ|Founded in 1909. People here still call it the Tata Institute.|1909ರಲ್ಲಿ ಶುರುವಾಯಿತು. ಇಲ್ಲಿನವರು ಈಗಲೂ ಟಾಟಾ ಇನ್‌ಸ್ಟಿಟ್ಯೂಟ್ ಎನ್ನುತ್ತಾರೆ.
+a_hal|indira|HAL Museum|ಎಚ್.ಎ.ಎಲ್. ಸಂಗ್ರಹಾಲಯ|India's first museum of flight, with aircraft that were built in this city.|ಭಾರತದ ಮೊದಲ ವೈಮಾನಿಕ ಸಂಗ್ರಹಾಲಯ. ಇದೇ ನಗರದಲ್ಲಿ ಕಟ್ಟಿದ ವಿಮಾನಗಳು ಇಲ್ಲಿವೆ.
+a_ubcity|church|UB City|ಯುಬಿ ಸಿಟಿ|Stepped towers on Vittal Mallya Road, with a plaza in the middle.|ವಿಠಲ್ ಮಲ್ಯ ರಸ್ತೆಯ ಮೆಟ್ಟಿಲಿನಂಥ ಗೋಪುರಗಳು, ನಡುವೆ ತೆರೆದ ಅಂಗಳ.
 a_fort|market|Bangalore Fort|ಬೆಂಗಳೂರು ಕೋಟೆ|Kempegowda's mud fort of 1537 was later rebuilt in stone. One gate and a piece of the wall remain.|1537ರ ಕೆಂಪೇಗೌಡರ ಮಣ್ಣಿನ ಕೋಟೆಯನ್ನು ಮುಂದೆ ಕಲ್ಲಿನಲ್ಲಿ ಕಟ್ಟಲಾಯಿತು. ಒಂದು ಬಾಗಿಲು, ಸ್ವಲ್ಪ ಗೋಡೆ ಉಳಿದಿದೆ.
 a_jamia|market|Jamia Masjid|ಜಾಮಿಯಾ ಮಸೀದಿ|A white mosque of several floors, looking over the traffic of KR Market.|ಕೆ.ಆರ್. ಮಾರುಕಟ್ಟೆಯ ಗದ್ದಲದ ಮೇಲೆ ನಿಂತ ಹಲವು ಅಂತಸ್ತಿನ ಬಿಳಿ ಮಸೀದಿ.
-a_shiva|indira,bell|Shivoham Shiva Temple|ಶಿವೋಹಂ ಶಿವ ದೇವಾಲಯ|Shiva sits in meditation on Old Airport Road, 65 feet tall.|ಹಳೆ ವಿಮಾನ ನಿಲ್ದಾಣ ರಸ್ತೆಯಲ್ಲಿ 65 ಅಡಿ ಎತ್ತರದ ಶಿವ ಧ್ಯಾನದಲ್ಲಿ ಕುಳಿತಿದ್ದಾನೆ.
-a_ragi|jaya,jp|Ragigudda|ರಾಗಿಗುಡ್ಡ|An Anjaneya temple on a low hill of rock. A story says the hill was once a heap of ragi.|ಬಂಡೆಯ ಗುಡ್ಡದ ಮೇಲಿನ ಆಂಜನೇಯ ದೇವಾಲಯ. ಗುಡ್ಡ ಒಮ್ಮೆ ರಾಗಿಯ ರಾಶಿಯಾಗಿತ್ತು ಎಂಬ ಕಥೆ ಇದೆ.
-a_kanteerava|park,church|Kanteerava Stadium|ಕಂಠೀರವ ಕ್ರೀಡಾಂಗಣ|Athletes and football fans share this stadium beside Cubbon Park.|ಕಬ್ಬನ್ ಉದ್ಯಾನದ ಪಕ್ಕದ ಈ ಕ್ರೀಡಾಂಗಣ ಓಟಗಾರರದೂ ಹೌದು, ಫುಟ್‌ಬಾಲ್ ಅಭಿಮಾನಿಗಳದೂ ಹೌದು.
-a_kgtower|lalbagh,ulsoor|Kempegowda Tower|ಕೆಂಪೇಗೌಡ ಗೋಪುರ|Four old towers were said to mark how far the city would grow. It passed them long ago.|ನಗರ ಬೆಳೆಯುವ ಮಿತಿಯನ್ನು ನಾಲ್ಕು ಗೋಪುರ ಗುರುತಿಸಿದ್ದವು ಎನ್ನುತ್ತಾರೆ. ನಗರ ಅವನ್ನು ಎಂದೋ ದಾಟಿತು.
+a_shiva|indira|Shivoham Shiva Temple|ಶಿವೋಹಂ ಶಿವ ದೇವಾಲಯ|Shiva sits in meditation on Old Airport Road, 65 feet tall.|ಹಳೆ ವಿಮಾನ ನಿಲ್ದಾಣ ರಸ್ತೆಯಲ್ಲಿ 65 ಅಡಿ ಎತ್ತರದ ಶಿವ ಧ್ಯಾನದಲ್ಲಿ ಕುಳಿತಿದ್ದಾನೆ.
+a_ragi|jaya|Ragigudda|ರಾಗಿಗುಡ್ಡ|An Anjaneya temple on a low hill of rock. A story says the hill was once a heap of ragi.|ಬಂಡೆಯ ಗುಡ್ಡದ ಮೇಲಿನ ಆಂಜನೇಯ ದೇವಾಲಯ. ಗುಡ್ಡ ಒಮ್ಮೆ ರಾಗಿಯ ರಾಶಿಯಾಗಿತ್ತು ಎಂಬ ಕಥೆ ಇದೆ.
+a_kanteerava|park|Kanteerava Stadium|ಕಂಠೀರವ ಕ್ರೀಡಾಂಗಣ|Athletes and football fans share this stadium beside Cubbon Park.|ಕಬ್ಬನ್ ಉದ್ಯಾನದ ಪಕ್ಕದ ಈ ಕ್ರೀಡಾಂಗಣ ಓಟಗಾರರದೂ ಹೌದು, ಫುಟ್‌ಬಾಲ್ ಅಭಿಮಾನಿಗಳದೂ ಹೌದು.
+a_kgtower|lalbagh|Kempegowda Tower|ಕೆಂಪೇಗೌಡ ಗೋಪುರ|Four old towers were said to mark how far the city would grow. It passed them long ago.|ನಗರ ಬೆಳೆಯುವ ಮಿತಿಯನ್ನು ನಾಲ್ಕು ಗೋಪುರ ಗುರುತಿಸಿದ್ದವು ಎನ್ನುತ್ತಾರೆ. ನಗರ ಅವನ್ನು ಎಂದೋ ದಾಟಿತು.
 a_gurudwara|ulsoor|Ulsoor Gurudwara|ಹಲಸೂರು ಗುರುದ್ವಾರ|White walls and golden domes beside Ulsoor Lake.|ಹಲಸೂರು ಕೆರೆಯ ಪಕ್ಕದಲ್ಲಿ ಬಿಳಿ ಗೋಡೆ, ಚಿನ್ನದ ಗುಮ್ಮಟ.
-a_wtc|yesh,raja|World Trade Center|ವರ್ಲ್ಡ್ ಟ್ರೇಡ್ ಸೆಂಟರ್|A curved tower about 128 m tall, with the Orion Mall and a lake at its feet.|ಸುಮಾರು 128 ಮೀ ಎತ್ತರದ ಬಾಗಿದ ಗೋಪುರ. ಕೆಳಗೆ ಓರಿಯನ್ ಮಾಲ್ ಮತ್ತು ಕೆರೆ.
-a_aol|jp,banner|Visalakshi Mantap|ವಿಶಾಲಾಕ್ಷಿ ಮಂಟಪ|A meditation hall shaped like a lotus, at the Art of Living ashram on Kanakapura Road.|ಕನಕಪುರ ರಸ್ತೆಯ ಆರ್ಟ್ ಆಫ್ ಲಿವಿಂಗ್ ಆಶ್ರಮದ ಕಮಲದ ಆಕಾರದ ಧ್ಯಾನ ಮಂದಿರ.
+a_wtc|raja|World Trade Center|ವರ್ಲ್ಡ್ ಟ್ರೇಡ್ ಸೆಂಟರ್|A curved tower about 128 m tall, with the Orion Mall and a lake at its feet.|ಸುಮಾರು 128 ಮೀ ಎತ್ತರದ ಬಾಗಿದ ಗೋಪುರ. ಕೆಳಗೆ ಓರಿಯನ್ ಮಾಲ್ ಮತ್ತು ಕೆರೆ.
+a_aol|jp|Visalakshi Mantap|ವಿಶಾಲಾಕ್ಷಿ ಮಂಟಪ|A meditation hall shaped like a lotus, at the Art of Living ashram on Kanakapura Road.|ಕನಕಪುರ ರಸ್ತೆಯ ಆರ್ಟ್ ಆಫ್ ಲಿವಿಂಗ್ ಆಶ್ರಮದ ಕಮಲದ ಆಕಾರದ ಧ್ಯಾನ ಮಂದಿರ.
 a_banashan|jaya|Banashankari Temple|ಬನಶಂಕರಿ ದೇವಾಲಯ|People light lamps in halves of lemon here, above all on Tuesdays and Fridays.|ಮಂಗಳವಾರ, ಶುಕ್ರವಾರ ಇಲ್ಲಿ ನಿಂಬೆ ಹಣ್ಣಿನ ಹೋಳಿನಲ್ಲಿ ದೀಪ ಹಚ್ಚುತ್ತಾರೆ.
-a_smvt|white,indira|Visvesvaraya Terminal|ವಿಶ್ವೇಶ್ವರಯ್ಯ ರೈಲು ನಿಲ್ದಾಣ|A railway station that looks like an airport, opened in 2022 at Baiyappanahalli.|ವಿಮಾನ ನಿಲ್ದಾಣದಂತೆ ಕಾಣುವ ರೈಲು ನಿಲ್ದಾಣ. ಬೈಯಪ್ಪನಹಳ್ಳಿಯಲ್ಲಿ 2022ರಲ್ಲಿ ತೆರೆಯಿತು.
-a_chitra|majestic,malles|Chitrakala Parishath|ಚಿತ್ರಕಲಾ ಪರಿಷತ್ತು|Each January its Chitra Santhe turns the road outside into one long art gallery.|ಪ್ರತಿ ಜನವರಿ ಚಿತ್ರ ಸಂತೆಯ ದಿನ ಹೊರಗಿನ ರಸ್ತೆಯೇ ಉದ್ದನೆಯ ಕಲಾ ಗ್ಯಾಲರಿ.
+a_smvt|indira|Visvesvaraya Terminal|ವಿಶ್ವೇಶ್ವರಯ್ಯ ರೈಲು ನಿಲ್ದಾಣ|A railway station that looks like an airport, opened in 2022 at Baiyappanahalli.|ವಿಮಾನ ನಿಲ್ದಾಣದಂತೆ ಕಾಣುವ ರೈಲು ನಿಲ್ದಾಣ. ಬೈಯಪ್ಪನಹಳ್ಳಿಯಲ್ಲಿ 2022ರಲ್ಲಿ ತೆರೆಯಿತು.
+a_chitra|majestic|Chitrakala Parishath|ಚಿತ್ರಕಲಾ ಪರಿಷತ್ತು|Each January its Chitra Santhe turns the road outside into one long art gallery.|ಪ್ರತಿ ಜನವರಿ ಚಿತ್ರ ಸಂತೆಯ ದಿನ ಹೊರಗಿನ ರಸ್ತೆಯೇ ಉದ್ದನೆಯ ಕಲಾ ಗ್ಯಾಲರಿ.
 a_chamundi|mysuru|Chamundeshwari Temple|ಚಾಮುಂಡೇಶ್ವರಿ ದೇವಾಲಯ|The goddess of Mysuru has her temple on Chamundi Hill. A thousand steps go up to it.|ಮೈಸೂರಿನ ದೇವತೆಯ ದೇವಾಲಯ ಚಾಮುಂಡಿ ಬೆಟ್ಟದ ಮೇಲಿದೆ. ಸಾವಿರ ಮೆಟ್ಟಿಲು ಹತ್ತಬೇಕು.
 a_bullhill|mysuru|Nandi of Chamundi Hill|ಚಾಮುಂಡಿ ಬೆಟ್ಟದ ನಂದಿ|This black bull, about 16 feet tall, was cut from one rock in the 1600s.|ಸುಮಾರು 16 ಅಡಿ ಎತ್ತರದ ಈ ಕಪ್ಪು ನಂದಿಯನ್ನು 1600ರ ದಶಕದಲ್ಲಿ ಒಂದೇ ಬಂಡೆಯಲ್ಲಿ ಕೆತ್ತಲಾಯಿತು.
 a_philomena|mysuru|St Philomena's Cathedral|ಸಂತ ಫಿಲೋಮಿನಾ ಚರ್ಚ್|Its twin spires rise about 53 m and take after Cologne Cathedral in Germany.|ಸುಮಾರು 53 ಮೀ ಎತ್ತರದ ಜೋಡಿ ಗೋಪುರಗಳು ಜರ್ಮನಿಯ ಕಲೋನ್ ಕ್ಯಾಥೆಡ್ರಲ್ ಮಾದರಿಯವು.
@@ -30,7 +30,7 @@ a_devaraja|mysuru|Devaraja Market|ದೇವರಾಜ ಮಾರುಕಟ್ಟೆ
 a_lalitha|mysuru|Lalitha Mahal|ಲಲಿತ ಮಹಲ್|A white palace built in 1921 for the Viceroy of India to stay in. Its dome takes after St Paul's in London.|1921ರಲ್ಲಿ ವೈಸ್‌ರಾಯ್ ತಂಗಲು ಕಟ್ಟಿದ ಬಿಳಿ ಅರಮನೆ. ಗುಮ್ಮಟ ಲಂಡನ್ನಿನ ಸಂತ ಪಾಲ್ ಮಾದರಿ.
 a_railmus|mysuru|Railway Museum|ರೈಲು ಸಂಗ್ರಹಾಲಯ|Old engines and royal carriages stand here in the open air.|ಹಳೆಯ ಇಂಜಿನ್‌ಗಳು ಮತ್ತು ರಾಜರ ಬೋಗಿಗಳು ಇಲ್ಲಿ ತೆರೆದ ಅಂಗಳದಲ್ಲಿವೆ.
 a_zoo|mysuru|Mysuru Zoo|ಮೈಸೂರು ಮೃಗಾಲಯ|One of the oldest zoos in India, begun in 1892. Its giraffes are famous.|1892ರಲ್ಲಿ ಶುರುವಾದ ಭಾರತದ ಅತಿ ಹಳೆಯ ಮೃಗಾಲಯಗಳಲ್ಲಿ ಒಂದು. ಇಲ್ಲಿನ ಜಿರಾಫೆಗಳು ಪ್ರಸಿದ್ಧ.
-a_somnath|mysuru,man|Somanathapura|ಸೋಮನಾಥಪುರ|Three star shaped shrines on one platform, finished by the Hoysalas in 1268.|ಒಂದೇ ಜಗುಲಿಯ ಮೇಲೆ ನಕ್ಷತ್ರಾಕಾರದ ಮೂರು ಗುಡಿ. ಹೊಯ್ಸಳರು 1268ರಲ್ಲಿ ಮುಗಿಸಿದರು.
+a_somnath|man|Somanathapura|ಸೋಮನಾಥಪುರ|Three star shaped shrines on one platform, finished by the Hoysalas in 1268.|ಒಂದೇ ಜಗುಲಿಯ ಮೇಲೆ ನಕ್ಷತ್ರಾಕಾರದ ಮೂರು ಗುಡಿ. ಹೊಯ್ಸಳರು 1268ರಲ್ಲಿ ಮುಗಿಸಿದರು.
 a_daria|srp|Daria Daulat Bagh|ದರಿಯಾ ದೌಲತ್ ಬಾಗ್|Tipu Sultan's summer palace, built of teak in 1784 and painted all over inside.|ಟಿಪ್ಪು ಸುಲ್ತಾನರ ಬೇಸಿಗೆ ಅರಮನೆ. 1784ರಲ್ಲಿ ತೇಗದಲ್ಲಿ ಕಟ್ಟಿದ್ದು, ಒಳಗೆಲ್ಲ ಚಿತ್ರಗಳು.
 a_gumbaz|srp|The Gumbaz|ಗುಂಬಜ್|Hyder Ali and Tipu Sultan rest here, inside a ring of polished black pillars.|ಹೊಳೆಯುವ ಕಪ್ಪು ಕಂಬಗಳ ನಡುವೆ ಹೈದರ್ ಅಲಿ ಮತ್ತು ಟಿಪ್ಪು ಸುಲ್ತಾನರ ಸಮಾಧಿ.
 a_ranganatha|srp|Ranganathaswamy Temple|ರಂಗನಾಥಸ್ವಾಮಿ ದೇವಾಲಯ|The island town of Srirangapatna takes its name from this temple.|ದ್ವೀಪದ ಊರು ಶ್ರೀರಂಗಪಟ್ಟಣಕ್ಕೆ ಈ ದೇವಾಲಯದಿಂದಲೇ ಹೆಸರು.
@@ -38,11 +38,11 @@ a_ranganathittu|srp|Ranganathittu|ರಂಗನತಿಟ್ಟು|Storks, pelican
 a_krs|man|KRS Dam|ಕೆ.ಆರ್.ಎಸ್. ಅಣೆಕಟ್ಟು|Sir M. Visvesvaraya built it across the Kaveri. The fountains of Brindavan Gardens dance below it.|ಸರ್ ಎಂ. ವಿಶ್ವೇಶ್ವರಯ್ಯ ಕಾವೇರಿಗೆ ಅಡ್ಡಲಾಗಿ ಕಟ್ಟಿದರು. ಕೆಳಗೆ ಬೃಂದಾವನದ ಕಾರಂಜಿಗಳು.
 a_melukote|man|Melukote|ಮೇಲುಕೋಟೆ|A hill temple above a stepped tank. The Vairamudi festival brings lakhs of people.|ಮೆಟ್ಟಿಲಿನ ಕಲ್ಯಾಣಿಯ ಮೇಲೆ ಬೆಟ್ಟದ ದೇವಾಲಯ. ವೈರಮುಡಿ ಹಬ್ಬಕ್ಕೆ ಲಕ್ಷಾಂತರ ಜನ.
 a_shivana|man|Shivanasamudra Falls|ಶಿವನಸಮುದ್ರ ಜಲಪಾತ|The Kaveri splits in two and falls. One of Asia's first big hydro power stations was built here in 1902.|ಕಾವೇರಿ ಎರಡಾಗಿ ಧುಮುಕುತ್ತದೆ. ಏಷ್ಯಾದ ಮೊದಲ ದೊಡ್ಡ ಜಲವಿದ್ಯುತ್ ಕೇಂದ್ರಗಳಲ್ಲಿ ಒಂದು 1902ರಲ್ಲಿ ಇಲ್ಲಿ ಶುರು.
-a_talakad|cha,man|Talakadu|ತಲಕಾಡು|Temples lie under the sand here, on a bend of the Kaveri.|ಕಾವೇರಿಯ ತಿರುವಿನ ಈ ಮರಳಿನ ಕೆಳಗೆ ದೇವಾಲಯಗಳಿವೆ.
+a_talakad|man|Talakadu|ತಲಕಾಡು|Temples lie under the sand here, on a bend of the Kaveri.|ಕಾವೇರಿಯ ತಿರುವಿನ ಈ ಮರಳಿನ ಕೆಳಗೆ ದೇವಾಲಯಗಳಿವೆ.
 a_ramadevara|ram|Ramadevara Betta|ರಾಮದೇವರ ಬೆಟ್ಟ|The film Sholay was shot among these rocks. Rare vultures nest on the cliffs.|ಶೋಲೆ ಚಿತ್ರದ ಶೂಟಿಂಗ್ ಈ ಬಂಡೆಗಳ ನಡುವೆ ನಡೆಯಿತು. ಅಪರೂಪದ ರಣಹದ್ದುಗಳು ಇಲ್ಲಿ ಗೂಡು ಕಟ್ಟುತ್ತವೆ.
 a_janapada|ram|Janapada Loka|ಜಾನಪದ ಲೋಕ|A village of folk art, with puppets, masks and a temple chariot.|ಗೊಂಬೆ, ಮುಖವಾಡ, ತೇರು ತುಂಬಿದ ಜಾನಪದ ಕಲೆಯ ಊರು.
 a_savandurga|ram|Savandurga|ಸಾವನದುರ್ಗ|One of the largest single rocks in Asia, 1,226 m above the sea.|ಏಷ್ಯಾದ ಅತಿ ದೊಡ್ಡ ಏಕಶಿಲೆಗಳಲ್ಲಿ ಒಂದು, ಸಮುದ್ರ ಮಟ್ಟದಿಂದ 1,226 ಮೀ.
-a_banyan|ram,banner|The Big Banyan|ದೊಡ್ಡ ಆಲದ ಮರ|About 400 years old. This one tree covers three acres.|ಸುಮಾರು 400 ವರ್ಷ ಹಳೆಯದು. ಈ ಒಂದೇ ಮರ ಮೂರು ಎಕರೆ ಹರಡಿದೆ.
+a_banyan|ram|The Big Banyan|ದೊಡ್ಡ ಆಲದ ಮರ|About 400 years old. This one tree covers three acres.|ಸುಮಾರು 400 ವರ್ಷ ಹಳೆಯದು. ಈ ಒಂದೇ ಮರ ಮೂರು ಎಕರೆ ಹರಡಿದೆ.
 a_shivagange|nel|Shivagange|ಶಿವಗಂಗೆ|A steep hill with a small Nandi carved at the very edge of the top.|ಕಡಿದಾದ ಬೆಟ್ಟ. ತುದಿಯ ಅಂಚಿನಲ್ಲೇ ಕೆತ್ತಿದ ಪುಟ್ಟ ನಂದಿ.
 a_siddaganga|tum|Siddaganga Matha|ಸಿದ್ಧಗಂಗಾ ಮಠ|Thousands of children live, eat and study here free of charge.|ಸಾವಿರಾರು ಮಕ್ಕಳು ಇಲ್ಲಿ ಉಚಿತವಾಗಿ ಉಳಿದು, ಉಂಡು, ಓದುತ್ತಾರೆ.
 a_devaraya|tum|Devarayanadurga|ದೇವರಾಯನದುರ್ಗ|Forest, rock and old hill forts, with temples to Narasimha.|ಕಾಡು, ಬಂಡೆ, ಹಳೆಯ ಬೆಟ್ಟದ ಕೋಟೆ ಮತ್ತು ನರಸಿಂಹನ ದೇವಾಲಯಗಳು.
@@ -53,9 +53,9 @@ a_queens|hampi|Queen's Bath|ರಾಣಿಯ ಸ್ನಾನಗೃಹ|Plain walls
 a_narasimha|hampi|Lakshmi Narasimha|ಲಕ್ಷ್ಮೀ ನರಸಿಂಹ|This giant, 6.7 m tall, was cut from a single boulder in 1528.|6.7 ಮೀ ಎತ್ತರದ ಈ ಮೂರ್ತಿಯನ್ನು 1528ರಲ್ಲಿ ಒಂದೇ ಬಂಡೆಯಲ್ಲಿ ಕೆತ್ತಲಾಯಿತು.
 a_hazara|hampi|Hazara Rama Temple|ಹಜಾರ ರಾಮ ದೇವಾಲಯ|The whole Ramayana is carved round its walls, scene after scene.|ಗೋಡೆಗಳ ಸುತ್ತ ಇಡೀ ರಾಮಾಯಣವನ್ನೇ ಕೆತ್ತಲಾಗಿದೆ.
 a_pushkar|hampi|The Stepped Tank|ಮೆಟ್ಟಿಲ ಪುಷ್ಕರಣಿ|Every stone of this tank was numbered before it was fitted.|ಈ ಪುಷ್ಕರಣಿಯ ಪ್ರತಿ ಕಲ್ಲಿಗೂ ಜೋಡಿಸುವ ಮೊದಲೇ ಸಂಖ್ಯೆ ಹಾಕಲಾಗಿತ್ತು.
-a_bazaar|hampi,hos|Hampi Bazaar|ಹಂಪಿ ಬಜಾರ್|Traders once sold horses, silk and precious stones between these pillars.|ಈ ಕಂಬಗಳ ನಡುವೆ ಒಮ್ಮೆ ಕುದುರೆ, ರೇಷ್ಮೆ, ರತ್ನಗಳ ವ್ಯಾಪಾರ ನಡೆಯುತ್ತಿತ್ತು.
-a_kudala|kus,bad|Kudalasangama|ಕೂಡಲಸಂಗಮ|Two rivers meet here, at the place where Basavanna is remembered.|ಬಸವಣ್ಣನವರ ನೆನಪಿನ ಈ ಜಾಗದಲ್ಲಿ ಎರಡು ನದಿಗಳು ಸೇರುತ್ತವೆ.
-a_aihole|bad,kus|Durga Temple, Aihole|ದುರ್ಗ ದೇವಾಲಯ, ಐಹೊಳೆ|A temple with a round back. Aihole and its neighbours have more than a hundred temples.|ಹಿಂಭಾಗ ದುಂಡಾದ ದೇವಾಲಯ. ಐಹೊಳೆ ಸುತ್ತ ನೂರಕ್ಕೂ ಹೆಚ್ಚು ದೇವಾಲಯಗಳಿವೆ.
+a_bazaar|hampi|Hampi Bazaar|ಹಂಪಿ ಬಜಾರ್|Traders once sold horses, silk and precious stones between these pillars.|ಈ ಕಂಬಗಳ ನಡುವೆ ಒಮ್ಮೆ ಕುದುರೆ, ರೇಷ್ಮೆ, ರತ್ನಗಳ ವ್ಯಾಪಾರ ನಡೆಯುತ್ತಿತ್ತು.
+a_kudala|kus|Kudalasangama|ಕೂಡಲಸಂಗಮ|Two rivers meet here, at the place where Basavanna is remembered.|ಬಸವಣ್ಣನವರ ನೆನಪಿನ ಈ ಜಾಗದಲ್ಲಿ ಎರಡು ನದಿಗಳು ಸೇರುತ್ತವೆ.
+a_aihole|bad|Durga Temple, Aihole|ದುರ್ಗ ದೇವಾಲಯ, ಐಹೊಳೆ|A temple with a round back. Aihole and its neighbours have more than a hundred temples.|ಹಿಂಭಾಗ ದುಂಡಾದ ದೇವಾಲಯ. ಐಹೊಳೆ ಸುತ್ತ ನೂರಕ್ಕೂ ಹೆಚ್ಚು ದೇವಾಲಯಗಳಿವೆ.
 a_pattad|bad|Pattadakal|ಪಟ್ಟದಕಲ್ಲು|Towers of the north and the south stand side by side at this World Heritage Site.|ಈ ವಿಶ್ವ ಪರಂಪರೆಯ ತಾಣದಲ್ಲಿ ಉತ್ತರ, ದಕ್ಷಿಣ ಶೈಲಿಯ ಶಿಖರಗಳು ಅಕ್ಕಪಕ್ಕ ನಿಂತಿವೆ.
 a_bhutan|bad|Bhutanatha Temple|ಭೂತನಾಥ ದೇವಾಲಯ|It stands with its feet in Agastya Lake, under the red cliffs of Badami.|ಬಾದಾಮಿಯ ಕೆಂಪು ಬಂಡೆಗಳ ಕೆಳಗೆ, ಅಗಸ್ತ್ಯ ತೀರ್ಥದ ದಡದಲ್ಲಿದೆ.
 a_mahakuta|bad|Mahakuta|ಮಹಾಕೂಟ|Old Chalukya temples round a spring that never runs dry.|ಎಂದೂ ಬತ್ತದ ಚಿಲುಮೆಯ ಸುತ್ತ ಚಾಲುಕ್ಯರ ಹಳೆಯ ಗುಡಿಗಳು.
@@ -79,9 +79,9 @@ a_gadag|dwd|Trikuteshwara, Gadag|ತ್ರಿಕೂಟೇಶ್ವರ, ಗದಗ
 a_kamal|bel|Kamal Basadi|ಕಮಲ ಬಸದಿ|A Jain temple inside Belagavi Fort. A great stone lotus hangs from its ceiling.|ಬೆಳಗಾವಿ ಕೋಟೆಯೊಳಗಿನ ಜೈನ ಬಸದಿ. ಚಾವಣಿಯಿಂದ ಕಲ್ಲಿನ ದೊಡ್ಡ ಕಮಲ ತೂಗುತ್ತದೆ.
 a_gokak|bel|Gokak Falls|ಗೋಕಾಕ್ ಜಲಪಾತ|The Ghataprabha drops 52 m, and an old hanging bridge crosses above it.|ಘಟಪ್ರಭಾ 52 ಮೀ ಧುಮುಕುತ್ತದೆ. ಮೇಲೆ ಹಳೆಯ ತೂಗುಸೇತುವೆ.
 a_kittur|bel|Kittur Fort|ಕಿತ್ತೂರು ಕೋಟೆ|Rani Chennamma ruled from here and fought the East India Company in 1824.|ರಾಣಿ ಚೆನ್ನಮ್ಮ ಇಲ್ಲಿಂದ ಆಳಿ, 1824ರಲ್ಲಿ ಈಸ್ಟ್ ಇಂಡಿಯಾ ಕಂಪನಿ ವಿರುದ್ಧ ಹೋರಾಡಿದಳು.
-a_saundatti|bel,dwd|Yellamma Temple, Saundatti|ಯಲ್ಲಮ್ಮ ದೇವಾಲಯ, ಸವದತ್ತಿ|Pilgrims climb the hill at full moon, throwing yellow turmeric in the air.|ಹುಣ್ಣಿಮೆಯಂದು ಭಕ್ತರು ಭಂಡಾರ ಎರಚುತ್ತಾ ಗುಡ್ಡ ಹತ್ತುತ್ತಾರೆ.
+a_saundatti|bel|Yellamma Temple, Saundatti|ಯಲ್ಲಮ್ಮ ದೇವಾಲಯ, ಸವದತ್ತಿ|Pilgrims climb the hill at full moon, throwing yellow turmeric in the air.|ಹುಣ್ಣಿಮೆಯಂದು ಭಕ್ತರು ಭಂಡಾರ ಎರಚುತ್ತಾ ಗುಡ್ಡ ಹತ್ತುತ್ತಾರೆ.
 a_magod|yel|Magod Falls|ಮಾಗೋಡು ಜಲಪಾತ|The Bedti river falls about 200 m in two steps, deep in the forest.|ದಟ್ಟ ಕಾಡಿನಲ್ಲಿ ಬೇಡ್ತಿ ನದಿ ಎರಡು ಹಂತದಲ್ಲಿ ಸುಮಾರು 200 ಮೀ ಧುಮುಕುತ್ತದೆ.
-a_yana|yel,gok|Yana|ಯಾಣ|Black spires of limestone. The tallest rises about 120 m out of the trees.|ಕಪ್ಪು ಸುಣ್ಣದ ಕಲ್ಲಿನ ಶಿಖರಗಳು. ಎತ್ತರದ್ದು ಸುಮಾರು 120 ಮೀ.
+a_yana|gok|Yana|ಯಾಣ|Black spires of limestone. The tallest rises about 120 m out of the trees.|ಕಪ್ಪು ಸುಣ್ಣದ ಕಲ್ಲಿನ ಶಿಖರಗಳು. ಎತ್ತರದ್ದು ಸುಮಾರು 120 ಮೀ.
 a_sathodi|yel|Sathodi Falls|ಸಾತೊಡ್ಡಿ ಜಲಪಾತ|Wide, low and gentle, with a pool at its feet.|ಅಗಲ, ಎತ್ತರ ಕಡಿಮೆ, ಮೃದು. ಕೆಳಗೆ ಕೊಳ.
 a_mirjan|gok|Mirjan Fort|ಮಿರ್ಜಾನ್ ಕೋಟೆ|A fort of red laterite. Pepper was shipped from the river below it.|ಕೆಂಪು ಜಂಬಿಟ್ಟಿಗೆಯ ಕೋಟೆ. ಕೆಳಗಿನ ನದಿಯಿಂದ ಕಾಳುಮೆಣಸು ಸಾಗುತ್ತಿತ್ತು.
 a_mahabal|gok|Mahabaleshwar Temple|ಮಹಾಬಲೇಶ್ವರ ದೇವಾಲಯ|Pilgrims have come to Gokarna for this temple since long before the beach grew famous.|ಕಡಲತೀರ ಪ್ರಸಿದ್ಧವಾಗುವ ಎಷ್ಟೋ ಮೊದಲಿನಿಂದ ಈ ದೇವಾಲಯಕ್ಕೆ ಭಕ್ತರು ಬರುತ್ತಿದ್ದಾರೆ.
@@ -94,7 +94,7 @@ a_aloysius|mlr|St Aloysius Chapel|ಸಂತ ಅಲೋಶಿಯಸ್ ಚಾಪ�
 a_kadri|mlr|Kadri Manjunatha|ಕದ್ರಿ ಮಂಜುನಾಥ|A temple among springs and tanks, with old bronze figures inside.|ಚಿಲುಮೆ ಮತ್ತು ಕೆರೆಗಳ ನಡುವಿನ ದೇವಾಲಯ. ಒಳಗೆ ಹಳೆಯ ಕಂಚಿನ ಮೂರ್ತಿಗಳು.
 a_kudroli|mlr|Kudroli Gokarnanatheshwara|ಕುದ್ರೋಳಿ ಗೋಕರ್ಣನಾಥೇಶ್ವರ|Linked with the reformer Narayana Guru. Mangaluru's Dasara starts here.|ಸುಧಾರಕ ನಾರಾಯಣ ಗುರುಗಳ ನೆನಪಿನ ದೇವಾಲಯ. ಮಂಗಳೂರು ದಸರಾ ಇಲ್ಲಿಂದಲೇ ಶುರು.
 a_sultan|mlr|Sultan Battery|ಸುಲ್ತಾನ್ ಬತ್ತೇರಿ|A black stone watchtower that kept warships out of the river.|ಯುದ್ಧ ಹಡಗುಗಳು ನದಿಗೆ ಬರದಂತೆ ಕಾದ ಕಪ್ಪು ಕಲ್ಲಿನ ಕಾವಲು ಗೋಪುರ.
-a_dharma|shi,has|Dharmasthala|ಧರ್ಮಸ್ಥಳ|A Shiva temple that is looked after by a Jain family. Everyone who comes is given a meal.|ಜೈನ ಮನೆತನ ನೋಡಿಕೊಳ್ಳುವ ಶಿವ ದೇವಾಲಯ. ಬಂದವರೆಲ್ಲರಿಗೂ ಊಟ.
+a_dharma|shi|Dharmasthala|ಧರ್ಮಸ್ಥಳ|A Shiva temple that is looked after by a Jain family. Everyone who comes is given a meal.|ಜೈನ ಮನೆತನ ನೋಡಿಕೊಳ್ಳುವ ಶಿವ ದೇವಾಲಯ. ಬಂದವರೆಲ್ಲರಿಗೂ ಊಟ.
 a_moodabidri|mlr|Thousand Pillar Basadi|ಸಾವಿರ ಕಂಬದ ಬಸದಿ|A Jain temple in Moodabidri, begun in 1430. No two pillars are alike.|ಮೂಡುಬಿದಿರೆಯ ಜೈನ ಬಸದಿ, 1430ರಲ್ಲಿ ಶುರು. ಯಾವ ಎರಡು ಕಂಬವೂ ಒಂದೇ ಥರ ಇಲ್ಲ.
 a_dubare|kush|Dubare Elephant Camp|ದುಬಾರೆ ಆನೆ ಶಿಬಿರ|Elephants bathe in the Kaveri here every morning.|ಪ್ರತಿ ಬೆಳಿಗ್ಗೆ ಆನೆಗಳು ಇಲ್ಲಿ ಕಾವೇರಿಯಲ್ಲಿ ಮೀಯುತ್ತವೆ.
 a_nisarga|kush|Kaveri Nisargadhama|ಕಾವೇರಿ ನಿಸರ್ಗಧಾಮ|A hanging bridge leads to an island full of bamboo.|ತೂಗುಸೇತುವೆ ದಾಟಿದರೆ ಬಿದಿರು ತುಂಬಿದ ದ್ವೀಪ.
@@ -114,17 +114,41 @@ a_ikkeri|smg|Aghoreshwara, Ikkeri|ಅಘೋರೇಶ್ವರ, ಇಕ್ಕೇ�
 a_sakre|smg|Sakrebailu Elephant Camp|ಸಕ್ರೆಬೈಲು ಆನೆ ಬಿಡಾರ|Young elephants learn from old ones here, beside the Tunga.|ತುಂಗೆಯ ದಡದಲ್ಲಿ ಮರಿ ಆನೆಗಳು ಹಿರಿಯ ಆನೆಗಳಿಂದ ಕಲಿಯುತ್ತವೆ.
 a_shivappa|smg|Shivappa Nayaka Palace|ಶಿವಪ್ಪ ನಾಯಕ ಅರಮನೆ|A palace of rosewood, now a museum of the kings of Keladi.|ಬೀಟೆ ಮರದ ಅರಮನೆ. ಈಗ ಕೆಳದಿ ಅರಸರ ಸಂಗ್ರಹಾಲಯ.
 a_lingan|jog|Linganamakki Dam|ಲಿಂಗನಮಕ್ಕಿ ಅಣೆಕಟ್ಟು|It holds back the Sharavathi, a little way above Jog Falls.|ಜೋಗ ಜಲಪಾತಕ್ಕಿಂತ ಸ್ವಲ್ಪ ಮೇಲೆ ಶರಾವತಿಯನ್ನು ಹಿಡಿದು ನಿಲ್ಲಿಸುತ್ತದೆ.
-a_kavale|jog,smg|Kavaledurga|ಕವಲೇದುರ್ಗ|A fort of three stone rings, one above the other, lost in the forest.|ಕಾಡಿನಲ್ಲಿ ಮರೆಯಾದ, ಒಂದರ ಮೇಲೊಂದು ಮೂರು ಸುತ್ತಿನ ಕಲ್ಲಿನ ಕೋಟೆ.
+a_kavale|jog|Kavaledurga|ಕವಲೇದುರ್ಗ|A fort of three stone rings, one above the other, lost in the forest.|ಕಾಡಿನಲ್ಲಿ ಮರೆಯಾದ, ಒಂದರ ಮೇಲೊಂದು ಮೂರು ಸುತ್ತಿನ ಕಲ್ಲಿನ ಕೋಟೆ.
 a_kotilinga|kol|Kotilingeshwara|ಕೋಟಿಲಿಂಗೇಶ್ವರ|A linga 108 feet tall, with countless small ones all around it.|108 ಅಡಿ ಎತ್ತರದ ಲಿಂಗ. ಸುತ್ತಲೂ ಲೆಕ್ಕವಿಲ್ಲದಷ್ಟು ಪುಟ್ಟ ಲಿಂಗಗಳು.
 a_antara|kol|Antara Gange|ಅಂತರಗಂಗೆ|Water runs from a stone bull's mouth all year. Nobody is sure where it comes from.|ಕಲ್ಲಿನ ಬಸವನ ಬಾಯಿಂದ ವರ್ಷವಿಡೀ ನೀರು. ಎಲ್ಲಿಂದ ಬರುತ್ತದೆ ಎಂದು ಯಾರಿಗೂ ಖಚಿತವಿಲ್ಲ.
-a_kgf|kol,hsk|Kolar Gold Fields|ಕೋಲಾರ ಚಿನ್ನದ ಗಣಿ|Miners worked here for over 120 years, more than 3 km below the ground. The mines closed in 2001.|120ಕ್ಕೂ ಹೆಚ್ಚು ವರ್ಷ, ನೆಲದಿಂದ 3 ಕಿ.ಮೀ.ಗೂ ಆಳದಲ್ಲಿ ಗಣಿಗಾರಿಕೆ. 2001ರಲ್ಲಿ ಮುಚ್ಚಿತು.
+a_kgf|kol|Kolar Gold Fields|ಕೋಲಾರ ಚಿನ್ನದ ಗಣಿ|Miners worked here for over 120 years, more than 3 km below the ground. The mines closed in 2001.|120ಕ್ಕೂ ಹೆಚ್ಚು ವರ್ಷ, ನೆಲದಿಂದ 3 ಕಿ.ಮೀ.ಗೂ ಆಳದಲ್ಲಿ ಗಣಿಗಾರಿಕೆ. 2001ರಲ್ಲಿ ಮುಚ್ಚಿತು.
 a_bhoga|nandi|Bhoga Nandeeshwara|ಭೋಗ ನಂದೀಶ್ವರ|An old twin temple at the foot of Nandi Hills. Some of it is over a thousand years old.|ನಂದಿ ಬೆಟ್ಟದ ಬುಡದ ಹಳೆಯ ಜೋಡಿ ದೇವಾಲಯ. ಕೆಲವು ಭಾಗ ಸಾವಿರ ವರ್ಷಕ್ಕೂ ಹಳೆಯದು.
-a_adiyogi|nandi,dvh|Adiyogi, Chikkaballapura|ಆದಿಯೋಗಿ, ಚಿಕ್ಕಬಳ್ಳಾಪುರ|The first yogi, 112 feet tall, looks out from the foot of the hills.|ಬೆಟ್ಟದ ಬುಡದಿಂದ ನೋಡುತ್ತಿರುವ 112 ಅಡಿ ಎತ್ತರದ ಮೊದಲ ಯೋಗಿ.
+a_adiyogi|nandi|Adiyogi, Chikkaballapura|ಆದಿಯೋಗಿ, ಚಿಕ್ಕಬಳ್ಳಾಪುರ|The first yogi, 112 feet tall, looks out from the foot of the hills.|ಬೆಟ್ಟದ ಬುಡದಿಂದ ನೋಡುತ್ತಿರುವ 112 ಅಡಿ ಎತ್ತರದ ಮೊದಲ ಯೋಗಿ.
 a_panambur|mlr|Panambur Beach|ಪಣಂಬೂರು ಕಡಲತೀರ|Kites from many countries fly here at the coastal festival.|ಕರಾವಳಿ ಉತ್ಸವದಲ್ಲಿ ಹಲವು ದೇಶಗಳ ಗಾಳಿಪಟ ಇಲ್ಲಿ ಹಾರುತ್ತವೆ.
-stadium|mg,park|Chinnaswamy Stadium|ಚಿನ್ನಸ್ವಾಮಿ ಕ್ರೀಡಾಂಗಣ|The home of cricket in the city. In 2015 it became the first cricket stadium in the world to make most of its own power from the sun.|ನಗರದ ಕ್ರಿಕೆಟ್ ಮನೆ. 2015ರಲ್ಲಿ, ತನ್ನ ಹೆಚ್ಚಿನ ವಿದ್ಯುತ್ತನ್ನು ಸೂರ್ಯನಿಂದಲೇ ಪಡೆಯುವ ಜಗತ್ತಿನ ಮೊದಲ ಕ್ರಿಕೆಟ್ ಕ್ರೀಡಾಂಗಣವಾಯಿತು.
+stadium|mg|Chinnaswamy Stadium|ಚಿನ್ನಸ್ವಾಮಿ ಕ್ರೀಡಾಂಗಣ|The home of cricket in the city. In 2015 it became the first cricket stadium in the world to make most of its own power from the sun.|ನಗರದ ಕ್ರಿಕೆಟ್ ಮನೆ. 2015ರಲ್ಲಿ, ತನ್ನ ಹೆಚ್ಚಿನ ವಿದ್ಯುತ್ತನ್ನು ಸೂರ್ಯನಿಂದಲೇ ಪಡೆಯುವ ಜಗತ್ತಿನ ಮೊದಲ ಕ್ರಿಕೆಟ್ ಕ್ರೀಡಾಂಗಣವಾಯಿತು.
 stmarks|church|St Mark's Cathedral|ಸಂತ ಮಾರ್ಕ್ ಕ್ಯಾಥೆಡ್ರಲ್|A cream church with a round dome, beside Cubbon Park since the early 1800s.|1800ರ ದಶಕದ ಆರಂಭದಿಂದ ಕಬ್ಬನ್ ಉದ್ಯಾನದ ಪಕ್ಕದಲ್ಲಿರುವ, ದುಂಡು ಗುಮ್ಮಟದ ಕೆನೆ ಬಣ್ಣದ ಚರ್ಚ್.
 tipupalace|market|Tipu's Summer Palace|ಟಿಪ್ಪು ಬೇಸಿಗೆ ಅರಮನೆ|Teak pillars and balconies, finished in 1791. Tipu Sultan called it a home of happiness.|ತೇಗದ ಕಂಬ, ಮೊಗಸಾಲೆಗಳು. 1791ರಲ್ಲಿ ಮುಗಿಯಿತು. ಟಿಪ್ಪು ಸುಲ್ತಾನ್ ಇದನ್ನು ಸಂತೋಷದ ಮನೆ ಎಂದು ಕರೆದರು.
 freedom|majestic|Freedom Park|ಫ್ರೀಡಂ ಪಾರ್ಕ್|Once the Central Jail, where freedom fighters were held. Now it is a park for walking and for speaking up.|ಸ್ವಾತಂತ್ರ್ಯ ಹೋರಾಟಗಾರರನ್ನು ಇಟ್ಟಿದ್ದ ಹಳೆಯ ಕೇಂದ್ರ ಕಾರಾಗೃಹ. ಈಗ ನಡೆಯಲು, ದನಿ ಎತ್ತಲು ಒಂದು ಉದ್ಯಾನ.
 theatre|jp|Ranga Shankara|ರಂಗ ಶಂಕರ|A theatre built in memory of the actor Shankar Nag. It opened in 2004, and a play is on almost every day.|ನಟ ಶಂಕರ್ ನಾಗ್ ನೆನಪಿನಲ್ಲಿ ಕಟ್ಟಿದ ರಂಗಮಂದಿರ. 2004ರಲ್ಲಿ ತೆರೆಯಿತು. ಹೆಚ್ಚುಕಡಿಮೆ ಪ್ರತಿ ದಿನ ಒಂದು ನಾಟಕ.
 a_kokkare|mdr|Kokkare Bellur|ಕೊಕ್ಕರೆ ಬೆಳ್ಳೂರು|Painted storks and pelicans nest in the tamarind trees of this village every winter. The families here have looked after them for generations.|ಪ್ರತಿ ಚಳಿಗಾಲದಲ್ಲಿ ಕೊಕ್ಕರೆ ಮತ್ತು ಹೆಜ್ಜಾರ್ಲೆಗಳು ಈ ಊರಿನ ಹುಣಸೆ ಮರಗಳಲ್ಲಿ ಗೂಡು ಕಟ್ಟುತ್ತವೆ. ಇಲ್ಲಿನ ಜನ ತಲೆಮಾರುಗಳಿಂದ ಅವನ್ನು ಕಾಪಾಡುತ್ತಿದ್ದಾರೆ.
 a_alemane|mdr|The Alemane|ಆಲೆಮನೆ|Sugar cane goes into the crusher, and its juice boils in a wide pan until it is ready to set into blocks of jaggery.|ಕಬ್ಬನ್ನು ಗಾಣದಲ್ಲಿ ಹಿಂಡಿ, ಅದರ ಹಾಲನ್ನು ದೊಡ್ಡ ಕೊಪ್ಪರಿಗೆಯಲ್ಲಿ ಕುದಿಸಿ, ಬೆಲ್ಲದ ಅಚ್ಚುಗಳನ್ನು ಮಾಡುತ್ತಾರೆ.
+a_mayo|mg|Mayo Hall|ಮೇಯೋ ಹಾಲ್|Red walls and white columns on MG Road. It opened in 1883 and still houses courts and offices.|ಎಂ.ಜಿ. ರಸ್ತೆಯ ಕೆಂಪು ಗೋಡೆ, ಬಿಳಿ ಕಂಬಗಳ ಕಟ್ಟಡ. 1883ರಲ್ಲಿ ತೆರೆಯಿತು. ಇಂದಿಗೂ ಇಲ್ಲಿ ನ್ಯಾಯಾಲಯ ಮತ್ತು ಕಚೇರಿಗಳಿವೆ.
+a_utility|mg|Public Utility Building|ಪಬ್ಲಿಕ್ ಯುಟಿಲಿಟಿ ಕಟ್ಟಡ|The first skyscraper of the city, with more than twenty floors.|ನಗರದ ಮೊದಲ ಗಗನಚುಂಬಿ ಕಟ್ಟಡ. ಇಪ್ಪತ್ತಕ್ಕೂ ಹೆಚ್ಚು ಮಹಡಿಗಳಿವೆ.
+a_cotton|church|Bishop Cotton School|ಬಿಷಪ್ ಕಾಟನ್ ಶಾಲೆ|One of the oldest schools in the city. It opened in 1865.|ನಗರದ ಅತಿ ಹಳೆಯ ಶಾಲೆಗಳಲ್ಲಿ ಒಂದು. 1865ರಲ್ಲಿ ಆರಂಭವಾಯಿತು.
+a_bull|basava|Bull Temple|ದೊಡ್ಡ ಬಸವನ ಗುಡಿ|The great stone bull inside gave Basavanagudi its name. The groundnut fair fills this street every year.|ಒಳಗಿರುವ ಬೃಹತ್ ಕಲ್ಲಿನ ಬಸವನಿಂದಲೇ ಬಸವನಗುಡಿಗೆ ಈ ಹೆಸರು. ಪ್ರತಿ ವರ್ಷ ಕಡಲೆಕಾಯಿ ಪರಿಷೆ ಇಲ್ಲೇ ನಡೆಯುತ್ತದೆ.
+a_rkmath|basava|Ramakrishna Math|ರಾಮಕೃಷ್ಣ ಮಠ|A quiet stone prayer hall among old trees on Bull Temple Road.|ಬುಲ್ ಟೆಂಪಲ್ ರಸ್ತೆಯ ಹಳೆಯ ಮರಗಳ ನಡುವೆ ಶಾಂತವಾದ ಕಲ್ಲಿನ ಪ್ರಾರ್ಥನಾ ಮಂದಿರ.
+a_kote|market|Kote Venkataramana Temple|ಕೋಟೆ ವೆಂಕಟರಮಣ ದೇವಾಲಯ|Built in 1689, inside what was then the fort.|1689ರಲ್ಲಿ, ಆಗಿನ ಕೋಟೆಯ ಒಳಗೆ ಕಟ್ಟಲಾಯಿತು.
+a_somesh|ulsoor|Halasuru Someshwara Temple|ಹಲಸೂರು ಸೋಮೇಶ್ವರ ದೇವಾಲಯ|One of the oldest temples in the city. Its tall gateway dates from the 16th century.|ನಗರದ ಅತಿ ಹಳೆಯ ದೇವಾಲಯಗಳಲ್ಲಿ ಒಂದು. ಎತ್ತರದ ಗೋಪುರ 16ನೇ ಶತಮಾನದ್ದು.
+a_sandal|yesh|Sandal Soap Factory|ಶ್ರೀಗಂಧದ ಸಾಬೂನು ಕಾರ್ಖಾನೆ|Karnataka has made sandalwood soap for more than a hundred years. You can smell it from the road.|ನೂರು ವರ್ಷಗಳಿಂದಲೂ ಕರ್ನಾಟಕ ಶ್ರೀಗಂಧದ ಸಾಬೂನು ತಯಾರಿಸುತ್ತಿದೆ. ಪರಿಮಳ ರಸ್ತೆಯವರೆಗೂ ಬರುತ್ತದೆ.
+a_hmt|yesh|HMT Heritage Centre|ಎಚ್‌ಎಂಟಿ ಪರಂಪರೆ ಕೇಂದ್ರ|The story of the watches that half of India once wore, told in an old bungalow.|ಒಂದು ಕಾಲದಲ್ಲಿ ಅರ್ಧ ಭಾರತ ಧರಿಸುತ್ತಿದ್ದ ಕೈಗಡಿಯಾರಗಳ ಕಥೆ, ಹಳೆಯ ಬಂಗಲೆಯೊಂದರಲ್ಲಿ.
+a_bellan|bell|Bellandur Lake|ಬೆಳ್ಳಂದೂರು ಕೆರೆ|The largest lake in the city.|ನಗರದ ಅತಿ ದೊಡ್ಡ ಕೆರೆ.
+a_kaikon|tech|Kaikondrahalli Lake|ಕೈಕೊಂಡ್ರಹಳ್ಳಿ ಕೆರೆ|It had almost dried up. The people who live around it brought it back, and the birds returned.|ಬಹುತೇಕ ಒಣಗಿಹೋಗಿತ್ತು. ಸುತ್ತಲಿನ ಜನರೇ ಇದನ್ನು ಉಳಿಸಿದರು. ಹಕ್ಕಿಗಳೂ ಮರಳಿ ಬಂದವು.
+a_ursc|tech|U R Rao Satellite Centre|ಯು.ಆರ್. ರಾವ್ ಉಪಗ್ರಹ ಕೇಂದ್ರ|Satellites that now circle the Earth were put together here.|ಈಗ ಭೂಮಿಯನ್ನು ಸುತ್ತುತ್ತಿರುವ ಉಪಗ್ರಹಗಳನ್ನು ಜೋಡಿಸಿದ್ದು ಇಲ್ಲಿಯೇ.
+a_silkb|silk|Central Silk Board|ಕೇಂದ್ರ ರೇಷ್ಮೆ ಮಂಡಳಿ|The famous junction is named after this office, which looks after silk for all of India.|ಪ್ರಸಿದ್ಧ ಜಂಕ್ಷನ್‌ಗೆ ಈ ಕಚೇರಿಯ ಹೆಸರೇ ಇದೆ. ಇಡೀ ಭಾರತದ ರೇಷ್ಮೆಯನ್ನು ನೋಡಿಕೊಳ್ಳುವುದು ಇದೇ.
+a_stjohn|koram|St John's Medical College|ಸೇಂಟ್ ಜಾನ್ಸ್ ವೈದ್ಯಕೀಯ ಕಾಲೇಜು|Doctors and nurses have trained on this green campus since the 1960s.|1960ರ ದಶಕದಿಂದಲೂ ವೈದ್ಯರು ಮತ್ತು ದಾದಿಯರು ಈ ಹಸಿರು ಆವರಣದಲ್ಲಿ ತರಬೇತಿ ಪಡೆಯುತ್ತಿದ್ದಾರೆ.
+a_ngv|koram|National Games Village|ರಾಷ್ಟ್ರೀಯ ಕ್ರೀಡಾ ಗ್ರಾಮ|These towers were built for the athletes of the 1997 National Games.|1997ರ ರಾಷ್ಟ್ರೀಯ ಕ್ರೀಡಾಕೂಟದ ಕ್ರೀಡಾಪಟುಗಳಿಗಾಗಿ ಈ ಕಟ್ಟಡಗಳನ್ನು ಕಟ್ಟಲಾಯಿತು.
+a_agara|hsr|Agara Lake|ಅಗರ ಕೆರೆ|Joggers share the path round this lake with birds.|ಈ ಕೆರೆಯ ಸುತ್ತಲಿನ ದಾರಿ ಓಟಗಾರರದೂ ಹೌದು, ಹಕ್ಕಿಗಳದೂ ಹೌದು.
+a_nift|hsr|NIFT Bengaluru|ನಿಫ್ಟ್ ಬೆಂಗಳೂರು|Fashion designers learn their craft at this college.|ಉಡುಪು ವಿನ್ಯಾಸಕರು ತಮ್ಮ ಕಲೆಯನ್ನು ಕಲಿಯುವ ಕಾಲೇಜು.
+a_iiitb|ecity|IIIT Bangalore|ಐಐಐಟಿ ಬೆಂಗಳೂರು|An institute for the study of computers, opened in 1999.|ಕಂಪ್ಯೂಟರ್ ವಿಜ್ಞಾನದ ಸಂಸ್ಥೆ. 1999ರಲ್ಲಿ ಆರಂಭವಾಯಿತು.
+a_hebbal|hebbal|Hebbal Lake|ಹೆಬ್ಬಾಳ ಕೆರೆ|Pelicans and ducks rest here, right beside the busy flyover.|ಸದಾ ಗಿಜಿಗುಡುವ ಮೇಲ್ಸೇತುವೆಯ ಪಕ್ಕದಲ್ಲೇ ಹೆಜ್ಜಾರ್ಲೆ ಮತ್ತು ಬಾತುಕೋಳಿಗಳ ವಿಶ್ರಾಂತಿ ತಾಣ.
+a_jakkur|hebbal|Jakkur Aerodrome|ಜಕ್ಕೂರು ವಿಮಾನ ನಿಲ್ದಾಣ|A flying school has trained pilots here since 1949.|1949ರಿಂದಲೂ ಇಲ್ಲಿನ ವಿಮಾನ ಶಾಲೆ ಪೈಲಟ್‌ಗಳಿಗೆ ತರಬೇತಿ ನೀಡುತ್ತಿದೆ.
+a_wchurch|white|Whitefield Memorial Church|ವೈಟ್‌ಫೀಲ್ಡ್ ಸ್ಮಾರಕ ಚರ್ಚ್|A small country church from 1886, when Whitefield was a village.|ವೈಟ್‌ಫೀಲ್ಡ್ ಹಳ್ಳಿಯಾಗಿದ್ದ ಕಾಲದ, 1886ರ ಪುಟ್ಟ ಚರ್ಚ್.
+a_aprameya|cha|Aprameya Swamy Temple|ಅಪ್ರಮೇಯ ಸ್ವಾಮಿ ದೇವಾಲಯ|Families come to see the crawling Krishna, with butter in his hand.|ಕೈಯಲ್ಲಿ ಬೆಣ್ಣೆ ಹಿಡಿದ ಅಂಬೆಗಾಲು ಕೃಷ್ಣನನ್ನು ನೋಡಲು ಕುಟುಂಬಗಳು ಬರುತ್ತವೆ.
+a_hoskote|hsk|Avimukteshwara Temple|ಅವಿಮುಕ್ತೇಶ್ವರ ದೇವಾಲಯ|The old stone temple of Hoskote, with a tall gateway and a lamp pillar.|ಹೊಸಕೋಟೆಯ ಹಳೆಯ ಕಲ್ಲಿನ ದೇವಾಲಯ. ಎತ್ತರದ ಗೋಪುರ, ಮುಂದೆ ದೀಪಸ್ತಂಭ.
+a_champaka|banner|Champakadhama Temple|ಚಂಪಕಧಾಮ ದೇವಾಲಯ|It stands at the foot of a green hill, close to the park.|ಉದ್ಯಾನದ ಹತ್ತಿರ, ಹಸಿರು ಬೆಟ್ಟದ ಬುಡದಲ್ಲಿದೆ.

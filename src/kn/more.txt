@@ -296,3 +296,19 @@ Green Line: in Endless: Bengaluru, stairs at Majestic and KR Market lead down to
 New underground: take the stairs at Majestic or KR Market and run the Green Line through Chickpete.|ಹೊಸ ಸುರಂಗ ಮಾರ್ಗ: ಮೆಜೆಸ್ಟಿಕ್ ಅಥವಾ ಕೆ.ಆರ್. ಮಾರುಕಟ್ಟೆಯಲ್ಲಿ ಮೆಟ್ಟಿಲಿಳಿದು, ಚಿಕ್ಕಪೇಟೆ ಮೂಲಕ ಹಸಿರು ಮಾರ್ಗದಲ್ಲಿ ಓಡಿ.
 Ticket gates, platforms, trains to run on, and one stretch with no power.|ಟಿಕೆಟ್ ಗೇಟ್, ಪ್ಲಾಟ್‌ಫಾರ್ಮ್, ಮೇಲೆ ಓಡಬಹುದಾದ ರೈಲುಗಳು, ಮತ್ತು ಕರೆಂಟ್ ಇಲ್ಲದ ಒಂದು ಭಾಗ.
 Runners stand straight again on the home page and after a run.|ಮುಖಪುಟದಲ್ಲಿ ಮತ್ತು ಓಟ ಮುಗಿದ ಮೇಲೆ ಓಟಗಾರರು ಈಗ ನೆಟ್ಟಗೆ ನಿಲ್ಲುತ್ತಾರೆ.
+Stray Ball|ದಾರಿ ತಪ್ಪಿದ ಚೆಂಡು
+Fielder|ಫೀಲ್ಡರ್
+Go round him|ಪಕ್ಕದಿಂದ ಹೋಗಿ
+Banner|ಬಾವುಟ
+Caught a Six|ಸಿಕ್ಸ್ ಹಿಡಿದಿರಿ
+Six! Catch It!|ಸಿಕ್ಸ್! ಹಿಡಿಯಿರಿ!
+What a Catch!|ಎಂಥಾ ಕ್ಯಾಚ್!
+Safe Hands|ಭದ್ರ ಕೈಗಳು
+Catch a big hit in the cricket stadium|ಕ್ರಿಕೆಟ್ ಕ್ರೀಡಾಂಗಣದಲ್ಲಿ ಒಂದು ಸಿಕ್ಸ್ ಹಿಡಿಯಿರಿ
+Umpire, OTP please!|ಅಂಪೈರ್, OTP ಪ್ಲೀಸ್!
+Stop the match! Parcel!|ಆಟ ನಿಲ್ಲಿಸಿ! ಪಾರ್ಸೆಲ್ ಬಂತು!
+Cricket stadium: MG Road now runs right through it, along the walkway between the seats. After dark there is a match with a full house. Stand in the golden ring to catch a six, and watch out for stray balls and fielders.|ಕ್ರಿಕೆಟ್ ಕ್ರೀಡಾಂಗಣ: ಎಂ.ಜಿ. ರಸ್ತೆ ಈಗ ಇದರ ಒಳಗಿಂದಲೇ, ಆಸನಗಳ ನಡುವಿನ ದಾರಿಯಲ್ಲಿ ಸಾಗುತ್ತದೆ. ಕತ್ತಲಾದ ಮೇಲೆ ತುಂಬಿದ ಕ್ರೀಡಾಂಗಣದಲ್ಲಿ ಪಂದ್ಯ. ಚಿನ್ನದ ವೃತ್ತದಲ್ಲಿ ನಿಂತು ಸಿಕ್ಸ್ ಹಿಡಿಯಿರಿ. ದಾರಿ ತಪ್ಪಿದ ಚೆಂಡು ಮತ್ತು ಫೀಲ್ಡರ್‌ಗಳ ಬಗ್ಗೆ ಎಚ್ಚರ.
+MG Road now runs through the cricket stadium: in one gate, between the crowd, and out of another.|ಎಂ.ಜಿ. ರಸ್ತೆ ಈಗ ಕ್ರಿಕೆಟ್ ಕ್ರೀಡಾಂಗಣದ ಒಳಗಿಂದ ಸಾಗುತ್ತದೆ: ಒಂದು ಗೇಟಿನಿಂದ ಒಳಗೆ, ಪ್ರೇಕ್ಷಕರ ನಡುವೆ ಓಟ, ಇನ್ನೊಂದು ಗೇಟಿನಿಂದ ಹೊರಗೆ.
+A match under the floodlights after dark. Stand in the golden ring to catch a six.|ಕತ್ತಲಾದ ಮೇಲೆ ಹೊನಲು ಬೆಳಕಿನ ಪಂದ್ಯ. ಚಿನ್ನದ ವೃತ್ತದಲ್ಲಿ ನಿಂತು ಸಿಕ್ಸ್ ಹಿಡಿಯಿರಿ.
+The Green Line is signed every time you reach Majestic or KR Market.|ಮೆಜೆಸ್ಟಿಕ್ ಅಥವಾ ಕೆ.ಆರ್. ಮಾರುಕಟ್ಟೆ ತಲುಪಿದಾಗಲೆಲ್ಲ ಹಸಿರು ಮಾರ್ಗದ ಫಲಕ ಕಾಣಿಸುತ್ತದೆ.
+One of each monument on every street, and 24 new real places.|ಪ್ರತಿ ರಸ್ತೆಯಲ್ಲಿ ಒಂದೊಂದೇ ಸ್ಮಾರಕ, ಜೊತೆಗೆ 24 ಹೊಸ ನೈಜ ಸ್ಥಳಗಳು.
