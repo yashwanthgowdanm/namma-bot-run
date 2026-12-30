@@ -50,3 +50,25 @@ export class Mood {
 export const drift = (z, night) => { const q = M[moodName(z)]; return night && q.pn || q.p || M.plain.p; };
 /** The weather a place is known for, or nothing. */
 export const known = (z, day) => { const q = M[moodName(z)]; return day ? q.wx : q.wn; };
+/** What hangs in the air of each area: kind, colour (0 = its own), unused, how much, sun between the leaves, and how much of the mist stays all day. */
+const AIR = {
+  garden: ['mist', 0, 0, .57, .9, .12],
+  leafy: ['mist', 0, 0, .38, .75, .05],
+  bazaar: ['smoke', '#e6dccd', 0, .65, .3, 0],
+  rails: ['haze', '#d8c3a6', 0, .23, 0, 0],
+  neon: ['smoke', '#d9c4ea', 0, .49, 0, 0],
+  rush: ['haze', '#cbb29c', 0, .38, 0, 0],
+  lake: ['mist', 0, 0, .57, .3, .15],
+  gold: ['dust', '#efc78c', 0, .57, .2, 0],
+  ochre: ['dust', '#e9a87c', 0, .57, 0, 0],
+  sand: ['dust', '#ecd0a0', 0, .46, 0, 0],
+  royal: ['smoke', '#efe2c8', 0, .30, .4, 0],
+  coast: ['spray', 0, 0, .46, .15, 0],
+  ghat: ['mist', 0, 0, .80, .9, .5],
+  summit: ['mist', 0, 0, .87, .4, .55],
+  cane: ['mist', 0, 0, .57, .5, .1],
+  rocky: ['dust', '#e2c09a', 0, .30, 0, 0],
+  cafe: ['smoke', '#efe6de', 0, .23, .5, 0],
+  none: ['none', 0, 0, 0, 0, 0],
+};
+export const air = (z) => AIR[moodName(z)] || AIR.none;

@@ -318,3 +318,6 @@ Slide under a giant cricket bat and a scoreboard, and jump to catch the six.|ದ
 MG Road is longer. After the stadium come the Public Utility Building, Mayo Hall and Trinity Church.|ಎಂ.ಜಿ. ರಸ್ತೆ ಈಗ ಇನ್ನೂ ಉದ್ದ. ಕ್ರೀಡಾಂಗಣದ ನಂತರ ಪಬ್ಲಿಕ್ ಯುಟಿಲಿಟಿ ಕಟ್ಟಡ, ಮೇಯೋ ಹಾಲ್ ಮತ್ತು ಟ್ರಿನಿಟಿ ಚರ್ಚ್ ಬರುತ್ತವೆ.
 Jumps are now the same height on slow and fast phones.|ನಿಧಾನದ ಫೋನ್ ಆಗಲಿ, ವೇಗದ ಫೋನ್ ಆಗಲಿ, ಜಿಗಿತದ ಎತ್ತರ ಈಗ ಒಂದೇ.
 Ramanagara leads to Mysuru and Coorg, Devanahalli to Nandi Hills, Hoskote to Kolar, and Nelamangala to everywhere else. Reach a place once, and after that a ticket lets you start there. One ticket is one run.|ರಾಮನಗರದಿಂದ ಮೈಸೂರು ಮತ್ತು ಕೊಡಗು, ದೇವನಹಳ್ಳಿಯಿಂದ ನಂದಿ ಬೆಟ್ಟ, ಹೊಸಕೋಟೆಯಿಂದ ಕೋಲಾರ, ನೆಲಮಂಗಲದಿಂದ ಉಳಿದೆಲ್ಲ ಕಡೆ. ಒಂದು ಜಾಗವನ್ನು ಒಮ್ಮೆ ತಲುಪಿ, ಆಮೇಲೆ ಟಿಕೆಟ್ ಕೊಂಡು ಅಲ್ಲಿಂದಲೇ ಶುರು ಮಾಡಬಹುದು. ಒಂದು ಟಿಕೆಟ್‌ಗೆ ಒಂದು ಓಟ.
+Motion Blur When Sprinting|ವೇಗವಾಗಿ ಓಡುವಾಗ ಚಲನೆಯ ಮಸುಕು
+New light: morning sunbeams, lamp beams, softer shadows and fuller clouds, with mist, dust and sea spray in the right places.|ಹೊಸ ಬೆಳಕು: ಬೆಳಗಿನ ಬಿಸಿಲ ಕಿರಣಗಳು, ದೀಪದ ಕಿರಣಗಳು, ಮೃದುವಾದ ನೆರಳುಗಳು, ತುಂಬಿದ ಮೋಡಗಳು. ತಕ್ಕ ಜಾಗಗಳಲ್ಲಿ ಮಂಜು, ಧೂಳು, ಕಡಲ ತುಂತುರು.
+Richer sarees and vehicles. The street now blurs when you sprint, and you can turn that off in Settings.|ಸೀರೆಗಳು ಮತ್ತು ವಾಹನಗಳು ಇನ್ನಷ್ಟು ಅಂದ. ವೇಗವಾಗಿ ಓಡುವಾಗ ರಸ್ತೆ ಮಸುಕಾಗುತ್ತದೆ. ಬೇಡವಾದರೆ ಸೆಟ್ಟಿಂಗ್ಸ್‌ನಲ್ಲಿ ನಿಲ್ಲಿಸಬಹುದು.

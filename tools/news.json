@@ -1,9 +1,9 @@
 {
- "n": 47,
- "date": "2026-12-29",
+ "n": 48,
+ "date": "2026-12-30",
  "news": [
-  "MG Road is longer. After the stadium come the Public Utility Building, Mayo Hall and Trinity Church.",
-  "Jumps are now the same height on slow and fast phones."
+  "New light: morning sunbeams, lamp beams, softer shadows and fuller clouds, with mist, dust and sea spray in the right places.",
+  "Richer sarees and vehicles. The street now blurs when you sprint, and you can turn that off in Settings."
  ],
  "before": {
   "13": [
@@ -180,6 +180,10 @@
   "46": [
    "The stadium walkway is now one narrow lane, with the crowd close on both sides.",
    "Slide under a giant cricket bat and a scoreboard, and jump to catch the six."
+  ],
+  "47": [
+   "MG Road is longer. After the stadium come the Public Utility Building, Mayo Hall and Trinity Church.",
+   "Jumps are now the same height on slow and fast phones."
   ]
  }
 }

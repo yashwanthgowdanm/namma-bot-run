@@ -162,7 +162,7 @@ export class World {
     const ps = this.parts(name, s); if (!ps) { if (this.fut || !NEWER.test(name)) console.warn('no prefab', name); return null; } const h = { b: [], name, lv, x, s, y, ry, sc }; this.matrix(seg, x, y, s, ry, sc);
     for (const p of ps) { const b = this.batch[p.mat]; try { const gi = p.ids[lv]; const id = b.addInstance(gi < 0 ? p.id : gi); if (gi < 0) b.setVisibleAt(id, false); b.setMatrixAt(id, _m); h.b.push([b, id, p]); } catch (e) { if (!this.warned) { this.warned = 1; console.warn('batch full', p.mat); } } }
     if (list && this.hang[name]) { const l = this.heads(name, x, y, ry, sc); if (l) (seg.heads ||= []).push({ s, l, h, soft: SOFT.test(name) }); }
-    if (list) list.push(h); if ((name === 'lamp' || name === 'oldlamp' || name === 'flyover') && this.glow.userData.free.length) { const i = this.glow.userData.free.pop(); const k = name === 'lamp' ? 2 : 0; const c = Math.cos(ry), sn = Math.sin(ry); this.matrix(seg, x + sn * k, .05 + (x > 4.2 || x < -4.2 ? (Math.abs(x + sn * k) > 4.2 ? .16 : 0) : 0), s - c * k, 0, name === 'lamp' ? 11 : 6); this.glow.setMatrixAt(i, _m); this.glow.instanceMatrix.needsUpdate = true; h.glow = i; }
+    if (list) list.push(h); if ((name === 'lamp' || name === 'oldlamp' || name === 'flyover') && this.glow.userData.free.length) { const i = this.glow.userData.free.pop(); const k = name === 'lamp' ? 2 : 0; const c = Math.cos(ry), sn = Math.sin(ry); this.matrix(seg, x + sn * k, .05 + (x > 4.2 || x < -4.2 ? (Math.abs(x + sn * k) > 4.2 ? .16 : 0) : 0), s - c * k, 0, name === 'lamp' ? 11 : 6); this.glow.setMatrixAt(i, _m); this.glow.instanceMatrix.needsUpdate = true; h.glow = i; if (this.beams && name !== 'flyover') this.beams.lamp(i, _p.setFromMatrixPosition(_m), name === 'oldlamp'); }
     return h;
   }
   move(h, seg, x, y, s, ry = 0, sc = 1, rx = 0) { if (!h || h.dead) return; this.matrix(seg, x, y, s, ry, sc, rx); if (h.fl) _m.elements[3] = h.fl; if (this.log) this.jot(h); for (const [b, id] of h.b) b.setMatrixAt(id, _m); }   // h.fl: how far through a stride a walker is, read by the vertex shader
@@ -173,7 +173,7 @@ export class World {
   /** swap a placed model to its near / middle / far version */
   lod(h, lv) { if (!h || h.dead || h.lv === lv) return; h.lv = lv; for (const [b, id, p] of h.b) { const gi = p.ids[lv]; b.setVisibleAt(id, gi >= 0); if (gi >= 0) b.setGeometryIdAt(id, gi); } }
   lodAt(d) { const k = this.gfx.Q.lod * (this.lodBoost || 1); return d < 34 * k ? 0 : d < 92 * k ? 1 : 2; }
-  del(h) { if (!h || h.dead) return; h.dead = 1; for (const [b, id] of h.b) b.deleteInstance(id); if (h.glow !== undefined) { this.glow.setMatrixAt(h.glow, ZERO); this.glow.instanceMatrix.needsUpdate = true; this.glow.userData.free.push(h.glow); } }
+  del(h) { if (!h || h.dead) return; h.dead = 1; for (const [b, id] of h.b) b.deleteInstance(id); if (h.glow !== undefined) { this.glow.setMatrixAt(h.glow, ZERO); this.glow.instanceMatrix.needsUpdate = true; this.glow.userData.free.push(h.glow); this.beams?.off(h.glow); } }
 
   /** How far out the footpath goes before the shopfronts. */
   fronts(g) { return FACE[g.zone] || [8.6, 8.6]; }

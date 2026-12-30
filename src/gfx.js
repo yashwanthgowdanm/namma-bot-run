@@ -7,26 +7,32 @@ import { FullScreenQuad } from 'three/examples/jsm/postprocessing/Pass.js';
 const C = (h) => new THREE.Color(h);
 // lod = how far full-detail models reach; bdiv/bmips = glow resolution; shadowSkip = redraw shadows every n frames
 export const QUALITY = {
-  ultra: { ao: 1, rfar: 140, dpr: 2, shadow: 4096, msaa: 4, refl: .75, view: 1, parts: 1, rays: 24, bdiv: 2, bmips: 7, lod: 1.6, lamps: 1, skip: 1, mp: 9 },
-  high: { ao: 1, rfar: 95, dpr: 1.5, shadow: 2048, msaa: 2, refl: .45, view: 1, parts: .7, rays: 16, bdiv: 2, bmips: 6, lod: 1, lamps: 1, skip: 1, mp: 3.4 },
+  ultra: { soft: 2, det: 1, ao: 1, rfar: 140, dpr: 2, shadow: 4096, msaa: 4, refl: .75, view: 1, parts: 1, rays: 24, bdiv: 2, bmips: 7, lod: 1.6, lamps: 1, skip: 1, mp: 9 },
+  high: { soft: 1, det: 1, ao: 1, rfar: 95, dpr: 1.5, shadow: 2048, msaa: 2, refl: .45, view: 1, parts: .7, rays: 16, bdiv: 2, bmips: 6, lod: 1, lamps: 1, skip: 1, mp: 3.4 },
   // High for modest chips: same models, light and range; only reflections and shadows are trimmed
-  highlite: { ao: .5, rfar: 55, dpr: 1.5, shadow: 1536, msaa: 0, refl: .25, view: 1, parts: .6, rays: 12, bdiv: 4, bmips: 5, lod: .85, lamps: 0, skip: 1, mp: 2.4 },
-  medium: { ao: .5, rfar: 45, dpr: 1.25, shadow: 1024, msaa: 0, refl: .22, view: .85, parts: .5, rays: 10, bdiv: 4, bmips: 5, lod: .7, lamps: 0, skip: 1, mp: 1.8 },
+  highlite: { soft: 1, det: 1, ao: .5, rfar: 55, dpr: 1.5, shadow: 1536, msaa: 0, refl: .25, view: 1, parts: .6, rays: 12, bdiv: 4, bmips: 5, lod: .85, lamps: 0, skip: 1, mp: 2.4 },
+  medium: { soft: 0, det: 0, ao: .5, rfar: 45, dpr: 1.25, shadow: 1024, msaa: 0, refl: .22, view: .85, parts: .5, rays: 10, bdiv: 4, bmips: 5, lod: .7, lamps: 0, skip: 1, mp: 1.8 },
   low: { rfar: 1, dpr: 1, shadow: 1024, msaa: 0, refl: 0, view: .68, parts: .3, rays: 0, bdiv: 4, bmips: 4, lod: .42, lamps: 0, skip: 2, mp: 1.2 },
 };
 export const TIERS = ['low', 'medium', 'high', 'ultra'];
 
 const SKY_FS = /* glsl */`
-varying vec3 vD; uniform vec3 top, mid, hor, gnd, sun, cloudC, cloudD; uniform vec3 uSunDir; uniform float cloud, star, uTime, flash; uniform sampler2D uNoise; uniform float envPass, moon, disc;
+varying vec3 vD; uniform vec3 top, mid, hor, gnd, sun, cloudC, cloudD; uniform vec3 uSunDir; uniform float cloud, star, uTime, flash; uniform sampler2D uNoise; uniform float envPass, moon, disc, uDet;
 float h(vec3 p){ p = fract(p * .3183099 + .1); p *= 17.; return fract(p.x * p.y * p.z * (p.x + p.y + p.z)); }
+float n1C(vec2 p){ return texture2D(uNoise, p * .02).r * .35; }
 void main(){
   vec3 d = normalize(vD); float y = d.y; vec3 c = mix(hor, mid, smoothstep(0., .22, y)); c = mix(c, top, smoothstep(.12, .72, y));
   float sd = max(dot(d, uSunDir), 0.); float day = 1. - moon; c += sun * (pow(sd, 5.) * .16 + pow(sd, 48.) * .4) * day;
   if (star > .01 && y > 0.) { vec3 q = d * 190.; vec3 i = floor(q); float r = h(i); float s = step(.9955, r) * smoothstep(.5, .1, length(fract(q) - .5)); c += s * star * (.6 + .6 * sin(uTime * 3. + r * 900.)) * smoothstep(.02, .3, y) * 1.6; }
   float dk = smoothstep(.99945, .9997, sd) * disc; if (moon > .5) { dk = smoothstep(.9991, .9994, sd) * disc; float cr = texture2D(uNoise, d.xy * 9.).r; c += dk * vec3(1.6, 1.65, 1.9) * (.7 + .5 * cr) + pow(sd, 260.) * vec3(.3, .36, .6) * disc; } else c += dk * sun * 9. * (1. - cloud * .9) * (1. - envPass);
-  if (y > .015) { vec2 p = d.xz / (y + .16); vec2 w = vec2(uTime * .0035, uTime * .0016); float n = texture2D(uNoise, p * .055 + w).r * .62 + texture2D(uNoise, p * .15 + w * 1.7).g * .28 + texture2D(uNoise, p * .5 - w).b * .1;
-    float n2 = texture2D(uNoise, p * .055 + w + uSunDir.xz * .035).r * .62 + texture2D(uNoise, p * .15 + w * 1.7 + uSunDir.xz * .05).g * .28 + .05; float k = smoothstep(.62 - cloud * .3, .86 - cloud * .24, n); float lit = clamp(.55 + (n - n2) * 5., 0., 1.);
-    vec3 cc = mix(cloudD, cloudC, lit) + sun * pow(sd, 8.) * .45 * lit * day + flash * vec3(.8, .9, 1.2) * n; c = mix(c, cc, k * smoothstep(.015, .16, y) * .92); }
+  float lowS = smoothstep(.42, .08, uSunDir.y) * day * (1. - cloud * .55);   // a low sun: a wide glow along the horizon, and a rose band on the far side
+  if (lowS > .01 && y > -.05) { float az = dot(normalize(d.xz + 1e-4), normalize(uSunDir.xz + 1e-4)); c += sun * lowS * (pow(max(az, 0.), 3.) * exp(-max(y, 0.) * 7.) * .2 + pow(max(az, 0.), 12.) * exp(-abs(y - .1) * 9.) * .16); c = mix(c, c * vec3(1.12, .93, 1.05) + vec3(.03, .0, .02), lowS * smoothstep(0., -.7, az) * exp(-pow((y - .13) * 9., 2.)) * .8); }
+  if (y > .015) { vec2 p = d.xz / (y + .16); vec2 w = vec2(uTime * .0035, uTime * .0016);
+    float ci = texture2D(uNoise, vec2(p.x + p.y * .4, p.y - p.x * .2) * vec2(.018, .055) + w * .6 + .3).g * .62 + texture2D(uNoise, vec2(p.x + p.y * .4, p.y) * vec2(.05, .11) - w * .5 + n1C(p)).g * .38; c = mix(c, mix(cloudC, sun, .12 * day) * (.92 + .25 * day), smoothstep(.46, .8, ci) * smoothstep(.1, .45, y) * .42 * (1. - cloud * .8) * (1. - star * .7));   // thin ice clouds, high up
+    #define CL(q) ((texture2D(uNoise, (q) * .12 + w).r * .58 + texture2D(uNoise, (q) * .29 + w * 1.7).r * .27 + texture2D(uNoise, (q) * .37 - w).g * .15 - .5) * 2.5 + .5)
+    float far = smoothstep(.02, .3, y), dt = texture2D(uNoise, p * .33 + w * 2.).g, n = CL(p), a0 = .66 - cloud * .46, a1 = a0 + .2 + .14 * cloud; n -= (1. - smoothstep(a0, a0 + .34, n)) * (dt - .35) * .42 * far; float k = smoothstep(a0, a1, n);
+    if (k > .001) { vec2 st = uSunDir.xz / max(uSunDir.y + .35, .35) * .3; float od = 0.; if (uDet > .5) { for (int i = 1; i < 4; i++) od += max(0., CL(p + st * float(i) * .5) - a0) * (1.2 - float(i) * .2); } else od = max(0., CL(p + st) - a0) * 2.2;
+      float thick = smoothstep(a0, a0 + .5, n), lit = clamp(exp(-od * 1.5) * (1. - .3 * thick) * 1.12 + (dt - .5) * .28 * far, 0., 1.); vec3 cc = mix(cloudD, cloudC, lit) * (1. + .1 * lit * day); cc += sun * day * (pow(sd, 8.) * .5 * lit + pow(sd, 20.) * (1. - thick) * 1.1) + sun * lowS * lit * .16 + moon * pow(sd, 14.) * (1. - thick) * vec3(.22, .27, .42) + flash * vec3(.8, .9, 1.2) * n; c = mix(c, cc, k * smoothstep(.015, .16, y) * .94); } }
   c = mix(c, gnd, smoothstep(.0, -.08, y)); c += flash * .25; gl_FragColor = vec4(c, 1.); }`;
 
 const FLOOD = new THREE.Color('#f2f6ff'); const COLD = new THREE.Color('#dcebea'), STONE = new THREE.Color('#5a6360'), MURK = new THREE.Color('#0d1614');
@@ -39,10 +45,10 @@ export class Gfx {
     this.hemi = new THREE.HemisphereLight('#fff', '#888', .6); this.scene.add(this.sun, this.sun.target, this.hemi);
     this.lamps = [0, 1].map(() => { const p = new THREE.PointLight('#ffc37a', 0, 15, 1.6); this.scene.add(p); return p; });
     this.head = new THREE.SpotLight('#ffe2b0', 0, 30, .55, .6, 1.4); this.scene.add(this.head, this.head.target);
-    this.su = { top: { value: C('#fff') }, mid: { value: C('#fff') }, hor: { value: C('#fff') }, gnd: { value: C('#fff') }, sun: { value: C('#fff') }, cloudC: { value: C('#fff') }, cloudD: { value: C('#fff') }, uSunDir: { value: new THREE.Vector3(0, 1, 0) }, cloud: { value: 0 }, star: { value: 0 }, uTime: U.uTime, flash: U.uFlash, uNoise: U.uNoise, envPass: { value: 0 }, moon: { value: 0 }, disc: { value: 1 } };
+    this.su = { top: { value: C('#fff') }, mid: { value: C('#fff') }, hor: { value: C('#fff') }, gnd: { value: C('#fff') }, sun: { value: C('#fff') }, cloudC: { value: C('#fff') }, cloudD: { value: C('#fff') }, uSunDir: { value: new THREE.Vector3(0, 1, 0) }, cloud: { value: 0 }, star: { value: 0 }, uTime: U.uTime, flash: U.uFlash, uNoise: U.uNoise, envPass: { value: 0 }, moon: { value: 0 }, disc: { value: 1 }, uDet: U.uDet };
     const sm = new THREE.ShaderMaterial({ uniforms: this.su, side: THREE.BackSide, depthWrite: false, depthTest: true, vertexShader: 'varying vec3 vD; void main(){ vD = position; vec4 p = projectionMatrix * mat4(mat3(modelViewMatrix)) * vec4(position, 1.); gl_Position = p.xyww; }', fragmentShader: SKY_FS });
     this.sky = new THREE.Mesh(new THREE.SphereGeometry(100, 32, 20), sm); this.sky.renderOrder = 40; this.sky.frustumCulled = false; this.scene.add(this.sky);
-    this.moodEnv = {}; this.cur = {}; this.from = null; this.t = 1; this.noReflect = []; this.fx = { blur: 0, ca: 0, hurt: 0, glow: 0, fade: 0, boost: 0, dof: 0, foc: 5 };
+    this.moodEnv = {}; this.cur = {}; this.from = null; this.t = 1; this.noReflect = []; this.fx = { blur: 0, ca: 0, hurt: 0, glow: 0, fade: 0, boost: 0, dof: 0, foc: 5, mb: 0 };
     this.buildPost(); this.studio = null;
   }
   buildEnvs() {   // prefilter one environment per mood
@@ -59,7 +65,7 @@ export class Gfx {
   /** Take the current time of day and weather, and light the world with it. */
   applyDay(dn, dt = 0, force = false) {
     const c = this.cur = dn.cur; this.dir = dn.dir; this.applySky(c, dn.dir, dn.moon); this.ld = this.ld || new THREE.Vector3(); this.ld.copy(dn.dir); this.ld.y = Math.max(this.ld.y, .26); this.ld.normalize();
-    U.uFogCol.value.copy(c.fog); U.uFogSun.value.copy(c.fogS); U.uFog.value.set(c.fd * (1 + (1 - (this.Q?.view ?? 1)) * 1.3), c.fm, c.fh, 16); U.uNight.value = c.night; U.uWet.value = c.wet; U.uRain.value = c.rain; U.uWind.value = c.wind; U.uSunDir.value.copy(dn.dir); { const cl = 1 - Math.min(1, dn.w.cloudy + dn.w.rainy * 1.2); U.uCloud.value = (this.Q?.parts ?? 1) > .4 ? cl * (1 - Math.min(1, c.night * 2.5)) * (.5 - .22 * dn.w.sunny) : 0; } U.uSunCol.value.copy(c.sun).multiplyScalar(c.sunI * .3);
+    U.uFogCol.value.copy(c.fog); U.uFogSun.value.copy(c.fogS); U.uFog.value.set(c.fd * (1 + (1 - (this.Q?.view ?? 1)) * 1.3), c.fm, c.fh, 16); U.uNight.value = c.night; U.uWet.value = c.wet; U.uRain.value = c.rain; U.uWind.value = c.wind; U.uHaze.value = Math.min(1, Math.max(0, (c.fd - .0045) * 60)) * .55 + c.rain * .5; U.uSunDir.value.copy(dn.dir); { const cl = 1 - Math.min(1, dn.w.cloudy + dn.w.rainy * 1.2); U.uCloud.value = (this.Q?.parts ?? 1) > .4 ? cl * (1 - Math.min(1, c.night * 2.5)) * (.5 - .22 * dn.w.sunny) : 0; } U.uSunCol.value.copy(c.sun).multiplyScalar(c.sunI * .3);
     const dp = this.deep || 0;
     this.sun.color.copy(c.sun); this.sun.intensity = c.sunI; this.hemi.color.copy(c.hemi); this.hemi.groundColor.copy(c.hemiG); this.hemi.intensity = c.hemiI * (this.inner || 1); this.scene.environmentIntensity = c.env;
     if (dp > 0) {   // under the ground: no sun, no rain, the same white lamps day and night
@@ -73,7 +79,7 @@ export class Gfx {
   }
   buildPost() { this.post = new Post(this.r); this.scale = 1; }
   setQuality(q) {
-    this.q = q; const Q = this.Q = QUALITY[q], s = this.sun.shadow; if (s.mapSize.x !== Q.shadow) { s.mapSize.set(Q.shadow, Q.shadow); s.map?.dispose(); s.map = null; } this.lit(false);
+    this.q = q; const Q = this.Q = QUALITY[q], s = this.sun.shadow; if (s.mapSize.x !== Q.shadow) { s.mapSize.set(Q.shadow, Q.shadow); s.map?.dispose(); s.map = null; } this.lit(false); U.uSoft.value = Q.soft || 0; U.uDet.value = Q.det || 0;
     this.refl?.dispose(); this.refl = Q.refl ? this.post.target(4, 4, 0, true) : null; U.uRefl.value = this.refl?.texture || null; this.resize();
   }
   /** Street-lamp lights exist only after dark; in daylight they would cost time on every pixel for nothing. */
@@ -118,7 +124,7 @@ export class Gfx {
   draw(dt, opt = {}) {
     U.uTime.value += dt;
     const c = this.cur, F = this.post.u, fx = this.fx, st = opt.studio; this.r.info.reset();
-    F.uExp.value = st ? 1.05 : c.exp; F.uSat.value = st ? 1.08 : c.sat; F.uTint.value.copy(st ? C('#fff') : c.tint); { const w = st ? .25 : Math.max(0, Math.min(1, (c.sun.r - c.sun.b) * 1.35)) * (1 - c.wet * .6) + c.night * .45, n = st ? 0 : c.night; F.uShd.value.set(-.030 * w - .008 * n, -.002 * w, .034 * w + .012 * n); F.uHil.value.set(.036 * w, .012 * w, -.034 * w); if (!st && c.shd) { F.uShd.value.x += c.shd[0]; F.uShd.value.y += c.shd[1]; F.uShd.value.z += c.shd[2]; F.uHil.value.x += c.hil[0]; F.uHil.value.y += c.hil[1]; F.uHil.value.z += c.hil[2]; } } F.uBlur.value = fx.blur; F.uCA.value = fx.ca + (st ? 0 : fx.ca2 || 0); if (!st) F.uExp.value *= 1 + .1 * (fx.swell || 0); F.uHurt.value = fx.hurt; F.uFade.value = fx.fade; F.uBoost.value = fx.boost; F.uAO.value = st ? .65 : .8 - .2 * c.night; this.dofV = (this.dofV || 0) + ((st ? 0 : opt.photo ? 0 : fx.dof) - (this.dofV || 0)) * Math.min(1, dt * 5); F.uDof.value = this.dofV; F.uFoc.value = fx.foc; F.uRainL.value = st || opt.photo ? 0 : c.rain * (this.Q.parts > .4 ? 1 : 0);
+    F.uExp.value = st ? 1.05 : c.exp; F.uSat.value = st ? 1.08 : c.sat; F.uTint.value.copy(st ? C('#fff') : c.tint); { const w = st ? .25 : Math.max(0, Math.min(1, (c.sun.r - c.sun.b) * 1.35)) * (1 - c.wet * .6) + c.night * .45, n = st ? 0 : c.night; F.uShd.value.set(-.030 * w - .008 * n, -.002 * w, .034 * w + .012 * n); F.uHil.value.set(.036 * w, .012 * w, -.034 * w); if (!st && c.shd) { F.uShd.value.x += c.shd[0]; F.uShd.value.y += c.shd[1]; F.uShd.value.z += c.shd[2]; F.uHil.value.x += c.hil[0]; F.uHil.value.y += c.hil[1]; F.uHil.value.z += c.hil[2]; } } F.uBlur.value = fx.blur; this.post.rush = st || opt.photo ? 0 : fx.mb || 0; this.post.dt = dt; this.post.who = fx.who; F.uCA.value = fx.ca + (st ? 0 : fx.ca2 || 0); if (!st) F.uExp.value *= 1 + .1 * (fx.swell || 0); F.uHurt.value = fx.hurt; F.uFade.value = fx.fade; F.uBoost.value = fx.boost; F.uAO.value = st ? .65 : .8 - .2 * c.night; this.dofV = (this.dofV || 0) + ((st ? 0 : opt.photo ? 0 : fx.dof) - (this.dofV || 0)) * Math.min(1, dt * 5); F.uDof.value = this.dofV; F.uFoc.value = fx.foc; F.uRainL.value = st || opt.photo ? 0 : c.rain * (this.Q.parts > .4 ? 1 : 0);
     if (!st && this.dir) { const v = this._v || (this._v = new THREE.Vector3()); v.copy(this.cam.position).addScaledVector(this.dir, 200).project(this.cam); const on = v.z < 1 && Math.abs(v.x) < 1.5 && Math.abs(v.y) < 1.6; F.uSunS.value.set(v.x * .5 + .5, v.y * .5 + .5, 0); F.uSunC.value.copy(c.sun); F.uRay.value = on && this.Q.rays && !c.moon ? c.ray * c.disc * (1 - Math.max(0, Math.max(Math.abs(v.x), Math.abs(v.y)) - .9) / .7) : 0; } else F.uRay.value = 0;
     F.uBloom.value = st ? .22 : (c.bloom + fx.glow) * (.55 + .4 * c.night * c.night); this.post.down.uniforms.th.value = st ? .9 : .95;
     if (!st) this.reflect(opt.polish); this.fc = (this.fc || 0) + 1; const sm = this.r.shadowMap; sm.autoUpdate = st || this.fresh > 0 || this.fc % this.Q.skip === 0; if (this.fresh > 0) this.fresh--; this.post.render(st ? opt.studio.scene : this.scene, st ? opt.studio.cam : this.cam); sm.autoUpdate = true;
