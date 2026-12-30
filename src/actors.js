@@ -106,7 +106,7 @@ export const SKINS = {
   gatti: [
     { id: 'site', name: 'Site Boss', price: 0, shell: '#eea41c', sm: .12, sr: .42, shell2: '#3a4048', s2m: .4, gold: '#c9ced3', silk: '#a3125c', cloth: '#ff6a1a', top: '#7a4a26', glow: '#8fe9ff', acc: ['hat', 'vest', 'belt'] },
     { id: 'metro', name: 'Metro Tunneller', price: 700, shell: '#6a35a0', sm: .2, sr: .38, shell2: '#d9d4e4', s2m: .3, gold: '#c9c2da', silk: '#2d1547', cloth: '#f4c21d', top: '#3a2160', glow: '#d6b3ff', acc: ['hat', 'belt', 'guards', 'pack'] },
-    { id: 'welder', name: 'Shivajinagar Welder', price: 900, shell: '#4d5a63', sm: .75, sr: .34, shell2: '#b5402a', s2m: .3, gold: '#e8b04a', silk: '#b5402a', cloth: '#b5402a', top: '#5a3a22', glow: '#ffb45a', acc: ['visor', 'belt', 'guards', 'pack'] },
+    { id: 'welder', name: 'Spark Master', price: 900, shell: '#4d5a63', sm: .75, sr: .34, shell2: '#b5402a', s2m: .3, gold: '#e8b04a', silk: '#b5402a', cloth: '#b5402a', top: '#5a3a22', glow: '#ffb45a', acc: ['visor', 'belt', 'guards', 'pack'] },
     { id: 'granite', name: 'Kolar Granite', price: 1300, shell: '#8d8f92', sm: .1, sr: .55, shell2: '#2d3035', s2m: .2, gold: '#e8b04a', silk: '#8c0a26', cloth: '#2d3035', top: '#2d3035', glow: '#ffd27a', acc: ['belt', 'guards'] },
     { id: 'raja', name: 'Dasara Guard', price: 1800, shell: '#b9262f', sm: .25, sr: .34, shell2: '#e0a92a', s2m: .85, gold: '#f8dc8c', silk: '#e0a92a', silk2: '#1d3a78', cloth: '#1d3a78', top: '#5a1a12', glow: '#ffd27a', acc: ['turban', 'drape', 'belt'] },
     { id: 'monsoon', name: 'Monsoon Crew', price: 1100, shell: '#1f8f86', sm: .15, sr: .36, shell2: '#f3f0e6', s2m: .1, gold: '#c9ced3', silk: '#0f6b7a', cloth: '#ffc51f', top: '#22414a', glow: '#b6ff9c', acc: ['hat', 'vest', 'guards'] },

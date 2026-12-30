@@ -27,7 +27,7 @@ Space Age Silver|ಬಾಹ್ಯಾಕಾಶ ಬೆಳ್ಳಿ
 Namma Metro Purple|ನಮ್ಮ ಮೆಟ್ರೋ ನೇರಳೆ
 Site Boss|ಕಟ್ಟಡದ ಮೇಸ್ತ್ರಿ
 Metro Tunneller|ಮೆಟ್ರೋ ಸುರಂಗಗಾರ
-Shivajinagar Welder|ಶಿವಾಜಿನಗರ ವೆಲ್ಡರ್
+Spark Master|ಕಿಡಿ ಮಾಸ್ಟರ್
 Kolar Granite|ಕೋಲಾರ ಗ್ರಾನೈಟ್
 Dasara Guard|ದಸರಾ ಕಾವಲುಗಾರ
 Monsoon Crew|ಮಳೆಗಾಲದ ತಂಡ
