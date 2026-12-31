@@ -1,9 +1,8 @@
 {
- "n": 49,
+ "n": 50,
  "date": "2026-12-30",
  "news": [
-  "Real roads: worn paint, cracks, filled patches and dust from the edges, with fallen petals, leaves, pebbles and weeds beside them.",
-  "The pallu, braid and scarves swing as you change lanes, and every surface has its own footstep. Leave the home page alone for a moment and the camera goes for a walk."
+  "Smoother on laptops and phones: clouds and soft shadows look the same but take much less work, and the game measures your device afresh to choose the best picture."
  ],
  "before": {
   "13": [
@@ -188,6 +187,10 @@
   "48": [
    "New light: morning sunbeams, lamp beams, softer shadows and fuller clouds, with mist, dust and sea spray in the right places.",
    "Richer sarees and vehicles. The street now blurs when you sprint, and you can turn that off in Settings."
+  ],
+  "49": [
+   "Real roads: worn paint, cracks, filled patches and dust from the edges, with fallen petals, leaves, pebbles and weeds beside them.",
+   "The pallu, braid and scarves swing as you change lanes, and every surface has its own footstep. Leave the home page alone for a moment and the camera goes for a walk."
   ]
  }
 }

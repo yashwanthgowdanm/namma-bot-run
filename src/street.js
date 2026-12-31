@@ -36,10 +36,16 @@ export const Street = {
       else { h.s += w.d * w.v * dt; if ((w.d > 0 && h.s > w.b) || (w.d < 0 && h.s < w.a)) { w.d = -w.d; w.t = 0; } } w.ph += w.v * dt * STEP; h.fl = gait(h, w.ph); if (d > 22 || d < -14) this.move(h, g, h.x, h.y, h.s, h.ry, h.sc); }
     this.crossing(g, s, dt);
   },
+  /** Something has come into the way since they set out: wait for it to pass if it is moving, walk around it if it stands. */
+  mind(g, C, dt) {
+    const h = C.h, way = Math.sign(C.to - h.x); let go = 1; for (const o of g.obs) { if (o.t === 'none' || o.fly || !o.h) continue; const w = (o.hw || .9) + .45, d = (o.d || 1) + .45, ds = h.s - o.s, dx = (o.x - h.x) * way, v = Math.abs(o.v || 0) + Math.abs(o.tv || 0); if (Math.abs(ds) > d + v * 1.1 || dx < -w || dx > w + .5) continue;
+      if (Math.abs(dx) < w && Math.abs(ds) < d || !v) { h.s += (ds < 0 ? -1 : 1) * 4 * dt; if (dx > 0 && Math.abs(ds) < d) go = 0; } else if (dx > w - .1) go = 0; else C.v = 6.5; }
+    return go;
+  },
   /** Now and then a few people cross, far enough ahead to be on the other side long before the runner is there. If time gets short they hurry. */
   crossing(g, s, dt) {
-    const v0 = Math.max(8, this.speed || 12); for (const C of g.cross || []) { if (C.done) continue; const left = Math.abs(C.to - C.h.x), time = (C.h.s - s - 9) / v0; C.v += (Math.min(6.5, Math.max(2.3, left / Math.max(.25, time - .6))) - C.v) * Math.min(1, dt * 5); C.wait -= dt; if (C.wait > 0) continue;
-      C.h.x += Math.sign(C.to - C.h.x) * Math.min(left, C.v * dt); C.ph += C.v * dt * STEP * .8; C.h.fl = gait(C.h, C.ph); C.h.y = Math.abs(C.h.x) > 4.3 ? .15 : .02; if (left < .02) { C.done = 1; C.h.fl = 0; C.h.cr = 0; C.h.ry = -Math.sign(C.h.x) * H; } this.move(C.h, g, C.h.x, C.h.y, C.h.s, C.h.ry, C.h.sc); }
+    const v0 = Math.max(8, this.speed || 12); for (const C of g.cross || []) { if (C.done) continue; const left = Math.abs(C.to - C.h.x), time = (C.h.s - s - 9) / v0; C.v += (Math.min(6.5, Math.max(2.3, left / Math.max(.25, time - .6))) - C.v) * Math.min(1, dt * 5); C.wait -= dt; if (C.wait > 0) continue; const go = C.held > 1.8 || C.h.s - s < 36 ? 1 : this.mind(g, C, dt); if (!go) C.held = (C.held || 0) + dt;
+      C.h.x += Math.sign(C.to - C.h.x) * Math.min(left, C.v * dt) * go; C.ph += C.v * dt * STEP * .8; C.h.fl = gait(C.h, C.ph); C.h.y = Math.abs(C.h.x) > 4.3 ? .15 : .02; if (left < .02) { C.done = 1; C.h.fl = 0; C.h.cr = 0; C.h.ry = -Math.sign(C.h.x) * H; } this.move(C.h, g, C.h.x, C.h.y, C.h.s, C.h.ry, C.h.sc); }
     if ((g.crossT = (g.crossT ?? 3) - dt) > 0 || v0 < 9 || isRoad(g.zone) || g.zone === 'metro' || g.zone === 'tube' || g.zone === 'hampi' || g.zone === 'gully' || this.still) return; g.crossT = .5;
     const cs = s + v0 * 4.4 + 22 + Math.random() * 14, c = Math.floor(cs / CH), l = g.chunks.get(c); if (!l || g.P?.ramp && cs > g.P.ramp.s - 4 && cs < g.P.ramp.e + 4 || cs > g.L - 36 || cs > s + this.view * .9 || stretch(g, c)) return;
     for (const o of g.obs) { if (o.t === 'none' || o.fly) continue; const m = Math.abs(o.v || 0) * 7.5 + (o.v ? 4 : 0) + (o.tv || 0) * 6; if (o.s + (o.d || 1) + m > cs - 3.5 && o.s - (o.d || 1) - m < cs + 3.5) return; }
