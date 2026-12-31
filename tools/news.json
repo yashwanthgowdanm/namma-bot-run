@@ -1,8 +1,9 @@
 {
- "n": 56,
+ "n": 57,
  "date": "2026-12-31",
  "news": [
-  "After a run, Ajji and the robot no longer pass through each other. She stops beside a robot that has fallen, and only her hands touch when she pinches its cheeks."
+  "Roads look real at night. A dry road no longer reflects the moon and the lights like a mirror, and in rain the reflections are soft.",
+  "Ajji no longer shines like a car at night, and the mirror goes away while Thindi waits at a red light."
  ],
  "before": {
   "13": [
@@ -215,6 +216,9 @@
   ],
   "55": [
    "Corners obey you again. In Stop Thindi, Practice and Play as Ajji the runner used to turn by itself too early. Now it only helps when you have really missed the corner."
+  ],
+  "56": [
+   "After a run, Ajji and the robot no longer pass through each other. She stops beside a robot that has fallen, and only her hands touch when she pinches its cheeks."
   ]
  }
 }

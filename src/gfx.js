@@ -82,14 +82,14 @@ export class Gfx {
   buildPost() { this.post = new Post(this.r); this.scale = 1; }
   setQuality(q) {
     this.q = q; const Q = this.Q = QUALITY[q], s = this.sun.shadow; if (s.mapSize.x !== Q.shadow) { s.mapSize.set(Q.shadow, Q.shadow); s.map?.dispose(); s.map = null; } this.lit(false); U.uSoft.value = Q.soft || 0; U.uDet.value = Q.det || 0;
-    this.refl?.dispose(); this.refl = Q.refl ? this.post.target(4, 4, 0, true) : null; U.uRefl.value = this.refl?.texture || null; this.resize();
+    this.refl?.dispose(); this.refl = Q.refl ? this.post.target(4, 4, 0, true) : null; this.reflS?.dispose(); this.reflS = Q.refl ? this.post.target(4, 4) : null; U.uRefl.value = this.refl?.texture || null; U.uReflS.value = this.reflS?.texture || null; this.resize();
   }
   /** Street-lamp lights exist only after dark; in daylight they would cost time on every pixel for nothing. */
   lit(on) { on = on && !!this.Q.lamps; if (this.lon === on) return; this.lon = on; this.lamps.forEach((l) => (l.visible = on)); this.head.visible = on; }
   setScale(k) { this.scale = k; this.resize(); }
   resize() {
     const w = Math.max(2, window.innerWidth), h = Math.max(2, window.innerHeight), r = this.r, Q = this.Q; const out = Math.min(window.devicePixelRatio || 1, 2), W = Math.round(w * out), H = Math.round(h * out); r.setPixelRatio(out); r.setSize(w, h, false); this.cam.aspect = w / h; this.cam.updateProjectionMatrix();
-    let k = Math.min(1, Q.dpr / out) * this.scale; k = Math.min(k, Math.sqrt(Q.mp * 1e6 / (W * H))); const a = Math.max(2, Math.round(W * k)), b = Math.max(2, Math.round(H * k)); this.rs = k; U.uRes.value.set(a, b); this.post.setup(a, b, Q, W, H); this.refl?.setSize(Math.max(4, a * Q.refl | 0), Math.max(4, b * Q.refl | 0)); this.fresh = 2;
+    let k = Math.min(1, Q.dpr / out) * this.scale; k = Math.min(k, Math.sqrt(Q.mp * 1e6 / (W * H))); const a = Math.max(2, Math.round(W * k)), b = Math.max(2, Math.round(H * k)); this.rs = k; U.uRes.value.set(a, b); this.post.setup(a, b, Q, W, H); this.refl?.setSize(Math.max(4, a * Q.refl | 0), Math.max(4, b * Q.refl | 0)); { const s = Math.min(1, 160 / (b * Q.refl)); this.reflS?.setSize(Math.max(4, a * Q.refl * s | 0), Math.max(4, b * Q.refl * s | 0)); } this.fresh = 2;
   }
   /** Mirror the scene in the road plane (with the world bend flipped so curved roads still line up). */
   reflect(polish) {
@@ -99,7 +99,7 @@ export class Gfx {
     this.mc = this.mc || new THREE.PerspectiveCamera(); const m = this.mc; m.fov = c.fov; m.projectionMatrix.copy(c.projectionMatrix); m.isMirror = true; m.projectionMatrixInverse.copy(c.projectionMatrixInverse); c.updateMatrixWorld();
     m.matrixAutoUpdate = false; const F = new THREE.Matrix4().makeScale(1, -1, 1); m.matrixWorld.copy(F).multiply(c.matrixWorld); m.matrixWorldInverse.copy(m.matrixWorld).invert(); m.matrixWorldAutoUpdate = false;
     U.uFlip.value = -1; U.uReflOn.value = 0; const hid = this.noReflect.filter((o) => o.visible); hid.forEach((o) => (o.visible = false)); const r = this.r, au = r.shadowMap.autoUpdate; r.shadowMap.autoUpdate = false;
-    const gl = r.getContext(), K = this.cutter; if (K) gl.enable(K.CLIP_DISTANCE0_WEBGL); else this.under(true); r.setRenderTarget(this.refl); this.winding(true); r.autoClear = true; r.render(this.scene, m); this.winding(false); if (K) gl.disable(K.CLIP_DISTANCE0_WEBGL); else this.under(false); r.setRenderTarget(null); r.shadowMap.autoUpdate = au; U.uFlip.value = 1; hid.forEach((o) => (o.visible = true)); U.uReflOn.value = 1;
+    const gl = r.getContext(), K = this.cutter; if (K) gl.enable(K.CLIP_DISTANCE0_WEBGL); else this.under(true); r.setRenderTarget(this.refl); this.winding(true); r.autoClear = true; r.render(this.scene, m); this.winding(false); if (K) gl.disable(K.CLIP_DISTANCE0_WEBGL); else this.under(false); this.post.smear(this.refl, this.reflS); r.setRenderTarget(null); r.shadowMap.autoUpdate = au; U.uFlip.value = 1; hid.forEach((o) => (o.visible = true)); U.uReflOn.value = 1;
   }
   /** For chips that cannot cut at a plane: the street wears materials that leave out whatever lies under the road, for the mirror picture only. */
   under(on) { if (M.low && this.town) for (const k in M.low) this.town[k].material = on ? M.low[k] : M[k]; }

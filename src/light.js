@@ -20,12 +20,11 @@ export class Beams {
   lamp(i, p, old) { this.put(i, _v.copy(p).setY(p.y + (old ? 3.3 : 7.4)), _w.set(0, old ? -3.2 : -7.3, 0), old ? .1 : .16, old ? 1.1 : 2.7, old ? [1, .62, .3] : [1, .72, .42], old ? .34 : .5, 0); }
   off(i) { this.a.iO.array[i * 4 + 3] = 0; this.dirty = true; }
   extra(o, d, w0, w1, c, k, kind = 2) { if (this.n < this.max) this.put(N + this.n++, o, d, w0, w1, c, k, kind); }
-  /** Beams that move: headlights, Dabba's lamps, floodlights, tunnel lamps, and morning sun between the trees. */
+  /** Beams that move: headlights, floodlights, tunnel lamps, and morning sun between the trees. */
   update(G, on) {
     const W = G.world, g = W.seg, p = G.p, Q = G.gfx.Q, c = G.gfx.cur; this.m.visible = on = on && Q.parts > .4; if (!on) return; this.max = Math.round(X * (Q.parts > .65 ? 1 : .6)); this.n = 0; const ni = U.uNight.value, live = ['run', 'intro', 'photo', 'caught', 'pause'].includes(G.state), tube = g.zone === 'tube';
     if (live && ni > .3 && !G.gfx.flood) {
       for (const o of g.obs) { if (this.n > 26) break; if (!o.veh || !o.h || o.h.dead || o.gone || o.s < p.s - 3 || o.s > p.s + 75) continue; const f = Math.cos(o.ry) > 0 ? -1 : 1; if (f > 0 && o.s < p.s + 4) continue; const hw = Math.min(.8, (o.hw || .9) * .72); for (const e of o.name.includes('auto') || o.name.includes('bike') || o.name.includes('scoot') ? [0] : [-hw, hw]) this.extra(W.toWorld(g, o.s + f * o.d, o.x + e, Math.min(1, .55 + (o.ht || 1.5) * .12), _v), W.toWorld(g, o.s + f * (o.d + 7), o.x + e * 1.3, .15, _w).sub(_v), .1, 1.05, [1, .93, .76], .3, 1); }
-      if (G.dabba.g.visible && G.chase < 7) { const D = G.dabba.g, q = D.quaternion; for (const e of [-.3, .3]) { _v.set(e, .62, -.62).applyQuaternion(q).add(D.position); _w.set(e * 1.5, -.42, -6.5).applyQuaternion(q); this.extra(_v, _w, .07, .9, [.62, 1, .95], .3, 1); } }
     }
     if (live && G.gfx.flood > .05) for (const [x, y] of [[33.9, -86.4], [33.9, 86.4], [107, -54.8], [107, 54.8]]) for (const e of [-1, 1]) this.extra(W.toWorld(g, 180 + y + e * 2.5, x, 38.5, _v), W.toWorld(g, 180 + y * .2 + e * 16, 51 + e * 6, 1, _w).sub(_v), 3.4, 13, [.8, .9, 1], .34 * G.gfx.flood);
     if (live && tube && G.gfx.deep > .2) { const s0 = Math.floor(p.s / 10); for (let i = 0; i < 7; i++) { const s = (s0 + i) * 10 + 3, e = (s0 + i) % 2 ? 1 : -1; this.extra(W.toWorld(g, s, e * 4.1, 4.5, _v), W.toWorld(g, s, e * 2.2, .2, _w).sub(_v), .22, 1.5, [.78, .95, .92], .2 * G.gfx.deep * U.uGrid.value); } }

@@ -43,7 +43,8 @@ export class Mood {
   /** Lay it over the palette c of this moment. In heavy rain the rain wins. */
   lay(c, rain) {
     const v = this.v, w = 1 - .55 * rain, mix = (q, i, k = 1) => { const a = v[i + 3] * w * k, l = q.r * .3 + q.g * .59 + q.b * .11, m = v[i] * .3 + v[i + 1] * .59 + v[i + 2] * .11, s = .35 + .65 * l / Math.max(.02, m); q.r += (v[i] * s - q.r) * a; q.g += (v[i + 1] * s - q.g) * a; q.b += (v[i + 2] * s - q.b) * a; };   // keeps how bright the haze was, and changes mostly its colour
-    mix(c.fog, 0); mix(c.fogS, 0, .7); mix(c.hor, 4); mix(c.mid, 4, .4); mix(c.hemi, 8); c.tint.r *= v[12]; c.tint.g *= v[13]; c.tint.b *= v[14]; c.fd *= 1 + v[15] * w; c.fh *= 1 / (1 + .35 * v[27]); if (v[16]) c.fm = Math.max(c.fm, v[16]); c.sat += v[17]; c.ray += v[18] * w; c.shd = [v[19], v[20], v[21]]; c.hil = [v[22], v[23], v[24]]; c.bloom += v[25] || 0; c.wet = Math.max(c.wet, v[26] || 0);
+    mix(c.fog, 0); mix(c.fogS, 0, .7); mix(c.hor, 4); mix(c.mid, 4, .4); mix(c.hemi, 8); c.tint.r *= v[12]; c.tint.g *= v[13]; c.tint.b *= v[14]; c.fd *= 1 + v[15] * w; c.fh *= 1 / (1 + .35 * v[27]); if (v[16]) c.fm = Math.max(c.fm, v[16]); c.sat += v[17]; c.ray += v[18] * w; c.shd = [v[19], v[20], v[21]]; c.hil = [v[22], v[23], v[24]]; c.bloom += v[25] || 0; c.wet = Math.max(c.wet, (v[26] || 0) * (c.damp ?? 0));   // the neon streets shine only after rain: a dry road is never a mirror
+   
   }
 }
 /** What drifts through the air here: [kind, colour, how much]. */
