@@ -298,7 +298,13 @@ def road():
         for y in (1, -1): d.tube([(x * .16, y * .12, .2), (x * .33, y * .25, .25)], .02, OR_, 8); d.cyl(.024, .06, (x * .34, y * .26, .27), St('#2b2f3a', .4), 12); d.cyl(.15, .008, (x * .34, y * .26, .31), St('#cfd6dc', .3, .4), 26); d.torus(.155, .01, (x * .34, y * .26, .31), OR_, 26, 6)
     [d.tube([(x * .1, 0, .14), (x * .15, 0, .0)], .007, St('#2b2f3a', .5), 6) for x in (1, -1)]
     for i in range(3): d.lathe([(0, 0), (.15, 0), (.17, .015), (.17, .115), (.178, .12), (.178, .13), (0, .13)], (0, 0, -.38 + i * .13), STEEL, 32)
-    d.lathe([(.178, 0), (.18, .008), (.12, .03), (0, .04)], (0, 0, .01), STEEL, 32); [d.box((.012, .05, .42), (x * .185, 0, -.17), STEEL, b=.005) for x in (1, -1)]; return [k, j, d]
+    d.lathe([(.178, 0), (.18, .008), (.12, .03), (0, .04)], (0, 0, .01), STEEL, 32); [d.box((.012, .05, .42), (x * .185, 0, -.17), STEEL, b=.005) for x in (1, -1)]; AS_, DT_, WL_ = St('#3a3d44', .9), St('#7a4a2c', .95), St('#f2efe6', .8); H = Kit('roadheap'); H.rng = np.random.default_rng(11)   # what is left where the machine came up: lumps of road, too high to jump
+    def lump(k, r0, M, line=False):
+        g = k.rng; m = 6 + int(g.integers(0, 3)); pts = [(r0 * (1 + g.uniform(-.25, .2)) * cos(2 * pi * i / m), r0 * (.85 + g.uniform(-.2, .2)) * sin(2 * pi * i / m)) for i in range(m)]; T_ = [(x, y, .13) for x, y in pts]; B_ = [(x * .92, y * .92, -.04) for x, y in pts]; D_ = [(x * .7, y * .7, -.24 - g.uniform(0, .12)) for x, y in pts]; f = [(i, (i + 1) % m, m + (i + 1) % m, m + i) for i in range(m)]
+        k.commit(T_ + B_, [tuple(range(m))] + [q[::-1] for q in f], AS_, M); k.commit(B_ + D_, [q[::-1] for q in f] + [tuple(range(m, 2 * m))[::-1]], DT_, M); line and k.box((.16, r0 * 1.2, .01), (.04, 0, .136), WL_, M=M)
+    for x, y, z, r, a, b2, c2, l in ((-.55, .1, .3, .72, 28, -34, 10, 1), (.5, .2, .34, .78, 20, 38, 80, 0), (.0, -.35, .22, .62, -34, 6, 30, 1), (.05, .25, .85, .66, 52, 12, 140, 0), (-.5, -.4, .12, .4, -20, -20, 60, 0), (.62, -.42, .14, .42, -14, 24, 15, 0), (.1, .1, 1.18, .42, 24, 48, 200, 1)): lump(H, r, T(x, y, z) @ R(a, b2, c2), l)
+    [H.sph(.12 + .08 * H.rng.random(), (H.rng.uniform(-1, 1), H.rng.uniform(-.7, .7), .06), DT_, 7, (1.1, .9, .7)) for i in range(14)]
+    return [k, j, d, H]
 def kit_():
     out = lines_() + things()
     for w in SIZE: out += sweater(w)

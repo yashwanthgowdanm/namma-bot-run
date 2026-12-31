@@ -84,9 +84,10 @@ export function noiseTexture() {
 /** People on foot: legs swing from the hip and bend at the knee, arms swing against them. The stride comes in an unused corner of the matrix. */
 const WALK = `
         #ifdef USE_BATCHING
-          float fl = batchingMatrix[0][3]; if (fl > .0005) { float lg = step(.0105, fl), ph = (fl - .001 - lg * .01) * 1000., y = transformed.y, sd = clamp(transformed.x / .07, -1., 1.), sw = sin(ph) * sd;
-            if (y < .9) { float q = .9 - y, a = sw * mix(.46, .15, lg); transformed.z += q * sin(a); transformed.y += q * (1. - cos(a)); float kn = max(0., cos(ph) * sd) * max(0., .52 - y) * (1. - lg); transformed.z -= kn * .55; transformed.y += kn * .28; }
-            else if (y < 1.34) { float w = smoothstep(.17, .215, abs(transformed.x)); transformed.z += (1.32 - y) * sin(-sw * mix(.5, .3, lg)) * w; }
+          float fl = batchingMatrix[0][3]; if (fl > .0005) { float rn = step(.039, fl); fl -= rn * .04; float pn = step(.0205, fl); fl -= pn * .02; float lg = step(.0105, fl), ph = (fl - .001 - lg * .01) * 1000., y = transformed.y, sd = clamp(transformed.x / .07, -1., 1.), sw = sin(ph) * sd;
+            if (y < .9) { float q = .9 - y, a = sw * mix(mix(.46, .15, lg), mix(.92, .4, lg), rn); transformed.z += q * sin(a); transformed.y += q * (1. - cos(a)); float kn = max(0., cos(ph) * sd) * max(0., .52 - y) * (1. - lg * .6); transformed.z -= kn * mix(.55, 1.25, rn); transformed.y += kn * mix(.28, .75, rn); }
+            else if (y < 1.34) { float w = smoothstep(.17, .215, abs(transformed.x)); if (pn > .5) { float r_ = (1.32 - y), a_ = 2.75 + .3 * sin(ph * 2. + sd); transformed.y = mix(y, 1.36 - r_ * cos(a_), w); transformed.z += r_ * sin(a_) * w; transformed.x += sd * .1 * w * r_; } else transformed.z += (1.32 - y) * sin(-sw * mix(mix(.5, .3, lg), 1.15, rn)) * w; }
+            if (rn > .5) { transformed.z += max(0., transformed.y - .8) * .2; transformed.y += abs(cos(ph)) * .05; }
             transformed.y += abs(cos(ph)) * .022; }
         #endif`;
 /** Whether the graphics chip can cut at a plane by itself (set in gfx.js before the first material is made). */

@@ -8,7 +8,7 @@ const mix = (a, b, k) => a + (b - a) * k, ease = (k) => k * k * (3 - 2 * k), cla
 export class Replay {
   constructor(G) { this.G = G; this.F = []; this.n = 0; this.t = 0; this.on = false; }
   /** Only on devices that draw the full street, and only for one runner on a normal run. */
-  get able() { const G = this.G; return !G.hunt.on && !G.duo?.on && !G.drill && G.gfx.Q.view >= .7; }
+  get able() { const G = this.G; return !G.hunt.on && !G.duo?.on && !G.drill && !G.world.dig && G.gfx.Q.view >= .7; }
   reset() { this.n = 0; this.t = 0; this.hit = -1; this.R = this.G.R; this.A = null; this.G.world.back = this.able ? KEEP : 0; this.G.world.log = null; }
   /** Before the world moves: is this a frame to remember? */
   begin(dt) { const G = this.G, s = G.state, on = this.able && dt > 0 && (s === 'run' || ((s === 'caught' || s === 'won') && G.cin < 2.3)); this.due = false; G.world.log = null; if (!on) return; this.t += dt; if (this.t < 1 / HZ) return; this.t %= 1 / HZ; this.due = true; const f = this.F[this.n % MAX] || (this.F[this.n % MAX] = { h: [], m: new Float32Array(16 * 160) }); f.h.length = 0; G.world.log = f; }

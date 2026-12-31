@@ -349,3 +349,125 @@ Green Line: stairs at Majestic and KR Market lead down to the underground metro.
 If Ajji catches you, you can pay to keep running from the same spot. In Bengaluru that takes a quarter of your Metro Tokens, and half the second time. Outside Bengaluru it takes 100 Gold Coins, then 250. The third time, the run is over. You can also stop any time with Quit in the pause menu. Your score and coins are kept.|ಅಜ್ಜಿ ಹಿಡಿದರೆ, ಹಣ ಕೊಟ್ಟು ಅಲ್ಲಿಂದಲೇ ಮುಂದುವರಿಸಬಹುದು. ಬೆಂಗಳೂರಿನಲ್ಲಿ ಮೆಟ್ರೋ ಟೋಕನ್‌ಗಳ ಕಾಲು ಭಾಗ, ಎರಡನೇ ಬಾರಿ ಅರ್ಧ. ಬೆಂಗಳೂರಿನ ಹೊರಗೆ 100 ಚಿನ್ನದ ನಾಣ್ಯ, ಆಮೇಲೆ 250. ಮೂರನೇ ಬಾರಿ ಓಟ ಮುಗಿಯುತ್ತದೆ. ವಿರಾಮದ ಪುಟದಲ್ಲಿ ಯಾವಾಗ ಬೇಕಾದರೂ ನಿಲ್ಲಿಸಬಹುದು. ನಿಮ್ಮ ಅಂಕ ಮತ್ತು ನಾಣ್ಯ ಉಳಿಯುತ್ತವೆ.
 Not Hungry, Ajji|ಹಸಿವಿಲ್ಲ, ಅಜ್ಜಿ
 Get through one of Ajji's big chases|ಅಜ್ಜಿಯ ಒಂದು ದೊಡ್ಡ ಬೆನ್ನಟ್ಟುವಿಕೆಯಿಂದ ತಪ್ಪಿಸಿಕೊಳ್ಳಿ
+Thindi|ತಿಂಡಿ
+A big, happy digging machine is eating the road. Run, and call everyone on the footpath to run with you. She never breaks a red light.|ಒಂದು ದೊಡ್ಡ, ಖುಷಿಯ ಅಗೆಯುವ ಯಂತ್ರ ರಸ್ತೆ ತಿನ್ನುತ್ತಿದೆ. ಓಡಿ, ಫುಟ್‌ಪಾತ್‌ನಲ್ಲಿರುವ ಎಲ್ಲರನ್ನೂ ಜೊತೆಗೆ ಕರೆಯಿರಿ. ಅವಳು ಕೆಂಪು ದೀಪವನ್ನು ಯಾವತ್ತೂ ದಾಟಲ್ಲ.
+run with the crowd|ಜನರ ಜೊತೆ ಓಡಿ
+Play as Ajji|ಅಜ್ಜಿಯಾಗಿ ಆಡಿ
+The lunch box is hot, and the robot is running away. Catch up before the food goes cold.|ಡಬ್ಬಿ ಬಿಸಿಯಾಗಿದೆ, ರೋಬೋಟ್ ಓಡಿ ಹೋಗುತ್ತಿದೆ. ಊಟ ತಣ್ಣಗಾಗುವ ಮೊದಲು ಹಿಡಿಯಿರಿ.
+Side by side on one keyboard. Race, or let one player be Ajji.|ಒಂದೇ ಕೀಬೋರ್ಡ್‌ನಲ್ಲಿ ಅಕ್ಕಪಕ್ಕ. ಓಟದ ಪಂದ್ಯ ಆಡಿ, ಅಥವಾ ಒಬ್ಬರು ಅಜ್ಜಿಯಾಗಿ.
+Runner Against Ajji|ಅಜ್ಜಿ ವಿರುದ್ಧ ಓಟ
+lunch #, after Kavya|ಊಟ #, ಕಾವ್ಯಾ ಹಿಂದೆ
+lunch #, after Kiran|ಊಟ #, ಕಿರಣ್ ಹಿಂದೆ
+lunch #, after Buguri|ಊಟ #, ಬುಗುರಿ ಹಿಂದೆ
+lunch #, after Bhadra|ಊಟ #, ಭದ್ರ ಹಿಂದೆ
+# served|# ಊಟ ಬಡಿಸಿದೆ
+Lunch|ಊಟ
+Lunch #|ಊಟ #
+Steer and jump as usual. Press E or Shift to throw a laddu, straight ahead in your lane. A hit slows the robot down. Ajji ducks under low things by herself.|ಎಂದಿನಂತೆ ತಿರುಗಿ, ಹಾರಿ. ಲಾಡು ಎಸೆಯಲು E ಅಥವಾ Shift ಒತ್ತಿ, ಅದು ನಿಮ್ಮ ಸಾಲಿನಲ್ಲೇ ನೇರ ಹೋಗುತ್ತದೆ. ತಗುಲಿದರೆ ರೋಬೋಟ್ ನಿಧಾನವಾಗುತ್ತದೆ. ತಗ್ಗಿನ ವಸ್ತುಗಳ ಕೆಳಗೆ ಅಜ್ಜಿ ತಾನೇ ಬಗ್ಗುತ್ತಾರೆ.
+Swipe to steer and jump. Tap the lunch box button to throw a laddu, straight ahead in your lane. A hit slows the robot down. Ajji ducks under low things by herself.|ತಿರುಗಲು, ಹಾರಲು ಸ್ವೈಪ್ ಮಾಡಿ. ಲಾಡು ಎಸೆಯಲು ಡಬ್ಬಿ ಬಟನ್ ಒತ್ತಿ, ಅದು ನಿಮ್ಮ ಸಾಲಿನಲ್ಲೇ ನೇರ ಹೋಗುತ್ತದೆ. ತಗುಲಿದರೆ ರೋಬೋಟ್ ನಿಧಾನವಾಗುತ್ತದೆ. ತಗ್ಗಿನ ವಸ್ತುಗಳ ಕೆಳಗೆ ಅಜ್ಜಿ ತಾನೇ ಬಗ್ಗುತ್ತಾರೆ.
+Lunch #. The robot is # m ahead.|ಊಟ #. ರೋಬೋಟ್ # ಮೀ ಮುಂದಿದೆ.
+Lunch Is Served!|ಊಟ ಬಡಿಸಾಯ್ತು!
+Lunch Went Cold|ಊಟ ತಣ್ಣಗಾಯ್ತು
+Lunch # in #, one direct hit. You earned # coins.|ಊಟ #, # ಸಮಯದಲ್ಲಿ, ಒಂದು ನೇರ ಹೊಡೆತ. # ನಾಣ್ಯ ಸಿಕ್ಕಿತು.
+Lunch # in #, # direct hits. You earned # coins.|ಊಟ #, # ಸಮಯದಲ್ಲಿ, # ನೇರ ಹೊಡೆತ. # ನಾಣ್ಯ ಸಿಕ್ಕಿತು.
+Lunch # got away. Throw laddus and follow every turn.|ಊಟ # ತಪ್ಪಿಸಿಕೊಂಡಿತು. ಲಾಡು ಎಸೆಯಿರಿ, ಪ್ರತಿ ತಿರುವಿನಲ್ಲೂ ಹಿಂಬಾಲಿಸಿ.
+Next Lunch|ಮುಂದಿನ ಊಟ
+You Made It!|ತಲುಪಿದಿರಿ!
+You Made It|ತಲುಪಿದಿರಿ
+Ajji Served Lunch #|ಅಜ್ಜಿ ಊಟ # ಬಡಿಸಿದರು
+Throw a Laddu|ಲಾಡು ಎಸೆಯಿರಿ
+Laddus Ready|ಲಾಡು ಸಿದ್ಧ
+Ajji is falling behind|ಅಜ್ಜಿ ಹಿಂದೆ ಉಳಿದರು
+Coffee! Faster Now|ಕಾಫಿ! ಈಗ ಇನ್ನೂ ಜೋರು
+It Went Left|ಎಡಕ್ಕೆ ಹೋಯ್ತು
+It Went Right|ಬಲಕ್ಕೆ ಹೋಯ್ತು
+Right on Time|ಸರಿಯಾದ ಸಮಯಕ್ಕೆ
+Metro Dug|ಅಗೆದ ಮೆಟ್ರೋ
+Stations Opened|ತೆರೆದ ನಿಲ್ದಾಣಗಳು
+# m to go for|ಇನ್ನೂ # ಮೀ
+Biggest Crowd|ಅತಿ ದೊಡ್ಡ ಗುಂಪು
+Crowd|ಜನ
+Thindi is waiting|ತಿಂಡಿ ಕಾಯುತ್ತಿದೆ
+Thindi, # m behind|ತಿಂಡಿ, # ಮೀ ಹಿಂದೆ
+Snack Time!|ತಿಂಡಿ ಟೈಮ್!
+New Game: Thindi|ಹೊಸ ಆಟ: ತಿಂಡಿ
+Red Light!|ಕೆಂಪು ದೀಪ!
+Green Light!|ಹಸಿರು ದೀಪ!
+She Took a Shortcut!|ಶಾರ್ಟ್‌ಕಟ್ ತಗೊಂಡಳು!
+# People!|# ಜನ!
+Bigger Crowd|ದೊಡ್ಡ ಗುಂಪು
+# Went for Coffee|# ಜನ ಕಾಫಿಗೆ ಹೋದರು
+# Sat Down|# ಜನ ಕೂತುಬಿಟ್ಟರು
+# Took an Auto|# ಜನ ಆಟೋ ಹತ್ತಿದರು
+# Went for Dosas|# ಜನ ದೋಸೆಗೆ ಹೋದರು
+Call Them to Run|ಜೊತೆಗೆ ಕರೆಯಿರಿ
+Go near the footpath and people join you|ಫುಟ್‌ಪಾತ್ ಹತ್ತಿರ ಹೋದರೆ ಜನ ಸೇರುತ್ತಾರೆ
+Red Light|ಕೆಂಪು ದೀಪ
+She always stops, so breathe|ಅವಳು ನಿಲ್ಲುತ್ತಾಳೆ, ಉಸಿರಾಡಿ
+Broken Road|ಒಡೆದ ರಸ್ತೆ
+Take the clear lane|ಖಾಲಿ ಸಾಲು ಹಿಡಿಯಿರಿ
+Play as Ajji: now you carry the lunch box. The robot runs ahead of you, so follow every turn and throw laddus to slow it down.|ಅಜ್ಜಿಯಾಗಿ ಆಡಿ: ಈಗ ಡಬ್ಬಿ ನಿಮ್ಮ ಕೈಯಲ್ಲಿ. ರೋಬೋಟ್ ಮುಂದೆ ಓಡುತ್ತದೆ, ಪ್ರತಿ ತಿರುವಿನಲ್ಲೂ ಹಿಂಬಾಲಿಸಿ, ನಿಧಾನ ಮಾಡಲು ಲಾಡು ಎಸೆಯಿರಿ.
+Thindi: a digging machine is eating the road behind you. Run near the footpath and people join you. A bigger crowd makes every metre worth more. A crash costs half of the crowd, and with fewer than ten people a crash ends the run. She stops at every red light, so breathe there. Sometimes she comes up in front of you and dives again, so take the clear lane.|ತಿಂಡಿ: ಅಗೆಯುವ ಯಂತ್ರ ನಿಮ್ಮ ಹಿಂದೆ ರಸ್ತೆ ತಿನ್ನುತ್ತಿದೆ. ಫುಟ್‌ಪಾತ್ ಹತ್ತಿರ ಓಡಿದರೆ ಜನ ಸೇರುತ್ತಾರೆ. ಗುಂಪು ದೊಡ್ಡದಾದಷ್ಟೂ ಪ್ರತಿ ಮೀಟರ್‌ಗೆ ಹೆಚ್ಚು ಅಂಕ. ಒಂದು ಡಿಕ್ಕಿಗೆ ಅರ್ಧ ಗುಂಪು ಹೋಗುತ್ತದೆ, ಹತ್ತಕ್ಕಿಂತ ಕಡಿಮೆ ಜನರಿದ್ದರೆ ಡಿಕ್ಕಿ ಹೊಡೆದಾಗ ಓಟ ಮುಗಿಯುತ್ತದೆ. ಅವಳು ಪ್ರತಿ ಕೆಂಪು ದೀಪಕ್ಕೂ ನಿಲ್ಲುತ್ತಾಳೆ, ಅಲ್ಲಿ ಉಸಿರಾಡಿ. ಕೆಲವೊಮ್ಮೆ ಮುಂದೆ ಎದ್ದು ಮತ್ತೆ ಮುಳುಗುತ್ತಾಳೆ, ಆಗ ಖಾಲಿ ಸಾಲು ಹಿಡಿಯಿರಿ.
+All the metres you run from Thindi are added together. Every 1,500 m her tunnel becomes a new metro station, and you get 100 coins.|ತಿಂಡಿಯಿಂದ ಓಡಿದ ಎಲ್ಲಾ ಮೀಟರ್ ಸೇರಿಸಲಾಗುತ್ತದೆ. ಪ್ರತಿ 1,500 ಮೀಟರ್‌ಗೆ ಅವಳ ಸುರಂಗ ಹೊಸ ಮೆಟ್ರೋ ನಿಲ್ದಾಣವಾಗುತ್ತದೆ, ನಿಮಗೆ 100 ನಾಣ್ಯ ಸಿಗುತ್ತದೆ.
+Road Trip: pick one place or plan several stops, and reach the end before time runs out. The bar at the top shows the towns still to come. Arrive late and Ajji is right behind you, for half the reward. Turn the timer off for a calm run at half the reward.|ಪ್ರವಾಸ: ಒಂದು ಜಾಗ ಆರಿಸಿ ಅಥವಾ ಹಲವು ನಿಲ್ದಾಣ ಯೋಜಿಸಿ, ಸಮಯ ಮುಗಿಯುವ ಮೊದಲು ತಲುಪಿ. ಮೇಲಿನ ಪಟ್ಟಿಯಲ್ಲಿ ಮುಂದಿನ ಊರುಗಳು ಕಾಣುತ್ತವೆ. ತಡವಾದರೆ ಅಜ್ಜಿ ಹಿಂದೆಯೇ ಇರುತ್ತಾರೆ, ಬಹುಮಾನ ಅರ್ಧ. ಆರಾಮದ ಓಟಕ್ಕೆ ಸಮಯ ನಿಲ್ಲಿಸಿ, ಬಹುಮಾನ ಅರ್ಧ.
+Race a Friend: run a road, then send it as a link. Your friend runs the same road against your ghost.|ಗೆಳೆಯರ ಜೊತೆ ಓಟ: ಒಂದು ರಸ್ತೆ ಓಡಿ, ಅದನ್ನು ಲಿಂಕ್ ಆಗಿ ಕಳಿಸಿ. ನಿಮ್ಮ ಗೆಳೆಯರು ಅದೇ ರಸ್ತೆಯಲ್ಲಿ ನಿಮ್ಮ ನೆರಳಿನ ವಿರುದ್ಧ ಓಡುತ್ತಾರೆ.
+Arrive in time for the full reward, then run back home for double. When time is up, Ajji is right behind you and the reward is halved.|ಸಮಯಕ್ಕೆ ತಲುಪಿದರೆ ಪೂರ್ತಿ ಬಹುಮಾನ, ಮನೆಗೆ ವಾಪಸ್ ಓಡಿದರೆ ಎರಡು ಪಟ್ಟು. ಸಮಯ ಮುಗಿದರೆ ಅಜ್ಜಿ ಹಿಂದೆಯೇ, ಬಹುಮಾನ ಅರ್ಧ.
+A new story, Oota Aayta: you left home without your lunch box, and Ajji is running after you with it. You can also play as Ajji.|ಹೊಸ ಕಥೆ, ಊಟ ಆಯ್ತಾ: ಡಬ್ಬಿ ಮರೆತು ಮನೆಯಿಂದ ಹೊರಟಿರಿ, ಅಜ್ಜಿ ಅದನ್ನು ಹಿಡಿದು ಹಿಂದೆ ಓಡುತ್ತಿದ್ದಾರೆ. ಅಜ್ಜಿಯಾಗಿಯೂ ಆಡಬಹುದು.
+A new game, Thindi: a huge, happy digging machine is eating the road. Call people to run with you, and breathe at the red lights.|ಹೊಸ ಆಟ, ತಿಂಡಿ: ಒಂದು ದೊಡ್ಡ, ಖುಷಿಯ ಅಗೆಯುವ ಯಂತ್ರ ರಸ್ತೆ ತಿನ್ನುತ್ತಿದೆ. ಜನರನ್ನು ಜೊತೆಗೆ ಕರೆಯಿರಿ, ಕೆಂಪು ದೀಪದಲ್ಲಿ ಉಸಿರಾಡಿ.
+The menu is shorter. Oota Aayta stays in Bengaluru and Road Trip has all of Karnataka. The Four Digits, Today, Rescue and Two Minutes are gone. Your coins, outfits, scores and badges are safe, and paint bought for Dabba is paid back.|ಮೆನು ಚಿಕ್ಕದಾಗಿದೆ. ‘ಊಟ ಆಯ್ತಾ?’ ಬೆಂಗಳೂರಿನಲ್ಲಿ, ಇಡೀ ಕರ್ನಾಟಕ ಪ್ರವಾಸದಲ್ಲಿ. ನಾಲ್ಕು ಅಂಕಿ, ಇಂದು, ರಕ್ಷಣೆ ಮತ್ತು ಎರಡು ನಿಮಿಷ ಈಗಿಲ್ಲ. ನಿಮ್ಮ ನಾಣ್ಯ, ಉಡುಪು, ಅಂಕ ಮತ್ತು ಬ್ಯಾಡ್ಜ್‌ಗಳು ಹಾಗೇ ಇವೆ, ಡಬ್ಬಾಗೆ ಕೊಂಡ ಬಣ್ಣದ ಹಣ ವಾಪಸ್ ಬಂದಿದೆ.
+The gift on the home page and the three daily tasks are now together under Daily Gift.|ಮುಖಪುಟದ ಉಡುಗೊರೆ ಮತ್ತು ದಿನದ ಮೂರು ಕೆಲಸಗಳು ಈಗ ದಿನದ ಉಡುಗೊರೆಯಲ್ಲಿ ಒಟ್ಟಿಗೆ ಇವೆ.
+Malleshwaram Station|ಮಲ್ಲೇಶ್ವರಂ ನಿಲ್ದಾಣ
+Malleshwaram Station is open! You earned # coins.|ಮಲ್ಲೇಶ್ವರಂ ನಿಲ್ದಾಣ ತೆರೆಯಿತು! # ನಾಣ್ಯ ಸಿಕ್ಕಿತು.
+# m of digging to go for Malleshwaram Station.|ಮಲ್ಲೇಶ್ವರಂ ನಿಲ್ದಾಣಕ್ಕೆ ಇನ್ನೂ # ಮೀ ಅಗೆಯಬೇಕು.
+Koramangala Station|ಕೋರಮಂಗಲ ನಿಲ್ದಾಣ
+Koramangala Station is open! You earned # coins.|ಕೋರಮಂಗಲ ನಿಲ್ದಾಣ ತೆರೆಯಿತು! # ನಾಣ್ಯ ಸಿಕ್ಕಿತು.
+# m of digging to go for Koramangala Station.|ಕೋರಮಂಗಲ ನಿಲ್ದಾಣಕ್ಕೆ ಇನ್ನೂ # ಮೀ ಅಗೆಯಬೇಕು.
+Indiranagar Station|ಇಂದಿರಾನಗರ ನಿಲ್ದಾಣ
+Indiranagar Station is open! You earned # coins.|ಇಂದಿರಾನಗರ ನಿಲ್ದಾಣ ತೆರೆಯಿತು! # ನಾಣ್ಯ ಸಿಕ್ಕಿತು.
+# m of digging to go for Indiranagar Station.|ಇಂದಿರಾನಗರ ನಿಲ್ದಾಣಕ್ಕೆ ಇನ್ನೂ # ಮೀ ಅಗೆಯಬೇಕು.
+Banashankari Station|ಬನಶಂಕರಿ ನಿಲ್ದಾಣ
+Banashankari Station is open! You earned # coins.|ಬನಶಂಕರಿ ನಿಲ್ದಾಣ ತೆರೆಯಿತು! # ನಾಣ್ಯ ಸಿಕ್ಕಿತು.
+# m of digging to go for Banashankari Station.|ಬನಶಂಕರಿ ನಿಲ್ದಾಣಕ್ಕೆ ಇನ್ನೂ # ಮೀ ಅಗೆಯಬೇಕು.
+Hebbal Station|ಹೆಬ್ಬಾಳ ನಿಲ್ದಾಣ
+Hebbal Station is open! You earned # coins.|ಹೆಬ್ಬಾಳ ನಿಲ್ದಾಣ ತೆರೆಯಿತು! # ನಾಣ್ಯ ಸಿಕ್ಕಿತು.
+# m of digging to go for Hebbal Station.|ಹೆಬ್ಬಾಳ ನಿಲ್ದಾಣಕ್ಕೆ ಇನ್ನೂ # ಮೀ ಅಗೆಯಬೇಕು.
+Ulsoor Station|ಹಲಸೂರು ನಿಲ್ದಾಣ
+Ulsoor Station is open! You earned # coins.|ಹಲಸೂರು ನಿಲ್ದಾಣ ತೆರೆಯಿತು! # ನಾಣ್ಯ ಸಿಕ್ಕಿತು.
+# m of digging to go for Ulsoor Station.|ಹಲಸೂರು ನಿಲ್ದಾಣಕ್ಕೆ ಇನ್ನೂ # ಮೀ ಅಗೆಯಬೇಕು.
+Basavanagudi Station|ಬಸವನಗುಡಿ ನಿಲ್ದಾಣ
+Basavanagudi Station is open! You earned # coins.|ಬಸವನಗುಡಿ ನಿಲ್ದಾಣ ತೆರೆಯಿತು! # ನಾಣ್ಯ ಸಿಕ್ಕಿತು.
+# m of digging to go for Basavanagudi Station.|ಬಸವನಗುಡಿ ನಿಲ್ದಾಣಕ್ಕೆ ಇನ್ನೂ # ಮೀ ಅಗೆಯಬೇಕು.
+HSR Layout Station|ಎಚ್‌ಎಸ್‌ಆರ್ ಬಡಾವಣೆ ನಿಲ್ದಾಣ
+HSR Layout Station is open! You earned # coins.|ಎಚ್‌ಎಸ್‌ಆರ್ ಬಡಾವಣೆ ನಿಲ್ದಾಣ ತೆರೆಯಿತು! # ನಾಣ್ಯ ಸಿಕ್ಕಿತು.
+# m of digging to go for HSR Layout Station.|ಎಚ್‌ಎಸ್‌ಆರ್ ಬಡಾವಣೆ ನಿಲ್ದಾಣಕ್ಕೆ ಇನ್ನೂ # ಮೀ ಅಗೆಯಬೇಕು.
+Yelahanka Station|ಯಲಹಂಕ ನಿಲ್ದಾಣ
+Yelahanka Station is open! You earned # coins.|ಯಲಹಂಕ ನಿಲ್ದಾಣ ತೆರೆಯಿತು! # ನಾಣ್ಯ ಸಿಕ್ಕಿತು.
+# m of digging to go for Yelahanka Station.|ಯಲಹಂಕ ನಿಲ್ದಾಣಕ್ಕೆ ಇನ್ನೂ # ಮೀ ಅಗೆಯಬೇಕು.
+Jayanagar Station|ಜಯನಗರ ನಿಲ್ದಾಣ
+Jayanagar Station is open! You earned # coins.|ಜಯನಗರ ನಿಲ್ದಾಣ ತೆರೆಯಿತು! # ನಾಣ್ಯ ಸಿಕ್ಕಿತು.
+# m of digging to go for Jayanagar Station.|ಜಯನಗರ ನಿಲ್ದಾಣಕ್ಕೆ ಇನ್ನೂ # ಮೀ ಅಗೆಯಬೇಕು.
+Whitefield Station|ವೈಟ್‌ಫೀಲ್ಡ್ ನಿಲ್ದಾಣ
+Whitefield Station is open! You earned # coins.|ವೈಟ್‌ಫೀಲ್ಡ್ ನಿಲ್ದಾಣ ತೆರೆಯಿತು! # ನಾಣ್ಯ ಸಿಕ್ಕಿತು.
+# m of digging to go for Whitefield Station.|ವೈಟ್‌ಫೀಲ್ಡ್ ನಿಲ್ದಾಣಕ್ಕೆ ಇನ್ನೂ # ಮೀ ಅಗೆಯಬೇಕು.
+Sarjapur Station|ಸರ್ಜಾಪುರ ನಿಲ್ದಾಣ
+Sarjapur Station is open! You earned # coins.|ಸರ್ಜಾಪುರ ನಿಲ್ದಾಣ ತೆರೆಯಿತು! # ನಾಣ್ಯ ಸಿಕ್ಕಿತು.
+# m of digging to go for Sarjapur Station.|ಸರ್ಜಾಪುರ ನಿಲ್ದಾಣಕ್ಕೆ ಇನ್ನೂ # ಮೀ ಅಗೆಯಬೇಕು.
+Kengeri Station|ಕೆಂಗೇರಿ ನಿಲ್ದಾಣ
+Kengeri Station is open! You earned # coins.|ಕೆಂಗೇರಿ ನಿಲ್ದಾಣ ತೆರೆಯಿತು! # ನಾಣ್ಯ ಸಿಕ್ಕಿತು.
+# m of digging to go for Kengeri Station.|ಕೆಂಗೇರಿ ನಿಲ್ದಾಣಕ್ಕೆ ಇನ್ನೂ # ಮೀ ಅಗೆಯಬೇಕು.
+Frazer Town Station|ಫ್ರೇಜರ್ ಟೌನ್ ನಿಲ್ದಾಣ
+Frazer Town Station is open! You earned # coins.|ಫ್ರೇಜರ್ ಟೌನ್ ನಿಲ್ದಾಣ ತೆರೆಯಿತು! # ನಾಣ್ಯ ಸಿಕ್ಕಿತು.
+# m of digging to go for Frazer Town Station.|ಫ್ರೇಜರ್ ಟೌನ್ ನಿಲ್ದಾಣಕ್ಕೆ ಇನ್ನೂ # ಮೀ ಅಗೆಯಬೇಕು.
+Vijayanagar Station|ವಿಜಯನಗರ ನಿಲ್ದಾಣ
+Vijayanagar Station is open! You earned # coins.|ವಿಜಯನಗರ ನಿಲ್ದಾಣ ತೆರೆಯಿತು! # ನಾಣ್ಯ ಸಿಕ್ಕಿತು.
+# m of digging to go for Vijayanagar Station.|ವಿಜಯನಗರ ನಿಲ್ದಾಣಕ್ಕೆ ಇನ್ನೂ # ಮೀ ಅಗೆಯಬೇಕು.
+Station #|ನಿಲ್ದಾಣ #
+Station # is open! You earned # coins.|ನಿಲ್ದಾಣ # ತೆರೆಯಿತು! # ನಾಣ್ಯ ಸಿಕ್ಕಿತು.
+# m of digging to go for Station #.|ನಿಲ್ದಾಣ #ಕ್ಕೆ ಇನ್ನೂ # ಮೀ ಅಗೆಯಬೇಕು.
+Day Challenge: last one day, then three, then seven, in one Oota Aayta run. You will find it under Missions.|ದಿನದ ಸವಾಲು: ಒಂದೇ ‘ಊಟ ಆಯ್ತಾ?’ ಓಟದಲ್ಲಿ ಮೊದಲು ಒಂದು ದಿನ, ಆಮೇಲೆ ಮೂರು, ನಂತರ ಏಳು ದಿನ ಉಳಿಯಿರಿ. ಇದು ‘ಗುರಿಗಳು’ ಪರದೆಯಲ್ಲಿದೆ.
+Ajji never gets tired. How long can you last in one Oota Aayta run? A day takes six minutes.|ಅಜ್ಜಿಗೆ ಸುಸ್ತೇ ಆಗುವುದಿಲ್ಲ. ಒಂದೇ ಓಟದಲ್ಲಿ ಎಷ್ಟು ದಿನ ಉಳಿಯಬಲ್ಲಿರಿ? ಒಂದು ದಿನ ಎಂದರೆ ಆರು ನಿಮಿಷ.
+Junctions lead only to real neighbours, and Namma Metro follows its real lines. Oota Aayta stays in Bengaluru. Road Trip takes you across Karnataka, and every new place there stamps your passport.|ಕೂಡು ರಸ್ತೆಗಳು ನಿಜವಾದ ಅಕ್ಕಪಕ್ಕದ ಜಾಗಗಳಿಗೆ ಮಾತ್ರ ಹೋಗುತ್ತವೆ, ನಮ್ಮ ಮೆಟ್ರೋ ನಿಜವಾದ ಮಾರ್ಗದಲ್ಲೇ ಓಡುತ್ತದೆ. ‘ಊಟ ಆಯ್ತಾ?’ ಬೆಂಗಳೂರಿನಲ್ಲೇ ಇರುತ್ತದೆ. ಪ್ರವಾಸ ನಿಮ್ಮನ್ನು ಕರ್ನಾಟಕ ಸುತ್ತಿಸುತ್ತದೆ, ಅಲ್ಲಿನ ಪ್ರತಿ ಹೊಸ ಜಾಗ ಪಾಸ್‌ಪೋರ್ಟ್‌ಗೆ ಮುದ್ರೆ ಹಾಕುತ್ತದೆ.
+Reach any far city or the coast on a Road Trip|ಪ್ರವಾಸದಲ್ಲಿ ದೂರದ ಯಾವುದಾದರೂ ಊರು ಅಥವಾ ಕರಾವಳಿ ತಲುಪಿ
+Take a Road Trip There|ಅಲ್ಲಿಗೆ ಪ್ರವಾಸ ಹೋಗಿ
+
+Run From Ajji|ಅಜ್ಜಿಯಿಂದ ಓಡಿ
