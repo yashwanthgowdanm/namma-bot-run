@@ -1,11 +1,10 @@
 {
- "n": 51,
- "date": "2026-12-30",
+ "n": 52,
+ "date": "2026-12-31",
  "news": [
-  "A new story, Oota Aayta: you left home without your lunch box, and Ajji is running after you with it. You can also play as Ajji.",
-  "A new game, Thindi: a huge, happy digging machine is eating the road. Call people to run with you, and breathe at the red lights.",
-  "The menu is shorter. Oota Aayta stays in Bengaluru and Road Trip has all of Karnataka. The Four Digits, Today, Rescue and Two Minutes are gone. Your coins, outfits, scores and badges are safe, and paint bought for Dabba is paid back.",
-  "The gift on the home page and the three daily tasks are now together under Daily Gift."
+  "Five new parts of Bengaluru: VV Puram Food Street, Commercial Street with Russell Market, the silk lanes of Chickpet, Banashankari, and Yelahanka with its lake and air show.",
+  "Nine new landmarks for your Passport, from Mohan Building to the Rail Wheel Factory.",
+  "Ajji and Thindi both have something to say about Food Street."
  ],
  "before": {
   "13": [
@@ -197,6 +196,12 @@
   ],
   "50": [
    "Smoother on laptops and phones: clouds and soft shadows look the same but take much less work, and the game measures your device afresh to choose the best picture."
+  ],
+  "51": [
+   "A new story, Oota Aayta: you left home without your lunch box, and Ajji is running after you with it. You can also play as Ajji.",
+   "A new game, Thindi: a huge, happy digging machine is eating the road. Call people to run with you, and breathe at the red lights.",
+   "The menu is shorter. Oota Aayta stays in Bengaluru and Road Trip has all of Karnataka. The Four Digits, Today, Rescue and Two Minutes are gone. Your coins, outfits, scores and badges are safe, and paint bought for Dabba is paid back.",
+   "The gift on the home page and the three daily tasks are now together under Daily Gift."
   ]
  }
 }

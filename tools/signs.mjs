@@ -4,6 +4,26 @@ const F='node_modules/@fontsource/baloo-tamma-2/files/baloo-tamma-2-';
 const face=(sub,w)=>`@font-face{font-family:Baloo;font-weight:${w};src:url(data:font/woff2;base64,${fs.readFileSync(F+sub+'-'+w+'-normal.woff2').toString('base64')});${sub=='kannada'?'unicode-range:U+0964-0965,U+0C80-0CFF,U+200C-200D':'unicode-range:U+0000-00FF,U+2013-2026,U+20B9'}}`;
 // id,w,h,kannada,english,bg,fg,style
 const S=[
+['s_vvp',384,112,'ವಿ.ವಿ. ಪುರಂ','VV PURAM','#0b7a3b','#ffffff','road',12,4748],
+['s_comm',384,112,'ಕಮರ್ಷಿಯಲ್ ಸ್ಟ್ರೀಟ್','COMMERCIAL STREET','#0b7a3b','#ffffff','road',418,4748],
+['s_chick',384,112,'ಚಿಕ್ಕಪೇಟೆ','CHICKPET','#0b7a3b','#ffffff','road',824,4748],
+['s_bana',384,112,'ಬನಶಂಕರಿ','BANASHANKARI','#0b7a3b','#ffffff','road',1230,4748],
+['s_yela',384,112,'ಯಲಹಂಕ','YELAHANKA','#0b7a3b','#ffffff','road',1636,4748],
+['thbeedi',384,112,'ತಿಂಡಿ ಬೀದಿ','FOOD STREET','#b3261e','#ffe27a','shop',12,4872],
+['fs_holige',384,112,'ಬಿಸಿ ಬಿಸಿ ಹೋಳಿಗೆ','HOT HOLIGE','#f2b632','#6b1410','shop',418,4872],
+['fs_bajji',384,112,'ಮೆಣಸಿನಕಾಯಿ ಬಜ್ಜಿ','MIRCHI BAJJI','#1f7a3d','#fff6c9','shop',824,4872],
+['fs_jilebi',384,112,'ಬಿಸಿ ಜಿಲೇಬಿ','HOT JILEBI','#e4572e','#fff7e0','shop',1230,4872],
+['fs_akki',384,112,'ಅಕ್ಕಿ ರೊಟ್ಟಿ','AKKI ROTTI','#0f4c5c','#fff3d6','shop',1636,4872],
+['fs_avare',384,112,'ಅವರೆಕಾಳು ಮೇಳ','AVAREKALU MELA','#145c3a','#ffe27a','shop',12,4996],
+['fs_paddu',384,112,'ಗುಂಡು ಪೊಂಗಲು','PADDU','#4b2a18','#ffd98a','shop',418,4996],
+['bangle',384,112,'ಬಣ್ಣದ ಬಳೆಗಳು','BANGLE STORE','#d81b60','#fff1c7','shop',824,4996],
+['bags',384,112,'ಬ್ಯಾಗ್ ಮತ್ತು ಚಪ್ಪಲಿ','BAGS AND SHOES','#1746a2','#ffffff','shop',1230,4996],
+['dress',384,112,'ಹತ್ತಿ ಬಟ್ಟೆಗಳು','COTTON DRESSES','#00a884','#ffffff','shop',1636,4996],
+['pattu',384,112,'ಪಟ್ಟೆ ಸೀರೆಗಳು','PATTE SAREES','#7a0f45','#ffd36b','shop',12,5120],
+['whole',384,112,'ಸಗಟು ಬಟ್ಟೆ ವ್ಯಾಪಾರ','WHOLESALE CLOTH','#0c5a4a','#ffd98a','shop',418,5120],
+['gold',384,112,'ಚಿನ್ನ ಮತ್ತು ಬೆಳ್ಳಿ','GOLD AND SILVER','#3b0f1f','#ffd36b','shop',824,5120],
+['lemon',384,112,'ಹೂವು ಮತ್ತು ನಿಂಬೆ ದೀಪ','FLOWERS AND LEMON LAMPS','#c8a400','#3b2414','shop',1230,5120],
+['gate_comm',384,112,'ಶಿವಾಜಿನಗರ','SHIVAJINAGAR','#5b2a86','#ffffff','shop',1636,5120],
 ['tiffin',512,128,'ನಂದಿ ಟಿಫಿನ್ ರೂಮ್','NANDI TIFFIN ROOM','#b3261e','#ffe9b8','shop'],
 ['coffee',512,128,'ಮಲೆನಾಡು ಕಾಫಿ ವರ್ಕ್ಸ್','MALENADU COFFEE WORKS','#4b2a18','#ffd98a','shop'],
 ['silks',512,128,'ಕಮಲ ರೇಷ್ಮೆ ಸೀರೆಗಳು','KAMALA SILK SAREES','#7a0f45','#ffd36b','shop'],
@@ -179,7 +199,7 @@ list.sort((a,b)=>(a.length>8)-(b.length>8)); for(const s of list){const [id,w,h,
  if(st=='up')inner=svg(`<path d="M50 12L86 48H64V88H36V48H14Z" fill="${fg}"/>`);
  if(st=='chev')extra=`background:repeating-linear-gradient(115deg,${bg} 0 34px,${fg} 34px 68px)`;
  html+=`<div class=s style="left:${X}px;top:${Y}px;width:${w}px;height:${h}px;background:${bg};color:${fg};${extra}">${inner}</div>`;}
-const H=y; console.log('atlas height',H); const AH=4736; if(H>AH)throw 'too tall';
+const H=y; console.log('atlas height',H); const AB=4736, AH=5248; /* AB: the height the older models were measured against. The game scales the picture by AB / AH. */ if(H>AH)throw 'too tall';
 const b=await puppeteer.launch({executablePath:'/usr/bin/google-chrome',args:['--no-sandbox']}); const p=await b.newPage(); await p.setViewport({width:W,height:AH});
 await p.setContent(`<style>${['kannada','latin'].flatMap(s=>[500,700,800].map(w=>face(s,w))).join('')}body{margin:0;background:#888;font-family:Baloo}.s{position:absolute;overflow:hidden;box-sizing:border-box}.fit{white-space:nowrap}</style>${html}`);
 await p.evaluate(async()=>{await document.fonts.ready;for(const s of document.querySelectorAll('.s'))for(const f of s.querySelectorAll('.fit')){const m=s.clientWidth*.9;if(f.scrollWidth>m)f.style.fontSize=parseFloat(f.style.fontSize)*m/f.scrollWidth+'px'}});
@@ -191,5 +211,5 @@ const buta=(x,y,r,s)=>`<g transform="translate(${x} ${y}) rotate(${r}) scale(${s
 let bt='';for(let i=0;i<4;i++)for(let j=0;j<4;j++)bt+=buta(64+i*128+(j%2)*64-(j%2&&i==3?512:0),110+j*96,0,.95)+(j%2&&i==3?buta(64+i*128+64,110+j*96,0,.95):'');
 await p.setContent(`<body style="margin:0;background:#000"><svg width=512 height=512>${bt}<rect y=0 width=512 height=44 fill="#fff"/><rect y=468 width=512 height=44 fill="#fff"/>${[...Array(16)].map((_,i)=>`<path d="M${i*32} 44l16 22l16-22z M${i*32} 468l16-22l16 22z" fill="#fff"/><path d="M${i*32+16} 6l10 16l-10 16l-10-16z M${i*32+16} 474l10 16l-10 16l-10-16z" fill="#000"/>`).join('')}</svg>`);
 await p.screenshot({path:'docs/assets/silk.webp',type:'webp',quality:90}); await b.close();
-const R={};for(const k in rects){const [X,Y,w,h]=rects[k];R[k]=[X/W,1-(Y+h)/AH,(X+w)/W,1-Y/AH]}
+const R={};for(const k in rects){const [X,Y,w,h]=rects[k];R[k]=[X/W,1-(Y+h)/AB,(X+w)/W,1-Y/AB]}
 fs.mkdirSync('build',{recursive:true});fs.writeFileSync('build/signs.json',JSON.stringify(R));

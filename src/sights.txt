@@ -2,7 +2,7 @@ a_iskcon|raja|ISKCON Temple|ಇಸ್ಕಾನ್ ದೇವಾಲಯ|Steps lead 
 a_vitm|park|Visvesvaraya Museum|ವಿಶ್ವೇಶ್ವರಯ್ಯ ವಸ್ತುಸಂಗ್ರಹಾಲಯ|A museum of machines and science, named after the engineer Sir M. Visvesvaraya. An aircraft and a steam engine stand outside.|ಸರ್ ಎಂ. ವಿಶ್ವೇಶ್ವರಯ್ಯ ಅವರ ಹೆಸರಿನ ಯಂತ್ರ ಮತ್ತು ವಿಜ್ಞಾನದ ಸಂಗ್ರಹಾಲಯ. ಹೊರಗೆ ವಿಮಾನ ಮತ್ತು ಉಗಿಬಂಡಿ ಇವೆ.
 a_govmus|park|Government Museum|ಸರ್ಕಾರಿ ವಸ್ತುಸಂಗ್ರಹಾಲಯ|One of the oldest museums in India, in a red building with white columns.|ಭಾರತದ ಅತಿ ಹಳೆಯ ಸಂಗ್ರಹಾಲಯಗಳಲ್ಲಿ ಒಂದು. ಕೆಂಪು ಕಟ್ಟಡಕ್ಕೆ ಬಿಳಿ ಕಂಬಗಳು.
 a_planet|majestic|Nehru Planetarium|ನೆಹರು ತಾರಾಲಯ|Stars have crossed the inside of this dome since 1989.|1989ರಿಂದ ಈ ಗುಮ್ಮಟದ ಒಳಗೆ ನಕ್ಷತ್ರಗಳು ಚಲಿಸುತ್ತಿವೆ.
-a_stmary|church|St Mary's Basilica|ಸಂತ ಮೇರಿ ಬಸಿಲಿಕಾ|It began as a small chapel in 1818. The feast in September fills the streets of Shivajinagar.|1818ರಲ್ಲಿ ಪುಟ್ಟ ಪ್ರಾರ್ಥನಾ ಮಂದಿರವಾಗಿ ಶುರುವಾಯಿತು. ಸೆಪ್ಟೆಂಬರ್ ಹಬ್ಬದಲ್ಲಿ ಶಿವಾಜಿನಗರದ ಬೀದಿಗಳು ತುಂಬುತ್ತವೆ.
+a_stmary|comm|St Mary's Basilica|ಸಂತ ಮೇರಿ ಬಸಿಲಿಕಾ|It began as a small chapel in 1818. The feast in September fills the streets of Shivajinagar.|1818ರಲ್ಲಿ ಪುಟ್ಟ ಪ್ರಾರ್ಥನಾ ಮಂದಿರವಾಗಿ ಶುರುವಾಯಿತು. ಸೆಪ್ಟೆಂಬರ್ ಹಬ್ಬದಲ್ಲಿ ಶಿವಾಜಿನಗರದ ಬೀದಿಗಳು ತುಂಬುತ್ತವೆ.
 a_trinity|mg|Trinity Church|ಟ್ರಿನಿಟಿ ಚರ್ಚ್|This church at the end of MG Road gave Trinity Circle its name.|ಎಂ.ಜಿ. ರಸ್ತೆಯ ತುದಿಯ ಈ ಚರ್ಚಿನಿಂದಲೇ ಟ್ರಿನಿಟಿ ವೃತ್ತಕ್ಕೆ ಆ ಹೆಸರು.
 a_gavi|basava|Gavi Gangadhareshwara|ಗವಿ ಗಂಗಾಧರೇಶ್ವರ|A temple inside a cave. For a few minutes each January, the evening sun reaches the shrine.|ಗುಹೆಯೊಳಗಿನ ದೇವಾಲಯ. ಪ್ರತಿ ಜನವರಿ ಕೆಲವು ನಿಮಿಷ ಸಂಜೆಯ ಸೂರ್ಯ ಗರ್ಭಗುಡಿಯನ್ನು ತಲುಪುತ್ತಾನೆ.
 a_ganesha|basava|Dodda Ganapathi|ದೊಡ್ಡ ಗಣಪತಿ|A very large Ganesha, cut from one rock, sits beside the Bull Temple.|ಒಂದೇ ಬಂಡೆಯಲ್ಲಿ ಕೆತ್ತಿದ ದೊಡ್ಡ ಗಣೇಶ, ದೊಡ್ಡ ಬಸವಣ್ಣನ ಪಕ್ಕದಲ್ಲೇ ಇದ್ದಾನೆ.
@@ -19,7 +19,7 @@ a_kgtower|lalbagh|Kempegowda Tower|ಕೆಂಪೇಗೌಡ ಗೋಪುರ|Four
 a_gurudwara|ulsoor|Ulsoor Gurudwara|ಹಲಸೂರು ಗುರುದ್ವಾರ|White walls and golden domes beside Ulsoor Lake.|ಹಲಸೂರು ಕೆರೆಯ ಪಕ್ಕದಲ್ಲಿ ಬಿಳಿ ಗೋಡೆ, ಚಿನ್ನದ ಗುಮ್ಮಟ.
 a_wtc|raja|World Trade Center|ವರ್ಲ್ಡ್ ಟ್ರೇಡ್ ಸೆಂಟರ್|A curved tower about 128 m tall, with the Orion Mall and a lake at its feet.|ಸುಮಾರು 128 ಮೀ ಎತ್ತರದ ಬಾಗಿದ ಗೋಪುರ. ಕೆಳಗೆ ಓರಿಯನ್ ಮಾಲ್ ಮತ್ತು ಕೆರೆ.
 a_aol|jp|Visalakshi Mantap|ವಿಶಾಲಾಕ್ಷಿ ಮಂಟಪ|A meditation hall shaped like a lotus, at the Art of Living ashram on Kanakapura Road.|ಕನಕಪುರ ರಸ್ತೆಯ ಆರ್ಟ್ ಆಫ್ ಲಿವಿಂಗ್ ಆಶ್ರಮದ ಕಮಲದ ಆಕಾರದ ಧ್ಯಾನ ಮಂದಿರ.
-a_banashan|jaya|Banashankari Temple|ಬನಶಂಕರಿ ದೇವಾಲಯ|People light lamps in halves of lemon here, above all on Tuesdays and Fridays.|ಮಂಗಳವಾರ, ಶುಕ್ರವಾರ ಇಲ್ಲಿ ನಿಂಬೆ ಹಣ್ಣಿನ ಹೋಳಿನಲ್ಲಿ ದೀಪ ಹಚ್ಚುತ್ತಾರೆ.
+a_banashan|bana|Banashankari Temple|ಬನಶಂಕರಿ ದೇವಾಲಯ|People light lamps in halves of lemon here, above all on Tuesdays and Fridays.|ಮಂಗಳವಾರ, ಶುಕ್ರವಾರ ಇಲ್ಲಿ ನಿಂಬೆ ಹಣ್ಣಿನ ಹೋಳಿನಲ್ಲಿ ದೀಪ ಹಚ್ಚುತ್ತಾರೆ.
 a_smvt|indira|Visvesvaraya Terminal|ವಿಶ್ವೇಶ್ವರಯ್ಯ ರೈಲು ನಿಲ್ದಾಣ|A railway station that looks like an airport, opened in 2022 at Baiyappanahalli.|ವಿಮಾನ ನಿಲ್ದಾಣದಂತೆ ಕಾಣುವ ರೈಲು ನಿಲ್ದಾಣ. ಬೈಯಪ್ಪನಹಳ್ಳಿಯಲ್ಲಿ 2022ರಲ್ಲಿ ತೆರೆಯಿತು.
 a_chitra|majestic|Chitrakala Parishath|ಚಿತ್ರಕಲಾ ಪರಿಷತ್ತು|Each January its Chitra Santhe turns the road outside into one long art gallery.|ಪ್ರತಿ ಜನವರಿ ಚಿತ್ರ ಸಂತೆಯ ದಿನ ಹೊರಗಿನ ರಸ್ತೆಯೇ ಉದ್ದನೆಯ ಕಲಾ ಗ್ಯಾಲರಿ.
 a_chamundi|mysuru|Chamundeshwari Temple|ಚಾಮುಂಡೇಶ್ವರಿ ದೇವಾಲಯ|The goddess of Mysuru has her temple on Chamundi Hill. A thousand steps go up to it.|ಮೈಸೂರಿನ ದೇವತೆಯ ದೇವಾಲಯ ಚಾಮುಂಡಿ ಬೆಟ್ಟದ ಮೇಲಿದೆ. ಸಾವಿರ ಮೆಟ್ಟಿಲು ಹತ್ತಬೇಕು.
@@ -152,3 +152,12 @@ a_wchurch|white|Whitefield Memorial Church|ವೈಟ್‌ಫೀಲ್ಡ್ ಸ
 a_aprameya|cha|Aprameya Swamy Temple|ಅಪ್ರಮೇಯ ಸ್ವಾಮಿ ದೇವಾಲಯ|Families come to see the crawling Krishna, with butter in his hand.|ಕೈಯಲ್ಲಿ ಬೆಣ್ಣೆ ಹಿಡಿದ ಅಂಬೆಗಾಲು ಕೃಷ್ಣನನ್ನು ನೋಡಲು ಕುಟುಂಬಗಳು ಬರುತ್ತವೆ.
 a_hoskote|hsk|Avimukteshwara Temple|ಅವಿಮುಕ್ತೇಶ್ವರ ದೇವಾಲಯ|The old stone temple of Hoskote, with a tall gateway and a lamp pillar.|ಹೊಸಕೋಟೆಯ ಹಳೆಯ ಕಲ್ಲಿನ ದೇವಾಲಯ. ಎತ್ತರದ ಗೋಪುರ, ಮುಂದೆ ದೀಪಸ್ತಂಭ.
 a_champaka|banner|Champakadhama Temple|ಚಂಪಕಧಾಮ ದೇವಾಲಯ|It stands at the foot of a green hill, close to the park.|ಉದ್ಯಾನದ ಹತ್ತಿರ, ಹಸಿರು ಬೆಟ್ಟದ ಬುಡದಲ್ಲಿದೆ.
+a_sajjan|vvp|Sajjan Rao Circle Temple|ಸಜ್ಜನ್ ರಾವ್ ವೃತ್ತದ ದೇವಾಲಯ|People stop here first, and at Food Street next.|ಜನ ಮೊದಲು ಇಲ್ಲಿ ಕೈ ಮುಗಿದು, ಆಮೇಲೆ ತಿಂಡಿ ಬೀದಿಗೆ ಹೋಗುತ್ತಾರೆ.
+a_russell|comm|Russell Market|ರಸೆಲ್ ಮಾರುಕಟ್ಟೆ|Built in 1927 and opened in 1933. Its clock tower came from the older market that stood here.|1927ರಲ್ಲಿ ಕಟ್ಟಿ 1933ರಲ್ಲಿ ತೆರೆಯಲಾಯಿತು. ಇದರ ಗಡಿಯಾರ ಗೋಪುರ ಇಲ್ಲಿದ್ದ ಹಳೆಯ ಮಾರುಕಟ್ಟೆಯದು.
+a_shivbus|comm|Shivajinagar Bus Station|ಶಿವಾಜಿನಗರ ಬಸ್ ನಿಲ್ದಾಣ|One of the busiest bus stations in the city, a short walk from the market.|ನಗರದ ಅತಿ ಗಿಜಿಗಿಜಿ ಬಸ್ ನಿಲ್ದಾಣಗಳಲ್ಲಿ ಒಂದು, ಮಾರುಕಟ್ಟೆಯಿಂದ ಕೆಲವೇ ಹೆಜ್ಜೆ.
+a_rangana|chick|Ranganathaswamy Temple|ರಂಗನಾಥಸ್ವಾಮಿ ದೇವಾಲಯ|A stone temple from the 16th century, in the Vijayanagara style. The street carries its name.|ವಿಜಯನಗರ ಶೈಲಿಯ 16ನೇ ಶತಮಾನದ ಕಲ್ಲಿನ ದೇವಾಲಯ. ಈ ಬೀದಿಗೆ ಇದರದೇ ಹೆಸರು.
+a_mohan|chick|Mohan Building|ಮೋಹನ್ ಬಿಲ್ಡಿಂಗ್|A grand old house of the early 1900s, high above the cloth shops.|ಬಟ್ಟೆ ಅಂಗಡಿಗಳ ನಡುವೆ ತಲೆ ಎತ್ತಿ ನಿಂತ, 1900ರ ದಶಕದ ದೊಡ್ಡ ಮನೆ.
+a_devagiri|bana|Devagiri Temple|ದೇವಗಿರಿ ದೇವಾಲಯ|A temple of Venkateshwara on its own small hill.|ತನ್ನದೇ ಪುಟ್ಟ ಬೆಟ್ಟದ ಮೇಲಿರುವ ವೆಂಕಟೇಶ್ವರ ದೇವಾಲಯ.
+a_yellake|yela|Yelahanka Lake|ಯಲಹಂಕ ಕೆರೆ|Water birds rest here, and a lake close by is a bird sanctuary.|ನೀರು ಹಕ್ಕಿಗಳು ಇಲ್ಲಿ ವಿಶ್ರಮಿಸುತ್ತವೆ. ಹತ್ತಿರದ ಇನ್ನೊಂದು ಕೆರೆ ಪಕ್ಷಿಧಾಮವಾಗಿದೆ.
+a_rwf|yela|Rail Wheel Factory|ರೈಲು ಗಾಲಿ ಕಾರ್ಖಾನೆ|Since 1984 it has made wheels and axles for the railways.|1984ರಿಂದ ರೈಲುಗಳಿಗೆ ಗಾಲಿ ಮತ್ತು ಅಚ್ಚುಗಳನ್ನು ತಯಾರಿಸುತ್ತಿದೆ.
+a_airshow|yela|The Air Show Ground|ವೈಮಾನಿಕ ಪ್ರದರ್ಶನ ಮೈದಾನ|Every second year, aircraft from all over the world come here for Aero India.|ಎರಡು ವರ್ಷಕ್ಕೊಮ್ಮೆ ಏರೋ ಇಂಡಿಯಾಕ್ಕಾಗಿ ಜಗತ್ತಿನ ವಿಮಾನಗಳು ಇಲ್ಲಿಗೆ ಬರುತ್ತವೆ.
