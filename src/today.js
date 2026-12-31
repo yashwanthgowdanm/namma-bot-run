@@ -38,11 +38,11 @@ export const setOf = (k) => { const [n, L, who, id] = SETS[k]; const M = L.map((
 export const setDone = (k) => { const s = setOf(k); return s.got >= s.of; };
 
 /** Seven cards, each a small family of modes: [name, modes]. A card remembers which of its modes was played last. */
-export const CARDS = { endless: ['Endless', ['endless', 'state']], jam: ['Bengaluru Traffic', ['jam']], story: ['Story', ['story', 'dabba']], today: ['Today', ['daily', 'week']], trip: ['Road Trip', ['clock', 'tour']], rescue: ['Rescue', ['rescue']], friends: ['Friends', ['race', 'duo']] };
+export const CARDS = { endless: ['Oota Aayta', ['endless', 'state']] };
 /** The cards open one after another, one more with each finished run, so that the first minute has a single button. After six runs everything is open. Anyone who has played before keeps everything. */
 export const ORDER = Object.keys(CARDS);
 export const cardOf = (md) => ORDER.find((k) => CARDS[k][1].includes(md)) || 'endless';
-export const openAll = () => save.all || save.runs >= ORDER.length - 1;
+export const openAll = () => !!save.all || save.runs >= 3;
 /** Is this card open, or the card that holds this mode? */
 export const isOpen = (k) => openAll() || ORDER.indexOf(CARDS[k] ? k : cardOf(k)) <= save.runs;
 /** What a player with this many runs behind them sees on the home page. */

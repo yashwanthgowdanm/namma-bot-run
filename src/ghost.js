@@ -3,7 +3,7 @@ import * as THREE from 'three';
 import { Runner } from './actors.js';
 import { bent } from './materials.js';
 import { save } from './save.js';
-const KEY = 'namma-bot-run-ghosts', HZ = 5, MAX = HZ * 60 * 12, ST = ['run', 'jump_star', 'slide', 'grind', 'wallrun_L', 'fly', 'hidden'];
+const KEY = 'oota-aayta-ghosts', HZ = 5, MAX = HZ * 60 * 12, ST = ['run', 'jump_star', 'slide', 'grind', 'wallrun_L', 'fly', 'hidden'];
 let all = null; const load = () => { if (!all) { try { all = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch { all = {}; } } return all; };
 const pack = (a) => { let s = ''; for (let i = 0; i < a.length; i += 4000) s += String.fromCharCode(...a.subarray(i, i + 4000)); return btoa(s); }, unpack = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
 /** A ghost that came from somewhere else: a friend's. */

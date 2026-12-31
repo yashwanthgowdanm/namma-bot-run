@@ -324,3 +324,28 @@ Richer sarees and vehicles. The street now blurs when you sprint, and you can tu
 Real roads: worn paint, cracks, filled patches and dust from the edges, with fallen petals, leaves, pebbles and weeds beside them.|ನಿಜವಾದಂತಹ ರಸ್ತೆಗಳು: ಸವೆದ ಬಣ್ಣ, ಬಿರುಕುಗಳು, ಮುಚ್ಚಿದ ಗುಂಡಿಗಳು ಮತ್ತು ಅಂಚಿನ ಧೂಳು. ಪಕ್ಕದಲ್ಲಿ ಉದುರಿದ ಹೂದಳ, ಎಲೆ, ಕಲ್ಲು ಮತ್ತು ಹುಲ್ಲು.
 The pallu, braid and scarves swing as you change lanes, and every surface has its own footstep. Leave the home page alone for a moment and the camera goes for a walk.|ದಾರಿ ಬದಲಿಸಿದಾಗ ಸೆರಗು, ಜಡೆ ಮತ್ತು ಶಾಲು ತೂಗುತ್ತವೆ, ಪ್ರತಿ ನೆಲಕ್ಕೂ ಬೇರೆ ಹೆಜ್ಜೆ ಸದ್ದು. ಮುಖಪುಟವನ್ನು ಸ್ವಲ್ಪ ಹೊತ್ತು ಮುಟ್ಟದಿದ್ದರೆ ಕ್ಯಾಮೆರಾ ಸುತ್ತಾಡಲು ಹೊರಡುತ್ತದೆ.
 Smoother on laptops and phones: clouds and soft shadows look the same but take much less work, and the game measures your device afresh to choose the best picture.|ಲ್ಯಾಪ್‌ಟಾಪ್ ಮತ್ತು ಫೋನ್‌ಗಳಲ್ಲಿ ಇನ್ನೂ ಸರಾಗ: ಮೋಡ ಮತ್ತು ಮೃದು ನೆರಳು ಮೊದಲಿನಂತೆಯೇ ಕಾಣುತ್ತವೆ, ಆದರೆ ಕೆಲಸ ತುಂಬಾ ಕಡಿಮೆ. ನಿಮ್ಮ ಸಾಧನಕ್ಕೆ ಸರಿಯಾದ ಚಿತ್ರವನ್ನು ಆಟವೇ ಹೊಸದಾಗಿ ಅಳೆದು ಆರಿಸುತ್ತದೆ.
+Oota Aayta|ಊಟ ಆಯ್ತಾ?
+Oota Aayta: Karnataka|ಊಟ ಆಯ್ತಾ? ಕರ್ನಾಟಕ
+You forgot your lunch box. Run through Bengaluru for as long as you can before Ajji feeds you.|ಊಟದ ಡಬ್ಬಿ ಮರೆತಿದ್ದೀರಿ. ಅಜ್ಜಿ ತಿನ್ನಿಸುವ ಮೊದಲು ಬೆಂಗಳೂರಿನಲ್ಲಿ ಎಷ್ಟು ದೂರ ಓಡಬಲ್ಲಿರಿ?
+Packing your lunch|ನಿಮ್ಮ ಊಟ ಕಟ್ಟುತ್ತಿದ್ದೇವೆ
+Lunch Time!|ಊಟದ ಸಮಯ!
+Stumbled while Ajji was close|ಅಜ್ಜಿ ಹತ್ತಿರ ಇದ್ದಾಗ ಎಡವಿದಿರಿ
+You stopped for lunch|ಊಟಕ್ಕೆ ನಿಂತಿರಿ
+Ajji Is Right Behind You|ಅಜ್ಜಿ ನಿಮ್ಮ ಹಿಂದೆಯೇ ಇದ್ದಾರೆ
+Lunch Box Rain|ಡಬ್ಬಿಗಳ ಮಳೆ
+Washing Day|ಬಟ್ಟೆ ಒಗೆಯುವ ದಿನ
+Jump the towels, slide under the sarees|ಟವೆಲ್ ಮೇಲೆ ಜಿಗಿಯಿರಿ, ಸೀರೆ ಕೆಳಗೆ ಜಾರಿ
+Ajji Express|ಅಜ್ಜಿ ಎಕ್ಸ್‌ಪ್ರೆಸ್
+She Stopped for Coffee|ಅಜ್ಜಿ ಕಾಫಿಗೆ ನಿಂತರು
+Tiffin Drone, Slide!|ಊಟದ ಡ್ರೋನ್, ಜಾರಿ!
+Tiffin Drones, Slide!|ಊಟದ ಡ್ರೋನ್‌ಗಳು, ಜಾರಿ!
+Ajji never gets tired. How long can you last in one Endless run? A day takes six minutes.|ಅಜ್ಜಿಗೆ ಸುಸ್ತೇ ಆಗುವುದಿಲ್ಲ. ಒಂದೇ ಓಟದಲ್ಲಿ ಎಷ್ಟು ದಿನ ಉಳಿಯಬಲ್ಲಿರಿ? ಒಂದು ದಿನ ಎಂದರೆ ಆರು ನಿಮಿಷ.
+Bengaluru, 2050. You are a robot, and you left home without your lunch box. Ajji is bringing it. You tell her that you do not eat. She does not believe a word of it.|ಬೆಂಗಳೂರು, 2050. ನೀವು ಒಂದು ರೋಬೋಟ್, ಊಟದ ಡಬ್ಬಿ ಮರೆತು ಮನೆಯಿಂದ ಹೊರಟಿದ್ದೀರಿ. ಅಜ್ಜಿ ಅದನ್ನು ತರುತ್ತಿದ್ದಾರೆ. ನಾನು ತಿನ್ನುವುದಿಲ್ಲ ಎಂದರೂ ಅವರು ನಂಬುವುದೇ ಇಲ್ಲ.
+Battery Cells keep you moving. Your battery never runs out, but when it shows Low you slow down and Ajji creeps closer. A Battery Cell always turns up within about ten seconds. Miss them for 45 seconds and she catches you.|ಬ್ಯಾಟರಿ ಸೆಲ್‌ಗಳು ನಿಮ್ಮನ್ನು ಓಡಿಸುತ್ತವೆ. ಬ್ಯಾಟರಿ ಪೂರ್ತಿ ಖಾಲಿಯಾಗುವುದಿಲ್ಲ, ಆದರೆ ಕಡಿಮೆ ಎಂದು ತೋರಿಸಿದಾಗ ನಿಮ್ಮ ವೇಗ ಇಳಿಯುತ್ತದೆ, ಅಜ್ಜಿ ಹತ್ತಿರ ಬರುತ್ತಾರೆ. ಸುಮಾರು ಹತ್ತು ಸೆಕೆಂಡಿನೊಳಗೆ ಒಂದು ಸೆಲ್ ಸಿಗುತ್ತದೆ. 45 ಸೆಕೆಂಡು ತಪ್ಪಿಸಿದರೆ ಅಜ್ಜಿ ಹಿಡಿಯುತ್ತಾರೆ.
+Ajji stays out of sight until you get into trouble: a stumble, a splash into a dig, or brushing past a cow or a dog. Then she stays close for eight seconds. Stumble in that time and you are caught. After two minutes she throws lunch boxes and sweaters and steps into your lane. Every few minutes comes a big chase: Lunch Box Rain, Washing Day or Ajji Express. Get through about twenty seconds and she stops for coffee.|ನೀವು ತೊಂದರೆಗೆ ಸಿಕ್ಕುವ ತನಕ ಅಜ್ಜಿ ಕಾಣುವುದಿಲ್ಲ: ಎಡವುವುದು, ಗುಂಡಿಗೆ ಬೀಳುವುದು, ಹಸು ಅಥವಾ ನಾಯಿಯ ತೀರಾ ಹತ್ತಿರ ಹೋಗುವುದು. ಆಮೇಲೆ ಎಂಟು ಸೆಕೆಂಡು ಹತ್ತಿರವೇ ಇರುತ್ತಾರೆ. ಆಗ ಎಡವಿದರೆ ಸಿಕ್ಕಿಬೀಳುತ್ತೀರಿ. ಎರಡು ನಿಮಿಷದ ನಂತರ ಡಬ್ಬಿ, ಸ್ವೆಟರ್ ಎಸೆಯುತ್ತಾರೆ, ನಿಮ್ಮ ಸಾಲಿಗೂ ಬರುತ್ತಾರೆ. ಕೆಲವು ನಿಮಿಷಕ್ಕೊಮ್ಮೆ ದೊಡ್ಡ ಬೆನ್ನಟ್ಟುವಿಕೆ: ಡಬ್ಬಿಗಳ ಮಳೆ, ಬಟ್ಟೆ ಒಗೆಯುವ ದಿನ ಅಥವಾ ಅಜ್ಜಿ ಎಕ್ಸ್‌ಪ್ರೆಸ್. ಸುಮಾರು ಇಪ್ಪತ್ತು ಸೆಕೆಂಡು ತಪ್ಪಿಸಿಕೊಂಡರೆ ಅಜ್ಜಿ ಕಾಫಿಗೆ ನಿಲ್ಲುತ್ತಾರೆ.
+Once you have reached a place, a ticket lets you start there. The Workshop makes your power-ups stronger.|ಒಮ್ಮೆ ತಲುಪಿದ ಜಾಗದಿಂದ ಟಿಕೆಟ್ ಕೊಂಡು ಶುರು ಮಾಡಬಹುದು. ಕಾರ್ಯಾಗಾರದಲ್ಲಿ ಶಕ್ತಿಗಳನ್ನು ಬಲಪಡಿಸಿ.
+Junctions lead only to real neighbours, and Namma Metro follows its real lines. Start in Bengaluru, or on the highway just outside it to run through the whole state. Every new place outside Bengaluru stamps your passport.|ಕೂಡು ರಸ್ತೆಗಳು ನಿಜವಾದ ಅಕ್ಕಪಕ್ಕದ ಜಾಗಗಳಿಗೆ ಮಾತ್ರ ಹೋಗುತ್ತವೆ, ನಮ್ಮ ಮೆಟ್ರೋ ನಿಜವಾದ ಮಾರ್ಗದಲ್ಲೇ ಓಡುತ್ತದೆ. ಬೆಂಗಳೂರಿನಿಂದ ಶುರು ಮಾಡಿ, ಅಥವಾ ಹೊರಗಿನ ಹೆದ್ದಾರಿಯಿಂದ ಶುರು ಮಾಡಿ ಇಡೀ ರಾಜ್ಯ ಓಡಿ. ಬೆಂಗಳೂರಿನ ಹೊರಗಿನ ಪ್ರತಿ ಹೊಸ ಜಾಗ ನಿಮ್ಮ ಪಾಸ್‌ಪೋರ್ಟ್‌ಗೆ ಮುದ್ರೆ ಹಾಕುತ್ತದೆ.
+Green Line: stairs at Majestic and KR Market lead down to the underground metro. Slide down the handrail, run along the platforms and train roofs, and follow your own lamp when the power goes.|ಹಸಿರು ಮಾರ್ಗ: ಮೆಜೆಸ್ಟಿಕ್ ಮತ್ತು ಕೆ.ಆರ್. ಮಾರುಕಟ್ಟೆಯ ಮೆಟ್ಟಿಲುಗಳು ಸುರಂಗ ಮೆಟ್ರೋಗೆ ಕರೆದೊಯ್ಯುತ್ತವೆ. ಕೈಪಿಡಿ ಕಂಬಿಯ ಮೇಲೆ ಜಾರಿ, ಪ್ಲಾಟ್‌ಫಾರ್ಮ್ ಮತ್ತು ರೈಲಿನ ಮೇಲೆ ಓಡಿ, ಕರೆಂಟ್ ಹೋದರೆ ನಿಮ್ಮದೇ ದೀಪ ಹಿಡಿದು ಸಾಗಿ.
+If Ajji catches you, you can pay to keep running from the same spot. In Bengaluru that takes a quarter of your Metro Tokens, and half the second time. Outside Bengaluru it takes 100 Gold Coins, then 250. The third time, the run is over. You can also stop any time with Quit in the pause menu. Your score and coins are kept.|ಅಜ್ಜಿ ಹಿಡಿದರೆ, ಹಣ ಕೊಟ್ಟು ಅಲ್ಲಿಂದಲೇ ಮುಂದುವರಿಸಬಹುದು. ಬೆಂಗಳೂರಿನಲ್ಲಿ ಮೆಟ್ರೋ ಟೋಕನ್‌ಗಳ ಕಾಲು ಭಾಗ, ಎರಡನೇ ಬಾರಿ ಅರ್ಧ. ಬೆಂಗಳೂರಿನ ಹೊರಗೆ 100 ಚಿನ್ನದ ನಾಣ್ಯ, ಆಮೇಲೆ 250. ಮೂರನೇ ಬಾರಿ ಓಟ ಮುಗಿಯುತ್ತದೆ. ವಿರಾಮದ ಪುಟದಲ್ಲಿ ಯಾವಾಗ ಬೇಕಾದರೂ ನಿಲ್ಲಿಸಬಹುದು. ನಿಮ್ಮ ಅಂಕ ಮತ್ತು ನಾಣ್ಯ ಉಳಿಯುತ್ತವೆ.
+Not Hungry, Ajji|ಹಸಿವಿಲ್ಲ, ಅಜ್ಜಿ
+Get through one of Ajji's big chases|ಅಜ್ಜಿಯ ಒಂದು ದೊಡ್ಡ ಬೆನ್ನಟ್ಟುವಿಕೆಯಿಂದ ತಪ್ಪಿಸಿಕೊಳ್ಳಿ

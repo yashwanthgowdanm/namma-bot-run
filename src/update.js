@@ -2,9 +2,9 @@
 // or at once when the player says so. Nothing here ever interrupts a run.
 import NEWS from '../tools/news.json';
 const MINE = typeof BUILD === 'string' ? BUILD : ''; // eslint-disable-line no-undef
-const CACHE = 'namma-bot-run', base = new URL('./', location.href.split(/[?#]/)[0]).href, CUR = base + '?current', NEXT = base + '?next', KEY = 'namma-bot-run-updates', BIG = 2e6;
+const CACHE = 'namma-bot-run', base = new URL('./', location.href.split(/[?#]/)[0]).href, CUR = base + '?current', NEXT = base + '?next', KEY = 'oota-aayta-updates', BIG = 2e6;
 const key = (f, h) => base + f + '?h=' + h, read = async (c, k) => { const r = await c.match(k); return r ? r.json() : null; };
-const able = 'serviceWorker' in navigator && 'caches' in window && !!crypto.subtle && (location.protocol === 'https:' || /[?&]sw\b/.test(location.search));
+const able = false && 'serviceWorker' in navigator && 'caches' in window && !!crypto.subtle && (location.protocol === 'https:' || /[?&]sw\b/.test(location.search));
 let rec = {}; try { rec = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch { /* private mode */ } const keep = () => { try { localStorage.setItem(KEY, JSON.stringify(rec)); } catch { /* ignore */ } };
 /** state: idle, checking, ask, saving, ready, latest, offline, failed */
 export const up = {
