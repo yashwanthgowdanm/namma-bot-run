@@ -10,7 +10,7 @@ export { ZONES, HOME, AWAY };
 import { hash, save } from './save.js';
 import { Loose } from './tumble.js';
 import { Street } from './street.js'; import { dress, festNow } from './fest.js'; import { monthNow } from './today.js';
-import { survey, lay, sinkAt } from './terrain.js'; import { NOJAM } from './jam.js'; import * as TUBE from './tube.js'; import * as STAD from './stadium.js';
+import { survey, lay, sinkAt } from './terrain.js'; import { NOJAM } from './jam.js'; import * as TUBE from './tube.js'; import * as STAD from './stadium.js'; import { isTree } from './litter.js';
 export const LANE = 2.4, CH = 20;
 // t: jump | slide | block; h top height, b clear height underneath, d half depth
 const OB = {
@@ -161,6 +161,7 @@ export class World {
     if (seg.P?.ramp && (x = this.offRamp(seg, name, x, s, sc, ry)) === null) return null;
     const ps = this.parts(name, s); if (!ps) { if (this.fut || !NEWER.test(name)) console.warn('no prefab', name); return null; } const h = { b: [], name, lv, x, s, y, ry, sc }; this.matrix(seg, x, y, s, ry, sc);
     for (const p of ps) { const b = this.batch[p.mat]; try { const gi = p.ids[lv]; const id = b.addInstance(gi < 0 ? p.id : gi); if (gi < 0) b.setVisibleAt(id, false); b.setMatrixAt(id, _m); h.b.push([b, id, p]); } catch (e) { if (!this.warned) { this.warned = 1; console.warn('batch full', p.mat); } } }
+    if (isTree(name)) (seg.trees ||= []).push([x, s, name]);
     if (list && this.hang[name]) { const l = this.heads(name, x, y, ry, sc); if (l) (seg.heads ||= []).push({ s, l, h, soft: SOFT.test(name) }); }
     if (list) list.push(h); if ((name === 'lamp' || name === 'oldlamp' || name === 'flyover') && this.glow.userData.free.length) { const i = this.glow.userData.free.pop(); const k = name === 'lamp' ? 2 : 0; const c = Math.cos(ry), sn = Math.sin(ry); this.matrix(seg, x + sn * k, .05 + (x > 4.2 || x < -4.2 ? (Math.abs(x + sn * k) > 4.2 ? .16 : 0) : 0), s - c * k, 0, name === 'lamp' ? 11 : 6); this.glow.setMatrixAt(i, _m); this.glow.instanceMatrix.needsUpdate = true; h.glow = i; if (this.beams && name !== 'flyover') this.beams.lamp(i, _p.setFromMatrixPosition(_m), name === 'oldlamp'); }
     return h;

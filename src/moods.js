@@ -72,3 +72,7 @@ const AIR = {
   none: ['none', 0, 0, 0, 0, 0],
 };
 export const air = (z) => AIR[moodName(z)] || AIR.none;
+/** The dust of each area: its colour, how much of it lies along the edges, whether the road has manhole covers (towns), and moss between the stones. */
+const DUST = { plain: ['#a08c74', .5, 1, .3], cafe: ['#a08c74', .4, 1, .3], garden: ['#86704c', .6, 0, .9], leafy: ['#86704c', .6, 1, .9], bazaar: ['#a98a64', .75, 1, .2], rails: ['#9c8468', .65, 1, .1], neon: ['#938676', .45, 1, .3], glass: ['#9d968a', .35, 1, .1], rush: ['#a08468', .65, 1, 0], lake: ['#8f7d5e', .5, 1, .7], runway: ['#a39c90', .3, 0, 0], gold: ['#c48d58', .85, 0, 0], ochre: ['#b9683c', .85, 0, 0], sand: ['#c9a474', .85, 0, 0], royal: ['#b08f66', .5, 1, .2], coast: ['#dcc492', .9, 0, .2], ghat: ['#8c4c2c', .8, 0, 1], summit: ['#9a6a48', .7, 0, .6], cane: ['#a05c34', .85, 0, .3], rocky: ['#ab6c42', .85, 0, .1] };
+for (const k in DUST) DUST[k][0] = C(DUST[k][0]);
+export const dust = (z) => DUST[moodName(z)] || DUST.plain;

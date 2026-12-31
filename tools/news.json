@@ -1,9 +1,9 @@
 {
- "n": 48,
+ "n": 49,
  "date": "2026-12-30",
  "news": [
-  "New light: morning sunbeams, lamp beams, softer shadows and fuller clouds, with mist, dust and sea spray in the right places.",
-  "Richer sarees and vehicles. The street now blurs when you sprint, and you can turn that off in Settings."
+  "Real roads: worn paint, cracks, filled patches and dust from the edges, with fallen petals, leaves, pebbles and weeds beside them.",
+  "The pallu, braid and scarves swing as you change lanes, and every surface has its own footstep. Leave the home page alone for a moment and the camera goes for a walk."
  ],
  "before": {
   "13": [
@@ -184,6 +184,10 @@
   "47": [
    "MG Road is longer. After the stadium come the Public Utility Building, Mayo Hall and Trinity Church.",
    "Jumps are now the same height on slow and fast phones."
+  ],
+  "48": [
+   "New light: morning sunbeams, lamp beams, softer shadows and fuller clouds, with mist, dust and sea spray in the right places.",
+   "Richer sarees and vehicles. The street now blurs when you sprint, and you can turn that off in Settings."
   ]
  }
 }

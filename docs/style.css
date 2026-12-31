@@ -356,3 +356,4 @@ html[lang=kn] .foot{flex-wrap:wrap}html[lang=kn] .foot .btn{min-width:min-conten
 @media (max-aspect-ratio:1/1) and (max-height:620px){.hname{flex-wrap:wrap;justify-content:center;gap:4px 12px}.hname button.nx{flex:0 1 auto}}
 @media (max-width:360px){.hname button.nx{padding:5px 12px 2px;gap:6px}.nx b{font-size:15px!important}}
 .hname button{white-space:nowrap}@media (max-width:640px) and (min-aspect-ratio:1/1){.nx small{display:none}.hname{gap:8px}.hname button.nx{padding:4px 11px 1px}}
+#menu .harr,#menu .hft,#menu .htop{transition:opacity .8s}#menu.film .harr{opacity:0;pointer-events:none}#menu.film .hname,#menu.film .nextm{opacity:0}#menu .hname,#menu .nextm{transition:opacity .8s}

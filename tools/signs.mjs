@@ -149,7 +149,7 @@ const S=[
 ['arrowL',256,256,'','','#ffd500','#111111','al'],['arrowR',256,256,'','','#ffd500','#111111','ar'],
 ['up',256,256,'','','#00b7ff','#ffffff','up'],
 ['busstop',384,128,'ಬಸ್ ನಿಲ್ದಾಣ','BUS STOP','#1746a2','#ffffff','shop'],
-['itpark',512,160,'ಐಟಿ ಪಾರ್ಕ್','NAMMA TECH PARK','#0f172a','#7df9ff','shop'],
+['itpark',512,160,'ನಮ್ಮ ಟೆಕ್ ಪಾರ್ಕ್','NAMMA TECH PARK','#0f172a','#7df9ff','shop'],
 ['vidhana',512,128,'ವಿಧಾನ ಸೌಧ','VIDHANA SOUDHA','#4a3a22','#ffe6b0','shop'],
 ['plate',192,64,'','KA 01 BOT 7','#ffffff','#111111','led2'],['platey',192,64,'','KA 05 AUTO','#ffd500','#111111','led2'],
 ['autoback',384,128,'ಸ್ವಲ್ಪ ಅಡ್ಜಸ್ಟ್ ಮಾಡಿ','SWALPA ADJUST MAADI','#0b7a3b','#ffd500','shop'],
