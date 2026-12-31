@@ -8,11 +8,12 @@ export const LL = {
   has: [13.0, 76.1, 'b'], skl: [12.94, 75.78, 't'], shi: [12.84, 75.62, 'b'], mlr: [12.93, 74.82, 'r'], dav: [14.46, 75.92, 'l'], hub: [15.35, 75.13, 'r'], dwd: [15.46, 75.0, 'l'], bel: [15.86, 74.5, 'r'], kolh: [16.46, 75.77, 'l'], vij: [16.83, 75.71, 'r'], yel: [14.96, 74.71, 'r'],
   udu: [13.34, 74.75, 'r'], mur: [14.09, 74.49, 'b'], gok: [14.54, 74.33, 'r'], kar: [14.81, 74.13, 'r'], blr: [12.97, 77.59, 'r'],
   kush: [12.46, 75.96, 'b'], mad: [12.42, 75.74, 'l'], blu: [13.16, 75.86, 'b'], ckm: [13.32, 75.77, 'r'], smg: [13.93, 75.57, 't'], jog: [14.23, 74.81, 'r'], kus: [15.76, 76.19, 'r'], bad: [15.92, 75.68, 't'], jev: [17.01, 76.77, 'b'], klb: [17.33, 76.83, 'l'], hum: [17.77, 77.13, 'l'], bid: [17.91, 77.52, 'r'], dvh: [13.25, 77.71, 'r'], nandi: [13.37, 77.68, 't'], hsk: [13.07, 77.8, 'r'], kol: [13.14, 78.13, 'r'],
-  ulsoor: [12.997, 77.634, 'r'], raja: [12.991, 77.535, 'l'], bell: [12.92, 77.695, 'r'], jp: [12.899, 77.572, 'l'],
-  mg: [12.978, 77.617, 'r'], church: [12.961, 77.607, 'r'], park: [12.984, 77.594, 't'], market: [12.962, 77.576, 'l'], majestic: [12.978, 77.57, 'l'], malles: [13.004, 77.57, 'l'], basava: [12.942, 77.572, 'l'], lalbagh: [12.944, 77.592, 'r'], koram: [12.932, 77.632, 'r'], indira: [12.968, 77.662, 'r'], silk: [12.917, 77.622, 'l'], tech: [12.945, 77.69, 'r'],
+  vvp: [12.9535, 77.585, 'r'], comm: [12.992, 77.617, 'r'], chick: [12.9705, 77.58, 'r'], bana: [12.913, 77.563, 'l'], yela: [13.076, 77.592, 'l'],
+  ulsoor: [13.004, 77.638, 'r'], raja: [12.991, 77.535, 'l'], bell: [12.92, 77.695, 'r'], jp: [12.899, 77.572, 'l'],
+  mg: [12.978, 77.621, 'r'], church: [12.961, 77.613, 'r'], park: [12.985, 77.586, 't'], market: [12.962, 77.576, 'l'], majestic: [12.978, 77.57, 'l'], malles: [13.004, 77.57, 'l'], basava: [12.942, 77.572, 'l'], lalbagh: [12.944, 77.592, 'r'], koram: [12.932, 77.632, 'r'], indira: [12.968, 77.662, 'r'], silk: [12.917, 77.622, 'l'], tech: [12.945, 77.69, 'r'],
   hebbal: [13.036, 77.597, 'r'], kia: [13.085, 77.66, 'l'], white: [12.97, 77.75, 't'], yesh: [13.028, 77.545, 'l'], jaya: [12.928, 77.583, 'l'], ecity: [12.862, 77.664, 'r'], hsr: [12.908, 77.645, 'r'], banner: [12.862, 77.578, 'r'],
 };
-const short = { hampi: 'Hampi', mysuru: 'Mysuru', mlr: 'Mangaluru', kia: 'Airport', tech: 'Ring Road', shi: 'Shiradi', yel: 'Yellapura', church: 'Church St' }, nm = (z) => short[z] || ZONES[z].name;
+const short = { hampi: 'Hampi', mysuru: 'Mysuru', mlr: 'Mangaluru', kia: 'Airport', tech: 'Ring Road', shi: 'Shiradi', yel: 'Yellapura', church: 'Church St', comm: 'Commercial St' }, nm = (z) => short[z] || ZONES[z].name;
 const frame = (box, w) => { const [la0, la1, lo0, lo1] = box, c = Math.cos((la0 + la1) / 2 * Math.PI / 180), k = w / ((lo1 - lo0) * c); return { h: Math.round((la1 - la0) * k), at: ([la, lo]) => [(lo - lo0) * c * k, (la1 - la) * k] }; };
 /** pick: the chosen place, can: places that can be tapped, lit: places already visited, route: towns to draw as the way. */
 export function atlas({ city, pick, can, lit, route, stops }) {

@@ -1,6 +1,6 @@
 # Namma Bot Run
 
-An endless runner set in Bengaluru in 2050: a Garden City that has grown upwards, with planted towers, clean air, hovering autos, helpful robots and twenty-five real parts of the city. You are a humanoid robot, and you left home without your lunch box. Ajji is running after you with it. You tell her that you do not eat. She does not believe a word of it.
+An endless runner set in Bengaluru in 2050: a Garden City that has grown upwards, with planted towers, clean air, hovering autos, helpful robots and thirty real parts of the city. You are a humanoid robot, and you left home without your lunch box. Ajji is running after you with it. You tell her that you do not eat. She does not believe a word of it.
 
 There is a second game too: Thindi, a huge, happy digging machine, is eating the road, and everybody runs.
 
@@ -86,7 +86,7 @@ Auto starts at High and measures the device. If frames are late it lowers wet-ro
 
 ## The map
 
-Junctions lead only to areas that are truly next to each other. Oota Aayta and Thindi stay in the city; the highways belong to Road Trip. In Oota Aayta, stairs at Majestic and KR Market lead down to the underground part of the Green Line, by way of Chickpete (`src/tube.js`, models in section 27 of `blender/world.py`). Elsewhere Namma Metro connects stations on its real Purple and Green lines, and Silk Board by the Yellow Line with a change at RV Road. Mysuru Road starts at KR Market and passes Ramanagara, Channapatna, Mandya and Srirangapatna. Tumakuru Road starts at Malleshwaram; at Nelamangala it divides into the road to Tumakuru, Chitradurga, Hosapete and Hampi, and the road to Hassan, Sakleshpur, Shiradi Ghat and Mangaluru. Hassan also leads to Belur and Chikkamagaluru, Tumakuru to Shivamogga and Jog Falls, Mysuru to Kushalnagar and Coorg, and Hosapete to Kushtagi, from where the road divides for Badami and for Jevargi, Kalaburagi, Humnabad and Bidar. Two short roads leave the city on their own: Ballari Road from Hebbal to Devanahalli and Nandi Hills, and Old Madras Road from Indiranagar to Hoskote and Kolar. From Mysuru and Mangaluru you can run back or take the train to KSR Bengaluru; Hampi has no station, so a bus takes you to Hosapete Junction first.
+Junctions lead only to areas that are truly next to each other. Oota Aayta and Thindi stay in the city; the highways belong to Road Trip. In Oota Aayta, stairs at Majestic and KR Market lead down to the underground part of the Green Line, by way of Chickpet (`src/tube.js`, models in section 27 of `blender/world.py`). Elsewhere Namma Metro connects stations on its real Purple and Green lines, and Silk Board by the Yellow Line with a change at RV Road. Mysuru Road starts at KR Market and passes Ramanagara, Channapatna, Mandya and Srirangapatna. Tumakuru Road starts at Malleshwaram; at Nelamangala it divides into the road to Tumakuru, Chitradurga, Hosapete and Hampi, and the road to Hassan, Sakleshpur, Shiradi Ghat and Mangaluru. Hassan also leads to Belur and Chikkamagaluru, Tumakuru to Shivamogga and Jog Falls, Mysuru to Kushalnagar and Coorg, and Hosapete to Kushtagi, from where the road divides for Badami and for Jevargi, Kalaburagi, Humnabad and Bidar. Two short roads leave the city on their own: Ballari Road from Hebbal to Devanahalli and Nandi Hills, and Old Madras Road from Indiranagar to Hoskote and Kolar. From Mysuru and Mangaluru you can run back or take the train to KSR Bengaluru; Hampi has no station, so a bus takes you to Hosapete Junction first.
 
 ## Install
 
@@ -117,6 +117,7 @@ The `docs/` folder is the finished site. In the repository settings, open Pages,
 | `blender/city.py`, `city2.py` | The first 27 areas: buildings, landmarks, trees, stalls, people, obstacles, roads |
 | `blender/neon.py` | Street corners, holograms, screens, sky autos and drones |
 | `blender/places.py` | The newer areas: the airport, Whitefield, Electronic City, Jayanagar and others, the hills, north Karnataka and the coast, plus landmarks for the older areas |
+| `blender/pete.py` | VV Puram Food Street, Commercial Street and Shivajinagar, Chickpet, Banashankari and Yelahanka |
 | `blender/future.py` | Bengaluru 2050: garden towers, building upgrades, hover vehicles, metro, robots, new things to play with |
 | `tools/signs.mjs` | Kannada and English sign sheet |
 | `tools/holo.mjs` | Holograms, tower screens and glow shapes |

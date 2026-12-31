@@ -266,7 +266,8 @@ export async function loadSurfaces(get, size) {
 export function buildMaterials(signs, silk, holo, weave) {
   holo.colorSpace = THREE.SRGBColorSpace; holo.flipY = false; holo.anisotropy = 4; M.holo = holoMaterial(holo);
   U.uNoise.value = noiseTexture();
-  signs.colorSpace = THREE.SRGBColorSpace; signs.anisotropy = 8; signs.flipY = false; silk.wrapS = silk.wrapT = THREE.RepeatWrapping; silk.flipY = false; silk.anisotropy = 8;
+  signs.colorSpace = THREE.SRGBColorSpace; signs.anisotropy = 8; signs.flipY = false; signs.repeat.set(1, 4736 / 5248);   // the sheet has grown downwards since the older models were made
+  silk.wrapS = silk.wrapT = THREE.RepeatWrapping; silk.flipY = false; silk.anisotropy = 8;
   const Std = THREE.MeshStandardMaterial;
   M.uber = patch(new Std({ roughness: 1, metalness: 1 }), 'uber'); M.sign = patch(new Std({ map: signs, roughness: .42 }), 'sign');
   M.window = patch(new Std({ roughness: .06, envMapIntensity: 1.7 }), 'window'); M.leaf = patch(new Std({ side: THREE.DoubleSide, roughness: .6 }), 'leaf'); M.road = patch(new Std({ roughness: .9 }), 'road'); M.tex = patch(new Std({ roughness: .9 }), 'tex');

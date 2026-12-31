@@ -2,7 +2,7 @@
 // and lists the scenery inside it that the hit test knows nothing about. node tools/clear.mjs [zones|all] [streets per zone]
 process.env.GEO = '1'; const { open } = await import('./play.mjs');
 const g = await open({ w: 480, h: 270, q: 'low' }), arg = process.argv[2], N = +(process.argv[3] || 3);
-const ZS = arg && arg !== 'all' ? arg.split(',') : ['mg', 'church', 'park', 'market', 'majestic', 'malles', 'basava', 'lalbagh', 'koram', 'indira', 'silk', 'tech', 'metro', 'ram', 'cha', 'mdr', 'man', 'srp', 'mysuru', 'nel', 'tum', 'chi', 'hos', 'hampi', 'has', 'skl', 'shi', 'mlr', 'ulsoor', 'raja', 'bell', 'jp', 'kush', 'mad', 'blu', 'ckm', 'smg', 'jog', 'kus', 'bad', 'jev', 'klb', 'hum', 'bid', 'dvh', 'nandi', 'hsk', 'kol', 'white', 'yesh', 'jaya', 'hsr', 'hebbal', 'kia', 'ecity', 'banner', 'dav', 'hub', 'yel', 'kar', 'gok', 'udu', 'mur', 'kolh', 'vij'];
+const ZS = arg && arg !== 'all' ? arg.split(',') : ['vvp', 'comm', 'chick', 'bana', 'yela', 'mg', 'church', 'park', 'market', 'majestic', 'malles', 'basava', 'lalbagh', 'koram', 'indira', 'silk', 'tech', 'metro', 'ram', 'cha', 'mdr', 'man', 'srp', 'mysuru', 'nel', 'tum', 'chi', 'hos', 'hampi', 'has', 'skl', 'shi', 'mlr', 'ulsoor', 'raja', 'bell', 'jp', 'kush', 'mad', 'blu', 'ckm', 'smg', 'jog', 'kus', 'bad', 'jev', 'klb', 'hum', 'bid', 'dvh', 'nandi', 'hsk', 'kol', 'white', 'yesh', 'jaya', 'hsr', 'hebbal', 'kia', 'ecity', 'banner', 'dav', 'hub', 'yel', 'kar', 'gok', 'udu', 'mur', 'kolh', 'vij'];
 await g.ev(() => {
   const geo = globalThis.__geo, W = __game.world, clouds = {};
   // points about every 18 cm over every face
