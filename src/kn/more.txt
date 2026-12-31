@@ -503,3 +503,4 @@ Direct Hit|ನೇರ ಹೊಡೆತ
 Bump|ಡಿಕ್ಕಿ
 Six! Jump for It|ಸಿಕ್ಸ್! ಹಾರಿ ಹಿಡಿಯಿರಿ
 What a Catch|ಎಂಥಾ ಕ್ಯಾಚ್
+Nights are fixed: street lamps now light the road properly, and a power cut is truly dark, with only a small lamp on your robot.|ರಾತ್ರಿ ಈಗ ಸರಿಯಾಗಿದೆ: ಬೀದಿ ದೀಪಗಳು ರಸ್ತೆಯನ್ನು ಚೆನ್ನಾಗಿ ಬೆಳಗುತ್ತವೆ, ಕರೆಂಟ್ ಹೋದರೆ ನಿಜವಾಗಿಯೂ ಕತ್ತಲು, ನಿಮ್ಮ ರೋಬೋಟ್‌ನ ಪುಟ್ಟ ದೀಪ ಮಾತ್ರ.
