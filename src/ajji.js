@@ -25,8 +25,27 @@ export const BRIEF = { spoon: [4.3, 2, 1.1], sweater: [4.1, 2, 1.15], pinch: [0,
 /** How long each ending is, in full. */
 export const LENGTH = { spoon: 13.6, sweater: 13.6, pinch: 11.6, lunch: 13.8 };
 /** How far from the runner she stops, in each ending. */
-const REACH = { spoon: 1.02, sweater: .8, pinch: .47, lunch: 1.15 };
-export const reach = (k) => REACH[k] ?? 1.6;
+const REACH = { spoon: 1.02, sweater: .8, pinch: .56, lunch: 1.15 };
+const BACK = { spoon: [10.8, .12], sweater: [8.3, .2], pinch: [8.4, .26] };   // when she lets go she takes a small step back: [second, metres]
+export const reach = (k, u = 0) => (REACH[k] ?? 1.6) + (BACK[k] ? BACK[k][1] * ease((u - BACK[k][0]) / .7) : 0);
+
+const TOUCH = /^(pinch|wrap|feed)$/, HANDS = /^(hand|arm2|prop)/;
+/** Two people never stand in the same place. A few hundred points of each body, taken as it is posed right now, tell how far the second one has to step back so that nothing passes through anything. Hands may touch: that is what they are for. */
+export class Room {
+  constructor() { this.C = new Map(); this.v = V(); this.back = 0; }
+  /** Points to watch on a body. free: bones that may touch the other one. */
+  pick(a, free) {
+    const L = []; let all = 0; a.root.traverse((o) => { if (o.isMesh && o.geometry.attributes.position.count > 11) { let on = true; for (let p = o; p && p !== a.root; p = p.parent) if (!p.visible) on = false; if (on && !o.material?.transparent) { L.push(o); all += o.geometry.attributes.position.count; } } }); const key = !!free + L.map((o) => o.uuid + o.geometry.uuid).join(), was = this.C.get(a); if (was?.key === key) return was;
+    const P = [], step = Math.max(1, Math.floor(all / 1000)); let k = 0; for (const o of L) { const G = o.geometry.attributes, n = G.position.count, B = o.isSkinnedMesh ? o.skeleton.bones : null; for (let i = 0; i < n; i++) { if (k++ % step) continue; if (B && free) { let w = 0, b = 0; for (let j = 0; j < 4; j++) { const q = G.skinWeight.getComponent(i, j); if (q > w) { w = q; b = G.skinIndex.getComponent(i, j); } } if (free.test(B[b]?.name || '')) continue; } P.push(o, i); } } const r = { key, P }; this.C.set(a, r); return r;
+  }
+  /** Metres that b, who stands behind a on a line along f, has to step back. c: any point near both. */
+  need(a, b, f, c) {
+    const A = this.pick(a), B = this.pick(b, TOUCH.test(b.name) ? HANDS : null), S = .1, near = new Map(), v = this.v, put = (P, far) => { for (let i = 0; i < P.length; i += 2) { const o = P[i]; if (o.isSkinnedMesh) o.getVertexPosition(P[i + 1], v); else v.fromBufferAttribute(o.geometry.attributes.position, P[i + 1]); v.applyMatrix4(o.matrixWorld); const x = v.x - c.x, z = v.z - c.z, d = x * f.x + z * f.y, s = Math.round((x * -f.y + z * f.x) / S), y = Math.round(v.y / S); far(s, y, d); } }; a.g.updateMatrixWorld(true); b.g.updateMatrixWorld(true);
+    put(A.P, (s, y, d) => { for (let i = -1; i < 2; i++) for (let j = -1; j < 2; j++) { const k = (s + i + 60) * 100 + y + j + 10, q = near.get(k); if (q === undefined || d < q) near.set(k, d); } }); let m = 0; put(B.P, (s, y, d) => { const q = near.get((s + 60) * 100 + y + 10); if (q !== undefined && d - q > m) m = d - q; }); return Math.min(2.4, m ? m + .025 : 0);
+  }
+  /** Step back at once when it is needed, come closer again without hurry. */
+  keep(a, b, f, c, dt) { const q = this.need(a, b, f, c), n = q > 0 ? Math.min(2.4, q + Math.max(0, q - (this.was || 0))) : 0; this.was = q;   /* a moving arm is a little further on by the time it is seen */ this.back = n > this.back ? n : this.back + (n - this.back) * (1 - Math.exp(-3 * dt)); b.g.position.x -= f.x * this.back; b.g.position.z -= f.y * this.back; return this.back; }
+}
 
 /** A sweater and a monkey cap for each runner, hung on the same bones that move the runner. */
 export class Woollies {

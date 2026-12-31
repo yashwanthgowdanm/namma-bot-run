@@ -1,8 +1,8 @@
 {
- "n": 55,
+ "n": 56,
  "date": "2026-12-31",
  "news": [
-  "Corners obey you again. In Stop Thindi, Practice and Play as Ajji the runner used to turn by itself too early. Now it only helps when you have really missed the corner."
+  "After a run, Ajji and the robot no longer pass through each other. She stops beside a robot that has fallen, and only her hands touch when she pinches its cheeks."
  ],
  "before": {
   "13": [
@@ -212,6 +212,9 @@
   "54": [
    "Stop Thindi is a new game. A digging machine had ten coffees and cannot stop: hit three red switches to put her to sleep, before she wakes up faster than before.",
    "A live mirror shows how close Thindi is, and now she can really catch you. The crowd is gone, and her best score starts again."
+  ],
+  "55": [
+   "Corners obey you again. In Stop Thindi, Practice and Play as Ajji the runner used to turn by itself too early. Now it only helps when you have really missed the corner."
   ]
  }
 }
