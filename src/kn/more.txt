@@ -26,7 +26,7 @@ Dasara Drum|ದಸರಾ ನಗಾರಿ
 Space Age Silver|ಬಾಹ್ಯಾಕಾಶ ಬೆಳ್ಳಿ
 Namma Metro Purple|ನಮ್ಮ ಮೆಟ್ರೋ ನೇರಳೆ
 Site Boss|ಕಟ್ಟಡದ ಮೇಸ್ತ್ರಿ
-Metro Tunneller|ಮೆಟ್ರೋ ಸುರಂಗಗಾರ
+Metro Tunneller|ಮೆಟ್ರೋ ಸುರಂಗ ಕೆಲಸಗಾರ
 Spark Master|ಕಿಡಿ ಮಾಸ್ಟರ್
 Kolar Granite|ಕೋಲಾರ ಗ್ರಾನೈಟ್
 Dasara Guard|ದಸರಾ ಕಾವಲುಗಾರ
@@ -38,7 +38,6 @@ Raincoat Yellow|ರೇನ್‌ಕೋಟ್ ಹಳದಿ
 Bus Blue|ಬಸ್ ನೀಲಿ
 Midnight|ಮಧ್ಯರಾತ್ರಿ
 Combos last # seconds, not #|ಕಾಂಬೊ #2 ಅಲ್ಲ, #1 ಸೆಕೆಂಡ್ ಉಳಿಯುತ್ತದೆ
-Out of Order Time|ಸಮಯ ಮುಗಿದಿದೆ
 last day|ಕೊನೆಯ ದಿನ
 # days left|# ದಿನ ಉಳಿದಿದೆ
 On time|ಸಮಯಕ್ಕೆ ಸರಿಯಾಗಿ
@@ -77,17 +76,14 @@ Tumakuru Road, almost home|ತುಮಕೂರು ರಸ್ತೆ, ಮನೆ ಹ�
 Tumakuru Road, the road divides ahead|ತುಮಕೂರು ರಸ್ತೆ, ಮುಂದೆ ದಾರಿ ಕವಲಾಗುತ್ತದೆ
 You changed at RV Road|ಆರ್.ವಿ. ರಸ್ತೆಯಲ್ಲಿ ರೈಲು ಬದಲಿಸಿದಿರಿ
 Dodge the marked lanes|ಗುರುತಿಟ್ಟ ಸಾಲುಗಳಿಂದ ತಪ್ಪಿಸಿಕೊಳ್ಳಿ
-Jump yellow, slide under blue|ಹಳದಿಗೆ ಜಿಗಿಯಿರಿ, ನೀಲಿಗೆ ಜಾರಿ
 Leave the red lane|ಕೆಂಪು ಸಾಲು ಬಿಡಿ
-Chase Survived|ಅಟ್ಟಾಟದಿಂದ ಪಾರಾದಿರಿ
-Perfect Escape|ಅದ್ಭುತ ಪಾರು
+Chase Survived|ಅಜ್ಜಿಯಿಂದ ಪಾರಾದಿರಿ
+Perfect Escape|ಅದ್ಭುತವಾಗಿ ಪಾರಾದಿರಿ
 Loading both games|ಎರಡೂ ಆಟಗಳು ಸಿದ್ಧವಾಗುತ್ತಿವೆ
 Player #|ಆಟಗಾರ #
 Arrow keys, and Right Shift or Enter|ಬಾಣದ ಕೀಗಳು, ಬಲ Shift ಅಥವಾ Enter
 A, D, W, S, and E|A, D, W, S ಮತ್ತು E
 One road, two runners. The last one still running wins.|ಒಂದೇ ದಾರಿ, ಇಬ್ಬರು ಓಟಗಾರರು. ಕೊನೆಯವರೆಗೆ ಓಡಿದವರೇ ಗೆದ್ದಂತೆ.
-The last key is the Steam Turbo. Press P to pause.|ಕೊನೆಯ ಕೀ ಸ್ಟೀಮ್ ಟರ್ಬೊಗೆ. ನಿಲ್ಲಿಸಲು P ಒತ್ತಿ.
-The last key is the Steam Turbo, or the parcel for Dabba. Press P to pause.|ಕೊನೆಯ ಕೀ ಸ್ಟೀಮ್ ಟರ್ಬೊಗೆ, ಡಬ್ಬ ಆದರೆ ಪಾರ್ಸೆಲ್‌ಗೆ. ನಿಲ್ಲಿಸಲು P ಒತ್ತಿ.
 Swap Sides|ಬದಿ ಬದಲಿಸಿ
 Start|ಶುರು ಮಾಡಿ
 Go|ಓಡಿ
@@ -96,13 +92,10 @@ Player # Wins!|ಆಟಗಾರ # ಗೆದ್ದರು!
 Rematch|ಮತ್ತೊಂದು ಓಟ
 Side by side|ಅಕ್ಕಪಕ್ಕ
 Player # leads by # m|ಆಟಗಾರ # ಮುಂದೆ, # ಮೀ
-Player # ran # m, Player # ran # m.|ಆಟಗಾರ # ಓಡಿದ್ದು # ಮೀ, ಆಟಗಾರ # ಓಡಿದ್ದು # ಮೀ.
 Player # is out after # m.|ಆಟಗಾರ # ಸಿಕ್ಕಿಬಿದ್ದರು, # ಮೀ ನಂತರ.
 First to the end of the road.|ದಾರಿಯ ಕೊನೆ ಮೊದಲು ತಲುಪಿದವರು.
 # m apart|# ಮೀ ಅಂತರ
-The runner had to give up the OTP.|ಓಟಗಾರ OTP ಕೊಡಲೇಬೇಕಾಯಿತು.
 Caught after # seconds.|# ಸೆಕೆಂಡ್‌ಗೆ ಸಿಕ್ಕಿಬಿದ್ದರು.
-The dosa went cold before Dabba could catch up.|ಡಬ್ಬ ಹಿಡಿಯುವ ಮೊದಲೇ ದೋಸೆ ತಣ್ಣಗಾಯಿತು.
 Warming up the graphics|ಚಿತ್ರಗಳು ಸಿದ್ಧವಾಗುತ್ತಿವೆ
 Tuning for your screen|ನಿಮ್ಮ ಪರದೆಗೆ ಹೊಂದಿಸಲಾಗುತ್ತಿದೆ
 # in a Row!|ಸತತ #!
@@ -119,21 +112,15 @@ Drones, Slide!|ಡ್ರೋನ್‌ಗಳು, ಜಾರಿ!
 Drone, Slide!|ಡ್ರೋನ್, ಜಾರಿ!
 Ahead of Your Best Run|ನಿಮ್ಮ ಅತ್ಯುತ್ತಮ ಓಟಕ್ಕಿಂತ ಮುಂದೆ
 Past # m|# ಮೀ ದಾಟಿದಿರಿ
-He Went Left|ಎಡಕ್ಕೆ ಹೋದರು
-He Went Right|ಬಲಕ್ಕೆ ಹೋದರು
 Coffee Blossom Honey|ಕಾಫಿ ಹೂವಿನ ಜೇನು
 A basket of blossoms has to go back to the hills that grew it.|ಒಂದು ಬುಟ್ಟಿ ಹೂವು ತಾನು ಬೆಳೆದ ಬೆಟ್ಟಕ್ಕೇ ಮರಳಬೇಕು.
 The coffee grower|ಕಾಫಿ ಬೆಳೆಗಾರರು
-The First OTP|ಮೊದಲ OTP
-Inside is the very first OTP, printed on paper. Dabba must never see it.|ಕಾಗದದಲ್ಲಿ ಮುದ್ರಿಸಿದ ಮೊಟ್ಟಮೊದಲ OTP ಒಳಗಿದೆ. ಡಬ್ಬ ಇದನ್ನು ನೋಡಲೇಬಾರದು.
 Nobody is allowed to say|ಯಾರೂ ಹೇಳುವಂತಿಲ್ಲ
 Loading the city|ನಗರ ಸಿದ್ಧವಾಗುತ್ತಿದೆ
 Charging the robots|ರೋಬೋಟ್‌ಗಳು ಚಾರ್ಜ್ ಆಗುತ್ತಿವೆ
-Packing your order|ನಿಮ್ಮ ಆರ್ಡರ್ ಕಟ್ಟುತ್ತಿದ್ದೇವೆ
 The graphics driver restarted.|ಗ್ರಾಫಿಕ್ಸ್ ಮತ್ತೆ ಶುರುವಾಯಿತು.
 Reload the Game|ಆಟವನ್ನು ಮತ್ತೆ ತೆರೆಯಿರಿ
 Swipe to steer and jump. Tap the parcel button to throw, straight ahead in your lane. A hit slows the runner down. You fit under low things.|ತಿರುಗಲು ಮತ್ತು ಜಿಗಿಯಲು ಸ್ವೈಪ್ ಮಾಡಿ. ಪಾರ್ಸೆಲ್ ಗುಂಡಿ ತಟ್ಟಿದರೆ ನಿಮ್ಮ ಸಾಲಿನಲ್ಲಿ ನೇರವಾಗಿ ಎಸೆಯುತ್ತೀರಿ. ತಗುಲಿದರೆ ಓಟಗಾರ ನಿಧಾನವಾಗುತ್ತಾರೆ. ತಗ್ಗಿನ ವಸ್ತುಗಳ ಕೆಳಗೆ ನೀವು ಹೋಗಬಹುದು.
-Steer and jump as usual. Press E or Shift to throw a parcel, straight ahead in your lane. A hit slows the runner down. You fit under low things.|ಎಂದಿನಂತೆ ತಿರುಗಿ, ಜಿಗಿಯಿರಿ. E ಅಥವಾ Shift ಒತ್ತಿದರೆ ನಿಮ್ಮ ಸಾಲಿನಲ್ಲಿ ನೇರವಾಗಿ ಪಾರ್ಸೆಲ್ ಎಸೆಯುತ್ತೀರಿ. ತಗುಲಿದರೆ ಓಟಗಾರ ನಿಧಾನವಾಗುತ್ತಾರೆ. ತಗ್ಗಿನ ವಸ್ತುಗಳ ಕೆಳಗೆ ನೀವು ಹೋಗಬಹುದು.
 Order # in #, # direct hits.|ಆರ್ಡರ್ #, # ಸಮಯದಲ್ಲಿ, # ನೇರ ಹೊಡೆತ.
 Order # in #, one direct hit.|ಆರ್ಡರ್ #, # ಸಮಯದಲ್ಲಿ, ಒಂದು ನೇರ ಹೊಡೆತ.
 You took #, with # seconds to spare.|# ಸಮಯ ತೆಗೆದುಕೊಂಡಿರಿ, # ಸೆಕೆಂಡ್ ಉಳಿದಿತ್ತು.
@@ -152,8 +139,7 @@ The sky follows Bengaluru and each town.|ಬೆಂಗಳೂರು ಮತ್ತ�
 Bonus banked|ಬೋನಸ್ ಜೋಪಾನ
 goal reached|ಗುರಿ ತಲುಪಿದಿರಿ
 # points is the next goal|# ಅಂಕ ಮುಂದಿನ ಗುರಿ
-Dabba Delivered Order #|ಡಬ್ಬ ಆರ್ಡರ್ # ತಲುಪಿಸಿತು
-# km Road Trip|# ಕಿ.ಮೀ ಪ್ರಯಾಣ
+# km Road Trip|# ಕಿ.ಮೀ ಪ್ರವಾಸ
 I scored # in Namma Bot Run.|ನಮ್ಮ ಬಾಟ್ ರನ್‌ನಲ್ಲಿ ನನಗೆ # ಅಂಕ ಬಂದಿದೆ.
 Can you beat it?|ನೀವು ಮೀರಿಸ್ತೀರಾ?
 Owned|ನಿಮ್ಮದು
@@ -177,17 +163,9 @@ Customer is moving. Following customer.|ಗ್ರಾಹಕರು ಓಡುತ್
 Left and Right change lanes|ಎಡ, ಬಲ ಒತ್ತಿದರೆ ಸಾಲು ಬದಲಾಗುತ್ತದೆ
 Up jumps|ಮೇಲೆ ಒತ್ತಿದರೆ ಜಿಗಿತ
 Down slides|ಕೆಳಗೆ ಒತ್ತಿದರೆ ಜಾರುವಿಕೆ
-Coming Later Today|ಇಂದು ಆಮೇಲೆ
-Clue Found|ಸುಳಿವು ಸಿಕ್ಕಿತು
 This game needs 3D graphics (WebGL 2), and this browser has it switched off or does not have it. Try an up-to-date Chrome, Edge, Firefox or Safari, and make sure graphics acceleration is on in its settings.|ಈ ಆಟಕ್ಕೆ 3D ಗ್ರಾಫಿಕ್ಸ್ (WebGL 2) ಬೇಕು. ಈ ಬ್ರೌಸರ್‌ನಲ್ಲಿ ಅದು ಇಲ್ಲ ಅಥವಾ ಆಫ್ ಆಗಿದೆ. ಹೊಸ Chrome, Edge, Firefox ಅಥವಾ Safari ಬಳಸಿ, ಸೆಟ್ಟಿಂಗ್ಸ್‌ನಲ್ಲಿ ಗ್ರಾಫಿಕ್ಸ್ ವೇಗವರ್ಧನೆ ಆನ್ ಇದೆಯೇ ನೋಡಿ.
 Points x#, change it any time|ಅಂಕ x#, ಯಾವಾಗ ಬೇಕಾದರೂ ಬದಲಿಸಿ
-Kavya has to stay free for # seconds.|ಕಾವ್ಯ # ಸೆಕೆಂಡ್ ಸಿಕ್ಕಿಬೀಳಬಾರದು.
-Kiran has to stay free for # seconds.|ಕಿರಣ್ # ಸೆಕೆಂಡ್ ಸಿಕ್ಕಿಬೀಳಬಾರದು.
-Buguri has to stay free for # seconds.|ಬುಗುರಿ # ಸೆಕೆಂಡ್ ಸಿಕ್ಕಿಬೀಳಬಾರದು.
-Bhadra has to stay free for # seconds.|ಭದ್ರ # ಸೆಕೆಂಡ್ ಸಿಕ್ಕಿಬೀಳಬಾರದು.
-Dabba has to catch up, and can throw parcels.|ಡಬ್ಬ ಹಿಡಿಯಬೇಕು, ಪಾರ್ಸೆಲ್ ಎಸೆಯಬಹುದು.
 Side by side on one keyboard.|ಒಂದೇ ಕೀಬೋರ್ಡ್‌ನಲ್ಲಿ ಅಕ್ಕಪಕ್ಕ.
-Race, or let one player drive Dabba.|ಜೊತೆಯಾಗಿ ಓಡಿ, ಅಥವಾ ಒಬ್ಬರು ಡಬ್ಬನನ್ನು ಓಡಿಸಿ.
 # MB|# ಎಂಬಿ
 # KB|# ಕೆಬಿ
 # min|# ನಿಮಿಷ
@@ -246,7 +224,6 @@ Endless|ಕೊನೆಯಿಲ್ಲದ ಓಟ
 Story|ಕಥೆ
 Friends|ಗೆಳೆಯರು
 Play Next|ಮುಂದೆ ಆಡಿ
-Today's Road Is New|ಇಂದಿನ ದಾರಿ ಹೊಸದು
 Chapter # Is Waiting|ಅಧ್ಯಾಯ # ಕಾಯುತ್ತಿದೆ
 Rescue # Is Waiting|ನೆರವು # ಕಾಯುತ್ತಿದೆ
 # Goal Left|# ಗುರಿ ಬಾಕಿ
@@ -260,8 +237,6 @@ No timer, so half the reward|ಟೈಮರ್ ಇಲ್ಲ, ಅದಕ್ಕೆ �
 No timer, so half the reward: # coins|ಟೈಮರ್ ಇಲ್ಲ, ಅದಕ್ಕೆ ಅರ್ಧ ಬಹುಮಾನ: # ನಾಣ್ಯ
 You took #.|# ಸಮಯ ತೆಗೆದುಕೊಂಡಿರಿ.
 Run back home for # more.|ಮನೆಗೆ ಓಡಿದರೆ ಇನ್ನೂ # ಸಿಗುತ್ತದೆ.
-Finish Chapter # to play as Dabba.|ಡಬ್ಬ ಆಗಿ ಆಡಲು ಅಧ್ಯಾಯ # ಮುಗಿಸಿ.
-You can now play as Dabba.|ಈಗ ನೀವು ಡಬ್ಬ ಆಗಿ ಆಡಬಹುದು.
 Look under Story.|‘ಕಥೆ’ಯಲ್ಲಿ ನೋಡಿ.
 Get through without a fall|ಒಮ್ಮೆಯೂ ಬೀಳದೆ ದಾಟಿ
 Cross # Roofs|# ವಾಹನಗಳ ಮೇಲೆ ಓಡಿ
@@ -282,17 +257,16 @@ Local Legend|ಟ್ರಾಫಿಕ್ ಹುಲಿ
 Finish all fifteen goals in Bengaluru Traffic|ಬೆಂಗಳೂರು ಟ್ರಾಫಿಕ್‌ನ ಎಲ್ಲ ಹದಿನೈದು ಗುರಿ ಮುಗಿಸಿ
 Seven clear choices instead of fourteen. Every mode is still there, and your scores and stars stay.|ಹದಿನಾಲ್ಕರ ಬದಲು ಏಳೇ ಆಯ್ಕೆಗಳು. ಎಲ್ಲ ಆಟಗಳೂ ಇವೆ, ನಿಮ್ಮ ಅಂಕ ಮತ್ತು ನಕ್ಷತ್ರಗಳೂ ಉಳಿದಿವೆ.
 Bengaluru Traffic: get through a spot without a fall to win back a life. Each spot has three goals.|ಬೆಂಗಳೂರು ಟ್ರಾಫಿಕ್: ಒಂದು ಜಾಗವನ್ನು ಬೀಳದೆ ದಾಟಿದರೆ ಒಂದು ಅವಕಾಶ ಮರಳಿ ಸಿಗುತ್ತದೆ. ಪ್ರತಿ ಜಾಗಕ್ಕೂ ಮೂರು ಗುರಿಗಳಿವೆ.
-Road Trip: pick one place or several stops, and turn the timer off if you like.|ಊರಿಂದೂರಿಗೆ: ಒಂದು ಊರು ಅಥವಾ ಹಲವು ಊರು ಆರಿಸಿ. ಬೇಕಿದ್ದರೆ ಟೈಮರ್ ನಿಲ್ಲಿಸಿ.
+Road Trip: pick one place or several stops, and turn the timer off if you like.|ಪ್ರವಾಸ: ಒಂದು ಊರು ಅಥವಾ ಹಲವು ಊರು ಆರಿಸಿ. ಬೇಕಿದ್ದರೆ ಟೈಮರ್ ನಿಲ್ಲಿಸಿ.
 The home page suggests what to play next. Practice is now in How to Play, and the Day Challenge is under Missions.|ಮುಂದೇನು ಆಡಬೇಕೆಂದು ಮುಖಪುಟ ಸೂಚಿಸುತ್ತದೆ. ಅಭ್ಯಾಸ ಈಗ ‘ಆಡುವುದು ಹೇಗೆ’ಯಲ್ಲಿದೆ, ದಿನದ ಸವಾಲು ‘ಗುರಿಗಳು’ ಪರದೆಯಲ್ಲಿದೆ.
-Runners stay on their feet: no more tilted poses that seem to float, and Kavya's saree sweeps the road.|ಓಟಗಾರರ ಕಾಲು ಈಗ ನೆಲದ ಮೇಲೇ ಇರುತ್ತದೆ: ತೇಲುವಂತೆ ಕಾಣುತ್ತಿದ್ದ ವಾಲಿದ ಭಂಗಿಗಳು ಇಲ್ಲ, ಕಾವ್ಯಾಳ ಸೀರೆ ರಸ್ತೆಯನ್ನು ಸವರುತ್ತದೆ.
+Runners stay on their feet: no more tilted poses that seem to float, and Kavya's saree sweeps the road.|ಓಟಗಾರರ ಕಾಲು ಈಗ ನೆಲದ ಮೇಲೇ ಇರುತ್ತದೆ: ತೇಲುವಂತೆ ಕಾಣುತ್ತಿದ್ದ ವಾಲಿದ ಭಂಗಿಗಳು ಇಲ್ಲ, ಕಾವ್ಯಳ ಸೀರೆ ರಸ್ತೆಯನ್ನು ಸವರುತ್ತದೆ.
 The picture rolls far less on bends. With Camera Shake off, it does not roll at all.|ತಿರುವುಗಳಲ್ಲಿ ಚಿತ್ರ ಈಗ ಬಹಳ ಕಡಿಮೆ ವಾಲುತ್ತದೆ. ಕ್ಯಾಮೆರಾ ಅಲುಗಾಟ ನಿಲ್ಲಿಸಿದರೆ ಸ್ವಲ್ಪವೂ ವಾಲುವುದಿಲ್ಲ.
 Green Line|ಹಸಿರು ಮಾರ್ಗ
 Platform|ಪ್ಲಾಟ್‌ಫಾರ್ಮ್
-Run up the ramp|ಇಳಿಜಾರಿನ ಮೇಲೆ ಓಡಿ
+Run up the ramp|ಏರಿನ ಮೇಲೆ ಓಡಿ
 Ticket Gates|ಟಿಕೆಟ್ ಗೇಟ್
 Take the green one, or jump|ಹಸಿರು ಗೇಟ್ ಹಿಡಿಯಿರಿ, ಇಲ್ಲವೇ ಜಿಗಿಯಿರಿ
 Three of its stations lie under the old city: Majestic, Chickpete and KR Market. This part opened in June 2017.|ಇದರ ಮೂರು ನಿಲ್ದಾಣಗಳು ಹಳೆಯ ನಗರದ ಕೆಳಗಿವೆ: ಮೆಜೆಸ್ಟಿಕ್, ಚಿಕ್ಕಪೇಟೆ ಮತ್ತು ಕೆ.ಆರ್. ಮಾರುಕಟ್ಟೆ. ಈ ಭಾಗ 2017ರ ಜೂನ್‌ನಲ್ಲಿ ಶುರುವಾಯಿತು.
-Green Line: in Endless: Bengaluru, stairs at Majestic and KR Market lead down to the underground metro. Slide down the handrail, run along the platforms and train roofs, and follow your own lamp when the power goes.|ಹಸಿರು ಮಾರ್ಗ: ‘ಕೊನೆಯಿಲ್ಲದ ಓಟ: ಬೆಂಗಳೂರು’ ಆಟದಲ್ಲಿ ಮೆಜೆಸ್ಟಿಕ್ ಮತ್ತು ಕೆ.ಆರ್. ಮಾರುಕಟ್ಟೆಯ ಮೆಟ್ಟಿಲುಗಳು ಸುರಂಗ ಮೆಟ್ರೋಗೆ ಕರೆದೊಯ್ಯುತ್ತವೆ. ಕೈಪಿಡಿ ಕಂಬಿಯ ಮೇಲೆ ಜಾರಿ, ಪ್ಲಾಟ್‌ಫಾರ್ಮ್ ಮತ್ತು ರೈಲಿನ ಮೇಲೆ ಓಡಿ. ಕರೆಂಟ್ ಹೋದರೆ ನಿಮ್ಮದೇ ದೀಪದ ಬೆಳಕಿನಲ್ಲಿ ಮುಂದೆ ಸಾಗಿ.
 New underground: take the stairs at Majestic or KR Market and run the Green Line through Chickpete.|ಹೊಸ ಸುರಂಗ ಮಾರ್ಗ: ಮೆಜೆಸ್ಟಿಕ್ ಅಥವಾ ಕೆ.ಆರ್. ಮಾರುಕಟ್ಟೆಯಲ್ಲಿ ಮೆಟ್ಟಿಲಿಳಿದು, ಚಿಕ್ಕಪೇಟೆ ಮೂಲಕ ಹಸಿರು ಮಾರ್ಗದಲ್ಲಿ ಓಡಿ.
 Ticket gates, platforms, trains to run on, and one stretch with no power.|ಟಿಕೆಟ್ ಗೇಟ್, ಪ್ಲಾಟ್‌ಫಾರ್ಮ್, ಮೇಲೆ ಓಡಬಹುದಾದ ರೈಲುಗಳು, ಮತ್ತು ಕರೆಂಟ್ ಇಲ್ಲದ ಒಂದು ಭಾಗ.
 Runners stand straight again on the home page and after a run.|ಮುಖಪುಟದಲ್ಲಿ ಮತ್ತು ಓಟ ಮುಗಿದ ಮೇಲೆ ಓಟಗಾರರು ಈಗ ನೆಟ್ಟಗೆ ನಿಲ್ಲುತ್ತಾರೆ.
@@ -303,8 +277,6 @@ Caught a Six|ಸಿಕ್ಸ್ ಹಿಡಿದಿರಿ
 What a Catch!|ಎಂಥಾ ಕ್ಯಾಚ್!
 Safe Hands|ಭದ್ರ ಕೈಗಳು
 Catch a big hit in the cricket stadium|ಕ್ರಿಕೆಟ್ ಕ್ರೀಡಾಂಗಣದಲ್ಲಿ ಒಂದು ಸಿಕ್ಸ್ ಹಿಡಿಯಿರಿ
-Umpire, OTP please!|ಅಂಪೈರ್, OTP ಪ್ಲೀಸ್!
-Stop the match! Parcel!|ಆಟ ನಿಲ್ಲಿಸಿ! ಪಾರ್ಸೆಲ್ ಬಂತು!
 MG Road now runs through the cricket stadium: in one gate, between the crowd, and out of another.|ಎಂ.ಜಿ. ರಸ್ತೆ ಈಗ ಕ್ರಿಕೆಟ್ ಕ್ರೀಡಾಂಗಣದ ಒಳಗಿಂದ ಸಾಗುತ್ತದೆ: ಒಂದು ಗೇಟಿನಿಂದ ಒಳಗೆ, ಪ್ರೇಕ್ಷಕರ ನಡುವೆ ಓಟ, ಇನ್ನೊಂದು ಗೇಟಿನಿಂದ ಹೊರಗೆ.
 A match under the floodlights after dark. Stand in the golden ring to catch a six.|ಕತ್ತಲಾದ ಮೇಲೆ ಹೊನಲು ಬೆಳಕಿನ ಪಂದ್ಯ. ಚಿನ್ನದ ವೃತ್ತದಲ್ಲಿ ನಿಂತು ಸಿಕ್ಸ್ ಹಿಡಿಯಿರಿ.
 The Green Line is signed every time you reach Majestic or KR Market.|ಮೆಜೆಸ್ಟಿಕ್ ಅಥವಾ ಕೆ.ಆರ್. ಮಾರುಕಟ್ಟೆ ತಲುಪಿದಾಗಲೆಲ್ಲ ಹಸಿರು ಮಾರ್ಗದ ಫಲಕ ಕಾಣಿಸುತ್ತದೆ.
@@ -317,7 +289,6 @@ The stadium walkway is now one narrow lane, with the crowd close on both sides.|
 Slide under a giant cricket bat and a scoreboard, and jump to catch the six.|ದೈತ್ಯ ಬ್ಯಾಟ್ ಮತ್ತು ಸ್ಕೋರ್‌ಬೋರ್ಡ್ ಕೆಳಗೆ ಜಾರಿ, ಸಿಕ್ಸ್ ಹಿಡಿಯಲು ಹಾರಿ.
 MG Road is longer. After the stadium come the Public Utility Building, Mayo Hall and Trinity Church.|ಎಂ.ಜಿ. ರಸ್ತೆ ಈಗ ಇನ್ನೂ ಉದ್ದ. ಕ್ರೀಡಾಂಗಣದ ನಂತರ ಪಬ್ಲಿಕ್ ಯುಟಿಲಿಟಿ ಕಟ್ಟಡ, ಮೇಯೋ ಹಾಲ್ ಮತ್ತು ಟ್ರಿನಿಟಿ ಚರ್ಚ್ ಬರುತ್ತವೆ.
 Jumps are now the same height on slow and fast phones.|ನಿಧಾನದ ಫೋನ್ ಆಗಲಿ, ವೇಗದ ಫೋನ್ ಆಗಲಿ, ಜಿಗಿತದ ಎತ್ತರ ಈಗ ಒಂದೇ.
-Ramanagara leads to Mysuru and Coorg, Devanahalli to Nandi Hills, Hoskote to Kolar, and Nelamangala to everywhere else. Reach a place once, and after that a ticket lets you start there. One ticket is one run.|ರಾಮನಗರದಿಂದ ಮೈಸೂರು ಮತ್ತು ಕೊಡಗು, ದೇವನಹಳ್ಳಿಯಿಂದ ನಂದಿ ಬೆಟ್ಟ, ಹೊಸಕೋಟೆಯಿಂದ ಕೋಲಾರ, ನೆಲಮಂಗಲದಿಂದ ಉಳಿದೆಲ್ಲ ಕಡೆ. ಒಂದು ಜಾಗವನ್ನು ಒಮ್ಮೆ ತಲುಪಿ, ಆಮೇಲೆ ಟಿಕೆಟ್ ಕೊಂಡು ಅಲ್ಲಿಂದಲೇ ಶುರು ಮಾಡಬಹುದು. ಒಂದು ಟಿಕೆಟ್‌ಗೆ ಒಂದು ಓಟ.
 Motion Blur When Sprinting|ವೇಗವಾಗಿ ಓಡುವಾಗ ಚಲನೆಯ ಮಸುಕು
 New light: morning sunbeams, lamp beams, softer shadows and fuller clouds, with mist, dust and sea spray in the right places.|ಹೊಸ ಬೆಳಕು: ಬೆಳಗಿನ ಬಿಸಿಲ ಕಿರಣಗಳು, ದೀಪದ ಕಿರಣಗಳು, ಮೃದುವಾದ ನೆರಳುಗಳು, ತುಂಬಿದ ಮೋಡಗಳು. ತಕ್ಕ ಜಾಗಗಳಲ್ಲಿ ಮಂಜು, ಧೂಳು, ಕಡಲ ತುಂತುರು.
 Richer sarees and vehicles. The street now blurs when you sprint, and you can turn that off in Settings.|ಸೀರೆಗಳು ಮತ್ತು ವಾಹನಗಳು ಇನ್ನಷ್ಟು ಅಂದ. ವೇಗವಾಗಿ ಓಡುವಾಗ ರಸ್ತೆ ಮಸುಕಾಗುತ್ತದೆ. ಬೇಡವಾದರೆ ಸೆಟ್ಟಿಂಗ್ಸ್‌ನಲ್ಲಿ ನಿಲ್ಲಿಸಬಹುದು.
@@ -339,28 +310,24 @@ Ajji Express|ಅಜ್ಜಿ ಎಕ್ಸ್‌ಪ್ರೆಸ್
 She Stopped for Coffee|ಅಜ್ಜಿ ಕಾಫಿಗೆ ನಿಂತರು
 Tiffin Drone, Slide!|ಊಟದ ಡ್ರೋನ್, ಜಾರಿ!
 Tiffin Drones, Slide!|ಊಟದ ಡ್ರೋನ್‌ಗಳು, ಜಾರಿ!
-Ajji never gets tired. How long can you last in one Endless run? A day takes six minutes.|ಅಜ್ಜಿಗೆ ಸುಸ್ತೇ ಆಗುವುದಿಲ್ಲ. ಒಂದೇ ಓಟದಲ್ಲಿ ಎಷ್ಟು ದಿನ ಉಳಿಯಬಲ್ಲಿರಿ? ಒಂದು ದಿನ ಎಂದರೆ ಆರು ನಿಮಿಷ.
 Bengaluru, 2050. You are a robot, and you left home without your lunch box. Ajji is bringing it. You tell her that you do not eat. She does not believe a word of it.|ಬೆಂಗಳೂರು, 2050. ನೀವು ಒಂದು ರೋಬೋಟ್, ಊಟದ ಡಬ್ಬಿ ಮರೆತು ಮನೆಯಿಂದ ಹೊರಟಿದ್ದೀರಿ. ಅಜ್ಜಿ ಅದನ್ನು ತರುತ್ತಿದ್ದಾರೆ. ನಾನು ತಿನ್ನುವುದಿಲ್ಲ ಎಂದರೂ ಅವರು ನಂಬುವುದೇ ಇಲ್ಲ.
-Battery Cells keep you moving. Your battery never runs out, but when it shows Low you slow down and Ajji creeps closer. A Battery Cell always turns up within about ten seconds. Miss them for 45 seconds and she catches you.|ಬ್ಯಾಟರಿ ಸೆಲ್‌ಗಳು ನಿಮ್ಮನ್ನು ಓಡಿಸುತ್ತವೆ. ಬ್ಯಾಟರಿ ಪೂರ್ತಿ ಖಾಲಿಯಾಗುವುದಿಲ್ಲ, ಆದರೆ ಕಡಿಮೆ ಎಂದು ತೋರಿಸಿದಾಗ ನಿಮ್ಮ ವೇಗ ಇಳಿಯುತ್ತದೆ, ಅಜ್ಜಿ ಹತ್ತಿರ ಬರುತ್ತಾರೆ. ಸುಮಾರು ಹತ್ತು ಸೆಕೆಂಡಿನೊಳಗೆ ಒಂದು ಸೆಲ್ ಸಿಗುತ್ತದೆ. 45 ಸೆಕೆಂಡು ತಪ್ಪಿಸಿದರೆ ಅಜ್ಜಿ ಹಿಡಿಯುತ್ತಾರೆ.
-Ajji stays out of sight until you get into trouble: a stumble, a splash into a dig, or brushing past a cow or a dog. Then she stays close for eight seconds. Stumble in that time and you are caught. After two minutes she throws lunch boxes and sweaters and steps into your lane. Every few minutes comes a big chase: Lunch Box Rain, Washing Day or Ajji Express. Get through about twenty seconds and she stops for coffee.|ನೀವು ತೊಂದರೆಗೆ ಸಿಕ್ಕುವ ತನಕ ಅಜ್ಜಿ ಕಾಣುವುದಿಲ್ಲ: ಎಡವುವುದು, ಗುಂಡಿಗೆ ಬೀಳುವುದು, ಹಸು ಅಥವಾ ನಾಯಿಯ ತೀರಾ ಹತ್ತಿರ ಹೋಗುವುದು. ಆಮೇಲೆ ಎಂಟು ಸೆಕೆಂಡು ಹತ್ತಿರವೇ ಇರುತ್ತಾರೆ. ಆಗ ಎಡವಿದರೆ ಸಿಕ್ಕಿಬೀಳುತ್ತೀರಿ. ಎರಡು ನಿಮಿಷದ ನಂತರ ಡಬ್ಬಿ, ಸ್ವೆಟರ್ ಎಸೆಯುತ್ತಾರೆ, ನಿಮ್ಮ ಸಾಲಿಗೂ ಬರುತ್ತಾರೆ. ಕೆಲವು ನಿಮಿಷಕ್ಕೊಮ್ಮೆ ದೊಡ್ಡ ಬೆನ್ನಟ್ಟುವಿಕೆ: ಡಬ್ಬಿಗಳ ಮಳೆ, ಬಟ್ಟೆ ಒಗೆಯುವ ದಿನ ಅಥವಾ ಅಜ್ಜಿ ಎಕ್ಸ್‌ಪ್ರೆಸ್. ಸುಮಾರು ಇಪ್ಪತ್ತು ಸೆಕೆಂಡು ತಪ್ಪಿಸಿಕೊಂಡರೆ ಅಜ್ಜಿ ಕಾಫಿಗೆ ನಿಲ್ಲುತ್ತಾರೆ.
+Battery Cells keep you moving. Your battery never runs out, but when it shows Low you slow down and Ajji creeps closer. A Battery Cell always turns up within about ten seconds. Miss them for 45 seconds and she catches you.|ಬ್ಯಾಟರಿ ಸೆಲ್‌ಗಳು ನಿಮ್ಮನ್ನು ಓಡಿಸುತ್ತವೆ. ಬ್ಯಾಟರಿ ಪೂರ್ತಿ ಖಾಲಿಯಾಗುವುದಿಲ್ಲ, ಆದರೆ ಕಡಿಮೆ ಎಂದು ತೋರಿಸಿದಾಗ ನಿಮ್ಮ ವೇಗ ಇಳಿಯುತ್ತದೆ, ಅಜ್ಜಿ ಹತ್ತಿರ ಬರುತ್ತಾರೆ. ಸುಮಾರು ಹತ್ತು ಸೆಕೆಂಡಿನೊಳಗೆ ಒಂದು ಸೆಲ್ ಸಿಗುತ್ತದೆ. 45 ಸೆಕೆಂಡ್ ತಪ್ಪಿಸಿದರೆ ಅಜ್ಜಿ ಹಿಡಿಯುತ್ತಾರೆ.
+Ajji stays out of sight until you get into trouble: a stumble, a splash into a dig, or brushing past a cow or a dog. Then she stays close for eight seconds. Stumble in that time and you are caught. After two minutes she throws lunch boxes and sweaters and steps into your lane. Every few minutes comes a big chase: Lunch Box Rain, Washing Day or Ajji Express. Get through about twenty seconds and she stops for coffee.|ನೀವು ತೊಂದರೆಗೆ ಸಿಕ್ಕುವ ತನಕ ಅಜ್ಜಿ ಕಾಣುವುದಿಲ್ಲ: ಎಡವುವುದು, ಗುಂಡಿಗೆ ಬೀಳುವುದು, ಹಸು ಅಥವಾ ನಾಯಿಯ ತೀರಾ ಹತ್ತಿರ ಹೋಗುವುದು. ಆಮೇಲೆ ಎಂಟು ಸೆಕೆಂಡ್ ಹತ್ತಿರವೇ ಇರುತ್ತಾರೆ. ಆಗ ಎಡವಿದರೆ ಸಿಕ್ಕಿಬೀಳುತ್ತೀರಿ. ಎರಡು ನಿಮಿಷದ ನಂತರ ಡಬ್ಬಿ, ಸ್ವೆಟರ್ ಎಸೆಯುತ್ತಾರೆ, ನಿಮ್ಮ ಸಾಲಿಗೂ ಬರುತ್ತಾರೆ. ಕೆಲವು ನಿಮಿಷಕ್ಕೊಮ್ಮೆ ದೊಡ್ಡ ಬೆನ್ನಟ್ಟುವಿಕೆ: ಡಬ್ಬಿಗಳ ಮಳೆ, ಬಟ್ಟೆ ಒಗೆಯುವ ದಿನ ಅಥವಾ ಅಜ್ಜಿ ಎಕ್ಸ್‌ಪ್ರೆಸ್. ಸುಮಾರು ಇಪ್ಪತ್ತು ಸೆಕೆಂಡ್ ತಪ್ಪಿಸಿಕೊಂಡರೆ ಅಜ್ಜಿ ಕಾಫಿಗೆ ನಿಲ್ಲುತ್ತಾರೆ.
 Once you have reached a place, a ticket lets you start there. The Workshop makes your power-ups stronger.|ಒಮ್ಮೆ ತಲುಪಿದ ಜಾಗದಿಂದ ಟಿಕೆಟ್ ಕೊಂಡು ಶುರು ಮಾಡಬಹುದು. ಕಾರ್ಯಾಗಾರದಲ್ಲಿ ಶಕ್ತಿಗಳನ್ನು ಬಲಪಡಿಸಿ.
-Junctions lead only to real neighbours, and Namma Metro follows its real lines. Start in Bengaluru, or on the highway just outside it to run through the whole state. Every new place outside Bengaluru stamps your passport.|ಕೂಡು ರಸ್ತೆಗಳು ನಿಜವಾದ ಅಕ್ಕಪಕ್ಕದ ಜಾಗಗಳಿಗೆ ಮಾತ್ರ ಹೋಗುತ್ತವೆ, ನಮ್ಮ ಮೆಟ್ರೋ ನಿಜವಾದ ಮಾರ್ಗದಲ್ಲೇ ಓಡುತ್ತದೆ. ಬೆಂಗಳೂರಿನಿಂದ ಶುರು ಮಾಡಿ, ಅಥವಾ ಹೊರಗಿನ ಹೆದ್ದಾರಿಯಿಂದ ಶುರು ಮಾಡಿ ಇಡೀ ರಾಜ್ಯ ಓಡಿ. ಬೆಂಗಳೂರಿನ ಹೊರಗಿನ ಪ್ರತಿ ಹೊಸ ಜಾಗ ನಿಮ್ಮ ಪಾಸ್‌ಪೋರ್ಟ್‌ಗೆ ಮುದ್ರೆ ಹಾಕುತ್ತದೆ.
-Green Line: stairs at Majestic and KR Market lead down to the underground metro. Slide down the handrail, run along the platforms and train roofs, and follow your own lamp when the power goes.|ಹಸಿರು ಮಾರ್ಗ: ಮೆಜೆಸ್ಟಿಕ್ ಮತ್ತು ಕೆ.ಆರ್. ಮಾರುಕಟ್ಟೆಯ ಮೆಟ್ಟಿಲುಗಳು ಸುರಂಗ ಮೆಟ್ರೋಗೆ ಕರೆದೊಯ್ಯುತ್ತವೆ. ಕೈಪಿಡಿ ಕಂಬಿಯ ಮೇಲೆ ಜಾರಿ, ಪ್ಲಾಟ್‌ಫಾರ್ಮ್ ಮತ್ತು ರೈಲಿನ ಮೇಲೆ ಓಡಿ, ಕರೆಂಟ್ ಹೋದರೆ ನಿಮ್ಮದೇ ದೀಪ ಹಿಡಿದು ಸಾಗಿ.
-If Ajji catches you, you can pay to keep running from the same spot. In Bengaluru that takes a quarter of your Metro Tokens, and half the second time. Outside Bengaluru it takes 100 Gold Coins, then 250. The third time, the run is over. You can also stop any time with Quit in the pause menu. Your score and coins are kept.|ಅಜ್ಜಿ ಹಿಡಿದರೆ, ಹಣ ಕೊಟ್ಟು ಅಲ್ಲಿಂದಲೇ ಮುಂದುವರಿಸಬಹುದು. ಬೆಂಗಳೂರಿನಲ್ಲಿ ಮೆಟ್ರೋ ಟೋಕನ್‌ಗಳ ಕಾಲು ಭಾಗ, ಎರಡನೇ ಬಾರಿ ಅರ್ಧ. ಬೆಂಗಳೂರಿನ ಹೊರಗೆ 100 ಚಿನ್ನದ ನಾಣ್ಯ, ಆಮೇಲೆ 250. ಮೂರನೇ ಬಾರಿ ಓಟ ಮುಗಿಯುತ್ತದೆ. ವಿರಾಮದ ಪುಟದಲ್ಲಿ ಯಾವಾಗ ಬೇಕಾದರೂ ನಿಲ್ಲಿಸಬಹುದು. ನಿಮ್ಮ ಅಂಕ ಮತ್ತು ನಾಣ್ಯ ಉಳಿಯುತ್ತವೆ.
+Green Line: stairs at Majestic and KR Market lead down to the underground metro. Slide down the handrail, run along the platforms and train roofs, and follow your own lamp when the power goes.|ಹಸಿರು ಮಾರ್ಗ: ಮೆಜೆಸ್ಟಿಕ್ ಮತ್ತು ಕೆ.ಆರ್. ಮಾರುಕಟ್ಟೆಯ ಮೆಟ್ಟಿಲುಗಳು ಸುರಂಗ ಮೆಟ್ರೋಗೆ ಕರೆದೊಯ್ಯುತ್ತವೆ. ಮೆಟ್ಟಿಲಿನ ಕಂಬಿಯ ಮೇಲೆ ಜಾರಿ, ಪ್ಲಾಟ್‌ಫಾರ್ಮ್ ಮತ್ತು ರೈಲಿನ ಮೇಲೆ ಓಡಿ, ಕರೆಂಟ್ ಹೋದರೆ ನಿಮ್ಮದೇ ದೀಪ ಹಿಡಿದು ಸಾಗಿ.
+If Ajji catches you, you can pay to keep running from the same spot. In Bengaluru that takes a quarter of your Metro Tokens, and half the second time. Outside Bengaluru it takes 100 Gold Coins, then 250. The third time, the run is over. You can also stop any time with Quit in the pause menu. Your score and coins are kept.|ಅಜ್ಜಿ ಹಿಡಿದರೆ, ಟೋಕನ್ ಅಥವಾ ನಾಣ್ಯ ಕೊಟ್ಟು ಅಲ್ಲಿಂದಲೇ ಮುಂದುವರಿಸಬಹುದು. ಬೆಂಗಳೂರಿನಲ್ಲಿ ಮೆಟ್ರೋ ಟೋಕನ್‌ಗಳ ಕಾಲು ಭಾಗ, ಎರಡನೇ ಬಾರಿ ಅರ್ಧ. ಬೆಂಗಳೂರಿನ ಹೊರಗೆ 100 ಚಿನ್ನದ ನಾಣ್ಯ, ಆಮೇಲೆ 250. ಮೂರನೇ ಬಾರಿ ಓಟ ಮುಗಿಯುತ್ತದೆ. ವಿರಾಮದ ಪುಟದಲ್ಲಿ ಯಾವಾಗ ಬೇಕಾದರೂ ನಿಲ್ಲಿಸಬಹುದು. ನಿಮ್ಮ ಅಂಕ ಮತ್ತು ನಾಣ್ಯ ಉಳಿಯುತ್ತವೆ.
 Not Hungry, Ajji|ಹಸಿವಿಲ್ಲ, ಅಜ್ಜಿ
 Get through one of Ajji's big chases|ಅಜ್ಜಿಯ ಒಂದು ದೊಡ್ಡ ಬೆನ್ನಟ್ಟುವಿಕೆಯಿಂದ ತಪ್ಪಿಸಿಕೊಳ್ಳಿ
 Thindi|ತಿಂಡಿ
-A big, happy digging machine is eating the road. Run, and call everyone on the footpath to run with you. She never breaks a red light.|ಒಂದು ದೊಡ್ಡ, ಖುಷಿಯ ಅಗೆಯುವ ಯಂತ್ರ ರಸ್ತೆ ತಿನ್ನುತ್ತಿದೆ. ಓಡಿ, ಫುಟ್‌ಪಾತ್‌ನಲ್ಲಿರುವ ಎಲ್ಲರನ್ನೂ ಜೊತೆಗೆ ಕರೆಯಿರಿ. ಅವಳು ಕೆಂಪು ದೀಪವನ್ನು ಯಾವತ್ತೂ ದಾಟಲ್ಲ.
-run with the crowd|ಜನರ ಜೊತೆ ಓಡಿ
 Play as Ajji|ಅಜ್ಜಿಯಾಗಿ ಆಡಿ
 The lunch box is hot, and the robot is running away. Catch up before the food goes cold.|ಡಬ್ಬಿ ಬಿಸಿಯಾಗಿದೆ, ರೋಬೋಟ್ ಓಡಿ ಹೋಗುತ್ತಿದೆ. ಊಟ ತಣ್ಣಗಾಗುವ ಮೊದಲು ಹಿಡಿಯಿರಿ.
 Side by side on one keyboard. Race, or let one player be Ajji.|ಒಂದೇ ಕೀಬೋರ್ಡ್‌ನಲ್ಲಿ ಅಕ್ಕಪಕ್ಕ. ಓಟದ ಪಂದ್ಯ ಆಡಿ, ಅಥವಾ ಒಬ್ಬರು ಅಜ್ಜಿಯಾಗಿ.
 Runner Against Ajji|ಅಜ್ಜಿ ವಿರುದ್ಧ ಓಟ
-lunch #, after Kavya|ಊಟ #, ಕಾವ್ಯಾ ಹಿಂದೆ
+lunch #, after Kavya|ಊಟ #, ಕಾವ್ಯ ಹಿಂದೆ
 lunch #, after Kiran|ಊಟ #, ಕಿರಣ್ ಹಿಂದೆ
 lunch #, after Buguri|ಊಟ #, ಬುಗುರಿ ಹಿಂದೆ
 lunch #, after Bhadra|ಊಟ #, ಭದ್ರ ಹಿಂದೆ
-# served|# ಊಟ ಬಡಿಸಿದೆ
+# served|# ಊಟ ಬಡಿಸಿದ್ದೀರಿ
 Lunch|ಊಟ
 Lunch #|ಊಟ #
 Steer and jump as usual. Press E or Shift to throw a laddu, straight ahead in your lane. A hit slows the robot down. Ajji ducks under low things by herself.|ಎಂದಿನಂತೆ ತಿರುಗಿ, ಹಾರಿ. ಲಾಡು ಎಸೆಯಲು E ಅಥವಾ Shift ಒತ್ತಿ, ಅದು ನಿಮ್ಮ ಸಾಲಿನಲ್ಲೇ ನೇರ ಹೋಗುತ್ತದೆ. ತಗುಲಿದರೆ ರೋಬೋಟ್ ನಿಧಾನವಾಗುತ್ತದೆ. ತಗ್ಗಿನ ವಸ್ತುಗಳ ಕೆಳಗೆ ಅಜ್ಜಿ ತಾನೇ ಬಗ್ಗುತ್ತಾರೆ.
@@ -370,7 +337,7 @@ Lunch Is Served!|ಊಟ ಬಡಿಸಾಯ್ತು!
 Lunch Went Cold|ಊಟ ತಣ್ಣಗಾಯ್ತು
 Lunch # in #, one direct hit. You earned # coins.|ಊಟ #, # ಸಮಯದಲ್ಲಿ, ಒಂದು ನೇರ ಹೊಡೆತ. # ನಾಣ್ಯ ಸಿಕ್ಕಿತು.
 Lunch # in #, # direct hits. You earned # coins.|ಊಟ #, # ಸಮಯದಲ್ಲಿ, # ನೇರ ಹೊಡೆತ. # ನಾಣ್ಯ ಸಿಕ್ಕಿತು.
-Lunch # got away. Throw laddus and follow every turn.|ಊಟ # ತಪ್ಪಿಸಿಕೊಂಡಿತು. ಲಾಡು ಎಸೆಯಿರಿ, ಪ್ರತಿ ತಿರುವಿನಲ್ಲೂ ಹಿಂಬಾಲಿಸಿ.
+Lunch # got away. Throw laddus and follow every turn.|ಊಟ #: ರೋಬೋಟ್ ತಪ್ಪಿಸಿಕೊಂಡಿತು. ಲಾಡು ಎಸೆಯಿರಿ, ಪ್ರತಿ ತಿರುವಿನಲ್ಲೂ ಹಿಂಬಾಲಿಸಿ.
 Next Lunch|ಮುಂದಿನ ಊಟ
 You Made It!|ತಲುಪಿದಿರಿ!
 You Made It|ತಲುಪಿದಿರಿ
@@ -382,95 +349,29 @@ Coffee! Faster Now|ಕಾಫಿ! ಈಗ ಇನ್ನೂ ಜೋರು
 It Went Left|ಎಡಕ್ಕೆ ಹೋಯ್ತು
 It Went Right|ಬಲಕ್ಕೆ ಹೋಯ್ತು
 Right on Time|ಸರಿಯಾದ ಸಮಯಕ್ಕೆ
-Metro Dug|ಅಗೆದ ಮೆಟ್ರೋ
-Stations Opened|ತೆರೆದ ನಿಲ್ದಾಣಗಳು
 # m to go for|ಇನ್ನೂ # ಮೀ
-Biggest Crowd|ಅತಿ ದೊಡ್ಡ ಗುಂಪು
 Crowd|ಜನ
-Thindi is waiting|ತಿಂಡಿ ಕಾಯುತ್ತಿದೆ
 Thindi, # m behind|ತಿಂಡಿ, # ಮೀ ಹಿಂದೆ
 Snack Time!|ತಿಂಡಿ ಟೈಮ್!
-New Game: Thindi|ಹೊಸ ಆಟ: ತಿಂಡಿ
 Red Light!|ಕೆಂಪು ದೀಪ!
-Green Light!|ಹಸಿರು ದೀಪ!
 She Took a Shortcut!|ಶಾರ್ಟ್‌ಕಟ್ ತಗೊಂಡಳು!
-# People!|# ಜನ!
-Bigger Crowd|ದೊಡ್ಡ ಗುಂಪು
-# Went for Coffee|# ಜನ ಕಾಫಿಗೆ ಹೋದರು
-# Sat Down|# ಜನ ಕೂತುಬಿಟ್ಟರು
-# Took an Auto|# ಜನ ಆಟೋ ಹತ್ತಿದರು
-# Went for Dosas|# ಜನ ದೋಸೆಗೆ ಹೋದರು
-Call Them to Run|ಜೊತೆಗೆ ಕರೆಯಿರಿ
-Go near the footpath and people join you|ಫುಟ್‌ಪಾತ್ ಹತ್ತಿರ ಹೋದರೆ ಜನ ಸೇರುತ್ತಾರೆ
 Red Light|ಕೆಂಪು ದೀಪ
-She always stops, so breathe|ಅವಳು ನಿಲ್ಲುತ್ತಾಳೆ, ಉಸಿರಾಡಿ
 Broken Road|ಒಡೆದ ರಸ್ತೆ
 Take the clear lane|ಖಾಲಿ ಸಾಲು ಹಿಡಿಯಿರಿ
 Play as Ajji: now you carry the lunch box. The robot runs ahead of you, so follow every turn and throw laddus to slow it down.|ಅಜ್ಜಿಯಾಗಿ ಆಡಿ: ಈಗ ಡಬ್ಬಿ ನಿಮ್ಮ ಕೈಯಲ್ಲಿ. ರೋಬೋಟ್ ಮುಂದೆ ಓಡುತ್ತದೆ, ಪ್ರತಿ ತಿರುವಿನಲ್ಲೂ ಹಿಂಬಾಲಿಸಿ, ನಿಧಾನ ಮಾಡಲು ಲಾಡು ಎಸೆಯಿರಿ.
-Thindi: a digging machine is eating the road behind you. Run near the footpath and people join you. A bigger crowd makes every metre worth more. A crash costs half of the crowd, and with fewer than ten people a crash ends the run. She stops at every red light, so breathe there. Sometimes she comes up in front of you and dives again, so take the clear lane.|ತಿಂಡಿ: ಅಗೆಯುವ ಯಂತ್ರ ನಿಮ್ಮ ಹಿಂದೆ ರಸ್ತೆ ತಿನ್ನುತ್ತಿದೆ. ಫುಟ್‌ಪಾತ್ ಹತ್ತಿರ ಓಡಿದರೆ ಜನ ಸೇರುತ್ತಾರೆ. ಗುಂಪು ದೊಡ್ಡದಾದಷ್ಟೂ ಪ್ರತಿ ಮೀಟರ್‌ಗೆ ಹೆಚ್ಚು ಅಂಕ. ಒಂದು ಡಿಕ್ಕಿಗೆ ಅರ್ಧ ಗುಂಪು ಹೋಗುತ್ತದೆ, ಹತ್ತಕ್ಕಿಂತ ಕಡಿಮೆ ಜನರಿದ್ದರೆ ಡಿಕ್ಕಿ ಹೊಡೆದಾಗ ಓಟ ಮುಗಿಯುತ್ತದೆ. ಅವಳು ಪ್ರತಿ ಕೆಂಪು ದೀಪಕ್ಕೂ ನಿಲ್ಲುತ್ತಾಳೆ, ಅಲ್ಲಿ ಉಸಿರಾಡಿ. ಕೆಲವೊಮ್ಮೆ ಮುಂದೆ ಎದ್ದು ಮತ್ತೆ ಮುಳುಗುತ್ತಾಳೆ, ಆಗ ಖಾಲಿ ಸಾಲು ಹಿಡಿಯಿರಿ.
-All the metres you run from Thindi are added together. Every 1,500 m her tunnel becomes a new metro station, and you get 100 coins.|ತಿಂಡಿಯಿಂದ ಓಡಿದ ಎಲ್ಲಾ ಮೀಟರ್ ಸೇರಿಸಲಾಗುತ್ತದೆ. ಪ್ರತಿ 1,500 ಮೀಟರ್‌ಗೆ ಅವಳ ಸುರಂಗ ಹೊಸ ಮೆಟ್ರೋ ನಿಲ್ದಾಣವಾಗುತ್ತದೆ, ನಿಮಗೆ 100 ನಾಣ್ಯ ಸಿಗುತ್ತದೆ.
-Road Trip: pick one place or plan several stops, and reach the end before time runs out. The bar at the top shows the towns still to come. Arrive late and Ajji is right behind you, for half the reward. Turn the timer off for a calm run at half the reward.|ಪ್ರವಾಸ: ಒಂದು ಜಾಗ ಆರಿಸಿ ಅಥವಾ ಹಲವು ನಿಲ್ದಾಣ ಯೋಜಿಸಿ, ಸಮಯ ಮುಗಿಯುವ ಮೊದಲು ತಲುಪಿ. ಮೇಲಿನ ಪಟ್ಟಿಯಲ್ಲಿ ಮುಂದಿನ ಊರುಗಳು ಕಾಣುತ್ತವೆ. ತಡವಾದರೆ ಅಜ್ಜಿ ಹಿಂದೆಯೇ ಇರುತ್ತಾರೆ, ಬಹುಮಾನ ಅರ್ಧ. ಆರಾಮದ ಓಟಕ್ಕೆ ಸಮಯ ನಿಲ್ಲಿಸಿ, ಬಹುಮಾನ ಅರ್ಧ.
+Road Trip: pick one place or plan several stops, and reach the end before time runs out. The bar at the top shows the towns still to come. Arrive late and Ajji is right behind you, for half the reward. Turn the timer off for a calm run at half the reward.|ಪ್ರವಾಸ: ಒಂದು ಜಾಗ ಆರಿಸಿ ಅಥವಾ ಹಲವು ನಿಲ್ದಾಣ ಯೋಜಿಸಿ, ಸಮಯ ಮುಗಿಯುವ ಮೊದಲು ತಲುಪಿ. ಮೇಲಿನ ಪಟ್ಟಿಯಲ್ಲಿ ಮುಂದಿನ ಊರುಗಳು ಕಾಣುತ್ತವೆ. ತಡವಾದರೆ ಅಜ್ಜಿ ಹಿಂದೆಯೇ ಇರುತ್ತಾರೆ, ಬಹುಮಾನ ಅರ್ಧ. ಆರಾಮದ ಓಟಕ್ಕೆ ಟೈಮರ್ ಆಫ್ ಮಾಡಿ, ಬಹುಮಾನ ಅರ್ಧ.
 Race a Friend: run a road, then send it as a link. Your friend runs the same road against your ghost.|ಗೆಳೆಯರ ಜೊತೆ ಓಟ: ಒಂದು ರಸ್ತೆ ಓಡಿ, ಅದನ್ನು ಲಿಂಕ್ ಆಗಿ ಕಳಿಸಿ. ನಿಮ್ಮ ಗೆಳೆಯರು ಅದೇ ರಸ್ತೆಯಲ್ಲಿ ನಿಮ್ಮ ನೆರಳಿನ ವಿರುದ್ಧ ಓಡುತ್ತಾರೆ.
 Arrive in time for the full reward, then run back home for double. When time is up, Ajji is right behind you and the reward is halved.|ಸಮಯಕ್ಕೆ ತಲುಪಿದರೆ ಪೂರ್ತಿ ಬಹುಮಾನ, ಮನೆಗೆ ವಾಪಸ್ ಓಡಿದರೆ ಎರಡು ಪಟ್ಟು. ಸಮಯ ಮುಗಿದರೆ ಅಜ್ಜಿ ಹಿಂದೆಯೇ, ಬಹುಮಾನ ಅರ್ಧ.
 A new story, Oota Aayta: you left home without your lunch box, and Ajji is running after you with it. You can also play as Ajji.|ಹೊಸ ಕಥೆ, ಊಟ ಆಯ್ತಾ: ಡಬ್ಬಿ ಮರೆತು ಮನೆಯಿಂದ ಹೊರಟಿರಿ, ಅಜ್ಜಿ ಅದನ್ನು ಹಿಡಿದು ಹಿಂದೆ ಓಡುತ್ತಿದ್ದಾರೆ. ಅಜ್ಜಿಯಾಗಿಯೂ ಆಡಬಹುದು.
 A new game, Thindi: a huge, happy digging machine is eating the road. Call people to run with you, and breathe at the red lights.|ಹೊಸ ಆಟ, ತಿಂಡಿ: ಒಂದು ದೊಡ್ಡ, ಖುಷಿಯ ಅಗೆಯುವ ಯಂತ್ರ ರಸ್ತೆ ತಿನ್ನುತ್ತಿದೆ. ಜನರನ್ನು ಜೊತೆಗೆ ಕರೆಯಿರಿ, ಕೆಂಪು ದೀಪದಲ್ಲಿ ಉಸಿರಾಡಿ.
-The menu is shorter. Oota Aayta stays in Bengaluru and Road Trip has all of Karnataka. The Four Digits, Today, Rescue and Two Minutes are gone. Your coins, outfits, scores and badges are safe, and paint bought for Dabba is paid back.|ಮೆನು ಚಿಕ್ಕದಾಗಿದೆ. ‘ಊಟ ಆಯ್ತಾ?’ ಬೆಂಗಳೂರಿನಲ್ಲಿ, ಇಡೀ ಕರ್ನಾಟಕ ಪ್ರವಾಸದಲ್ಲಿ. ನಾಲ್ಕು ಅಂಕಿ, ಇಂದು, ರಕ್ಷಣೆ ಮತ್ತು ಎರಡು ನಿಮಿಷ ಈಗಿಲ್ಲ. ನಿಮ್ಮ ನಾಣ್ಯ, ಉಡುಪು, ಅಂಕ ಮತ್ತು ಬ್ಯಾಡ್ಜ್‌ಗಳು ಹಾಗೇ ಇವೆ, ಡಬ್ಬಾಗೆ ಕೊಂಡ ಬಣ್ಣದ ಹಣ ವಾಪಸ್ ಬಂದಿದೆ.
 The gift on the home page and the three daily tasks are now together under Daily Gift.|ಮುಖಪುಟದ ಉಡುಗೊರೆ ಮತ್ತು ದಿನದ ಮೂರು ಕೆಲಸಗಳು ಈಗ ದಿನದ ಉಡುಗೊರೆಯಲ್ಲಿ ಒಟ್ಟಿಗೆ ಇವೆ.
-Malleshwaram Station|ಮಲ್ಲೇಶ್ವರಂ ನಿಲ್ದಾಣ
-Malleshwaram Station is open! You earned # coins.|ಮಲ್ಲೇಶ್ವರಂ ನಿಲ್ದಾಣ ತೆರೆಯಿತು! # ನಾಣ್ಯ ಸಿಕ್ಕಿತು.
-# m of digging to go for Malleshwaram Station.|ಮಲ್ಲೇಶ್ವರಂ ನಿಲ್ದಾಣಕ್ಕೆ ಇನ್ನೂ # ಮೀ ಅಗೆಯಬೇಕು.
-Koramangala Station|ಕೋರಮಂಗಲ ನಿಲ್ದಾಣ
-Koramangala Station is open! You earned # coins.|ಕೋರಮಂಗಲ ನಿಲ್ದಾಣ ತೆರೆಯಿತು! # ನಾಣ್ಯ ಸಿಕ್ಕಿತು.
-# m of digging to go for Koramangala Station.|ಕೋರಮಂಗಲ ನಿಲ್ದಾಣಕ್ಕೆ ಇನ್ನೂ # ಮೀ ಅಗೆಯಬೇಕು.
-Indiranagar Station|ಇಂದಿರಾನಗರ ನಿಲ್ದಾಣ
-Indiranagar Station is open! You earned # coins.|ಇಂದಿರಾನಗರ ನಿಲ್ದಾಣ ತೆರೆಯಿತು! # ನಾಣ್ಯ ಸಿಕ್ಕಿತು.
-# m of digging to go for Indiranagar Station.|ಇಂದಿರಾನಗರ ನಿಲ್ದಾಣಕ್ಕೆ ಇನ್ನೂ # ಮೀ ಅಗೆಯಬೇಕು.
-Banashankari Station|ಬನಶಂಕರಿ ನಿಲ್ದಾಣ
-Banashankari Station is open! You earned # coins.|ಬನಶಂಕರಿ ನಿಲ್ದಾಣ ತೆರೆಯಿತು! # ನಾಣ್ಯ ಸಿಕ್ಕಿತು.
-# m of digging to go for Banashankari Station.|ಬನಶಂಕರಿ ನಿಲ್ದಾಣಕ್ಕೆ ಇನ್ನೂ # ಮೀ ಅಗೆಯಬೇಕು.
-Hebbal Station|ಹೆಬ್ಬಾಳ ನಿಲ್ದಾಣ
-Hebbal Station is open! You earned # coins.|ಹೆಬ್ಬಾಳ ನಿಲ್ದಾಣ ತೆರೆಯಿತು! # ನಾಣ್ಯ ಸಿಕ್ಕಿತು.
-# m of digging to go for Hebbal Station.|ಹೆಬ್ಬಾಳ ನಿಲ್ದಾಣಕ್ಕೆ ಇನ್ನೂ # ಮೀ ಅಗೆಯಬೇಕು.
-Ulsoor Station|ಹಲಸೂರು ನಿಲ್ದಾಣ
-Ulsoor Station is open! You earned # coins.|ಹಲಸೂರು ನಿಲ್ದಾಣ ತೆರೆಯಿತು! # ನಾಣ್ಯ ಸಿಕ್ಕಿತು.
-# m of digging to go for Ulsoor Station.|ಹಲಸೂರು ನಿಲ್ದಾಣಕ್ಕೆ ಇನ್ನೂ # ಮೀ ಅಗೆಯಬೇಕು.
-Basavanagudi Station|ಬಸವನಗುಡಿ ನಿಲ್ದಾಣ
-Basavanagudi Station is open! You earned # coins.|ಬಸವನಗುಡಿ ನಿಲ್ದಾಣ ತೆರೆಯಿತು! # ನಾಣ್ಯ ಸಿಕ್ಕಿತು.
-# m of digging to go for Basavanagudi Station.|ಬಸವನಗುಡಿ ನಿಲ್ದಾಣಕ್ಕೆ ಇನ್ನೂ # ಮೀ ಅಗೆಯಬೇಕು.
-HSR Layout Station|ಎಚ್‌ಎಸ್‌ಆರ್ ಬಡಾವಣೆ ನಿಲ್ದಾಣ
-HSR Layout Station is open! You earned # coins.|ಎಚ್‌ಎಸ್‌ಆರ್ ಬಡಾವಣೆ ನಿಲ್ದಾಣ ತೆರೆಯಿತು! # ನಾಣ್ಯ ಸಿಕ್ಕಿತು.
-# m of digging to go for HSR Layout Station.|ಎಚ್‌ಎಸ್‌ಆರ್ ಬಡಾವಣೆ ನಿಲ್ದಾಣಕ್ಕೆ ಇನ್ನೂ # ಮೀ ಅಗೆಯಬೇಕು.
-Yelahanka Station|ಯಲಹಂಕ ನಿಲ್ದಾಣ
-Yelahanka Station is open! You earned # coins.|ಯಲಹಂಕ ನಿಲ್ದಾಣ ತೆರೆಯಿತು! # ನಾಣ್ಯ ಸಿಕ್ಕಿತು.
-# m of digging to go for Yelahanka Station.|ಯಲಹಂಕ ನಿಲ್ದಾಣಕ್ಕೆ ಇನ್ನೂ # ಮೀ ಅಗೆಯಬೇಕು.
-Jayanagar Station|ಜಯನಗರ ನಿಲ್ದಾಣ
-Jayanagar Station is open! You earned # coins.|ಜಯನಗರ ನಿಲ್ದಾಣ ತೆರೆಯಿತು! # ನಾಣ್ಯ ಸಿಕ್ಕಿತು.
-# m of digging to go for Jayanagar Station.|ಜಯನಗರ ನಿಲ್ದಾಣಕ್ಕೆ ಇನ್ನೂ # ಮೀ ಅಗೆಯಬೇಕು.
-Whitefield Station|ವೈಟ್‌ಫೀಲ್ಡ್ ನಿಲ್ದಾಣ
-Whitefield Station is open! You earned # coins.|ವೈಟ್‌ಫೀಲ್ಡ್ ನಿಲ್ದಾಣ ತೆರೆಯಿತು! # ನಾಣ್ಯ ಸಿಕ್ಕಿತು.
-# m of digging to go for Whitefield Station.|ವೈಟ್‌ಫೀಲ್ಡ್ ನಿಲ್ದಾಣಕ್ಕೆ ಇನ್ನೂ # ಮೀ ಅಗೆಯಬೇಕು.
-Sarjapur Station|ಸರ್ಜಾಪುರ ನಿಲ್ದಾಣ
-Sarjapur Station is open! You earned # coins.|ಸರ್ಜಾಪುರ ನಿಲ್ದಾಣ ತೆರೆಯಿತು! # ನಾಣ್ಯ ಸಿಕ್ಕಿತು.
-# m of digging to go for Sarjapur Station.|ಸರ್ಜಾಪುರ ನಿಲ್ದಾಣಕ್ಕೆ ಇನ್ನೂ # ಮೀ ಅಗೆಯಬೇಕು.
-Kengeri Station|ಕೆಂಗೇರಿ ನಿಲ್ದಾಣ
-Kengeri Station is open! You earned # coins.|ಕೆಂಗೇರಿ ನಿಲ್ದಾಣ ತೆರೆಯಿತು! # ನಾಣ್ಯ ಸಿಕ್ಕಿತು.
-# m of digging to go for Kengeri Station.|ಕೆಂಗೇರಿ ನಿಲ್ದಾಣಕ್ಕೆ ಇನ್ನೂ # ಮೀ ಅಗೆಯಬೇಕು.
-Frazer Town Station|ಫ್ರೇಜರ್ ಟೌನ್ ನಿಲ್ದಾಣ
-Frazer Town Station is open! You earned # coins.|ಫ್ರೇಜರ್ ಟೌನ್ ನಿಲ್ದಾಣ ತೆರೆಯಿತು! # ನಾಣ್ಯ ಸಿಕ್ಕಿತು.
-# m of digging to go for Frazer Town Station.|ಫ್ರೇಜರ್ ಟೌನ್ ನಿಲ್ದಾಣಕ್ಕೆ ಇನ್ನೂ # ಮೀ ಅಗೆಯಬೇಕು.
-Vijayanagar Station|ವಿಜಯನಗರ ನಿಲ್ದಾಣ
-Vijayanagar Station is open! You earned # coins.|ವಿಜಯನಗರ ನಿಲ್ದಾಣ ತೆರೆಯಿತು! # ನಾಣ್ಯ ಸಿಕ್ಕಿತು.
-# m of digging to go for Vijayanagar Station.|ವಿಜಯನಗರ ನಿಲ್ದಾಣಕ್ಕೆ ಇನ್ನೂ # ಮೀ ಅಗೆಯಬೇಕು.
 Station #|ನಿಲ್ದಾಣ #
-Station # is open! You earned # coins.|ನಿಲ್ದಾಣ # ತೆರೆಯಿತು! # ನಾಣ್ಯ ಸಿಕ್ಕಿತು.
-# m of digging to go for Station #.|ನಿಲ್ದಾಣ #ಕ್ಕೆ ಇನ್ನೂ # ಮೀ ಅಗೆಯಬೇಕು.
 Day Challenge: last one day, then three, then seven, in one Oota Aayta run. You will find it under Missions.|ದಿನದ ಸವಾಲು: ಒಂದೇ ‘ಊಟ ಆಯ್ತಾ?’ ಓಟದಲ್ಲಿ ಮೊದಲು ಒಂದು ದಿನ, ಆಮೇಲೆ ಮೂರು, ನಂತರ ಏಳು ದಿನ ಉಳಿಯಿರಿ. ಇದು ‘ಗುರಿಗಳು’ ಪರದೆಯಲ್ಲಿದೆ.
 Ajji never gets tired. How long can you last in one Oota Aayta run? A day takes six minutes.|ಅಜ್ಜಿಗೆ ಸುಸ್ತೇ ಆಗುವುದಿಲ್ಲ. ಒಂದೇ ಓಟದಲ್ಲಿ ಎಷ್ಟು ದಿನ ಉಳಿಯಬಲ್ಲಿರಿ? ಒಂದು ದಿನ ಎಂದರೆ ಆರು ನಿಮಿಷ.
 Junctions lead only to real neighbours, and Namma Metro follows its real lines. Oota Aayta stays in Bengaluru. Road Trip takes you across Karnataka, and every new place there stamps your passport.|ಕೂಡು ರಸ್ತೆಗಳು ನಿಜವಾದ ಅಕ್ಕಪಕ್ಕದ ಜಾಗಗಳಿಗೆ ಮಾತ್ರ ಹೋಗುತ್ತವೆ, ನಮ್ಮ ಮೆಟ್ರೋ ನಿಜವಾದ ಮಾರ್ಗದಲ್ಲೇ ಓಡುತ್ತದೆ. ‘ಊಟ ಆಯ್ತಾ?’ ಬೆಂಗಳೂರಿನಲ್ಲೇ ಇರುತ್ತದೆ. ಪ್ರವಾಸ ನಿಮ್ಮನ್ನು ಕರ್ನಾಟಕ ಸುತ್ತಿಸುತ್ತದೆ, ಅಲ್ಲಿನ ಪ್ರತಿ ಹೊಸ ಜಾಗ ಪಾಸ್‌ಪೋರ್ಟ್‌ಗೆ ಮುದ್ರೆ ಹಾಕುತ್ತದೆ.
 Reach any far city or the coast on a Road Trip|ಪ್ರವಾಸದಲ್ಲಿ ದೂರದ ಯಾವುದಾದರೂ ಊರು ಅಥವಾ ಕರಾವಳಿ ತಲುಪಿ
 Take a Road Trip There|ಅಲ್ಲಿಗೆ ಪ್ರವಾಸ ಹೋಗಿ
-
-Run From Ajji|ಅಜ್ಜಿಯಿಂದ ಓಡಿ
+Run From Ajji|ಅಜ್ಜಿಯಿಂದ ತಪ್ಪಿಸಿಕೊಳ್ಳಿ
 Food Street|ತಿಂಡಿ ಬೀದಿ
 People call it Thindi Beedi, the street of snacks. In winter it holds a fair with only one star: the avarekalu bean.|ಜನ ಇದನ್ನು ತಿಂಡಿ ಬೀದಿ ಎನ್ನುತ್ತಾರೆ. ಚಳಿಗಾಲದಲ್ಲಿ ಇಲ್ಲಿ ನಡೆಯುವ ಮೇಳಕ್ಕೆ ಒಂದೇ ತಾರೆ: ಅವರೆಕಾಳು.
 It was built in 1927 and opened in 1933. The shops of Commercial Street and the buses of Shivajinagar are a short walk away.|1927ರಲ್ಲಿ ಕಟ್ಟಿ 1933ರಲ್ಲಿ ತೆರೆಯಲಾಯಿತು. ಕಮರ್ಷಿಯಲ್ ಸ್ಟ್ರೀಟ್ ಅಂಗಡಿಗಳು ಮತ್ತು ಶಿವಾಜಿನಗರದ ಬಸ್‌ಗಳು ಕೆಲವೇ ಹೆಜ್ಜೆ ದೂರ.
@@ -545,10 +446,17 @@ She Is # m Closer|# ಮೀ ಹತ್ತಿರ ಬಂದಳು
 She always stops|ಅವಳು ಯಾವಾಗಲೂ ನಿಲ್ಲುತ್ತಾಳೆ
 Here she comes|ಬಂದಳು ನೋಡಿ
 Stop Thindi: somebody gave the digging machine ten coffees, and now she cannot stop. Three red switches put her to sleep. Run into the first kind, jump up to the high one, and slide under the low one. She wakes up after a few seconds and comes back faster.|ತಿಂಡಿಯನ್ನು ನಿಲ್ಲಿಸಿ: ಯಾರೋ ಅಗೆಯುವ ಯಂತ್ರಕ್ಕೆ ಹತ್ತು ಕಾಫಿ ಕೊಟ್ಟಿದ್ದಾರೆ, ಈಗ ಅವಳಿಗೆ ನಿಲ್ಲೋಕೆ ಆಗ್ತಿಲ್ಲ. ಮೂರು ಕೆಂಪು ಸ್ವಿಚ್ ಅವಳನ್ನು ಮಲಗಿಸುತ್ತವೆ. ಒಂದಕ್ಕೆ ಓಡಿ ಹೊಡೆಯಿರಿ, ಎತ್ತರದ್ದಕ್ಕೆ ಹಾರಿ, ತಗ್ಗಿನದ್ದರ ಕೆಳಗೆ ಜಾರಿ. ಕೆಲವು ಸೆಕೆಂಡ್ ಆದ ಮೇಲೆ ಎದ್ದು ಇನ್ನೂ ಜೋರಾಗಿ ಬರುತ್ತಾಳೆ.
-The mirror shows how close she is. A stumble or a crash lets her come closer, and when she reaches you the run ends. A red light, every switch and the Steam Turbo give you more room. Sometimes she comes up in front of you and dives again, so take the clear lane.|ಅವಳು ಎಷ್ಟು ಹತ್ತಿರ ಇದ್ದಾಳೆ ಅಂತ ಕನ್ನಡಿ ತೋರಿಸುತ್ತದೆ. ಎಡವಿದರೆ ಅಥವಾ ಡಿಕ್ಕಿ ಹೊಡೆದರೆ ಹತ್ತಿರ ಬರುತ್ತಾಳೆ, ನಿಮ್ಮನ್ನು ಮುಟ್ಟಿದರೆ ಓಟ ಮುಗಿಯಿತು. ಕೆಂಪು ದೀಪ, ಪ್ರತಿ ಸ್ವಿಚ್ ಮತ್ತು ಸ್ಟೀಮ್ ಟರ್ಬೋ ನಿಮಗೆ ಜಾಗ ಕೊಡುತ್ತವೆ. ಕೆಲವೊಮ್ಮೆ ಮುಂದೆ ಎದ್ದು ಮತ್ತೆ ಮುಳುಗುತ್ತಾಳೆ, ಖಾಲಿ ಇರುವ ಸಾಲಿನಲ್ಲಿ ಓಡಿ.
+The mirror shows how close she is. A stumble or a crash lets her come closer, and when she reaches you the run ends. A red light, every switch and the Steam Turbo give you more room. Sometimes she comes up in front of you and dives again, so take the clear lane.|ಅವಳು ಎಷ್ಟು ಹತ್ತಿರ ಇದ್ದಾಳೆ ಅಂತ ಕನ್ನಡಿ ತೋರಿಸುತ್ತದೆ. ಎಡವಿದರೆ ಅಥವಾ ಡಿಕ್ಕಿ ಹೊಡೆದರೆ ಹತ್ತಿರ ಬರುತ್ತಾಳೆ, ನಿಮ್ಮನ್ನು ಮುಟ್ಟಿದರೆ ಓಟ ಮುಗಿಯಿತು. ಕೆಂಪು ದೀಪ, ಪ್ರತಿ ಸ್ವಿಚ್ ಮತ್ತು ಸ್ಟೀಮ್ ಟರ್ಬೊ ನಿಮಗೆ ಜಾಗ ಕೊಡುತ್ತವೆ. ಕೆಲವೊಮ್ಮೆ ಮುಂದೆ ಎದ್ದು ಮತ್ತೆ ಮುಳುಗುತ್ತಾಳೆ, ಖಾಲಿ ಇರುವ ಸಾಲಿನಲ್ಲಿ ಓಡಿ.
 Stop Thindi is a new game. A digging machine had ten coffees and cannot stop: hit three red switches to put her to sleep, before she wakes up faster than before.|ತಿಂಡಿಯನ್ನು ನಿಲ್ಲಿಸಿ ಈಗ ಹೊಸ ಆಟ. ಅಗೆಯುವ ಯಂತ್ರ ಹತ್ತು ಕಾಫಿ ಕುಡಿದು ನಿಲ್ಲುತ್ತಿಲ್ಲ: ಮೂರು ಕೆಂಪು ಸ್ವಿಚ್ ಒತ್ತಿ ಮಲಗಿಸಿ, ಆಮೇಲೆ ಇನ್ನೂ ಜೋರಾಗಿ ಏಳುತ್ತಾಳೆ.
 A live mirror shows how close Thindi is, and now she can really catch you. The crowd is gone, and her best score starts again.|ತಿಂಡಿ ಎಷ್ಟು ಹತ್ತಿರ ಇದ್ದಾಳೆ ಅಂತ ಕನ್ನಡಿ ತೋರಿಸುತ್ತದೆ, ಈಗ ಅವಳು ನಿಜವಾಗಿಯೂ ಹಿಡಿಯಬಹುದು. ಜನಸಂದಣಿ ಇಲ್ಲ, ಉತ್ತಮ ಅಂಕ ಮತ್ತೆ ಮೊದಲಿನಿಂದ.
 Corners obey you again. In Stop Thindi, Practice and Play as Ajji the runner used to turn by itself too early. Now it only helps when you have really missed the corner.|ತಿರುವುಗಳು ಮತ್ತೆ ನಿಮ್ಮ ಮಾತು ಕೇಳುತ್ತವೆ. ತಿಂಡಿಯನ್ನು ನಿಲ್ಲಿಸಿ, ಅಭ್ಯಾಸ ಮತ್ತು ಅಜ್ಜಿಯಾಗಿ ಆಡುವಾಗ ರೋಬೋಟ್ ತಾನಾಗಿಯೇ ಬೇಗ ತಿರುಗುತ್ತಿತ್ತು. ಈಗ ನೀವು ನಿಜವಾಗಿ ತಿರುವು ತಪ್ಪಿಸಿದಾಗ ಮಾತ್ರ ಸಹಾಯ ಮಾಡುತ್ತದೆ.
 After a run, Ajji and the robot no longer pass through each other. She stops beside a robot that has fallen, and only her hands touch when she pinches its cheeks.|ಓಟ ಮುಗಿದ ಮೇಲೆ ಅಜ್ಜಿ ಮತ್ತು ರೋಬೋಟ್ ಈಗ ಒಬ್ಬರೊಳಗೊಬ್ಬರು ಹಾದುಹೋಗುವುದಿಲ್ಲ. ಬಿದ್ದ ರೋಬೋಟ್ ಪಕ್ಕದಲ್ಲೇ ಅವಳು ನಿಲ್ಲುತ್ತಾಳೆ, ಕೆನ್ನೆ ಚಿವುಟುವಾಗ ಕೈ ಮಾತ್ರ ತಾಗುತ್ತದೆ.
 Roads look real at night. A dry road no longer reflects the moon and the lights like a mirror, and in rain the reflections are soft.|ರಾತ್ರಿ ರಸ್ತೆಗಳು ಈಗ ನಿಜವಾಗಿ ಕಾಣುತ್ತವೆ. ಒಣ ರಸ್ತೆ ಕನ್ನಡಿಯಂತೆ ಹೊಳೆಯುವುದಿಲ್ಲ, ಮಳೆಯಲ್ಲಿ ಪ್ರತಿಬಿಂಬ ಮೃದುವಾಗಿರುತ್ತದೆ.
 Ajji no longer shines like a car at night, and the mirror goes away while Thindi waits at a red light.|ರಾತ್ರಿ ಅಜ್ಜಿಯಿಂದ ಕಾರಿನಂತೆ ಬೆಳಕು ಬರುವುದಿಲ್ಲ, ತಿಂಡಿ ಕೆಂಪು ದೀಪದ ಮುಂದೆ ಕಾಯುವಾಗ ಕನ್ನಡಿ ಕಾಣಿಸುವುದಿಲ್ಲ.
+Buses and trucks beside you turn see-through, so they no longer hide the road ahead.|ಪಕ್ಕದಲ್ಲಿರುವ ಬಸ್ ಮತ್ತು ಲಾರಿಗಳು ಈಗ ಪಾರದರ್ಶಕವಾಗುತ್ತವೆ, ಮುಂದಿನ ರಸ್ತೆ ಮರೆಯಾಗುವುದಿಲ್ಲ.
+Trees and plants have real leaves up close, and windows show the sky by day.|ಹತ್ತಿರದ ಮರ ಗಿಡಗಳಿಗೆ ಈಗ ನಿಜವಾದ ಎಲೆಗಳು, ಹಗಲಿನಲ್ಲಿ ಕಿಟಕಿಗಳಲ್ಲಿ ಆಕಾಶ ಕಾಣುತ್ತದೆ.
+Nights and rain run more smoothly on laptops and phones, without the short freeze when rain or darkness begins.|ಲ್ಯಾಪ್‌ಟಾಪ್ ಮತ್ತು ಫೋನ್‌ಗಳಲ್ಲಿ ರಾತ್ರಿ ಮತ್ತು ಮಳೆಯ ಓಟ ಇನ್ನೂ ಸರಾಗ. ಮಳೆ ಅಥವಾ ಕತ್ತಲೆ ಶುರುವಾದಾಗ ಆಟ ನಿಲ್ಲುವುದಿಲ್ಲ.
+The Kannada has been checked and corrected throughout.|ಕನ್ನಡ ಪದಗಳನ್ನು ಪರಿಶೀಲಿಸಿ ಸರಿಪಡಿಸಲಾಗಿದೆ.
+The First OTP|ಮೊದಲ OTP
+Inside is the very first OTP, printed on paper. Dabba must never see it.|ಕಾಗದದಲ್ಲಿ ಮುದ್ರಿಸಿದ ಮೊಟ್ಟಮೊದಲ OTP ಒಳಗಿದೆ. ಡಬ್ಬ ಇದನ್ನು ನೋಡಲೇಬಾರದು.
+You can now play as Dabba.|ಈಗ ನೀವು ಡಬ್ಬ ಆಗಿ ಆಡಬಹುದು.

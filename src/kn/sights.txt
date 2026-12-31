@@ -13,7 +13,7 @@ This church at the end of MG Road gave Trinity Circle its name.|ಎಂ.ಜಿ. �
 Gavi Gangadhareshwara|ಗವಿ ಗಂಗಾಧರೇಶ್ವರ
 A temple inside a cave. For a few minutes each January, the evening sun reaches the shrine.|ಗುಹೆಯೊಳಗಿನ ದೇವಾಲಯ. ಪ್ರತಿ ಜನವರಿ ಕೆಲವು ನಿಮಿಷ ಸಂಜೆಯ ಸೂರ್ಯ ಗರ್ಭಗುಡಿಯನ್ನು ತಲುಪುತ್ತಾನೆ.
 Dodda Ganapathi|ದೊಡ್ಡ ಗಣಪತಿ
-A very large Ganesha, cut from one rock, sits beside the Bull Temple.|ಒಂದೇ ಬಂಡೆಯಲ್ಲಿ ಕೆತ್ತಿದ ದೊಡ್ಡ ಗಣೇಶ, ದೊಡ್ಡ ಬಸವಣ್ಣನ ಪಕ್ಕದಲ್ಲೇ ಇದ್ದಾನೆ.
+A very large Ganesha, cut from one rock, sits beside the Bull Temple.|ಒಂದೇ ಬಂಡೆಯಲ್ಲಿ ಕೆತ್ತಿದ ದೊಡ್ಡ ಗಣೇಶ, ದೊಡ್ಡ ಬಸವನ ಪಕ್ಕದಲ್ಲೇ ಇದ್ದಾನೆ.
 Kadu Malleshwara|ಕಾಡು ಮಲ್ಲೇಶ್ವರ
 Malleshwaram took its name from this temple among the trees. It dates from the 17th century.|ಮರಗಳ ನಡುವಿನ ಈ ದೇವಾಲಯದಿಂದಲೇ ಮಲ್ಲೇಶ್ವರಂಗೆ ಹೆಸರು ಬಂತು. ಇದು 17ನೇ ಶತಮಾನದ್ದು.
 Indian Institute of Science|ಭಾರತೀಯ ವಿಜ್ಞಾನ ಸಂಸ್ಥೆ
@@ -49,7 +49,7 @@ Each January its Chitra Santhe turns the road outside into one long art gallery.
 Chamundeshwari Temple|ಚಾಮುಂಡೇಶ್ವರಿ ದೇವಾಲಯ
 The goddess of Mysuru has her temple on Chamundi Hill. A thousand steps go up to it.|ಮೈಸೂರಿನ ದೇವತೆಯ ದೇವಾಲಯ ಚಾಮುಂಡಿ ಬೆಟ್ಟದ ಮೇಲಿದೆ. ಸಾವಿರ ಮೆಟ್ಟಿಲು ಹತ್ತಬೇಕು.
 Nandi of Chamundi Hill|ಚಾಮುಂಡಿ ಬೆಟ್ಟದ ನಂದಿ
-This black bull, about 16 feet tall, was cut from one rock in the 1600s.|ಸುಮಾರು 16 ಅಡಿ ಎತ್ತರದ ಈ ಕಪ್ಪು ನಂದಿಯನ್ನು 1600ರ ದಶಕದಲ್ಲಿ ಒಂದೇ ಬಂಡೆಯಲ್ಲಿ ಕೆತ್ತಲಾಯಿತು.
+This black bull, about 16 feet tall, was cut from one rock in the 1600s.|ಸುಮಾರು 16 ಅಡಿ ಎತ್ತರದ ಈ ಕಪ್ಪು ನಂದಿಯನ್ನು 17ನೇ ಶತಮಾನದಲ್ಲಿ ಒಂದೇ ಬಂಡೆಯಲ್ಲಿ ಕೆತ್ತಲಾಯಿತು.
 St Philomena's Cathedral|ಸಂತ ಫಿಲೋಮಿನಾ ಚರ್ಚ್
 Its twin spires rise about 53 m and take after Cologne Cathedral in Germany.|ಸುಮಾರು 53 ಮೀ ಎತ್ತರದ ಜೋಡಿ ಗೋಪುರಗಳು ಜರ್ಮನಿಯ ಕಲೋನ್ ಕ್ಯಾಥೆಡ್ರಲ್ ಮಾದರಿಯವು.
 Jaganmohan Palace|ಜಗನ್ಮೋಹನ ಅರಮನೆ
@@ -137,7 +137,7 @@ It remembers a saint who gave food and learning to all.|ಎಲ್ಲರಿಗೂ
 Buddha Vihar|ಬುದ್ಧ ವಿಹಾರ
 A great white dome, open to everyone who wants to sit quietly.|ಮೌನವಾಗಿ ಕೂರಲು ಬಯಸುವ ಎಲ್ಲರಿಗೂ ತೆರೆದ ದೊಡ್ಡ ಬಿಳಿ ಗುಮ್ಮಟ.
 Basavakalyana|ಬಸವಕಲ್ಯಾಣ
-A giant Basavanna sits at the town where his Anubhava Mantapa met in the 12th century.|12ನೇ ಶತಮಾನದ ಅನುಭವ ಮಂಟಪದ ಊರಿನಲ್ಲಿ ಕುಳಿತ ಬೃಹತ್ ಬಸವಣ್ಣ.
+A giant Basavanna sits at the town where his Anubhava Mantapa met in the 12th century.|12ನೇ ಶತಮಾನದ ಅನುಭವ ಮಂಟಪದ ಊರಿನಲ್ಲಿ ಕುಳಿತಿರುವ ಬಸವಣ್ಣನವರ ಬೃಹತ್ ಪ್ರತಿಮೆ.
 Madrasa of Mahmud Gawan|ಮಹಮೂದ್ ಗವಾನ್ ಮದರಸಾ
 A college of 1472. Blue and green tiles from its walls still shine.|1472ರ ವಿದ್ಯಾಲಯ. ಗೋಡೆಯ ನೀಲಿ, ಹಸಿರು ಹೆಂಚುಗಳು ಇನ್ನೂ ಹೊಳೆಯುತ್ತವೆ.
 Tombs of Ashtur|ಅಷ್ಟೂರಿನ ಗುಮ್ಮಟಗಳು
@@ -159,7 +159,7 @@ A Jain temple inside Belagavi Fort. A great stone lotus hangs from its ceiling.|
 Gokak Falls|ಗೋಕಾಕ್ ಜಲಪಾತ
 The Ghataprabha drops 52 m, and an old hanging bridge crosses above it.|ಘಟಪ್ರಭಾ 52 ಮೀ ಧುಮುಕುತ್ತದೆ. ಮೇಲೆ ಹಳೆಯ ತೂಗುಸೇತುವೆ.
 Kittur Fort|ಕಿತ್ತೂರು ಕೋಟೆ
-Rani Chennamma ruled from here and fought the East India Company in 1824.|ರಾಣಿ ಚೆನ್ನಮ್ಮ ಇಲ್ಲಿಂದ ಆಳಿ, 1824ರಲ್ಲಿ ಈಸ್ಟ್ ಇಂಡಿಯಾ ಕಂಪನಿ ವಿರುದ್ಧ ಹೋರಾಡಿದಳು.
+Rani Chennamma ruled from here and fought the East India Company in 1824.|ರಾಣಿ ಚೆನ್ನಮ್ಮ ಇಲ್ಲಿಂದ ಆಳಿ, 1824ರಲ್ಲಿ ಈಸ್ಟ್ ಇಂಡಿಯಾ ಕಂಪನಿ ವಿರುದ್ಧ ಹೋರಾಡಿದರು.
 Yellamma Temple, Saundatti|ಯಲ್ಲಮ್ಮ ದೇವಾಲಯ, ಸವದತ್ತಿ
 Pilgrims climb the hill at full moon, throwing yellow turmeric in the air.|ಹುಣ್ಣಿಮೆಯಂದು ಭಕ್ತರು ಭಂಡಾರ ಎರಚುತ್ತಾ ಗುಡ್ಡ ಹತ್ತುತ್ತಾರೆ.
 Magod Falls|ಮಾಗೋಡು ಜಲಪಾತ
@@ -211,7 +211,7 @@ Shravanabelagola's Bahubali stands 57 feet tall. One rock, carved about the year
 Shettihalli Church|ಶೆಟ್ಟಿಹಳ್ಳಿ ಚರ್ಚ್
 A Gothic church from the 1860s. Each monsoon the Hemavathi rises and half hides it.|1860ರ ದಶಕದ ಗೋಥಿಕ್ ಚರ್ಚ್. ಪ್ರತಿ ಮಳೆಗಾಲ ಹೇಮಾವತಿ ಉಕ್ಕಿ ಅರ್ಧ ಮುಳುಗಿಸುತ್ತದೆ.
 Chennakeshava, Belur|ಚೆನ್ನಕೇಶವ, ಬೇಲೂರು
-King Vishnuvardhana began it in 1117. It is said to have taken 103 years.|ರಾಜ ವಿಷ್ಣುವರ್ಧನ 1117ರಲ್ಲಿ ಶುರು ಮಾಡಿದ. ಮುಗಿಯಲು 103 ವರ್ಷ ಬೇಕಾಯಿತಂತೆ.
+King Vishnuvardhana began it in 1117. It is said to have taken 103 years.|ರಾಜ ವಿಷ್ಣುವರ್ಧನ 1117ರಲ್ಲಿ ಶುರು ಮಾಡಿದರು. ಮುಗಿಯಲು 103 ವರ್ಷ ಬೇಕಾಯಿತಂತೆ.
 Hoysaleshwara, Halebidu|ಹೊಯ್ಸಳೇಶ್ವರ, ಹಳೇಬೀಡು
 Two temples joined together, with rows of elephants, lions and riders round the walls.|ಜೋಡಿ ದೇವಾಲಯ. ಗೋಡೆಯ ಸುತ್ತ ಆನೆ, ಸಿಂಹ, ಕುದುರೆ ಸವಾರರ ಸಾಲು.
 Manjarabad Fort|ಮಂಜರಾಬಾದ್ ಕೋಟೆ
@@ -247,7 +247,7 @@ Kites from many countries fly here at the coastal festival.|ಕರಾವಳಿ �
 Chinnaswamy Stadium|ಚಿನ್ನಸ್ವಾಮಿ ಕ್ರೀಡಾಂಗಣ
 The home of cricket in the city. In 2015 it became the first cricket stadium in the world to make most of its own power from the sun.|ನಗರದ ಕ್ರಿಕೆಟ್ ಮನೆ. 2015ರಲ್ಲಿ, ತನ್ನ ಹೆಚ್ಚಿನ ವಿದ್ಯುತ್ತನ್ನು ಸೂರ್ಯನಿಂದಲೇ ಪಡೆಯುವ ಜಗತ್ತಿನ ಮೊದಲ ಕ್ರಿಕೆಟ್ ಕ್ರೀಡಾಂಗಣವಾಯಿತು.
 St Mark's Cathedral|ಸಂತ ಮಾರ್ಕ್ ಕ್ಯಾಥೆಡ್ರಲ್
-A cream church with a round dome, beside Cubbon Park since the early 1800s.|1800ರ ದಶಕದ ಆರಂಭದಿಂದ ಕಬ್ಬನ್ ಉದ್ಯಾನದ ಪಕ್ಕದಲ್ಲಿರುವ, ದುಂಡು ಗುಮ್ಮಟದ ಕೆನೆ ಬಣ್ಣದ ಚರ್ಚ್.
+A cream church with a round dome, beside Cubbon Park since the early 1800s.|19ನೇ ಶತಮಾನದ ಆರಂಭದಿಂದ ಕಬ್ಬನ್ ಉದ್ಯಾನದ ಪಕ್ಕದಲ್ಲಿರುವ, ದುಂಡು ಗುಮ್ಮಟದ ಕೆನೆ ಬಣ್ಣದ ಚರ್ಚ್.
 Tipu's Summer Palace|ಟಿಪ್ಪು ಬೇಸಿಗೆ ಅರಮನೆ
 Teak pillars and balconies, finished in 1791. Tipu Sultan called it a home of happiness.|ತೇಗದ ಕಂಬ, ಮೊಗಸಾಲೆಗಳು. 1791ರಲ್ಲಿ ಮುಗಿಯಿತು. ಟಿಪ್ಪು ಸುಲ್ತಾನ್ ಇದನ್ನು ಸಂತೋಷದ ಮನೆ ಎಂದು ಕರೆದರು.
 Freedom Park|ಫ್ರೀಡಂ ಪಾರ್ಕ್
@@ -312,7 +312,7 @@ Shivajinagar Bus Station|ಶಿವಾಜಿನಗರ ಬಸ್ ನಿಲ್ದ�
 One of the busiest bus stations in the city, a short walk from the market.|ನಗರದ ಅತಿ ಗಿಜಿಗಿಜಿ ಬಸ್ ನಿಲ್ದಾಣಗಳಲ್ಲಿ ಒಂದು, ಮಾರುಕಟ್ಟೆಯಿಂದ ಕೆಲವೇ ಹೆಜ್ಜೆ.
 A stone temple from the 16th century, in the Vijayanagara style. The street carries its name.|ವಿಜಯನಗರ ಶೈಲಿಯ 16ನೇ ಶತಮಾನದ ಕಲ್ಲಿನ ದೇವಾಲಯ. ಈ ಬೀದಿಗೆ ಇದರದೇ ಹೆಸರು.
 Mohan Building|ಮೋಹನ್ ಬಿಲ್ಡಿಂಗ್
-A grand old house of the early 1900s, high above the cloth shops.|ಬಟ್ಟೆ ಅಂಗಡಿಗಳ ನಡುವೆ ತಲೆ ಎತ್ತಿ ನಿಂತ, 1900ರ ದಶಕದ ದೊಡ್ಡ ಮನೆ.
+A grand old house of the early 1900s, high above the cloth shops.|ಬಟ್ಟೆ ಅಂಗಡಿಗಳ ನಡುವೆ ತಲೆ ಎತ್ತಿ ನಿಂತ, 20ನೇ ಶತಮಾನದ ಆರಂಭದ ದೊಡ್ಡ ಮನೆ.
 Devagiri Temple|ದೇವಗಿರಿ ದೇವಾಲಯ
 A temple of Venkateshwara on its own small hill.|ತನ್ನದೇ ಪುಟ್ಟ ಬೆಟ್ಟದ ಮೇಲಿರುವ ವೆಂಕಟೇಶ್ವರ ದೇವಾಲಯ.
 Yelahanka Lake|ಯಲಹಂಕ ಕೆರೆ

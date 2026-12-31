@@ -40,7 +40,7 @@ New Outfit|ಹೊಸ ಉಡುಪು
 The harvest is in: sugar cane, fresh jaggery and storks nesting over the village.|ಸುಗ್ಗಿ ಬಂದಿದೆ: ಕಬ್ಬು, ಹೊಸ ಬೆಲ್ಲ, ಊರ ಮೇಲೆ ಗೂಡು ಕಟ್ಟುವ ಕೊಕ್ಕರೆಗಳು.
 Hampi Utsava|ಹಂಪಿ ಉತ್ಸವ
 Music and lights among the ruins.|ಅವಶೇಷಗಳ ನಡುವೆ ಸಂಗೀತ ಮತ್ತು ದೀಪಗಳು.
-Pink Trumpet Season|ಗುಲಾಬಿ ಹೂಗಳ ಕಾಲ
+Pink Trumpet Season|ಗುಲಾಬಿ ಬಣ್ಣದ ಹೂಗಳ ಕಾಲ
 The tabebuia trees are in full bloom.|ಟಬೂಬಿಯಾ ಮರಗಳು ಹೂ ತುಂಬಿ ನಿಂತಿವೆ.
 Mango leaves over every door for the new year.|ಹೊಸ ವರ್ಷಕ್ಕೆ ಪ್ರತಿ ಬಾಗಿಲಿಗೂ ಮಾವಿನ ತೋರಣ.
 Mango Season|ಮಾವಿನ ಕಾಲ
@@ -90,7 +90,7 @@ Hills and Falls|ಬೆಟ್ಟ ಮತ್ತು ಜಲಪಾತ
 Old Bengaluru|ಹಳೆಯ ಬೆಂಗಳೂರು
 Temple Border Silk|ದೇಗುಲದಂಚಿನ ರೇಷ್ಮೆ
 Lalbagh Bloom|ಲಾಲ್‌ಬಾಗ್ ಹೂವು
-Bidri Silver|ಬಿದರಿ ಬೆಳ್ಳಿ
+Bidri Silver|ಬಿದ್ರಿ ಬೆಳ್ಳಿ
 Fishing Boat Blue|ಮೀನು ದೋಣಿ ನೀಲಿ
 Coffee Estate|ಕಾಫಿ ತೋಟ
 The list is in your Passport.|ಪಟ್ಟಿ ನಿಮ್ಮ ಪಾಸ್‌ಪೋರ್ಟ್‌ನಲ್ಲಿದೆ.

@@ -1,9 +1,11 @@
 {
- "n": 57,
+ "n": 58,
  "date": "2026-12-31",
  "news": [
-  "Roads look real at night. A dry road no longer reflects the moon and the lights like a mirror, and in rain the reflections are soft.",
-  "Ajji no longer shines like a car at night, and the mirror goes away while Thindi waits at a red light."
+  "Buses and trucks beside you turn see-through, so they no longer hide the road ahead.",
+  "Trees and plants have real leaves up close, and windows show the sky by day.",
+  "Nights and rain run more smoothly on laptops and phones, without the short freeze when rain or darkness begins.",
+  "The Kannada has been checked and corrected throughout."
  ],
  "before": {
   "13": [
@@ -219,6 +221,10 @@
   ],
   "56": [
    "After a run, Ajji and the robot no longer pass through each other. She stops beside a robot that has fallen, and only her hands touch when she pinches its cheeks."
+  ],
+  "57": [
+   "Roads look real at night. A dry road no longer reflects the moon and the lights like a mirror, and in rain the reflections are soft.",
+   "Ajji no longer shines like a car at night, and the mirror goes away while Thindi waits at a red light."
   ]
  }
 }

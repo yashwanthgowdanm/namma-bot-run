@@ -6,7 +6,6 @@ Kavya|ಕಾವ್ಯ
 Kiran|ಕಿರಣ್
 Buguri|ಬುಗುರಿ
 Bhadra|ಭದ್ರ
-Dabba|ಡಬ್ಬ
 You|ನೀವು
 Bengaluru|ಬೆಂಗಳೂರು
 Karnataka|ಕರ್ನಾಟಕ
@@ -19,37 +18,28 @@ More|ಇನ್ನಷ್ಟು
 Run|ಓಡಿ
 Choose a Mode|ಆಟವನ್ನು ಆರಿಸಿ
 Story: The Four Digits|ಕಥೆ: ನಾಲ್ಕು ಅಂಕಿಗಳು
-Who really has the OTP? Follow the clues across Karnataka in twenty chapters, all the way to the sea.|OTP ನಿಜವಾಗಿ ಯಾರ ಹತ್ತಿರ ಇದೆ? ಇಪ್ಪತ್ತು ಅಧ್ಯಾಯಗಳಲ್ಲಿ ಸುಳಿವುಗಳ ಜಾಡು ಹಿಡಿದು, ಕರ್ನಾಟಕ ದಾಟಿ ಸಮುದ್ರದ ತನಕ ಓಡಿ.
 All Chapters|ಎಲ್ಲ ಅಧ್ಯಾಯಗಳು
 Chapter #|ಅಧ್ಯಾಯ #
-Endless: Bengaluru|ಕೊನೆಯಿಲ್ಲದ ಓಟ: ಬೆಂಗಳೂರು
-Stay away from Dabba and his OTP for as long as you can, anywhere in the city.|ನಗರದಲ್ಲಿ ಎಲ್ಲಿ ಬೇಕಾದರೂ ಓಡಿ. ಡಬ್ಬ ಮತ್ತು ಅವನ OTP ಇಂದ ಸಾಧ್ಯವಾದಷ್ಟು ಹೊತ್ತು ದೂರವಿರಿ.
 Endless: Karnataka|ಕೊನೆಯಿಲ್ಲದ ಓಟ: ಕರ್ನಾಟಕ
 Start on the highway just outside Bengaluru and run through the whole state for as long as you can.|ಬೆಂಗಳೂರಿನ ಹೊರಗಿನ ಹೆದ್ದಾರಿಯಿಂದ ಶುರು ಮಾಡಿ, ಸಾಧ್ಯವಾದಷ್ಟು ಹೊತ್ತು ಇಡೀ ರಾಜ್ಯ ಸುತ್ತಿ.
 Beat the Clock|ಸಮಯದ ಸವಾಲು
-Stay ahead of Dabba for two minutes in Bengaluru and the order times out.|ಬೆಂಗಳೂರಲ್ಲೇ ಎರಡು ನಿಮಿಷ ಡಬ್ಬನಿಗಿಂತ ಮುಂದಿರಿ, ಆರ್ಡರ್ ರದ್ದಾಗುತ್ತದೆ.
 Take the real highway through every town on the way to a famous sight.|ನಿಜವಾದ ಹೆದ್ದಾರಿಯಲ್ಲಿ ಪ್ರತಿ ಊರನ್ನೂ ದಾಟಿ ಒಂದು ಪ್ರಸಿದ್ಧ ಸ್ಥಳ ತಲುಪಿ.
-Road Trip|ಊರಿಂದೂರಿಗೆ
+Road Trip|ಪ್ರವಾಸ
 Plan your own trip across Karnataka and run it, stop by stop, along the real highways.|ಕರ್ನಾಟಕದಲ್ಲಿ ನಿಮ್ಮದೇ ಪ್ರವಾಸ ಯೋಜಿಸಿ, ನಿಜವಾದ ಹೆದ್ದಾರಿಗಳಲ್ಲಿ ಒಂದೊಂದೇ ಊರು ಓಡಿ.
 Rescue|ನೆರವು
 Carry something precious across town. Every stumble shakes it, so run gently.|ಅಮೂಲ್ಯವಾದ ಒಂದು ವಸ್ತುವನ್ನು ಊರಿನಾಚೆ ತಲುಪಿಸಿ. ಎಡವಿದರೆ ಅದು ಅಲುಗಾಡುತ್ತದೆ, ಜೋಪಾನವಾಗಿ ಓಡಿ.
-Play as Dabba|ಡಬ್ಬ ಆಗಿ ಆಡಿ
-You have the order, and somebody has the OTP. Catch them before the dosa goes cold.|ಆರ್ಡರ್ ನಿಮ್ಮ ಹತ್ತಿರ, OTP ಇನ್ನೊಬ್ಬರ ಹತ್ತಿರ. ದೋಸೆ ತಣ್ಣಗಾಗುವ ಮೊದಲು ಅವರನ್ನು ಹಿಡಿಯಿರಿ.
 Practice|ಅಭ್ಯಾಸ
 Pick one thing and try it as often as you like. Nothing can end the run, and nothing is lost.|ಒಂದು ವಿಷಯ ಆರಿಸಿ, ಎಷ್ಟು ಬೇಕಾದರೂ ಅಭ್ಯಾಸ ಮಾಡಿ. ಓಟ ನಿಲ್ಲುವುದಿಲ್ಲ, ಏನೂ ಕಳೆದುಹೋಗುವುದಿಲ್ಲ.
 Day Challenge|ದಿನದ ಸವಾಲು
-The meeting keeps getting longer. How long can you last in one Endless run? A day takes six minutes.|ಮೀಟಿಂಗ್ ಮುಗಿಯುತ್ತಲೇ ಇಲ್ಲ. ಒಂದೇ ‘ಕೊನೆಯಿಲ್ಲದ ಓಟ’ದಲ್ಲಿ ಎಷ್ಟು ದಿನ ಉಳಿಯಬಲ್ಲಿರಿ? ಒಂದು ದಿನ ಎಂದರೆ ಆರು ನಿಮಿಷ.
 Weekly Event|ವಾರದ ವಿಶೇಷ
 Daily Run|ಇಂದಿನ ಓಟ
 One road, the same for everyone, new every day. Run each day to build your streak.|ಎಲ್ಲರಿಗೂ ಒಂದೇ ದಾರಿ, ಪ್ರತಿದಿನ ಹೊಸದು. ದಿನವೂ ಓಡಿ, ಸರಣಿ ಬೆಳೆಸಿ.
 Two Players|ಇಬ್ಬರು ಆಟಗಾರರು
-Side by side on one keyboard. Race the same road, or one of you is Dabba.|ಒಂದೇ ಕೀಬೋರ್ಡ್‌ನಲ್ಲಿ ಅಕ್ಕಪಕ್ಕ. ಒಂದೇ ದಾರಿಯಲ್ಲಿ ಓಡಿ, ಇಲ್ಲವೇ ನಿಮ್ಮಲ್ಲೊಬ್ಬರು ಡಬ್ಬ ಆಗಿ.
 Race|ಓಟ
-Runner Against Dabba|ಓಟಗಾರ ಮತ್ತು ಡಬ್ಬ
 Player 1|ಆಟಗಾರ 1
 Player 2|ಆಟಗಾರ 2
 Moon Gravity|ಚಂದ್ರನ ಮೇಲೆ
-Jumps are long and slow, and tricks score three times.|ಜಿಗಿತ ಉದ್ದ ಮತ್ತು ನಿಧಾನ. ಚಮತ್ಕಾರಗಳಿಗೆ ಮೂರು ಪಟ್ಟು ಅಂಕ.
+Jumps are long and slow, and tricks score three times.|ಜಿಗಿತ ಉದ್ದ ಮತ್ತು ನಿಧಾನ. ಸಾಹಸಗಳಿಗೆ ಮೂರು ಪಟ್ಟು ಅಂಕ.
 Monsoon Week|ಮಳೆಗಾಲದ ವಾರ
 The rain never stops, and every coin counts twice.|ಮಳೆ ನಿಲ್ಲುವುದೇ ಇಲ್ಲ, ಪ್ರತಿ ನಾಣ್ಯಕ್ಕೂ ಎರಡು ಪಟ್ಟು ಬೆಲೆ.
 Coffee Festival|ಕಾಫಿ ಹಬ್ಬ
@@ -59,7 +49,6 @@ The sun has the week off. Power cuts are common, and points count one and a half
 Golden Week|ಚಿನ್ನದ ವಾರ
 Twice as many coin trails.|ನಾಣ್ಯದ ಸಾಲುಗಳು ಎರಡು ಪಟ್ಟು.
 Drone Week|ಡ್ರೋನ್ ವಾರ
-Dabba sends his drones from the start. Points count one and a half times.|ಡಬ್ಬ ಶುರುವಿನಿಂದಲೇ ಡ್ರೋನ್ ಕಳಿಸುತ್ತಾನೆ. ಅಂಕ ಒಂದೂವರೆ ಪಟ್ಟು.
 Rush Hour|ಜನದಟ್ಟಣೆ ಸಮಯ
 A third more traffic, and points count one and a half times.|ವಾಹನಗಳು ಮೂರನೇ ಒಂದರಷ್ಟು ಹೆಚ್ಚು, ಅಂಕ ಒಂದೂವರೆ ಪಟ್ಟು.
 Express Week|ಎಕ್ಸ್‌ಪ್ರೆಸ್ ವಾರ
@@ -92,7 +81,6 @@ Not Yet|ಇನ್ನೂ ಇಲ್ಲ
 Finish the one before|ಹಿಂದಿನದನ್ನು ಮುಗಿಸಿ
 The First Digit|ಮೊದಲ ಅಂಕಿ
 The Second Digit|ಎರಡನೇ ಅಂಕಿ
-The Third Digit|ಮೂರನೇ ಅಂಕಿ
 The Last Digit|ಕೊನೆಯ ಅಂಕಿ
 Chapter # Done|ಅಧ್ಯಾಯ # ಮುಗಿಯಿತು
 Chapter Done!|ಅಧ್ಯಾಯ ಮುಗಿಯಿತು!
@@ -100,7 +88,6 @@ So Close to the Truth|ಸತ್ಯ ಇನ್ನೇನು ಹತ್ತಿರವ�
 You were late.|ನೀವು ತಡವಾಗಿ ಬಂದಿರಿ.
 # of # letters found.|#2 ರಲ್ಲಿ #1 ಪತ್ರ ಸಿಕ್ಕಿತು.
 You earned # coins.|ನೀವು # ನಾಣ್ಯ ಗಳಿಸಿದಿರಿ.
-You earned # coins, a third of the first reward.|ನೀವು # ನಾಣ್ಯ ಗಳಿಸಿದಿರಿ, ಮೊದಲ ಬಹುಮಾನದ ಮೂರನೇ ಒಂದು ಭಾಗ.
 Next Chapter|ಮುಂದಿನ ಅಧ್ಯಾಯ
 Finish|ಮುಗಿಸಿ
 Replay|ಮರುನೋಟ
@@ -112,7 +99,7 @@ Plan on the Map|ನಕ್ಷೆಯಲ್ಲಿ ಯೋಜಿಸಿ
 # km, about # minutes|# ಕಿ.ಮೀ, ಸುಮಾರು # ನಿಮಿಷ
 # km|# ಕಿ.ಮೀ
 About # minutes|ಸುಮಾರು # ನಿಮಿಷ
-Plan a Road Trip|ಪ್ರಯಾಣ ಯೋಜಿಸಿ
+Plan a Road Trip|ಪ್ರವಾಸ ಯೋಜಿಸಿ
 Map|ನಕ್ಷೆ
 List|ಪಟ್ಟಿ
 View|ನೋಟ
@@ -126,7 +113,7 @@ Start Over|ಮತ್ತೆ ಶುರು ಮಾಡಿ
 Add|ಸೇರಿಸಿ
 Stop #|ನಿಲ್ದಾಣ #
 Stop # and #|ನಿಲ್ದಾಣ # ಮತ್ತು #
-Road Trip Complete!|ಪ್ರಯಾಣ ಮುಗಿಯಿತು!
+Road Trip Complete!|ಪ್ರವಾಸ ಮುಗಿಯಿತು!
 Settings|ಸೆಟ್ಟಿಂಗ್ಸ್
 Difficulty|ಕಷ್ಟದ ಮಟ್ಟ
 Points x# change it any time|ಅಂಕ x# ಯಾವಾಗ ಬೇಕಾದರೂ ಬದಲಿಸಿ
@@ -149,15 +136,13 @@ Folk|ಜಾನಪದ
 Electronic|ಎಲೆಕ್ಟ್ರಾನಿಕ್
 Sound Effects|ಸದ್ದುಗಳು
 Camera Shake|ಕ್ಯಾಮೆರಾ ಅಲುಗಾಟ
-On|ಇದೆ
-Off|ಇಲ್ಲ
+On|ಆನ್
+Off|ಆಫ್
 Slow Motion on Close Shaves|ಕೂದಲೆಳೆ ಅಂತರದಲ್ಲಿ ನಿಧಾನ ಚಲನೆ
 City|ನಗರ
-Switching reloads the game|ಬದಲಿಸಿದರೆ ಆಟ ಮತ್ತೆ ತೆರೆಯುತ್ತದೆ
 Bengaluru #|ಬೆಂಗಳೂರು #
 Classic|ಇಂದಿನ ನಗರ
 Real Weather|ನಿಜವಾದ ಹವಾಮಾನ
-The sky follows Bengaluru and each town. From|ಬೆಂಗಳೂರು ಮತ್ತು ಪ್ರತಿ ಊರಿನ ನಿಜವಾದ ಆಕಾಶ. ಮಾಹಿತಿ:
 Festivals|ಹಬ್ಬಗಳು
 On Their Dates|ಆಯಾ ದಿನಗಳಂದು
 See One Now|ಈಗಲೇ ನೋಡಿ
@@ -206,9 +191,6 @@ Order|ಆರ್ಡರ್
 Order #|ಆರ್ಡರ್ #
 Fastest Catch|ಅತಿ ವೇಗದ ಹಿಡಿತ
 Swipe to steer and jump. Tap the parcel button to throw, straight ahead in your lane.|ತಿರುಗಲು ಮತ್ತು ಜಿಗಿಯಲು ಸ್ವೈಪ್ ಮಾಡಿ. ಎಸೆಯಲು ಪಾರ್ಸೆಲ್ ಗುಂಡಿ ತಟ್ಟಿ, ನಿಮ್ಮ ಸಾಲಿನಲ್ಲೇ ನೇರವಾಗಿ ಹೋಗುತ್ತದೆ.
-Steer and jump as usual. Press E or Shift to throw a parcel, straight ahead in your lane.|ಎಂದಿನಂತೆ ತಿರುಗಿ, ಜಿಗಿಯಿರಿ. ಪಾರ್ಸೆಲ್ ಎಸೆಯಲು E ಅಥವಾ Shift ಒತ್ತಿ, ನಿಮ್ಮ ಸಾಲಿನಲ್ಲೇ ನೇರವಾಗಿ ಹೋಗುತ್ತದೆ.
-A hit slows the runner down.|ತಗುಲಿದರೆ ಓಟಗಾರ ನಿಧಾನವಾಗುತ್ತಾರೆ.
-You fit under low things.|ತಗ್ಗಾದ ವಸ್ತುಗಳ ಕೆಳಗೆ ನೀವು ಹಿಡಿಸುತ್ತೀರಿ.
 # m away|# ಮೀ ದೂರ
 # m|# ಮೀ
 Combo #|ಕಾಂಬೊ #
@@ -223,11 +205,9 @@ Resume|ಮುಂದುವರಿಸಿ
 Photo Mode|ಫೋಟೊ ತೆಗೆಯಿರಿ
 Give Up|ಬಿಟ್ಟುಬಿಡಿ
 Order Delivered!|ಆರ್ಡರ್ ತಲುಪಿತು!
-The Dosa Went Cold|ದೋಸೆ ತಣ್ಣಗಾಯ್ತು
 Order # in # one direct hit.|ಆರ್ಡರ್ #, # ಸಮಯದಲ್ಲಿ, ಒಂದು ನೇರ ಹೊಡೆತ.
 Order # in # # direct hits.|ಆರ್ಡರ್ #1, #2 ಸಮಯದಲ್ಲಿ, #3 ನೇರ ಹೊಡೆತ.
 Order # got away.|ಆರ್ಡರ್ # ಕೈತಪ್ಪಿತು.
-Throw parcels and follow every turn.|ಪಾರ್ಸೆಲ್ ಎಸೆಯಿರಿ, ಪ್ರತಿ ತಿರುವನ್ನೂ ಹಿಂಬಾಲಿಸಿ.
 Distance|ದೂರ
 Coins|ನಾಣ್ಯ
 Metro Tokens|ಮೆಟ್ರೋ ಟೋಕನ್
@@ -238,9 +218,7 @@ Hard, points x#|ಕಷ್ಟ, ಅಂಕ x#
 Expert, points x#|ಪರಿಣತ, ಅಂಕ x#
 Days on the Run|ಓಡಿದ ದಿನಗಳು
 Missions Finished|ಮುಗಿದ ಗುರಿಗಳು
-Know the OTP? Win # coins|OTP ಗೊತ್ತಾ? # ನಾಣ್ಯ ಗೆಲ್ಲಿ
 Next guess after your next run|ಮುಂದಿನ ಓಟದ ನಂತರ ಮತ್ತೆ ಊಹಿಸಿ
-Guess It|ಊಹಿಸಿ
 Next Order|ಮುಂದಿನ ಆರ್ಡರ್
 Try Again|ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ
 Share|ಹಂಚಿಕೊಳ್ಳಿ
@@ -255,7 +233,6 @@ Fragile: every knock counts double|ನಾಜೂಕು: ಪ್ರತಿ ಪೆಟ
 Pouring rain|ಸುರಿಯುವ ಮಳೆ
 After dark, with power cuts|ಕತ್ತಲಾದ ಮೇಲೆ, ಕರೆಂಟ್ ಹೋಗುತ್ತಿರುತ್ತದೆ
 Against the clock: being late costs a star|ಸಮಯದ ಜೊತೆ ಓಟ: ತಡವಾದರೆ ಒಂದು ನಕ್ಷತ್ರ ಕಡಿಮೆ
-Dabba's drones are out|ಡಬ್ಬನ ಡ್ರೋನ್‌ಗಳು ಹೊರಗಿವೆ
 Rush hour|ಜನದಟ್ಟಣೆ ಸಮಯ
 # Turns to Go|ಇನ್ನು # ತಿರುವು
 One Turn to Go|ಇನ್ನು ಒಂದು ತಿರುವು
@@ -296,7 +273,7 @@ Star Jump|ನಕ್ಷತ್ರ ಜಿಗಿತ
 Salute|ಸೆಲ್ಯೂಟ್
 It's a Six!|ಸಿಕ್ಸರ್!
 Strong Arms|ಬಲಿಷ್ಠ ತೋಳು
-Cool Turn|ಸ್ಟೈಲ್ ತಿರುಗು
+Cool Turn|ಸ್ಟೈಲ್ ತಿರುವು
 Hero Landing|ಹೀರೋ ಎಂಟ್ರಿ
 Update Ready|ಹೊಸ ಆವೃತ್ತಿ ಸಿದ್ಧ
 Version # is saved on this device. Starting it takes a few seconds, and your coins and scores stay.|ಆವೃತ್ತಿ # ಈ ಸಾಧನದಲ್ಲಿ ಉಳಿದಿದೆ. ಶುರುವಾಗಲು ಕೆಲವು ಸೆಕೆಂಡ್ ಸಾಕು, ನಿಮ್ಮ ನಾಣ್ಯ ಮತ್ತು ಅಂಕ ಹಾಗೇ ಇರುತ್ತವೆ.
@@ -342,7 +319,7 @@ Open this page in Chrome or Edge.|ಈ ಪುಟವನ್ನು Chrome ಅಥವ�
 Click the install icon at the right end of the address bar.|ವಿಳಾಸ ಪಟ್ಟಿಯ ಬಲ ತುದಿಯ ಇನ್‌ಸ್ಟಾಲ್ ಗುರುತನ್ನು ಒತ್ತಿ.
 Choose Install.|Install ಆರಿಸಿ.
 Open this page in Safari.|ಈ ಪುಟವನ್ನು Safari ನಲ್ಲಿ ತೆರೆಯಿರಿ.
-Tap the Share button.|Share ಗುಂಡಿ ತಟ್ಟಿ.
+Tap the Share button.|Share ಬಟನ್ ಒತ್ತಿ.
 Choose Add to Home Screen.|Add to Home Screen ಆರಿಸಿ.
 Your coins and scores stay on this device, in the browser you install from.|ನಿಮ್ಮ ನಾಣ್ಯ ಮತ್ತು ಅಂಕ ಈ ಸಾಧನದಲ್ಲೇ, ನೀವು ಇನ್‌ಸ್ಟಾಲ್ ಮಾಡಿದ ಬ್ರೌಸರ್‌ನಲ್ಲೇ ಇರುತ್ತವೆ.
 Start From|ಇಲ್ಲಿಂದ ಶುರು
@@ -364,9 +341,7 @@ Run To|ಇಲ್ಲಿಗೆ ಓಡಿ
 Where To?|ಎಲ್ಲಿಗೆ?
 Two Minutes|ಎರಡು ನಿಮಿಷ
 Stay in Bengaluru|ಬೆಂಗಳೂರಲ್ಲೇ ಇರಿ
-Outlast the order|ಆರ್ಡರ್ ರದ್ದಾಗುವ ತನಕ ಓಡಿ
 # or more|# ಅಥವಾ ಹೆಚ್ಚು
-Arrive in time for the full reward, then run back home for double. When time is up, Dabba is right behind you and the reward is halved.|ಸಮಯಕ್ಕೆ ತಲುಪಿದರೆ ಪೂರ್ತಿ ಬಹುಮಾನ, ಮನೆಗೆ ಓಡಿ ವಾಪಸ್ ಬಂದರೆ ಎರಡರಷ್ಟು. ಸಮಯ ಮುಗಿದರೆ ಡಬ್ಬ ಬೆನ್ನ ಹಿಂದೆಯೇ ಇರುತ್ತಾನೆ, ಬಹುಮಾನ ಅರ್ಧ.
 # km, #½ min|#1 ಕಿ.ಮೀ, #2½ ನಿಮಿಷ
 # km, # min|#1 ಕಿ.ಮೀ, #2 ನಿಮಿಷ
 # km, best #|#1 ಕಿ.ಮೀ, ಅತ್ಯುತ್ತಮ #2
@@ -402,7 +377,6 @@ Streak|ಸರಣಿ
 1 day|1 ದಿನ
 Parcel Storm|ಪಾರ್ಸೆಲ್ ಸುರಿಮಳೆ
 Laser Gates|ಲೇಸರ್ ಗೇಟ್
-Dabba Dash|ಡಬ್ಬ ದೌಡು
 Your Best Run|ನಿಮ್ಮ ಅತ್ಯುತ್ತಮ ಓಟ
 The see-through runner is your best run. The number shows how far ahead you are|ಪಾರದರ್ಶಕ ಓಟಗಾರ ನಿಮ್ಮ ಅತ್ಯುತ್ತಮ ಓಟ. ನೀವು ಎಷ್ಟು ಮುಂದಿದ್ದೀರಿ ಎಂದು ಸಂಖ್ಯೆ ತೋರಿಸುತ್ತದೆ
 Power-Ups|ಶಕ್ತಿಗಳು
@@ -451,12 +425,10 @@ Pulls in coins up to # m away|# ಮೀ ದೂರದ ನಾಣ್ಯಗಳನ್�
 Keeps a combo alive for # seconds|ಕಾಂಬೊ # ಸೆಕೆಂಡ್ ಉಳಿಯುತ್ತದೆ
 Adds #% when the battery is low, once every # seconds|ಬ್ಯಾಟರಿ ಕಡಿಮೆಯಾದಾಗ #1% ತುಂಬುತ್ತದೆ, #2 ಸೆಕೆಂಡಿಗೊಮ್ಮೆ
 Pushes one obstacle aside, once every # seconds|ಒಂದು ಅಡೆತಡೆಯನ್ನು ಪಕ್ಕಕ್ಕೆ ತಳ್ಳುತ್ತದೆ, # ಸೆಕೆಂಡಿಗೊಮ್ಮೆ
-Order Timer|ಆರ್ಡರ್ ಸಮಯ
 Time Left|ಉಳಿದ ಸಮಯ
 Late|ತಡ
 Order Cancelled!|ಆರ್ಡರ್ ರದ್ದಾಯ್ತು!
 Bank # coins now, or outrun one more order for #.|ಈಗಲೇ #1 ನಾಣ್ಯ ತೆಗೆದುಕೊಳ್ಳಿ, ಇಲ್ಲವೇ ಇನ್ನೊಂದು ಆರ್ಡರ್ ತಪ್ಪಿಸಿ #2 ಗೆಲ್ಲಿ.
-If Dabba catches you first, the bonus is gone.|ಅಷ್ಟರಲ್ಲಿ ಡಬ್ಬ ಹಿಡಿದರೆ ಬೋನಸ್ ಹೋಯ್ತು.
 Bank #|# ಪಡೆಯಿರಿ
 Keep Going|ಮುಂದುವರಿಸಿ
 Run Back Home|ಮನೆಗೆ ಓಡಿ
@@ -481,17 +453,15 @@ You have # Metro Tokens|ನಿಮ್ಮಲ್ಲಿ # ಮೆಟ್ರೋ ಟೋ�
 You have # Gold Coins|ನಿಮ್ಮಲ್ಲಿ # ಚಿನ್ನದ ನಾಣ್ಯ ಇವೆ
 Quit|ಓಟ ನಿಲ್ಲಿಸಿ
 Quit keeps your score and coins.|ಓಟ ನಿಲ್ಲಿಸಿದರೂ ಅಂಕ, ನಾಣ್ಯ ಉಳಿಯುತ್ತವೆ.
-Zoom|ಹತ್ತಿರ
+Zoom|ಜೂಮ್
 Time|ಸಮಯ
 Save Photo|ಫೋಟೊ ಉಳಿಸಿ
-No OTP, No Dosa|OTP ಇಲ್ಲ, ದೋಸೆ ಇಲ್ಲ
 New Best Run|ಹೊಸ ದಾಖಲೆ
 Best of the Week|ವಾರದ ಅತ್ಯುತ್ತಮ
 Best Score|ಅತ್ಯುತ್ತಮ ಅಂಕ
 Best #|ಅತ್ಯುತ್ತಮ #
 Run Again|ಮತ್ತೆ ಓಡಿ
 Stopped by a crash|ಡಿಕ್ಕಿ ಹೊಡೆದು ನಿಂತಿರಿ
-Stumbled while Dabba was close|ಡಬ್ಬ ಹತ್ತಿರ ಇದ್ದಾಗ ಎಡವಿದಿರಿ
 Stopped by a closed gate|ಮುಚ್ಚಿದ ಗೇಟ್ ತಡೆಯಿತು
 Missed a turn|ತಿರುವು ತಪ್ಪಿತು
 Too low on battery to get away|ತಪ್ಪಿಸಿಕೊಳ್ಳಲು ಬ್ಯಾಟರಿ ಸಾಲಲಿಲ್ಲ
@@ -499,13 +469,9 @@ You quit|ನೀವೇ ಓಟ ನಿಲ್ಲಿಸಿದಿರಿ
 Bonus banked: # coins|ಬೋನಸ್ ಸಿಕ್ಕಿತು: # ನಾಣ್ಯ
 On time: # coins|ಸಮಯಕ್ಕೆ ಸರಿಯಾಗಿ: # ನಾಣ್ಯ
 Late, so half the reward: # coins|ತಡ, ಅದಕ್ಕೆ ಅರ್ಧ ಬಹುಮಾನ: # ನಾಣ್ಯ
-Guess the OTP|OTP ಊಹಿಸಿ
 One guess after each run. Green is right, yellow is in another place.|ಪ್ರತಿ ಓಟದ ನಂತರ ಒಂದು ಊಹೆ. ಹಸಿರು ಸರಿ, ಹಳದಿ ಬೇರೆ ಜಾಗದಲ್ಲಿದೆ.
 Send|ಕಳಿಸಿ
 Delete|ಅಳಿಸಿ
-Wrong OTP|ತಪ್ಪು OTP
-Right OTP!|ಸರಿಯಾದ OTP!
-You win # Gold Coins. The next order has a new OTP.|ನೀವು # ಚಿನ್ನದ ನಾಣ್ಯ ಗೆದ್ದಿರಿ. ಮುಂದಿನ ಆರ್ಡರ್‌ಗೆ ಹೊಸ OTP.
 Badges|ಪದಕಗಳು
 New Badges|ಹೊಸ ಪದಕಗಳು
 New Badge|ಹೊಸ ಪದಕ
@@ -533,12 +499,11 @@ The street lights are on again|ಬೀದಿ ದೀಪ ಮತ್ತೆ ಹೊತ�
 Power Cut!|ಕರೆಂಟ್ ಹೋಯ್ತು!
 Next Stop, RV Road|ಮುಂದಿನ ನಿಲ್ದಾಣ, ಆರ್.ವಿ. ರಸ್ತೆ
 Change here for the Green Line|ಹಸಿರು ಮಾರ್ಗಕ್ಕೆ ಇಲ್ಲಿ ಬದಲಿಸಿ
-Roof Run|ಛಾವಣಿ ಓಟ
+Roof Run|ಚಾವಣಿ ಓಟ
 Sky Bridge|ಆಕಾಶ ಸೇತುವೆ
 Wound Up +#%|ಕೀಲಿ ಕೊಟ್ಟಾಯ್ತು +#%
 Battery Low|ಬ್ಯಾಟರಿ ಕಡಿಮೆ
 Charged Up|ಚಾರ್ಜ್ ಆಯ್ತು
-Dabba is falling behind|ಡಬ್ಬ ಹಿಂದೆ ಬೀಳುತ್ತಿದ್ದಾನೆ
 Find a Battery!|ಬ್ಯಾಟರಿ ಹುಡುಕಿ!
 Gate Closing|ಗೇಟ್ ಮುಚ್ತಿದೆ
 Under the Gate|ಗೇಟ್ ಕೆಳಗಿಂದ
@@ -548,7 +513,6 @@ Keep running|ಓಡುತ್ತಾ ಇರಿ
 Running Late|ತಡ ಆಗ್ತಿದೆ
 Stop Reached|ನಿಲ್ದಾಣ ತಲುಪಿತು
 Time Is Up!|ಸಮಯ ಮುಗೀತು!
-Dabba Is Right Behind You|ಡಬ್ಬ ಬೆನ್ನ ಹಿಂದೆಯೇ ಇದ್ದಾನೆ
 Do not stumble|ಎಡವಬೇಡಿ
 Too Close!|ತುಂಬಾ ಹತ್ತಿರ!
 Moving Walkway|ಚಲಿಸುವ ದಾರಿ
@@ -573,7 +537,6 @@ New Start Place|ಹೊಸ ಶುರುವಿನ ಜಾಗ
 Long Way Home|ಮನೆಗೆ ದೂರದ ದಾರಿ
 Bus to Hosapete Junction, then the train|ಹೊಸಪೇಟೆ ಜಂಕ್ಷನ್‌ಗೆ ಬಸ್, ಆಮೇಲೆ ರೈಲು
 Clue # of #|#2 ರಲ್ಲಿ #1 ಸುಳಿವು
-Parcel Ready|ಪಾರ್ಸೆಲ್ ಸಿದ್ಧ
 Battery +#%|ಬ್ಯಾಟರಿ +#%
 Turbo Ready|ಟರ್ಬೊ ಸಿದ್ಧ
 Fake Battery|ನಕಲಿ ಬ್ಯಾಟರಿ
@@ -591,25 +554,21 @@ Check your downloads folder|ಡೌನ್‌ಲೋಡ್ ಫೋಲ್ಡರ್ �
 No Picture This Time|ಈ ಬಾರಿ ಚಿತ್ರ ಬರಲಿಲ್ಲ
 Please try again|ದಯವಿಟ್ಟು ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ
 Direct Hit!|ನೇರ ಹೊಡೆತ!
-He Found a Coffee|ಕಾಫಿ ಸಿಕ್ಕಿತು
 She Found a Coffee|ಕಾಫಿ ಸಿಕ್ಕಿತು
 Wrong Way|ತಪ್ಪು ದಾರಿ
 Bump!|ಡಿಕ್ಕಿ!
 Clean Pass|ಪಾರಾದಿರಿ
-He Gave Up, for Now|ಸದ್ಯಕ್ಕೆ ಅವನು ಬಿಟ್ಟ
 # Gold Coins|# ಚಿನ್ನದ ನಾಣ್ಯ
 Sunrise|ಸೂರ್ಯೋದಯ
 Sunset|ಸೂರ್ಯಾಸ್ತ
 Faster and trickier from here|ಇಲ್ಲಿಂದ ಇನ್ನೂ ವೇಗ, ಇನ್ನೂ ಕಷ್ಟ
 The road gets trickier from here|ಇಲ್ಲಿಂದ ದಾರಿ ಕಷ್ಟವಾಗುತ್ತದೆ
 Steam Turbo!|ಸ್ಟೀಮ್ ಟರ್ಬೊ!
-Front Flip|ಮುಂದಿನ ಪಲ್ಟಿ
-Back Flip|ಹಿಂದಿನ ಪಲ್ಟಿ
+Front Flip|ಮುಂಬದಿ ಪಲ್ಟಿ
+Back Flip|ಹಿಂಬದಿ ಪಲ್ಟಿ
 Cartwheel|ಚಕ್ರಾಸನ
 Corkscrew|ಸುರುಳಿ ಪಲ್ಟಿ
 Heel Grab|ಹಿಮ್ಮಡಿ ಹಿಡಿತ
-OTP Checkpoint|OTP ತಪಾಸಣೆ
-Jump the low boom|ತಗ್ಗಾದ ಅಡ್ಡಗಂಬ ಜಿಗಿಯಿರಿ
 Battery Cell|ಬ್ಯಾಟರಿ ಸೆಲ್
 Keeps you at full speed|ನಿಮ್ಮ ವೇಗ ಉಳಿಸುತ್ತದೆ
 Hot Food|ಬಿಸಿ ತಿಂಡಿ
@@ -633,17 +592,17 @@ Hoverboard|ತೇಲುವ ಹಲಗೆ
 Hoverboard!|ತೇಲುವ ಹಲಗೆ!
 Glide over anything low|ತಗ್ಗಾದ ಎಲ್ಲದರ ಮೇಲೂ ತೇಲಿ
 Double-Decker|ಡಬಲ್ ಡೆಕ್ಕರ್
-Run up the yellow ramp|ಹಳದಿ ಇಳಿಜಾರಿನ ಮೇಲೆ ಓಡಿ
+Run up the yellow ramp|ಹಳದಿ ಏರಿನ ಮೇಲೆ ಓಡಿ
 Cargo Lifter|ಸರಕು ವಾಹನ
 Slide under it|ಅದರ ಕೆಳಗೆ ಜಾರಿ
 Lift Drone|ಎತ್ತುವ ಡ್ರೋನ್
 Jump and hold on|ಜಿಗಿದು ಹಿಡಿದುಕೊಳ್ಳಿ
-Run up the ramp|ಇಳಿಜಾರಿನ ಮೇಲೆ ಓಡಿ
+Run up the ramp|ಏರಿನ ಮೇಲೆ ಓಡಿ
 Flower Cart|ಹೂವಿನ ಗಾಡಿ
 Pass behind it|ಅದರ ಹಿಂದಿನಿಂದ ಹೋಗಿ
-Metro Roof|ಮೆಟ್ರೋ ಛಾವಣಿ
+Metro Roof|ಮೆಟ್ರೋ ಚಾವಣಿ
 Low Beam|ತಗ್ಗಿನ ತೊಲೆ
-Slide under it on the train roof|ರೈಲಿನ ಛಾವಣಿ ಮೇಲೆ ಅದರ ಕೆಳಗೆ ಜಾರಿ
+Slide under it on the train roof|ರೈಲಿನ ಚಾವಣಿ ಮೇಲೆ ಅದರ ಕೆಳಗೆ ಜಾರಿ
 Bus Bays|ಬಸ್ ನಿಲುಗಡೆ
 A horn means one is pulling out|ಹಾರ್ನ್ ಕೇಳಿದರೆ ಒಂದು ಬಸ್ ಹೊರಡುತ್ತಿದೆ
 Sprinkler|ನೀರಿನ ಕಾರಂಜಿ
@@ -659,7 +618,6 @@ Stay right, or jump|ಬಲಕ್ಕಿರಿ, ಇಲ್ಲವೇ ಜಿಗಿಯ
 Swipe sideways to change lanes|ಸಾಲು ಬದಲಿಸಲು ಪಕ್ಕಕ್ಕೆ ಸ್ವೈಪ್ ಮಾಡಿ
 Swipe up to jump|ಜಿಗಿಯಲು ಮೇಲೆ ಸ್ವೈಪ್ ಮಾಡಿ
 Swipe down to slide|ಜಾರಲು ಕೆಳಗೆ ಸ್ವೈಪ್ ಮಾಡಿ
-Left and right to change lanes|ಸಾಲು ಬದಲಿಸಲು ಎಡ ಬಲ ಒತ್ತಿ
 Up to jump|ಜಿಗಿಯಲು ಮೇಲಿನ ಬಾಣ
 Down to slide|ಜಾರಲು ಕೆಳಗಿನ ಬಾಣ
 Back Home|ಮನೆಗೆ ವಾಪಸ್
@@ -677,3 +635,13 @@ New Landmark|ಹೊಸ ಹೆಗ್ಗುರುತು
 # of # seen|#2 ರಲ್ಲಿ #1 ಕಂಡಿದ್ದೀರಿ
 # more to find|ಇನ್ನೂ # ಇವೆ
 Stamps|ಮುದ್ರೆಗಳು
+Dabba|ಡಬ್ಬ
+Who really has the OTP? Follow the clues across Karnataka in twenty chapters, all the way to the sea.|OTP ನಿಜವಾಗಿ ಯಾರ ಹತ್ತಿರ ಇದೆ? ಇಪ್ಪತ್ತು ಅಧ್ಯಾಯಗಳಲ್ಲಿ ಸುಳಿವುಗಳ ಜಾಡು ಹಿಡಿದು, ಕರ್ನಾಟಕ ದಾಟಿ ಸಮುದ್ರದ ತನಕ ಓಡಿ.
+Play as Dabba|ಡಬ್ಬ ಆಗಿ ಆಡಿ
+Dabba sends his drones from the start. Points count one and a half times.|ಡಬ್ಬ ಶುರುವಿನಿಂದಲೇ ಡ್ರೋನ್ ಕಳಿಸುತ್ತಾನೆ. ಅಂಕ ಒಂದೂವರೆ ಪಟ್ಟು.
+Dabba's drones are out|ಡಬ್ಬನ ಡ್ರೋನ್‌ಗಳು ಹೊರಗಿವೆ
+If Dabba catches you first, the bonus is gone.|ಅಷ್ಟರಲ್ಲಿ ಡಬ್ಬ ಹಿಡಿದರೆ ಬೋನಸ್ ಹೋಯ್ತು.
+Guess the OTP|OTP ಊಹಿಸಿ
+Wrong OTP|ತಪ್ಪು OTP
+Right OTP!|ಸರಿಯಾದ OTP!
+You win # Gold Coins. The next order has a new OTP.|ನೀವು # ಚಿನ್ನದ ನಾಣ್ಯ ಗೆದ್ದಿರಿ. ಮುಂದಿನ ಆರ್ಡರ್‌ಗೆ ಹೊಸ OTP.

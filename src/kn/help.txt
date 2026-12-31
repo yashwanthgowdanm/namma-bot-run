@@ -3,36 +3,25 @@ Up (or W, Space)|ಮೇಲೆ (ಅಥವಾ W, Space)
 Down (or S)|ಕೆಳಗೆ (ಅಥವಾ S)
 E or Shift|E ಅಥವಾ Shift
 Swipe left or right|ಎಡಕ್ಕೆ ಅಥವಾ ಬಲಕ್ಕೆ ಸ್ವೈಪ್
-Swipe up|ಮೇಲೆ ಸ್ವೈಪ್
+Swipe up|ಮೇಲಕ್ಕೆ ಸ್ವೈಪ್
 Swipe down|ಕೆಳಗೆ ಸ್ವೈಪ್
-Tap the round button|ದುಂಡು ಗುಂಡಿ ತಟ್ಟಿ
 Change lanes. At a junction, press once when the arrows light up, about a second before the corner. Before that you only change lanes|ಸಾಲು ಬದಲಿಸಿ. ಕೂಡು ರಸ್ತೆಯಲ್ಲಿ ಬಾಣಗಳು ಹೊಳೆದಾಗ, ತಿರುವಿಗೆ ಸುಮಾರು ಒಂದು ಸೆಕೆಂಡ್ ಮೊದಲು, ಒಮ್ಮೆ ಒತ್ತಿ. ಅದಕ್ಕೂ ಮೊದಲು ಒತ್ತಿದರೆ ಸಾಲು ಮಾತ್ರ ಬದಲಾಗುತ್ತದೆ
 Change lanes. At a junction, swipe once when the arrows light up, about a second before the corner. Before that you only change lanes|ಸಾಲು ಬದಲಿಸಿ. ಕೂಡು ರಸ್ತೆಯಲ್ಲಿ ಬಾಣಗಳು ಹೊಳೆದಾಗ, ತಿರುವಿಗೆ ಸುಮಾರು ಒಂದು ಸೆಕೆಂಡ್ ಮೊದಲು, ಒಮ್ಮೆ ಸ್ವೈಪ್ ಮಾಡಿ. ಅದಕ್ಕೂ ಮೊದಲು ಮಾಡಿದರೆ ಸಾಲು ಮಾತ್ರ ಬದಲಾಗುತ್ತದೆ
-Jump. Press again in the air for a trick, but finish it before you land|ಜಿಗಿಯಿರಿ. ಗಾಳಿಯಲ್ಲಿ ಮತ್ತೆ ಒತ್ತಿದರೆ ಚಮತ್ಕಾರ, ಆದರೆ ನೆಲ ಮುಟ್ಟುವ ಮೊದಲು ಮುಗಿಸಿ
-Jump. Swipe up again in the air for a trick, but finish it before you land|ಜಿಗಿಯಿರಿ. ಗಾಳಿಯಲ್ಲಿ ಮತ್ತೆ ಸ್ವೈಪ್ ಮಾಡಿದರೆ ಚಮತ್ಕಾರ, ಆದರೆ ನೆಲ ಮುಟ್ಟುವ ಮೊದಲು ಮುಗಿಸಿ
+Jump. Press again in the air for a trick, but finish it before you land|ಜಿಗಿಯಿರಿ. ಗಾಳಿಯಲ್ಲಿ ಮತ್ತೆ ಒತ್ತಿದರೆ ಸಾಹಸ, ಆದರೆ ನೆಲ ಮುಟ್ಟುವ ಮೊದಲು ಮುಗಿಸಿ
+Jump. Swipe up again in the air for a trick, but finish it before you land|ಜಿಗಿಯಿರಿ. ಗಾಳಿಯಲ್ಲಿ ಮತ್ತೆ ಸ್ವೈಪ್ ಮಾಡಿದರೆ ಸಾಹಸ, ಆದರೆ ನೆಲ ಮುಟ್ಟುವ ಮೊದಲು ಮುಗಿಸಿ
 Slide, or drop fast in the air|ಜಾರಿ, ಅಥವಾ ಗಾಳಿಯಿಂದ ಬೇಗ ಇಳಿಯಿರಿ
 Steam Turbo, when the heat dial is full|ಶಾಖದ ಮಾಪಕ ತುಂಬಿದಾಗ ಸ್ಟೀಮ್ ಟರ್ಬೊ
 Pause and Photo Mode|ನಿಲ್ಲಿಸಿ ಮತ್ತು ಫೋಟೊ ತೆಗೆಯಿರಿ
-Bengaluru, 2050. The Garden City has grown upwards, autos fly, and a delivery still needs an OTP.|ಬೆಂಗಳೂರು, 2050. ಉದ್ಯಾನ ನಗರಿ ಮೇಲ್ಮುಖವಾಗಿ ಬೆಳೆದಿದೆ, ಆಟೋಗಳು ಹಾರುತ್ತವೆ, ಆದರೂ ಡೆಲಿವರಿಗೆ OTP ಬೇಕೇ ಬೇಕು.
-Your creator ordered a dosa and went into a meeting. Dabba will not leave without the OTP, you do not have it, and his map now thinks you are the drop-off point. So he follows you everywhere.|ನಿಮ್ಮನ್ನು ತಯಾರಿಸಿದವರು ದೋಸೆ ಆರ್ಡರ್ ಮಾಡಿ ಮೀಟಿಂಗ್‌ಗೆ ಹೋದರು. OTP ಇಲ್ಲದೆ ಡಬ್ಬ ಹೋಗುವುದಿಲ್ಲ, ನಿಮ್ಮ ಹತ್ತಿರ OTP ಇಲ್ಲ, ಅವನ ನಕ್ಷೆ ನಿಮ್ಮನ್ನೇ ವಿಳಾಸ ಎಂದುಕೊಂಡಿದೆ. ಅದಕ್ಕೇ ಅವನು ನೀವು ಹೋದಲ್ಲೆಲ್ಲ ಬರುತ್ತಾನೆ.
 Robots do not eat. Hot dosas, idlis and vadas give off steam, and the turbine in your chest turns that heat into the Steam Turbo. Once the dial is full, spare heat charges your battery. Filter Coffee is hotter still, so it kicks in at once.|ರೋಬೋಟ್‌ಗಳು ತಿನ್ನುವುದಿಲ್ಲ. ಬಿಸಿ ದೋಸೆ, ಇಡ್ಲಿ, ವಡೆಯಿಂದ ಹಬೆ ಬರುತ್ತದೆ, ನಿಮ್ಮ ಎದೆಯ ಟರ್ಬೈನ್ ಆ ಶಾಖವನ್ನು ಸ್ಟೀಮ್ ಟರ್ಬೊ ಮಾಡುತ್ತದೆ. ಮಾಪಕ ತುಂಬಿದ ಮೇಲೆ ಉಳಿದ ಶಾಖ ಬ್ಯಾಟರಿ ಚಾರ್ಜ್ ಮಾಡುತ್ತದೆ. ಫಿಲ್ಟರ್ ಕಾಫಿ ಇನ್ನೂ ಬಿಸಿ, ಅದಕ್ಕೆ ತಕ್ಷಣವೇ ಕೆಲಸ ಮಾಡುತ್ತದೆ.
-Battery Cells keep you moving. Your battery never runs out, but when it shows Low you slow down and Dabba creeps closer. A Battery Cell always turns up within about ten seconds. Miss them for 45 seconds and he catches you.|ಬ್ಯಾಟರಿ ಸೆಲ್‌ಗಳು ನಿಮ್ಮನ್ನು ಓಡಿಸುತ್ತವೆ. ಬ್ಯಾಟರಿ ಪೂರ್ತಿ ಖಾಲಿಯಾಗುವುದಿಲ್ಲ, ಆದರೆ ಕಡಿಮೆ ಎಂದು ತೋರಿಸಿದಾಗ ನಿಮ್ಮ ವೇಗ ಇಳಿಯುತ್ತದೆ, ಡಬ್ಬ ಹತ್ತಿರ ಬರುತ್ತಾನೆ. ಸುಮಾರು ಹತ್ತು ಸೆಕೆಂಡಿನೊಳಗೆ ಒಂದು ಸೆಲ್ ಸಿಕ್ಕೇ ಸಿಗುತ್ತದೆ. 45 ಸೆಕೆಂಡ್ ತಪ್ಪಿಸಿಕೊಂಡರೆ ಅವನು ಹಿಡಿಯುತ್ತಾನೆ.
 Trench ahead? Run onto a yellow rail to grind across, or push into the blue hoarding to run along the wall.|ಮುಂದೆ ಗುಂಡಿ ಇದೆಯಾ? ಹಳದಿ ಹಳಿಯ ಮೇಲೆ ಜಾರಿ ದಾಟಿ, ಇಲ್ಲವೇ ನೀಲಿ ಫಲಕದ ಕಡೆ ಒತ್ತಿ ಗೋಡೆಯ ಮೇಲೆ ಓಡಿ.
-Dabba stays out of sight until you get into trouble: a stumble, a splash into a dig, or brushing past a cow or a dog. Then he stays close for eight seconds. Stumble in that time and you are caught. After two minutes he also plays tricks: he throws parcels and blocks lanes. Every few minutes comes a big chase: he races ahead of you with Parcel Storm, Laser Gates or Dabba Dash. Get through about twenty seconds and he gives up, for now.|ನೀವು ತೊಂದರೆಗೆ ಸಿಕ್ಕುವ ತನಕ ಡಬ್ಬ ಕಾಣುವುದಿಲ್ಲ: ಎಡವುವುದು, ಗುಂಡಿಗೆ ಬೀಳುವುದು, ಹಸು ಅಥವಾ ನಾಯಿಯ ತೀರಾ ಹತ್ತಿರ ಹೋಗುವುದು. ಆಮೇಲೆ ಎಂಟು ಸೆಕೆಂಡ್ ಹತ್ತಿರವೇ ಇರುತ್ತಾನೆ. ಆ ಸಮಯದಲ್ಲಿ ಎಡವಿದರೆ ಸಿಕ್ಕಿಬೀಳುತ್ತೀರಿ. ಎರಡು ನಿಮಿಷದ ನಂತರ ಆಟ ಆಡಿಸುತ್ತಾನೆ: ಪಾರ್ಸೆಲ್ ಎಸೆಯುತ್ತಾನೆ, ದಾರಿ ಅಡ್ಡಗಟ್ಟುತ್ತಾನೆ. ಕೆಲವು ನಿಮಿಷಕ್ಕೊಮ್ಮೆ ದೊಡ್ಡ ಬೆನ್ನಟ್ಟುವಿಕೆ: ಪಾರ್ಸೆಲ್ ಸುರಿಮಳೆ, ಲೇಸರ್ ಗೇಟ್ ಅಥವಾ ಡಬ್ಬ ದೌಡು. ಸುಮಾರು ಇಪ್ಪತ್ತು ಸೆಕೆಂಡ್ ತಡೆದುಕೊಂಡರೆ ಸದ್ಯಕ್ಕೆ ಬಿಟ್ಟುಬಿಡುತ್ತಾನೆ.
-Moving Walkways speed you up. Jump to grab a Drone Lift. Run up a ramp to cross a Sky Bridge. Cargo Lifters float above the road, so slide under them.|ಚಲಿಸುವ ದಾರಿಗಳು ವೇಗ ಕೊಡುತ್ತವೆ. ಜಿಗಿದು ಡ್ರೋನ್ ಹಿಡಿಯಿರಿ. ಇಳಿಜಾರು ಹತ್ತಿ ಆಕಾಶ ಸೇತುವೆ ದಾಟಿ. ಸರಕು ವಾಹನಗಳು ತೇಲುತ್ತವೆ, ಅವುಗಳ ಕೆಳಗೆ ಜಾರಿ.
+Moving Walkways speed you up. Jump to grab a Drone Lift. Run up a ramp to cross a Sky Bridge. Cargo Lifters float above the road, so slide under them.|ಚಲಿಸುವ ದಾರಿಗಳು ವೇಗ ಕೊಡುತ್ತವೆ. ಜಿಗಿದು ಡ್ರೋನ್ ಹಿಡಿಯಿರಿ. ಏರು ಹತ್ತಿ ಆಕಾಶ ಸೇತುವೆ ದಾಟಿ. ಸರಕು ವಾಹನಗಳು ತೇಲುತ್ತವೆ, ಅವುಗಳ ಕೆಳಗೆ ಜಾರಿ.
 There are four runners, and each has one strength: Kavya draws in nearby coins, Kiran keeps combos going, Buguri winds up his battery and Bhadra pushes one obstacle aside. Pick one under Runners and make the strength better in the Workshop.|ನಾಲ್ಕು ಓಟಗಾರರಿದ್ದಾರೆ, ಪ್ರತಿಯೊಬ್ಬರಿಗೂ ಒಂದು ಬಲ: ಕಾವ್ಯ ಹತ್ತಿರದ ನಾಣ್ಯ ಸೆಳೆಯುತ್ತಾಳೆ, ಕಿರಣ್ ಕಾಂಬೊ ಉಳಿಸುತ್ತಾನೆ, ಬುಗುರಿ ಕೀಲಿ ಕೊಟ್ಟು ಬ್ಯಾಟರಿ ತುಂಬುತ್ತಾನೆ, ಭದ್ರ ಒಂದು ಅಡೆತಡೆಯನ್ನು ತಳ್ಳುತ್ತಾನೆ. ಮುಖಪುಟದಲ್ಲಿ ಒಬ್ಬರನ್ನು ಆರಿಸಿ, ಕಾರ್ಯಾಗಾರದಲ್ಲಿ ಬಲ ಹೆಚ್ಚಿಸಿ.
 Red lights and a bell mean a gate is closing. Run to the lane with the green arrow and slide under.|ಕೆಂಪು ದೀಪ ಮತ್ತು ಗಂಟೆ ಎಂದರೆ ಗೇಟ್ ಮುಚ್ಚುತ್ತಿದೆ. ಹಸಿರು ಬಾಣದ ಸಾಲಿಗೆ ಓಡಿ, ಕೆಳಗೆ ಜಾರಿ.
 Some places have a surprise of their own: a train to run on, a bus pulling out, waves, falling rocks. A card tells you what to do the first time.|ಕೆಲವು ಜಾಗಗಳಲ್ಲಿ ಅಚ್ಚರಿ ಇದೆ: ಮೇಲೆ ಓಡಬಹುದಾದ ರೈಲು, ಹೊರಡುವ ಬಸ್, ಅಲೆಗಳು, ಬೀಳುವ ಬಂಡೆಗಳು. ಮೊದಲ ಬಾರಿ ಏನು ಮಾಡಬೇಕೆಂದು ಒಂದು ಸಾಲು ತಿಳಿಸುತ್ತದೆ.
-Once you have reached a place, a ticket lets you start there. The Workshop makes your power-ups stronger. After each run you get one guess at the OTP, and the right one wins 1,000 Gold Coins.|ಒಮ್ಮೆ ತಲುಪಿದ ಜಾಗದಿಂದ ಟಿಕೆಟ್ ಕೊಂಡು ಶುರು ಮಾಡಬಹುದು. ಕಾರ್ಯಾಗಾರದಲ್ಲಿ ಶಕ್ತಿಗಳನ್ನು ಬಲಪಡಿಸಿ. ಪ್ರತಿ ಓಟದ ನಂತರ OTP ಊಹಿಸಲು ಒಂದು ಅವಕಾಶ, ಸರಿಯಾದರೆ 1,000 ಚಿನ್ನದ ನಾಣ್ಯ.
-Road Trip: pick one place or plan several stops, and reach the end before time runs out. The bar at the top shows the towns still to come. Arrive late and Dabba is right behind you, for half the reward. Turn the timer off for a calm run at half the reward. With Two Minutes you stay in Bengaluru and outlast the order. After each win, bank your bonus or risk it for a bigger one.|ಊರಿಂದೂರಿಗೆ: ಒಂದು ಊರು ಆರಿಸಿ ಅಥವಾ ಹಲವು ಊರುಗಳ ಪ್ರವಾಸ ಯೋಜಿಸಿ, ಸಮಯ ಮುಗಿಯುವ ಮೊದಲು ತಲುಪಿ. ಮುಂದೆ ಬರುವ ಊರುಗಳನ್ನು ಮೇಲಿನ ಪಟ್ಟಿ ತೋರಿಸುತ್ತದೆ. ತಡವಾದರೆ ಡಬ್ಬ ಬೆನ್ನ ಹಿಂದೆ, ಬಹುಮಾನ ಅರ್ಧ. ಟೈಮರ್ ನಿಲ್ಲಿಸಿದರೆ ನಿಧಾನವಾಗಿ ಓಡಬಹುದು, ಬಹುಮಾನ ಅರ್ಧ. ‘ಎರಡು ನಿಮಿಷ’ ಆರಿಸಿದರೆ ಬೆಂಗಳೂರಲ್ಲೇ ಇದ್ದು ತಪ್ಪಿಸಿಕೊಳ್ಳಬೇಕು. ಪ್ರತಿ ಗೆಲುವಿನ ನಂತರ ಬೋನಸ್ ತೆಗೆದುಕೊಳ್ಳಿ, ಇಲ್ಲವೇ ದೊಡ್ಡದಕ್ಕೆ ಪಣಕ್ಕಿಡಿ.
-Day Challenge: last one day, then three, then seven, in one Endless run. You will find it under Missions.|ದಿನದ ಸವಾಲು: ಒಂದೇ ‘ಕೊನೆಯಿಲ್ಲದ ಓಟ’ದಲ್ಲಿ ಮೊದಲು ಒಂದು ದಿನ, ಆಮೇಲೆ ಮೂರು, ನಂತರ ಏಳು ದಿನ ಉಳಿಯಿರಿ. ಇದು ‘ಗುರಿಗಳು’ ಪರದೆಯಲ್ಲಿದೆ.
-Junctions lead only to real neighbours, and Namma Metro follows its real lines. Endless: Bengaluru stays in the city. Endless: Karnataka starts on the highway just outside it and runs through the whole state. Every new place outside Bengaluru stamps your passport.|ಕೂಡು ರಸ್ತೆಗಳು ನಿಜವಾದ ಅಕ್ಕಪಕ್ಕದ ಜಾಗಗಳಿಗೆ ಮಾತ್ರ ಹೋಗುತ್ತವೆ, ನಮ್ಮ ಮೆಟ್ರೋ ನಿಜವಾದ ಮಾರ್ಗದಲ್ಲೇ ಓಡುತ್ತದೆ. ಬೆಂಗಳೂರಿನ ಓಟ ನಗರದೊಳಗೇ ಇರುತ್ತದೆ. ಕರ್ನಾಟಕದ ಓಟ ಹೊರಗಿನ ಹೆದ್ದಾರಿಯಿಂದ ಶುರುವಾಗಿ ಇಡೀ ರಾಜ್ಯ ಸುತ್ತುತ್ತದೆ. ಹೊಸ ಊರುಗಳು ಪಾಸ್‌ಪೋರ್ಟ್‌ಗೆ ಮುದ್ರೆ ಹಾಕುತ್ತವೆ.
 Difficulty has four levels, in Settings and on the pause screen. You can change it during a run. Harder levels are faster and busier, and every point is worth more.|ಕಷ್ಟದ ಮಟ್ಟ ನಾಲ್ಕು, ಸೆಟ್ಟಿಂಗ್ಸ್‌ನಲ್ಲೂ ನಿಲ್ಲಿಸಿದಾಗಲೂ ಸಿಗುತ್ತದೆ. ಓಟದ ಮಧ್ಯೆಯೂ ಬದಲಿಸಬಹುದು. ಕಷ್ಟ ಹೆಚ್ಚಿದಷ್ಟೂ ವೇಗ ಮತ್ತು ದಟ್ಟಣೆ ಹೆಚ್ಚು, ಪ್ರತಿ ಅಂಕಕ್ಕೂ ಬೆಲೆ ಹೆಚ್ಚು.
 Stunts build a combo: turns, close shaves, rails, wall runs. Three in a row are worth 1.2 times, six 1.5 times, ten double. A stumble or seven quiet seconds ends it.|ಸಾಹಸಗಳಿಂದ ಕಾಂಬೊ ಬೆಳೆಯುತ್ತದೆ: ತಿರುವು, ಕೂದಲೆಳೆ ಅಂತರ, ಹಳಿ, ಗೋಡೆ ಓಟ. ಸತತ ಮೂರಕ್ಕೆ 1.2 ಪಟ್ಟು, ಆರಕ್ಕೆ 1.5 ಪಟ್ಟು, ಹತ್ತಕ್ಕೆ ಎರಡು ಪಟ್ಟು. ಎಡವಿದರೆ ಅಥವಾ ಏಳು ಸೆಕೆಂಡ್ ಸುಮ್ಮನಿದ್ದರೆ ಮುಗಿಯುತ್ತದೆ.
-The Daily Run is the same road for everyone, new each day, always at Normal. Your first one each day pays coins, and more for every day in a row. A see-through runner shows your best run; you can turn it off in Settings.|ಇಂದಿನ ಓಟ ಎಲ್ಲರಿಗೂ ಒಂದೇ ದಾರಿ, ಪ್ರತಿದಿನ ಹೊಸದು, ಯಾವಾಗಲೂ ಸಾಮಾನ್ಯ ಮಟ್ಟ. ದಿನದ ಮೊದಲ ಓಟಕ್ಕೆ ನಾಣ್ಯ, ಸತತ ದಿನಗಳಿಗೆ ಇನ್ನೂ ಹೆಚ್ಚು. ಪಾರದರ್ಶಕ ಓಟಗಾರ ನಿಮ್ಮ ಅತ್ಯುತ್ತಮ ಓಟ ತೋರಿಸುತ್ತಾನೆ, ಬೇಡದಿದ್ದರೆ ಸೆಟ್ಟಿಂಗ್ಸ್‌ನಲ್ಲಿ ಆಫ್ ಮಾಡಿ.
 Light tells you what to do: jump over amber, slide under cyan, go round red.|ಬಣ್ಣ ಏನು ಮಾಡಬೇಕೆಂದು ಹೇಳುತ್ತದೆ: ಹಳದಿಯ ಮೇಲೆ ಜಿಗಿಯಿರಿ, ನೀಲಿಯ ಕೆಳಗೆ ಜಾರಿ, ಕೆಂಪನ್ನು ಸುತ್ತಿ ಹೋಗಿ.
 A day lasts three minutes and so does a night. The road gets harder at every sunrise and sunset, and harder still every 24 hours.|ಹಗಲು ಮೂರು ನಿಮಿಷ, ರಾತ್ರಿಯೂ ಮೂರು ನಿಮಿಷ. ಪ್ರತಿ ಸೂರ್ಯೋದಯ ಮತ್ತು ಸೂರ್ಯಾಸ್ತಕ್ಕೆ ದಾರಿ ಕಷ್ಟವಾಗುತ್ತದೆ, 24 ಗಂಟೆಗೊಮ್ಮೆ ಇನ್ನೂ ಕಷ್ಟ.
-If Dabba catches you, you can pay to keep running from the same spot. In Bengaluru that takes a quarter of your Metro Tokens, and half the second time. Outside Bengaluru it takes 100 Gold Coins, then 250. The third time, the run is over. You can also stop any time with Quit in the pause menu. Your score and coins are kept.|ಡಬ್ಬ ಹಿಡಿದರೆ, ಹಣ ಕೊಟ್ಟು ಅಲ್ಲಿಂದಲೇ ಮುಂದುವರಿಸಬಹುದು. ಬೆಂಗಳೂರಿನಲ್ಲಿ ಮೆಟ್ರೋ ಟೋಕನ್‌ಗಳ ಕಾಲು ಭಾಗ, ಎರಡನೇ ಬಾರಿ ಅರ್ಧ. ಬೆಂಗಳೂರಿನ ಹೊರಗೆ 100 ಚಿನ್ನದ ನಾಣ್ಯ, ಆಮೇಲೆ 250. ಮೂರನೇ ಬಾರಿ ಓಟ ಮುಗಿಯುತ್ತದೆ. ವಿರಾಮದ ಪರದೆಯಲ್ಲಿ ‘ಓಟ ನಿಲ್ಲಿಸಿ’ ಒತ್ತಿ ಯಾವಾಗ ಬೇಕಾದರೂ ಮುಗಿಸಬಹುದು. ಅಂಕ ಮತ್ತು ನಾಣ್ಯ ಉಳಿಯುತ್ತವೆ.
 Cows and dogs are never hurt. They simply walk away.|ಹಸು ಮತ್ತು ನಾಯಿಗಳಿಗೆ ಎಂದೂ ನೋವಾಗುವುದಿಲ್ಲ. ಅವು ಸುಮ್ಮನೆ ನಡೆದುಹೋಗುತ್ತವೆ.
 Collect # Gold Coins|# ಚಿನ್ನದ ನಾಣ್ಯ ಸಂಗ್ರಹಿಸಿ
 Run # m in a single run|ಒಂದೇ ಓಟದಲ್ಲಿ # ಮೀ ಓಡಿ
@@ -49,7 +38,7 @@ Use the Steam Turbo # times|# ಬಾರಿ ಸ್ಟೀಮ್ ಟರ್ಬೊ �
 Smash # obstacles|# ಅಡೆತಡೆ ಒಡೆಯಿರಿ
 Fly the Jetpack # times|# ಬಾರಿ ಜೆಟ್‌ಪ್ಯಾಕ್‌ನಲ್ಲಿ ಹಾರಿ
 Drive an auto # times|# ಬಾರಿ ಆಟೋ ಓಡಿಸಿ
-Land # tricks|# ಚಮತ್ಕಾರ ಮಾಡಿ
+Land # tricks|# ಸಾಹಸ ಮಾಡಿ
 Slide under # closing gates|# ಮುಚ್ಚುವ ಗೇಟ್ ಕೆಳಗೆ ಜಾರಿ
 Collect # Metro Tokens|# ಮೆಟ್ರೋ ಟೋಕನ್ ಸಂಗ್ರಹಿಸಿ
 The Last Delivery|ಕೊನೆಯ ಡೆಲಿವರಿ
@@ -78,13 +67,12 @@ Rail Yatri|ರೈಲು ಯಾತ್ರಿ
 Grind # Rails in one run|ಒಂದೇ ಓಟದಲ್ಲಿ # ಹಳಿಗಳ ಮೇಲೆ ಜಾರಿ
 Hoarding Hero|ಫಲಕ ಹೀರೋ
 Wall-run # times in one run|ಒಂದೇ ಓಟದಲ್ಲಿ # ಬಾರಿ ಗೋಡೆ ಮೇಲೆ ಓಡಿ
-By-Two? By-Three!|ಬೈಟು? ಬೈತ್ರಿ!
+By-Two? By-Three!|ಬೈ ಟು? ಬೈ ತ್ರೀ!
 Grab # Filter Coffees in one run|ಒಂದೇ ಓಟದಲ್ಲಿ # ಫಿಲ್ಟರ್ ಕಾಫಿ ಹಿಡಿಯಿರಿ
 Malegaala Magic|ಮಳೆಗಾಲದ ಮಾಯೆ
 Run # m in the rain|ಮಳೆಯಲ್ಲಿ # ಮೀ ಓಡಿ
 The Right Number|ಸರಿಯಾದ ಸಂಖ್ಯೆ
-Guess the four-digit OTP|ನಾಲ್ಕು ಅಂಕಿಯ OTP ಊಹಿಸಿ
-Roof Runner|ಛಾವಣಿ ಓಟಗಾರ
+Roof Runner|ಚಾವಣಿ ಓಟಗಾರ
 Run along the top of a metro train|ಮೆಟ್ರೋ ರೈಲಿನ ಮೇಲೆ ಓಡಿ
 Window Seat|ಕಿಟಕಿ ಸೀಟ್
 Start a run with a ticket|ಟಿಕೆಟ್ ಕೊಂಡು ಓಟ ಶುರು ಮಾಡಿ
@@ -96,25 +84,22 @@ No Stumble, No Problem|ಎಡವಲ್ಲ, ಚಿಂತೆಯಿಲ್ಲ
 Run # m without stumbling|ಎಡವದೆ # ಮೀ ಓಡಿ
 Swalpa Adjust Maadi|ಸ್ವಲ್ಪ ಅಡ್ಜಸ್ಟ್ ಮಾಡಿ
 Pull off # Close Shaves in one run|ಒಂದೇ ಓಟದಲ್ಲಿ # ಬಾರಿ ಕೂದಲೆಳೆ ಅಂತರದಲ್ಲಿ ಪಾರಾಗಿ
-Not Today, Dabba|ಇವತ್ತು ಬೇಡ, ಡಬ್ಬ
-Get through one of Dabba's big chases|ಡಬ್ಬನ ಒಂದು ದೊಡ್ಡ ಬೆನ್ನಟ್ಟುವಿಕೆಯಿಂದ ಪಾರಾಗಿ
 Seven in a Row|ಸತತ ಏಳು
 Finish the Daily Run seven days running|ಸತತ ಏಳು ದಿನ ಇಂದಿನ ಓಟ ಮುಗಿಸಿ
 Air Show|ವೈಮಾನಿಕ ಪ್ರದರ್ಶನ
-Land # tricks in one run|ಒಂದೇ ಓಟದಲ್ಲಿ # ಚಮತ್ಕಾರ ಮಾಡಿ
+Land # tricks in one run|ಒಂದೇ ಓಟದಲ್ಲಿ # ಸಾಹಸ ಮಾಡಿ
 Handle with Care|ಜೋಪಾನವಾಗಿ ತೆಗೆದುಕೊಳ್ಳಿ
 Finish a rescue with three stars|ಮೂರು ನಕ್ಷತ್ರದೊಂದಿಗೆ ಒಂದು ನೆರವು ಮುಗಿಸಿ
 Mind the Gate|ಗೇಟ್ ಜೋಪಾನ
 Slide under a closing gate|ಮುಚ್ಚುವ ಗೇಟ್ ಕೆಳಗೆ ಜಾರಿ
 Order Cancelled|ಆರ್ಡರ್ ರದ್ದು
-Finish a Road Trip in time|ಸಮಯಕ್ಕೆ ಸರಿಯಾಗಿ ಒಂದು ಪ್ರಯಾಣ ಮುಗಿಸಿ
+Finish a Road Trip in time|ಸಮಯಕ್ಕೆ ಸರಿಯಾಗಿ ಒಂದು ಪ್ರವಾಸ ಮುಗಿಸಿ
 Day Shift|ಹಗಲು ಪಾಳಿ
 Last one day in the Day Challenge|ದಿನದ ಸವಾಲಿನಲ್ಲಿ ಒಂದು ದಿನ ಉಳಿಯಿರಿ
 Long Weekend|ಉದ್ದ ವಾರಾಂತ್ಯ
 Last three days in the Day Challenge|ದಿನದ ಸವಾಲಿನಲ್ಲಿ ಮೂರು ದಿನ ಉಳಿಯಿರಿ
 All Week Long|ಇಡೀ ವಾರ
 Last seven days in the Day Challenge|ದಿನದ ಸವಾಲಿನಲ್ಲಿ ಏಳು ದಿನ ಉಳಿಯಿರಿ
-A story in twenty chapters: find out who really has the OTP, from MG Road to the sea at Karwar.|ಇಪ್ಪತ್ತು ಅಧ್ಯಾಯಗಳ ಕಥೆ: OTP ನಿಜವಾಗಿ ಯಾರ ಹತ್ತಿರ ಇದೆ ಎಂದು ಹುಡುಕಿ, ಎಂ.ಜಿ. ರಸ್ತೆಯಿಂದ ಕಾರವಾರದ ಕಡಲ ತನಕ.
 Journeys: tap towns on the Karnataka map and run your own road trip. Every town now links to every other by the real highways.|ಪ್ರವಾಸ: ಕರ್ನಾಟಕದ ನಕ್ಷೆಯಲ್ಲಿ ಊರುಗಳನ್ನು ತಟ್ಟಿ ನಿಮ್ಮದೇ ಪ್ರವಾಸ ಓಡಿ. ಈಗ ಪ್ರತಿ ಊರೂ ನಿಜವಾದ ಹೆದ್ದಾರಿಗಳಿಂದ ಸೇರಿದೆ.
 Ride an electric cycle, a hoverboard, or run along the roofs of double-decker buses.|ಎಲೆಕ್ಟ್ರಿಕ್ ಸೈಕಲ್, ತೇಲುವ ಹಲಗೆ ಸವಾರಿ ಮಾಡಿ, ಇಲ್ಲವೇ ಡಬಲ್ ಡೆಕ್ಕರ್ ಬಸ್‌ಗಳ ಮೇಲೆ ಓಡಿ.
 Take a side street, or run right through the market hall, a mall and the airport.|ಸಣ್ಣ ಓಣಿಯಲ್ಲಿ ಹೋಗಿ, ಇಲ್ಲವೇ ಮಾರುಕಟ್ಟೆ, ಮಾಲ್ ಮತ್ತು ವಿಮಾನ ನಿಲ್ದಾಣದೊಳಗಿಂದಲೇ ಓಡಿ.
@@ -123,6 +108,6 @@ Statues of Nadaprabhu Kempegowda at the airport and Rani Chennamma in Hubballi. 
 The whole game in Kannada. Choose your language on the home page or in Settings.|ಇಡೀ ಆಟ ಕನ್ನಡದಲ್ಲಿ. ಮುಖಪುಟದಲ್ಲಿ ಅಥವಾ ಸೆಟ್ಟಿಂಗ್ಸ್‌ನಲ್ಲಿ ಭಾಷೆ ಆರಿಸಿ.
 A gift waits on the home page every day, and one missed day is forgiven. Three small tasks change every day. Finish them on three days of a week, then on five, for bigger rewards.|ಪ್ರತಿದಿನ ಮುಖಪುಟದಲ್ಲಿ ಒಂದು ಉಡುಗೊರೆ ಕಾದಿರುತ್ತದೆ. ಒಂದು ದಿನ ತಪ್ಪಿದರೂ ಸರಣಿ ಮುರಿಯುವುದಿಲ್ಲ. ದಿನಕ್ಕೆ ಮೂರು ಸಣ್ಣ ಕೆಲಸಗಳು. ವಾರದಲ್ಲಿ ಮೂರು ದಿನ, ನಂತರ ಐದು ದಿನ ಮುಗಿಸಿದರೆ ಹೆಚ್ಚಿನ ಬಹುಮಾನ.
 Every month one place is in season. Reach it once for a reward. Under Sets in the Passport, see all the landmarks of a set to win an outfit that cannot be bought.|ಪ್ರತಿ ತಿಂಗಳೂ ಒಂದು ಊರಿಗೆ ವಿಶೇಷ ಕಾಲ. ಒಮ್ಮೆ ಅಲ್ಲಿಗೆ ತಲುಪಿದರೆ ಬಹುಮಾನ. ಪಾಸ್‌ಪೋರ್ಟ್‌ನ ಗುಚ್ಛಗಳಲ್ಲಿ ಒಂದು ಗುಚ್ಛದ ಎಲ್ಲ ತಾಣಗಳನ್ನೂ ನೋಡಿದರೆ, ಕೊಳ್ಳಲು ಸಿಗದ ಉಡುಪು ನಿಮ್ಮದು.
-Race a Friend: finish a run and send the link. Your friend runs the same road beside your ghost. No account is needed.|ಗೆಳೆಯರ ಜೊತೆ ಓಟ: ಒಂದು ಓಟ ಮುಗಿಸಿ ಲಿಂಕ್ ಕಳುಹಿಸಿ. ನಿಮ್ಮ ನೆರಳಿನ ಪಕ್ಕದಲ್ಲೇ ನಿಮ್ಮ ಗೆಳೆಯರು ಅದೇ ದಾರಿಯಲ್ಲಿ ಓಡುತ್ತಾರೆ. ಖಾತೆ ಬೇಡ.
 Bengaluru Traffic: run on the roofs of a jam that stops and goes. From a car you can jump on to a bus. Press or swipe down in the air to land sooner. On a bus, slide under signals, cables and beams, and jump what is tied to the roof. You have five lives. Get through a spot without a fall to win one back. Each spot also has three goals.|ಬೆಂಗಳೂರು ಟ್ರಾಫಿಕ್: ನಿಂತು ಚಲಿಸುವ ವಾಹನಗಳ ಮೇಲೆ ಓಡಿ. ಕಾರಿನ ಮೇಲಿಂದ ಬಸ್ಸಿನ ಮೇಲೆ ಜಿಗಿಯಬಹುದು. ಬೇಗ ಇಳಿಯಲು ಗಾಳಿಯಲ್ಲಿದ್ದಾಗ ಕೆಳಗೆ ಒತ್ತಿ ಅಥವಾ ಸ್ವೈಪ್ ಮಾಡಿ. ಬಸ್ಸಿನ ಮೇಲಿದ್ದರೆ ಸಿಗ್ನಲ್, ಕೇಬಲ್ ಮತ್ತು ಕಂಬಿಗಳ ಕೆಳಗೆ ಜಾರಿ, ಮೇಲೆ ಕಟ್ಟಿದ ಸಾಮಾನಿನ ಮೇಲೆ ಜಿಗಿಯಿರಿ. ನಿಮಗೆ ಐದು ಅವಕಾಶ. ಒಂದು ಜಾಗವನ್ನು ಬೀಳದೆ ದಾಟಿದರೆ ಒಂದು ಅವಕಾಶ ಮರಳಿ ಸಿಗುತ್ತದೆ. ಪ್ರತಿ ಜಾಗಕ್ಕೂ ಮೂರು ಗುರಿಗಳಿವೆ.
 Double-tap|ಎರಡು ಸಲ ತಟ್ಟಿ
+Guess the four-digit OTP|ನಾಲ್ಕು ಅಂಕಿಯ OTP ಊಹಿಸಿ
