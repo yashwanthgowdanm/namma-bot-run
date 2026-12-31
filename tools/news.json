@@ -1,9 +1,8 @@
 {
- "n": 54,
+ "n": 55,
  "date": "2026-12-31",
  "news": [
-  "Stop Thindi is a new game. A digging machine had ten coffees and cannot stop: hit three red switches to put her to sleep, before she wakes up faster than before.",
-  "A live mirror shows how close Thindi is, and now she can really catch you. The crowd is gone, and her best score starts again."
+  "Corners obey you again. In Stop Thindi, Practice and Play as Ajji the runner used to turn by itself too early. Now it only helps when you have really missed the corner."
  ],
  "before": {
   "13": [
@@ -209,6 +208,10 @@
   ],
   "53": [
    "Nights are fixed: street lamps now light the road properly, and a power cut is truly dark, with only a small lamp on your robot."
+  ],
+  "54": [
+   "Stop Thindi is a new game. A digging machine had ten coffees and cannot stop: hit three red switches to put her to sleep, before she wakes up faster than before.",
+   "A live mirror shows how close Thindi is, and now she can really catch you. The crowd is gone, and her best score starts again."
   ]
  }
 }
