@@ -62,6 +62,7 @@ export class World {
     this.fut = !!models.future; U.uFut.value = this.fut ? 1 : 0; U.uNeon.value = 0; const mine = new Set((models.world || []).flatMap((g) => g.scene.children.map((o) => o.name))); for (const g of [models.city, models.things, models.places, models.extra, models.future, ...(models.world || [])].filter(Boolean)) for (const o of g.scene.children) { if (!(models.world || []).includes(g) && (mine.has(o.name.split('@')[0]) || mine.has(o.name.split('@')[0].replace(/^[fx]_/, '')) && !/^x_(ppl(1|2|5|6|8|11|14)|coconutcart|coffeestall|dosacart|flowerstall|fruitstall|nutstall)(@|$)/.test(o.name))) continue; const l = []; o.traverse((c) => { if (c.isMesh) { c.updateMatrixWorld(); const ge = c.geometry; for (const n of Object.keys(ge.attributes)) if (!['position', 'normal', 'uv', 'color'].includes(n)) ge.deleteAttribute(n); l.push({ mat: c.material.name.replace(/\.\d+$/, ''), geo: ge }); } }); this.pre[o.name] = l; }
     { const seen = new Set(); for (const n in this.pre) { const b = n.split('@')[0], k = LIT.test(b) ? 4 : OLD.test(b) ? 8 : 0; if (k) for (const p of this.pre[n]) if (p.mat === 'uber' && !seen.has(p.geo.attributes.uv.array)) { const u = p.geo.attributes.uv, a = u.array; seen.add(a); for (let i = 0; i < u.count; i++) if (a[i * 2 + 1] < 1.5) a[i * 2] += k; } } }
     // lights that hang on street power go out with it; vehicles, carts, pickups and anything that must be seen keep their own
+    this.plates();
     { const MAINS = /^(stringlights|arbour|skygate|skybridge|skyisle|sidescreen|bigscreen|(f_)?(lamp|viaduct|catenary)|gt\d|fl_\w+|(x_)?(ba|bk|ch|co|cp|hs|hw|in|ko|ma|mg|mj|mk|ml|my|no|tc|vv|bs)\d+|x_toyshop|a_mohan|jncomplex)$/, seen = new Set(); for (const n in this.pre) if (MAINS.test(n.split('@')[0])) for (const p of this.pre[n]) { const a = p.mat === 'uber' && p.geo?.attributes.uv?.array; if (!a || seen.has(a)) continue; seen.add(a); for (let i = 0; i < a.length; i += 2) if (a[i + 1] > 1.5 && a[i] < .2) a[i] = .35; } }
     // fold "name@1" / "name@2" (distant versions) into the full model; most only need a shorter triangle list
     const lodName = (n, i) => this.pre[n + '@' + i]; for (const n of Object.keys(this.pre)) { if (n.includes('@')) continue; for (const p of this.pre[n]) { p.lods = [1, 2].map((i) => { const l = lodName(n, i); return l ? l.find((q) => q.mat === p.mat) || null : undefined; }); parts.push(p); } } for (const n of Object.keys(this.pre)) if (n.includes('@')) delete this.pre[n];
@@ -101,6 +102,15 @@ export class World {
       if (!out) list[n++] = it;
     } list.length = n; list.sort(NEAR);
   }
+  /** Greenery is modelled as diamond shaped plates. Find them by their shape and mark them in the sway value, 8 for large and 16 for small ones, so that up close they can be drawn as sprays of leaves. Fronds, garlands and wool are other shapes and stay as they are. */
+  plates() {
+    const seen = new Set(); for (const n in this.pre) if (!/^(sheep|goat|flowers|sunflowers|garland)/.test(n)) for (const p of this.pre[n]) {
+      const uv = p.mat === 'leaf' && p.geo?.attributes.uv?.array; if (!uv || seen.has(uv)) continue; seen.add(uv); const P = p.geo.attributes.position.array, N = uv.length / 2, F = new Int32Array(N), I = p.geo.index.array; for (let i = 0; i < N; i++) F[i] = i; const f = (x) => { while (F[x] !== x) x = F[x] = F[F[x]]; return x; };
+      for (let i = 0; i < I.length; i += 3) { const a = f(I[i]); F[f(I[i + 1])] = a; F[f(I[i + 2])] = a; } const c = new Int32Array(N), v = new Int32Array(N * 4); for (let i = 0; i < N; i++) { const r = f(i); if (c[r] < 4) v[r * 4 + c[r]] = i; c[r]++; }
+      for (let r = 0; r < N; r++) if (c[r] === 4) { let a = 0, b = 0; for (let i = 0; i < 4; i++) for (let j = i + 1; j < 4; j++) { const x = v[r * 4 + i] * 3, y = v[r * 4 + j] * 3, d = Math.hypot(P[x] - P[y], P[x + 1] - P[y + 1], P[x + 2] - P[y + 2]); if (d > a) { b = a; a = d; } else if (d > b) b = d; } if (a > .2 && a > b * 1.5 && a < b * 1.76) for (let i = 0; i < 4; i++) uv[v[r * 4 + i] * 2] += a > .44 ? 8 : 16; }
+      if (/^(raintree|neem|gulmohar|jacaranda|tabebuia|mango|peepal|banyantree|ashoka|silveroak|acacia)/.test(n)) for (let i = 0; i < N; i++) if (c[f(i)] > 12) uv[i * 2] += 32;   // the round heart of a crown keeps its shape and only takes on the pattern
+    }
+  }
   /** What the camera can see, a little wider than the picture because the road bends: six planes for the shadow pass. */
   outlook(c) {
     const G = this.ground, k = this.shadeCam || (this.shadeCam = new THREE.PerspectiveCamera()); k.fov = Math.min(150, c.fov * 1.28 + (G ? G.tall : 0) * 70); k.aspect = c.aspect * 1.12 + (G ? G.wide : 0) * 2.6; k.near = .1; k.far = 420; k.updateProjectionMatrix(); k.matrixWorldInverse.copy(c.matrixWorldInverse);
@@ -108,8 +118,8 @@ export class World {
   }
   /** A wet road shows its picture small and broken up by ripples, so what stands in it comes from the simpler models, and specks are left out. */
   ripple(b, low, list) {
-    const I = b._geometryInfo, e = this.gfx.cam.position, px = this.gfx.refl.height * .8; let n = 0;
-    for (const it of list) { const g = b._instanceInfo[it.index].geometryIndex; b.getMatrixAt(it.index, _sm); b.getBoundingSphereAt(g, _sph).applyMatrix4(_sm); const r = _sph.radius, d = Math.max(1, _sph.center.distanceTo(e) - r); if (r * px < d * 1.1) continue; const w = low[g]; if (w && d > 5) { const q = I[w[d > 20 ? 1 : 0]]; if (q.count < it.count) { it.start = q.start; it.count = q.count; } } list[n++] = it; } list.length = n;
+    const I = b._geometryInfo, e = this.gfx.cam.position, px = this.gfx.refl.height * .8, far = Math.min(20, px * .09); let n = 0;
+    for (const it of list) { const g = b._instanceInfo[it.index].geometryIndex; b.getMatrixAt(it.index, _sm); b.getBoundingSphereAt(g, _sph).applyMatrix4(_sm); const r = _sph.radius, d = Math.max(1, _sph.center.distanceTo(e) - r); if (r * px < d * 1.1) continue; const w = low[g]; if (w && d > 5) { const q = I[w[d > far ? 1 : 0]]; if (q.count < it.count) { it.start = q.start; it.count = q.count; } } list[n++] = it; } list.length = n;
   }
   /** The shadow pass skips things whose whole shadow falls outside the picture, and draws far ones from their simpler models: a shadow map cannot show the difference. */
   thrift(b, low, list) {
@@ -175,7 +185,7 @@ export class World {
   moveQ(h, seg, x, y, s, q, sc = 1) { if (!h || h.dead) return; _m.compose(_p.set(x, y, -s), q, typeof sc === 'number' ? _s.set(sc, sc, sc) : _s.set(...sc)); _m.premultiply(seg.M); if (h.fl) _m.elements[3] = h.fl; if (this.log) this.jot(h); for (const [b, id] of h.b) b.setMatrixAt(id, _m); }
   /** swap a placed model to its near / middle / far version */
   lod(h, lv) { if (!h || h.dead || h.lv === lv) return; h.lv = lv; for (const [b, id, p] of h.b) { const gi = p.ids[lv]; b.setVisibleAt(id, gi >= 0); if (gi >= 0) b.setGeometryIdAt(id, gi); } }
-  lodAt(d) { const k = this.gfx.Q.lod * (this.lodBoost || 1); return d < 34 * k ? 0 : d < 92 * k ? 1 : 2; }
+  lodAt(d) { const q = this.gfx, k = Math.min(q.Q.lod, Math.max(.42, (q.post?.main?.height || 1080) / 1080)) * (this.lodBoost || 1);   /* by size on the screen: a picture drawn smaller shows the same detail from nearer models */ return d < 34 * k ? 0 : d < 92 * k ? 1 : 2; }
   del(h) { if (!h || h.dead) return; h.dead = 1; for (const [b, id] of h.b) b.deleteInstance(id); if (h.glow !== undefined) { this.glow.setMatrixAt(h.glow, ZERO); this.glow.instanceMatrix.needsUpdate = true; this.glow.userData.free.push(h.glow); this.beams?.off(h.glow); } }
 
   /** How far out the footpath goes before the shopfronts. */

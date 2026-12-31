@@ -83,7 +83,7 @@ export function lunch(G, u, dt, side) {
     if (u > 10.4 && Math.random() < dt * 14) puff(1); G.wool.wear(R.who, clamp((u - 4.7) / 1.5, 0, 1), clamp((u - 7.1) / .6, 0, 1));
   } else if (k === 'pinch') {
     if (at(0, 0)) { R.play('idle', .4); D.play('pinch', .25, { restart: true }); aj('ನನ್ ಬಂಗಾರ! ಎಷ್ಟು ಉದ್ದ ಆಗಿದ್ದೀಯ!', 'My golden child! So tall now!'); }
-    if (at(1, 2.6)) me('ಅಜ್ಜಿ, ನನ್ನನ್ನ ಇಷ್ಟೇ ಉದ್ದ ಮಾಡಿದ್ದು!', 'Ajji, I was built this tall!');
+    if (at(1, 2.6)) me('ಅಜ್ಜಿ, ನನ್ನನ್ನ ಮಾಡಿದ್ದೇ ಇಷ್ಟು ಉದ್ದ!', 'Ajji, I was built this tall!');
     if (at(2, 5)) aj('ಕೆನ್ನೆ ಮಾತ್ರ ಎಷ್ಟು ಗಟ್ಟಿ!', 'But such hard cheeks!'); if (at(3, 7.2)) me('ಅದು ಸ್ಟೀಲ್, ಅಜ್ಜಿ!', 'That is steel, Ajji!');
     if (at(4, 9.2)) { D.play('sad', .3); R.play('shrug', .3, once); aj('ಸರಿಯಾಗಿ ತಿನ್ನಲ್ಲ, ಅದಕ್ಕೇ!', 'Because you never eat!'); } if (at(5, 11.4)) { R.play('idle', .4); D.play('serve', .3); }
     if (u > .7 && u < 9) { const b = Math.floor(u * 3.3); if (b !== G.sq) { G.sq = b; if (b % 4 < 2) G.snd.play('steel', { vol: .16, rate: 2.1 + (b % 2) * .25 }); } G.tap = Math.max(G.tap || 0, .12); }

@@ -95,7 +95,7 @@ export const CUT = { on: false };
 /** Patch a standard/physical material with curved world, packed attributes, AO, wetness and fog. */
 export function patch(mat, kind, opt = {}) { if (CUT.on) mat.extensions = { clipCullDistance: true };
   mat.vertexColors = opt.vc !== false;
-  mat.customProgramCacheKey = () => 'nbr-' + kind + (opt.spin ? 's' : '') + (opt.vc === false ? 'n' : '') + (opt.world === false ? 'w' : '') + (opt.weave ? 'v' : '') + (opt.cut ? 'c' : '') + (opt.silk ? 'k' : '') + (opt.thin ? 't' : '') + (opt.trim ? 'g' : '');
+  mat.customProgramCacheKey = () => 'nbr-' + kind + (opt.spin ? 's' : '') + (opt.vc === false ? 'n' : '') + (opt.world === false ? 'w' : '') + (opt.weave ? 'v' : '') + (opt.cut ? 'c' : '') + (opt.silk ? 'k' : '') + (opt.thin ? 't' : '') + (opt.trim ? 'g' : '') + (opt.peek ? 'p' : '');
   mat.onBeforeCompile = (s) => {
     for (const k in U) s.uniforms[k] = U[k]; if (opt.weave) { s.uniforms.uC2 = { value: new THREE.Color(opt.weave[0]) }; s.uniforms.uC3 = { value: new THREE.Color(opt.weave[1]) }; }
     s.vertexShader = s.vertexShader.replace('#include <common>', `#include <common>
@@ -109,14 +109,14 @@ export function patch(mat, kind, opt = {}) { if (CUT.on) mat.extensions = { clip
         vec4 mvPosition = vec4(transformed, 1.); vSeed = 0.;
         #ifdef USE_BATCHING
           mvPosition = batchingMatrix * mvPosition; mvPosition.w = 1.; vSeed = fract(dot(floor(batchingMatrix[3].xz), vec2(.1371, .7133)));
-        #endif
+        #endif${opt.peek ? '\n vSeed = fract(dot(floor(modelMatrix[3].xz), vec2(.1371, .7133)));' : ''}
         #ifdef USE_INSTANCING
           mvPosition = instanceMatrix * mvPosition;
         #endif
         mvPosition = modelMatrix * mvPosition; vWP = mvPosition.xyz;
         ${kind === 'uber' ? 'if (uFut < .5 && uv.y > 2. && abs(uv.x - .3) < .06) mvPosition.xyz = vec3(0., -999., 0.);' : ''}
         ${kind === 'leaf' ? `float gust = sin(uTime * 1.3 + vWP.x * .16 + vWP.z * .13) * .6 + sin(uTime * 2.9 + vWP.x * .5 + uv.y * 6.28) * .4;
-          mvPosition.xyz += vec3(gust, sin(uTime * 4.1 + uv.y * 20. + vWP.z) * .35, gust * .6) * uv.x * uWind * .2;` : ''}
+          mvPosition.xyz += vec3(gust, sin(uTime * 4.1 + uv.y * 20. + vWP.z) * .35, gust * .6) * (uv.x > 31. ? uv.x - 32. : uv.x > 15. ? uv.x - 16. : uv.x > 7. ? uv.x - 8. : uv.x) * uWind * .2;` : ''}
         mvPosition.xyz = bendWorld(mvPosition.xyz); vBP = mvPosition.xyz;
         vWN = normalize((vec4(transformedNormal, 0.) * viewMatrix).xyz);
         mvPosition = viewMatrix * mvPosition; gl_Position = projectionMatrix * mvPosition;`);
@@ -148,6 +148,14 @@ export function patch(mat, kind, opt = {}) { if (CUT.on) mat.extensions = { clip
     } else if (kind === 'sign') {
       f = f.replace('#include <roughnessmap_fragment>', 'float roughnessFactor = roughness;').replace('#include <emissivemap_fragment>', 'float sl = .82 + .18 * sin(vBP.y * 90. - uTime * 5.); totalEmissiveRadiance += diffuseColor.rgb * (.06 + uNight * .4 * uGrid) + pow(diffuseColor.rgb, vec3(.8)) * uNeon * sl * uGrid * (.18 + 1.25 * uNight);');
     } else if (kind === 'leaf') {
+      // up close every plate of a tree's crown is a spray of small leaves: almond shapes in two layers, each with its own green and a midrib. Far away, where they would only flicker, the plate stays whole
+      f = f.replace('diffuseColor.rgb *= vColor.rgb; pkAO = vColor.a;', `diffuseColor.rgb *= vColor.rgb; pkAO = vColor.a;
+        #ifndef USE_INSTANCING
+        if (vPk.x > 7.) { vec3 px = dFdx(vOP), py = dFdy(vOP), ng = normalize(cross(px, py)); ng *= sign(ng.y + ng.x * .013 + .0007); bool hrt = vPk.x > 31.; float gk = vPk.x > 15. && !hrt ? 1.75 : 1., fw = max(length(px), length(py)) * gk, nr = smoothstep(.05, .024, fw);
+          if (nr > .01) { vec3 t = normalize(cross(ng, vec3(.31, .2, .93))), b = cross(ng, t); vec2 q = vec2(dot(vOP, t), dot(vOP, b)) * gk; float cv = 0., sh = 1., ew = fw * 4.;
+            for (int i = 0; i < 2; i++) { vec2 u = q * (i < 1 ? 6.4 : 5.3) + (i < 1 ? vec2(0.) : vec2(.47, .23)); u.y += .5 * mod(floor(u.x), 2.); vec2 c = floor(u); float r = h21(c + float(i) * 17. + floor(vPk.y * 64.)), an = (r - .5) * 1.5 + (i < 1 ? .5 : -.7); vec2 l = fract(u) - .5; l = mat2(cos(an), -sin(an), sin(an), cos(an)) * l; float w = .3 * (1. - pow(abs(l.y) * 1.92, 2.)) * (l.y > 0. ? 1. - l.y * .7 : 1.); float a = smoothstep(ew, -ew, abs(l.x) - w); if (a > cv) { cv = a; sh = (.74 + .5 * r) * (1. - .28 * smoothstep(.05 + ew, .0, abs(l.x))) * (i < 1 ? 1. : .84) * (.86 + .28 * step(0., l.x)); } }
+            if (hrt) sh = cv < .5 ? .5 : sh * 1.25; else if (cv < .5 * nr) discard; diffuseColor.rgb *= mix(1., sh, nr); } }
+        #endif`);
       f = f.replace('#include <normal_fragment_begin>', THREE.ShaderChunk.normal_fragment_begin.replace('gl_FrontFacing ? 1.0 : - 1.0', '1.0'))
         .replace('#include <roughnessmap_fragment>', 'float roughnessFactor = .62; roughnessFactor = mix(roughnessFactor, .3, uWet);').replace('#include <emissivemap_fragment>', `
           float tl = pow(max(dot(normalize(vBP - cameraPosition), normalize(uSunDir)), 0.), 3.); totalEmissiveRadiance += diffuseColor.rgb * uSunCol * (tl * .2 + .05) * pkAO * pkAO;`);
@@ -161,7 +169,9 @@ export function patch(mat, kind, opt = {}) { if (CUT.on) mat.extensions = { clip
           vec3 wall = r2 < .62 ? mix(vec3(1., .62, .27), vec3(1., .8, .5), r1) : mix(vec3(.55, .78, 1.), vec3(.85, .92, 1.), r1); wall = mix(wall, neonC(r2 * 1.7 + sd * .01) * .9 + .12, uNeon * step(.8, r1)); bool bk = tt.z <= tt.x && tt.z <= tt.y; bool fy = !bk && tt.y < tt.x; float shade = fy ? (rd.y > 0. ? 1.25 : .5) : (bk ? .9 : .7);
           shade *= 1. - .45 * hp.z / 2.6; if (bk) { shade *= mix(1., .45, step(.35, fract(hp.x * 1.1 + r2)) * step(hp.y, .9 + r1)); }
           float cur = step(q.x, .5 * r2) + step(cs.x - .5 * r1, q.x); float lit = step(.42, r1) * (.55 + .45 * r2);
-          vec3 room = wall * shade * mix(1., .75, cur); totalEmissiveRadiance += room * (lit * uGrid * uNight * .95 * smoothstep(.3, .8, uNight) + .16 * lit * uGrid * uNight + .055 * (1. - uNight)); diffuseColor.rgb *= .5;`);
+          vec3 room = wall * shade * mix(1., .75, cur); totalEmissiveRadiance += room * (lit * uGrid * uNight * .95 * smoothstep(.3, .8, uNight) + .16 * lit * uGrid * uNight + .055 * (1. - uNight)); diffuseColor.rgb *= .5;
+          { float day = 1. - uNight; vec3 rr = reflect(vd, wn); float az = dot(rr, tx), sk = .05 + .2 * h21(vec2(floor(az * 6. + sd * .3), 3.)) , up = clamp(rr.y * 1.5 + .1, 0., 1.), fr = pow(1. - clamp(dot(-vd, wn), 0., 1.), 3.);   /* by day glass shows the sky and the roofs across the street, and pale curtains behind it */
+            vec3 sky = mix(uFogCol, uFogCol * vec3(.5, .74, 1.12), up); sky = mix(sky * vec3(.42, .4, .4), sky, smoothstep(sk - .012, sk + .012, rr.y + (r2 - .5) * .05)); totalEmissiveRadiance += (sky * (.17 + .5 * fr) + min(cur, 1.) * mix(vec3(.62, .56, .47), vec3(.5, .56, .6), r2) * .17 * (1. - fr)) * day; }`);
     } else if (kind === 'tex') {   // walls, stone, wood and roofs with a real surface
       f = f.replace('#include <common>', `#include <common>
         precision highp sampler2DArray; uniform sampler2DArray uSurf; ${tab('S_M', 1)} ${tab('S_R', 2)} ${tab('S_H', 3)} ${tab('S_K', 5)} const vec3 S_C[16] = vec3[16](${SURF.map((s) => vec(s[4])).join(', ')}); float txH = 0., txA = 1.;`)
@@ -262,6 +272,10 @@ export async function loadSurfaces(get, size) {
   const n = SURF.length, all = new Uint8Array(size * size * 4 * n), c = document.createElement('canvas'); c.width = c.height = size; const x = c.getContext('2d', { willReadFrequently: true }); x.imageSmoothingQuality = 'high';
   for (let i = 0; i < n; i++) { const im = await get(SURF[i][0]); x.drawImage(im, 0, 0, size, size); all.set(x.getImageData(0, 0, size, size).data, i * size * size * 4); im.close?.(); }
   const t = new THREE.DataArrayTexture(all, size, size, n); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.minFilter = THREE.LinearMipmapLinearFilter; t.magFilter = THREE.LinearFilter; t.generateMipmaps = true; t.anisotropy = size > 600 ? 8 : 4; t.needsUpdate = true; t.onUpdate = () => { t.image.data = null; t.onUpdate = null; }; U.uSurf.value = t; return t;
+}
+/** The same surface, see-through: for a vehicle that stands in the way of the camera. Each twin has its own, because each fades by itself. */
+export function ghostly(k) {
+  const Std = THREE.MeshStandardMaterial, o = { transparent: true, opacity: 1, depthWrite: false }; const m = k === 'sign' ? new Std({ ...o, map: M.signs, roughness: .42 }) : k === 'window' ? new Std({ ...o, roughness: .06, envMapIntensity: 1.7 }) : k === 'uber' ? new Std({ ...o, roughness: 1, metalness: 1 }) : k === 'leaf' ? new Std({ ...o, side: THREE.DoubleSide, roughness: .6 }) : new Std({ ...o, roughness: .9 }); return patch(m, k, { peek: 1 });
 }
 export function buildMaterials(signs, silk, holo, weave) {
   holo.colorSpace = THREE.SRGBColorSpace; holo.flipY = false; holo.anisotropy = 4; M.holo = holoMaterial(holo);

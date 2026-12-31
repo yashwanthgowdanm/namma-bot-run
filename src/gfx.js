@@ -85,7 +85,7 @@ export class Gfx {
     this.refl?.dispose(); this.refl = Q.refl ? this.post.target(4, 4, 0, true) : null; this.reflS?.dispose(); this.reflS = Q.refl ? this.post.target(4, 4) : null; U.uRefl.value = this.refl?.texture || null; U.uReflS.value = this.reflS?.texture || null; this.resize();
   }
   /** Street-lamp lights exist only after dark; in daylight they would cost time on every pixel for nothing. */
-  lit(on) { on = on && !!this.Q.lamps; if (this.lon === on) return; this.lon = on; this.lamps.forEach((l) => (l.visible = on)); this.head.visible = on; }
+  lit(on) { on = !!(on && this.Q.lamps); if (this.lon === on) return; this.lon = on; this.lamps.forEach((l) => (l.visible = on)); this.head.visible = on; }
   setScale(k) { this.scale = k; this.resize(); }
   resize() {
     const w = Math.max(2, window.innerWidth), h = Math.max(2, window.innerHeight), r = this.r, Q = this.Q; const out = Math.min(window.devicePixelRatio || 1, 2), W = Math.round(w * out), H = Math.round(h * out); r.setPixelRatio(out); r.setSize(w, h, false); this.cam.aspect = w / h; this.cam.updateProjectionMatrix();
