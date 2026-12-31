@@ -122,9 +122,33 @@ for s_ in (-1, 1): k.cyl(.205, .03, (s_ * .345, 0, 0), WH, 20, (0, 90, 0)); k.to
 for i in range(8): a = rad(i * 45); k.tube([(-.33, .2 * cos(a), .2 * sin(a)), (0, .275 * cos(a + .2), .275 * sin(a + .2)), (.33, .2 * cos(a + .4), .2 * sin(a + .4))], .009, GOLD, 5)
 k = part('trumpet', Kit('trumpet', 35)); k.tube([(0, 0, 0), (0, -.55, .05)], .018, GOLD, 8); k.lathe([(.02, 0), (.03, .12), (.07, .24), (.17, .32)], (0, -.5, .045), GOLD, 20, (85, 0, 0), cap=False); k.torus(.075, .016, (0, -.26, -.04), GOLD, 16, 6, (0, 90, 0), (1, 1.5, 1))
 
+# ---- the three Stop Switches: run into the first, jump up to the second, slide under the third
+def stripes(k, w, z, y, d=.1, h=.16, n=8):
+    for i in range(n): k.box((w / n + .004, d, h), (-w / 2 + w / n * (i + .5), y, z), BK if i % 2 else YE, b=.008)
+def housing(k, z, w=1.24, h=.84):
+    k.box((w, .34, h), (0, .06, z), YE, b=.07, seg=3); k.box((w - .16, .05, h - .16), (0, -.125, z), BK, b=.03, seg=2); k.torus(.31, .045, (0, -.17, z), ST_, 32, 8, (90, 0, 0)); k.cyl(.3, .05, (0, -.16, z), SD, 32, (90, 0, 0))
+    for s_ in (-1, 1):
+        for q in (-1, 1): k.cyl(.035, .03, (s_ * (w / 2 - .13), -.16, z + q * (h / 2 - .13)), ST_, 8, (90, 0, 0))
+def lampcap(k, x, z, r=.1): k.cyl(r * 1.25, .06, (x, .06, z), SD, 16); k.sph(r, (x, .06, z + .05), St('#ff7a12', .25, e=1.6), 14, (1, 1, 1.15))
+k = part('stop1', Kit('stop1', 41)); k.box((1.1, .8, .1), (0, .1, .05), SD, b=.03, seg=2); k.lathe([(.2, .1), (.15, .2), (.12, .5), (.12, 1.0)], (0, .1, 0), OR, 18); housing(k, 1.36); stripes(k, 1.24, 1.86, .06, .36, .12); lampcap(k, -.48, 1.94); lampcap(k, .48, 1.94)
+k = part('stop2', Kit('stop2', 42))
+for s_ in (-1, 1): k.box((.46, .6, .12), (s_ * 1.16, .06, .06), SD, b=.03, seg=2); k.cyl(.075, 4.1, (s_ * 1.16, .06, 2.1), OR, 16); [k.cyl(.079, .22, (s_ * 1.16, .06, z), WH, 16) for z in (.9, 1.8, 2.7)]; k.tube([(s_ * 1.16, .06, 3.55), (s_ * .6, .06, 4.05)], .03, SD, 8)
+k.box((2.6, .2, .16), (0, .06, 4.08), YE, b=.03, seg=2); stripes(k, 2.6, 4.24, .06, .22, .14, 14); housing(k, 3.32); [k.tube([(s_ * .4, .06, 3.7), (s_ * .4, .06, 4.04)], .035, SD, 8) for s_ in (-1, 1)]; lampcap(k, -1.16, 4.36); lampcap(k, 1.16, 4.36)
+k = part('stop3', Kit('stop3', 43))
+for s_ in (-1, 1): k.box((.4, .66, .12), (s_ * 1.18, .06, .06), SD, b=.03, seg=2); k.cyl(.075, 1.9, (s_ * 1.18, .06, .98), OR, 16); k.cyl(.079, .2, (s_ * 1.18, .06, .6), WH, 16)
+k.box((2.5, .2, .16), (0, .06, 1.92), YE, b=.03, seg=2); stripes(k, 2.5, 2.07, .06, .22, .13, 14); housing(k, 1.44); lampcap(k, -1.18, 2.16); lampcap(k, 1.18, 2.16)
+for n, c, e in (('stopr', '#ff1408', .55), ('stopg', '#12f04a', 1.3)): k = part(n, Kit(n, 44)); q = St(c, .22, e=e); k.lathe([(.1, 0), (.1, .1), (.27, .11), (.275, .16), (.24, .22), (.13, .255), (0, .265)], (0, 0, 0), q, 32, M=R(90, 0, 0), cap=False)
+k = part('stopa', Kit('stopa', 45)); q = St('#ffd21a', .3, e=1.5); k.box((.26, .16, .62), (0, 0, .5), q, b=.03); k.commit([(-.46, -.08, .24), (.46, -.08, .24), (0, -.08, -.3), (-.46, .08, .24), (.46, .08, .24), (0, .08, -.3)], [(0, 2, 1), (3, 4, 5), (0, 1, 4, 3), (1, 2, 5, 4), (2, 0, 3, 5)], q)
+
 if __name__ == '__main__':
     reset(); O = {n: q.build() for n, q in P.items()}; POS = dict(g_ring=(0, 0, 0), g_drum=(0, -1.15, -1.92), g_hat=(.35, 1.4, 4.0))
     big = [O[n] for n in ('g_body', 'g_face', 'g_jaw', 'g_ring')]; bake_ao(big, ground=False, samples=20, dist=1.2, floor=.45); bake_ao([o for n, o in O.items() if o not in big], ground=False, samples=16, dist=.5, floor=.5)
+    if 'stops' in sys.argv:
+        for n, o in O.items(): o.hide_render = not n.startswith('stop')
+        for i, (n, z) in enumerate((('stop1', 1.36), ('stop2', 3.32), ('stop3', 1.44))):
+            O[n].location = ((i - 1) * 3.4, 0, 0)
+            for q in (['stopr', 'stopg'][i == 2],): o = O[q].copy(); o.location = ((i - 1) * 3.4, -.17, z); bpy.context.scene.collection.objects.link(o)
+        O['stopr'].hide_render = O['stopg'].hide_render = True; O['stopa'].location = (-3.4, 0, 2.9); preview('/tmp/stops.png', (3.5, -13, 3.2), (0, 0, 2.0), (1100, 640), 42, 32); sys.exit()
     if 'preview' in sys.argv:
         def cp(n, loc, rot=(0, 0, 0)): o = O[n].copy(); o.hide_render = False; o.location = loc; o.rotation_euler = [rad(a) for a in rot]; bpy.context.scene.collection.objects.link(o); return o
         for n, o in O.items(): o.hide_render = n not in ('g_body', 'g_face', 'g_jaw', 'g_ring', 'g_lug')

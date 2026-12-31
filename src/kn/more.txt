@@ -504,3 +504,47 @@ Bump|ಡಿಕ್ಕಿ
 Six! Jump for It|ಸಿಕ್ಸ್! ಹಾರಿ ಹಿಡಿಯಿರಿ
 What a Catch|ಎಂಥಾ ಕ್ಯಾಚ್
 Nights are fixed: street lamps now light the road properly, and a power cut is truly dark, with only a small lamp on your robot.|ರಾತ್ರಿ ಈಗ ಸರಿಯಾಗಿದೆ: ಬೀದಿ ದೀಪಗಳು ರಸ್ತೆಯನ್ನು ಚೆನ್ನಾಗಿ ಬೆಳಗುತ್ತವೆ, ಕರೆಂಟ್ ಹೋದರೆ ನಿಜವಾಗಿಯೂ ಕತ್ತಲು, ನಿಮ್ಮ ರೋಬೋಟ್‌ನ ಪುಟ್ಟ ದೀಪ ಮಾತ್ರ.
+Stop Thindi|ತಿಂಡಿಯನ್ನು ನಿಲ್ಲಿಸಿ
+Somebody gave the digging machine ten coffees, and now she cannot stop eating the road. Hit three red switches to put her to sleep. She wakes up faster every time.|ಯಾರೋ ಅಗೆಯುವ ಯಂತ್ರಕ್ಕೆ ಹತ್ತು ಕಾಫಿ ಕೊಟ್ಟಿದ್ದಾರೆ, ಈಗ ಅವಳು ರಸ್ತೆ ತಿನ್ನೋದು ನಿಲ್ಲಿಸುತ್ತಿಲ್ಲ. ಮೂರು ಕೆಂಪು ಸ್ವಿಚ್ ಒತ್ತಿ ಮಲಗಿಸಿ. ಪ್ರತಿ ಸಲ ಎದ್ದಾಗ ಇನ್ನೂ ಜೋರು.
+three switches to sleep|ಮೂರು ಸ್ವಿಚ್, ಆಮೇಲೆ ನಿದ್ದೆ
+New Game: Stop Thindi|ಹೊಸ ಆಟ: ತಿಂಡಿಯನ್ನು ನಿಲ್ಲಿಸಿ
+She Woke Up Again|ಮತ್ತೆ ಎದ್ದಳು
+She Woke Up Again!|ಮತ್ತೆ ಎದ್ದಳು!
+Thindi Got You|ತಿಂಡಿ ಹಿಡಿದಳು
+Thindi Got You!|ತಿಂಡಿ ಹಿಡಿದಳು!
+You put Thindi to sleep once.|ತಿಂಡಿಯನ್ನು ಒಮ್ಮೆ ಮಲಗಿಸಿದಿರಿ.
+You put Thindi to sleep once, your best so far.|ತಿಂಡಿಯನ್ನು ಒಮ್ಮೆ ಮಲಗಿಸಿದಿರಿ, ಇದೇ ನಿಮ್ಮ ಉತ್ತಮ.
+You put Thindi to sleep twice.|ತಿಂಡಿಯನ್ನು ಎರಡು ಸಲ ಮಲಗಿಸಿದಿರಿ.
+You put Thindi to sleep twice, your best so far.|ತಿಂಡಿಯನ್ನು ಎರಡು ಸಲ ಮಲಗಿಸಿದಿರಿ, ಇದೇ ನಿಮ್ಮ ಉತ್ತಮ.
+You put Thindi to sleep # times.|ತಿಂಡಿಯನ್ನು # ಸಲ ಮಲಗಿಸಿದಿರಿ.
+You put Thindi to sleep # times, your best so far.|ತಿಂಡಿಯನ್ನು # ಸಲ ಮಲಗಿಸಿದಿರಿ, ಇದೇ ನಿಮ್ಮ ಉತ್ತಮ.
+Hit three red switches to put her to sleep.|ಅವಳನ್ನು ಮಲಗಿಸಲು ಮೂರು ಕೆಂಪು ಸ್ವಿಚ್ ಒತ್ತಿ.
+Put to Sleep|ಮಲಗಿಸಿದ್ದು
+Switches Hit|ಒತ್ತಿದ ಸ್ವಿಚ್‌ಗಳು
+Most Naps in One Run|ಒಂದೇ ಓಟದಲ್ಲಿ ಹೆಚ್ಚು ನಿದ್ದೆ
+Naps in All|ಒಟ್ಟು ನಿದ್ದೆಗಳು
+Asleep|ನಿದ್ದೆಯಲ್ಲಿದ್ದಾಳೆ
+Round #|ಸುತ್ತು #
+# s|# ಸೆ
+Stop Switch|ನಿಲ್ಲಿಸುವ ಸ್ವಿಚ್
+Run into the red button|ಕೆಂಪು ಬಟನ್‌ಗೆ ಓಡಿ ಹೊಡೆಯಿರಿ
+High Switch|ಎತ್ತರದ ಸ್ವಿಚ್
+Jump up to hit it|ಹಾರಿ ಒತ್ತಿ
+Low Switch|ತಗ್ಗಿನ ಸ್ವಿಚ್
+Slide under to hit it|ಜಾರಿ ಒತ್ತಿ
+Switch # of #|ಸ್ವಿಚ್ # / #
+Her lights are out|ಅವಳ ದೀಪ ಆರಿತು
+Her arms are down|ಅವಳ ಕೈಗಳು ಇಳಿದವು
+Thindi Is Asleep|ತಿಂಡಿ ಮಲಗಿದಳು
+You earned # coins|# ನಾಣ್ಯ ಗಳಿಸಿದಿರಿ
+She is awake, and faster|ಎದ್ದಳು, ಈಗ ಇನ್ನೂ ಜೋರು
+Hit three red switches|ಮೂರು ಕೆಂಪು ಸ್ವಿಚ್ ಒತ್ತಿ
+Missed It|ತಪ್ಪಿತು
+Another switch is coming|ಇನ್ನೊಂದು ಸ್ವಿಚ್ ಬರುತ್ತೆ
+She Is # m Closer|# ಮೀ ಹತ್ತಿರ ಬಂದಳು
+She always stops|ಅವಳು ಯಾವಾಗಲೂ ನಿಲ್ಲುತ್ತಾಳೆ
+Here she comes|ಬಂದಳು ನೋಡಿ
+Stop Thindi: somebody gave the digging machine ten coffees, and now she cannot stop. Three red switches put her to sleep. Run into the first kind, jump up to the high one, and slide under the low one. She wakes up after a few seconds and comes back faster.|ತಿಂಡಿಯನ್ನು ನಿಲ್ಲಿಸಿ: ಯಾರೋ ಅಗೆಯುವ ಯಂತ್ರಕ್ಕೆ ಹತ್ತು ಕಾಫಿ ಕೊಟ್ಟಿದ್ದಾರೆ, ಈಗ ಅವಳಿಗೆ ನಿಲ್ಲೋಕೆ ಆಗ್ತಿಲ್ಲ. ಮೂರು ಕೆಂಪು ಸ್ವಿಚ್ ಅವಳನ್ನು ಮಲಗಿಸುತ್ತವೆ. ಒಂದಕ್ಕೆ ಓಡಿ ಹೊಡೆಯಿರಿ, ಎತ್ತರದ್ದಕ್ಕೆ ಹಾರಿ, ತಗ್ಗಿನದ್ದರ ಕೆಳಗೆ ಜಾರಿ. ಕೆಲವು ಸೆಕೆಂಡ್ ಆದ ಮೇಲೆ ಎದ್ದು ಇನ್ನೂ ಜೋರಾಗಿ ಬರುತ್ತಾಳೆ.
+The mirror shows how close she is. A stumble or a crash lets her come closer, and when she reaches you the run ends. A red light, every switch and the Steam Turbo give you more room. Sometimes she comes up in front of you and dives again, so take the clear lane.|ಅವಳು ಎಷ್ಟು ಹತ್ತಿರ ಇದ್ದಾಳೆ ಅಂತ ಕನ್ನಡಿ ತೋರಿಸುತ್ತದೆ. ಎಡವಿದರೆ ಅಥವಾ ಡಿಕ್ಕಿ ಹೊಡೆದರೆ ಹತ್ತಿರ ಬರುತ್ತಾಳೆ, ನಿಮ್ಮನ್ನು ಮುಟ್ಟಿದರೆ ಓಟ ಮುಗಿಯಿತು. ಕೆಂಪು ದೀಪ, ಪ್ರತಿ ಸ್ವಿಚ್ ಮತ್ತು ಸ್ಟೀಮ್ ಟರ್ಬೋ ನಿಮಗೆ ಜಾಗ ಕೊಡುತ್ತವೆ. ಕೆಲವೊಮ್ಮೆ ಮುಂದೆ ಎದ್ದು ಮತ್ತೆ ಮುಳುಗುತ್ತಾಳೆ, ಖಾಲಿ ಇರುವ ಸಾಲಿನಲ್ಲಿ ಓಡಿ.
+Stop Thindi is a new game. A digging machine had ten coffees and cannot stop: hit three red switches to put her to sleep, before she wakes up faster than before.|ತಿಂಡಿಯನ್ನು ನಿಲ್ಲಿಸಿ ಈಗ ಹೊಸ ಆಟ. ಅಗೆಯುವ ಯಂತ್ರ ಹತ್ತು ಕಾಫಿ ಕುಡಿದು ನಿಲ್ಲುತ್ತಿಲ್ಲ: ಮೂರು ಕೆಂಪು ಸ್ವಿಚ್ ಒತ್ತಿ ಮಲಗಿಸಿ, ಆಮೇಲೆ ಇನ್ನೂ ಜೋರಾಗಿ ಏಳುತ್ತಾಳೆ.
+A live mirror shows how close Thindi is, and now she can really catch you. The crowd is gone, and her best score starts again.|ತಿಂಡಿ ಎಷ್ಟು ಹತ್ತಿರ ಇದ್ದಾಳೆ ಅಂತ ಕನ್ನಡಿ ತೋರಿಸುತ್ತದೆ, ಈಗ ಅವಳು ನಿಜವಾಗಿಯೂ ಹಿಡಿಯಬಹುದು. ಜನಸಂದಣಿ ಇಲ್ಲ, ಉತ್ತಮ ಅಂಕ ಮತ್ತೆ ಮೊದಲಿನಿಂದ.
