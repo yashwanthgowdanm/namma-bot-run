@@ -1,8 +1,11 @@
 {
- "n": 50,
+ "n": 51,
  "date": "2026-12-30",
  "news": [
-  "Smoother on laptops and phones: clouds and soft shadows look the same but take much less work, and the game measures your device afresh to choose the best picture."
+  "A new story, Oota Aayta: you left home without your lunch box, and Ajji is running after you with it. You can also play as Ajji.",
+  "A new game, Thindi: a huge, happy digging machine is eating the road. Call people to run with you, and breathe at the red lights.",
+  "The menu is shorter. Oota Aayta stays in Bengaluru and Road Trip has all of Karnataka. The Four Digits, Today, Rescue and Two Minutes are gone. Your coins, outfits, scores and badges are safe, and paint bought for Dabba is paid back.",
+  "The gift on the home page and the three daily tasks are now together under Daily Gift."
  ],
  "before": {
   "13": [
@@ -191,6 +194,9 @@
   "49": [
    "Real roads: worn paint, cracks, filled patches and dust from the edges, with fallen petals, leaves, pebbles and weeds beside them.",
    "The pallu, braid and scarves swing as you change lanes, and every surface has its own footstep. Leave the home page alone for a moment and the camera goes for a walk."
+  ],
+  "50": [
+   "Smoother on laptops and phones: clouds and soft shadows look the same but take much less work, and the game measures your device afresh to choose the best picture."
   ]
  }
 }
