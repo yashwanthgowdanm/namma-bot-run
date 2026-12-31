@@ -38,7 +38,7 @@ export const setOf = (k) => { const [n, L, who, id] = SETS[k]; const M = L.map((
 export const setDone = (k) => { const s = setOf(k); return s.got >= s.of; };
 
 /** Five cards, each a small family of modes: [name, modes]. A card remembers which of its modes was played last. */
-export const CARDS = { endless: ['Oota Aayta', ['endless', 'dabba']], thindi: ['Thindi', ['thindi']], jam: ['Bengaluru Traffic', ['jam']], trip: ['Road Trip', ['clock', 'tour']], friends: ['Friends', ['race', 'duo']] };
+export const CARDS = { endless: ['Oota Aayta', ['endless', 'dabba']], thindi: ['Stop Thindi', ['thindi']], jam: ['Bengaluru Traffic', ['jam']], trip: ['Road Trip', ['clock', 'tour']], friends: ['Friends', ['race', 'duo']] };
 /** The cards open one after another, one more with each finished run, so that the first minute has a single button. After five runs everything is open. Anyone who has played before keeps everything. */
 export const ORDER = Object.keys(CARDS);
 export const cardOf = (md) => ORDER.find((k) => CARDS[k][1].includes(md)) || 'endless';

@@ -1,8 +1,9 @@
 {
- "n": 53,
+ "n": 54,
  "date": "2026-12-31",
  "news": [
-  "Nights are fixed: street lamps now light the road properly, and a power cut is truly dark, with only a small lamp on your robot."
+  "Stop Thindi is a new game. A digging machine had ten coffees and cannot stop: hit three red switches to put her to sleep, before she wakes up faster than before.",
+  "A live mirror shows how close Thindi is, and now she can really catch you. The crowd is gone, and her best score starts again."
  ],
  "before": {
   "13": [
@@ -205,6 +206,9 @@
    "Five new parts of Bengaluru: VV Puram Food Street, Commercial Street with Russell Market, the silk lanes of Chickpet, Banashankari, and Yelahanka with its lake and air show.",
    "Nine new landmarks for your Passport, from Mohan Building to the Rail Wheel Factory.",
    "Ajji and Thindi both have something to say about Food Street."
+  ],
+  "53": [
+   "Nights are fixed: street lamps now light the road properly, and a power cut is truly dark, with only a small lamp on your robot."
   ]
  }
 }
