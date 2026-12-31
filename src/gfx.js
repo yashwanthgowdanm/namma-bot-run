@@ -19,18 +19,20 @@ export const TIERS = ['low', 'medium', 'high', 'ultra'];
 const SKY_FS = /* glsl */`
 varying vec3 vD; uniform vec3 top, mid, hor, gnd, sun, cloudC, cloudD; uniform vec3 uSunDir; uniform float cloud, star, uTime, flash; uniform sampler2D uNoise; uniform float envPass, moon, disc, uDet;
 float h(vec3 p){ p = fract(p * .3183099 + .1); p *= 17.; return fract(p.x * p.y * p.z * (p.x + p.y + p.z)); }
-float n1C(vec2 p){ return texture2D(uNoise, p * .02).r * .35; }
+float LD;   // Windows drivers do every read inside an "if" for every pixel when it has to work out its own sharpness, so the sharpness is worked out once, here, and handed over
+vec4 N(vec2 q, float k){ return textureLod(uNoise, q, max(LD + k, 0.)); }
+float n1C(vec2 p){ return N(p * .02, -5.6).r * .35; }
 void main(){
-  vec3 d = normalize(vD); float y = d.y; vec3 c = mix(hor, mid, smoothstep(0., .22, y)); c = mix(c, top, smoothstep(.12, .72, y));
+  vec3 d = normalize(vD); float y = d.y; vec2 p = d.xz / (max(y, .015) + .16); LD = log2(max(length(dFdx(p)), length(dFdy(p))) * 256. + 1e-6); vec3 c = mix(hor, mid, smoothstep(0., .22, y)); c = mix(c, top, smoothstep(.12, .72, y));
   float sd = max(dot(d, uSunDir), 0.); float day = 1. - moon; c += sun * (pow(sd, 5.) * .16 + pow(sd, 48.) * .4) * day;
   if (star > .01 && y > 0.) { vec3 q = d * 190.; vec3 i = floor(q); float r = h(i); float s = step(.9955, r) * smoothstep(.5, .1, length(fract(q) - .5)); c += s * star * (.6 + .6 * sin(uTime * 3. + r * 900.)) * smoothstep(.02, .3, y) * 1.6; }
-  float dk = smoothstep(.99945, .9997, sd) * disc; if (moon > .5) { dk = smoothstep(.9991, .9994, sd) * disc; float cr = texture2D(uNoise, d.xy * 9.).r; c += dk * vec3(1.6, 1.65, 1.9) * (.7 + .5 * cr) + pow(sd, 260.) * vec3(.3, .36, .6) * disc; } else c += dk * sun * 9. * (1. - cloud * .9) * (1. - envPass);
+  float dk = smoothstep(.99945, .9997, sd) * disc; if (moon > .5) { dk = smoothstep(.9991, .9994, sd) * disc; float cr = textureLod(uNoise, d.xy * 9., 1.).r; c += dk * vec3(1.6, 1.65, 1.9) * (.7 + .5 * cr) + pow(sd, 260.) * vec3(.3, .36, .6) * disc; } else c += dk * sun * 9. * (1. - cloud * .9) * (1. - envPass);
   float lowS = smoothstep(.42, .08, uSunDir.y) * day * (1. - cloud * .55);   // a low sun: a wide glow along the horizon, and a rose band on the far side
   if (lowS > .01 && y > -.05) { float az = dot(normalize(d.xz + 1e-4), normalize(uSunDir.xz + 1e-4)); c += sun * lowS * (pow(max(az, 0.), 3.) * exp(-max(y, 0.) * 7.) * .2 + pow(max(az, 0.), 12.) * exp(-abs(y - .1) * 9.) * .16); c = mix(c, c * vec3(1.12, .93, 1.05) + vec3(.03, .0, .02), lowS * smoothstep(0., -.7, az) * exp(-pow((y - .13) * 9., 2.)) * .8); }
-  if (y > .015) { vec2 p = d.xz / (y + .16); vec2 w = vec2(uTime * .0035, uTime * .0016);
-    float ci = texture2D(uNoise, vec2(p.x + p.y * .4, p.y - p.x * .2) * vec2(.018, .055) + w * .6 + .3).g * .62 + texture2D(uNoise, vec2(p.x + p.y * .4, p.y) * vec2(.05, .11) - w * .5 + n1C(p)).g * .38; c = mix(c, mix(cloudC, sun, .12 * day) * (.92 + .25 * day), smoothstep(.46, .8, ci) * smoothstep(.1, .45, y) * .42 * (1. - cloud * .8) * (1. - star * .7));   // thin ice clouds, high up
-    #define CL(q) ((texture2D(uNoise, (q) * .12 + w).r * .58 + texture2D(uNoise, (q) * .29 + w * 1.7).r * .27 + texture2D(uNoise, (q) * .37 - w).g * .15 - .5) * 2.5 + .5)
-    float far = smoothstep(.02, .3, y), dt = texture2D(uNoise, p * .33 + w * 2.).g, n = CL(p), a0 = .66 - cloud * .46, a1 = a0 + .2 + .14 * cloud; n -= (1. - smoothstep(a0, a0 + .34, n)) * (dt - .35) * .42 * far; float k = smoothstep(a0, a1, n);
+  if (y > .015) { vec2 w = vec2(uTime * .0035, uTime * .0016);
+    float ci = N(vec2(p.x + p.y * .4, p.y - p.x * .2) * vec2(.018, .055) + w * .6 + .3, -4.4).g * .62 + N(vec2(p.x + p.y * .4, p.y) * vec2(.05, .11) - w * .5 + n1C(p), -3.3).g * .38; c = mix(c, mix(cloudC, sun, .12 * day) * (.92 + .25 * day), smoothstep(.46, .8, ci) * smoothstep(.1, .45, y) * .42 * (1. - cloud * .8) * (1. - star * .7));   // thin ice clouds, high up
+    #define CL(q) ((N((q) * .12 + w, -3.06).r * .58 + N((q) * .29 + w * 1.7, -1.79).r * .27 + N((q) * .37 - w, -1.43).g * .15 - .5) * 2.5 + .5)
+    float far = smoothstep(.02, .3, y), dt = N(p * .33 + w * 2., -1.6).g, n = CL(p), a0 = .66 - cloud * .46, a1 = a0 + .2 + .14 * cloud; n -= (1. - smoothstep(a0, a0 + .34, n)) * (dt - .35) * .42 * far; float k = smoothstep(a0, a1, n);
     if (k > .001) { vec2 st = uSunDir.xz / max(uSunDir.y + .35, .35) * .3; float od = 0.; if (uDet > .5) { for (int i = 1; i < 4; i++) od += max(0., CL(p + st * float(i) * .5) - a0) * (1.2 - float(i) * .2); } else od = max(0., CL(p + st) - a0) * 2.2;
       float thick = smoothstep(a0, a0 + .5, n), lit = clamp(exp(-od * 1.5) * (1. - .3 * thick) * 1.12 + (dt - .5) * .28 * far, 0., 1.); vec3 cc = mix(cloudD, cloudC, lit) * (1. + .1 * lit * day); cc += sun * day * (pow(sd, 8.) * .5 * lit + pow(sd, 20.) * (1. - thick) * 1.1) + sun * lowS * lit * .16 + moon * pow(sd, 14.) * (1. - thick) * vec3(.22, .27, .42) + flash * vec3(.8, .9, 1.2) * n; c = mix(c, cc, k * smoothstep(.015, .16, y) * .94); } }
   c = mix(c, gnd, smoothstep(.0, -.08, y)); c += flash * .25; gl_FragColor = vec4(c, 1.); }`;

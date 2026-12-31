@@ -50,11 +50,11 @@ export class Air {
     this.m.frustumCulled = false; this.m.renderOrder = 17; scene.add(this.m);
   }
   update(dt, G, on) {
-    const Q = G.gfx.Q, u = this.u, z = G.world.seg.zone, A = air(z), c = G.gfx.cur, h = G.sky.h, key = A[0]; this.m.geometry.instanceCount = Math.round(PUFF * Math.min(1, Q.parts > .4 ? Q.parts * 1.2 : .22)); u.uCam.value.copy(G.gfx.cam.position);
+    const Q = G.gfx.Q, u = this.u, z = G.world.seg.zone, A = air(z), c = G.gfx.cur, h = G.sky.h, key = A[0]; this.m.geometry.instanceCount = Math.round(PUFF * (this.part = Q.parts > .65 ? Math.min(1, Q.parts * 1.2) : Q.parts > .4 ? .5 : .22)); u.uCam.value.copy(G.gfx.cam.position);
     let want = on ? A[3] : 0; if (key === 'mist') { const m = Math.max(0, 1 - Math.abs(h - 7.2) / 3.4); want *= A[5] + (1 - A[5]) * m; } else if (key === 'dust') want *= 1 - Math.min(1, c.wet * 1.6); want *= 1 - .5 * U.uRain.value;
     { const D = dust(z), q = U.uDust.value, k = this.dz ? Math.min(1, dt * .6) : 1; this.dz = 1; q.x += (D[0][0] - q.x) * k; q.y += (D[0][1] - q.y) * k; q.z += (D[0][2] - q.z) * k; q.w += (D[1] - q.w) * k; U.uTown.value = D[2]; U.uMoss.value += (D[3] - U.uMoss.value) * k; }
     if (this.key !== key) { this.v = Math.max(0, (this.v || 0) - dt * .25); if (this.v <= 0) { this.key = key; const K = KIND[key]; u.uCol.value.set(A[1] || K.c); u.uK.value.set(K.size, K.wind, K.high, K.rise); u.uSide.value.set(...K.side); } } else this.v = (this.v || 0) + (want - (this.v || 0)) * Math.min(1, dt * .8);
-    u.uAmt.value = this.v; const e = c.hemi, s = c.sun; u.uLit.value = Math.min(1.15, (e.r * .3 + e.g * .59 + e.b * .11) * c.hemiI * .42 + (s.r * .3 + s.g * .59 + s.b * .11) * c.sunI * .13); this.m.visible = this.v > .004 && Q.parts > .25;
+    u.uAmt.value = this.v * (this.part === .5 ? 1.25 : 1); const e = c.hemi, s = c.sun; u.uLit.value = Math.min(1.15, (e.r * .3 + e.g * .59 + e.b * .11) * c.hemiI * .42 + (s.r * .3 + s.g * .59 + s.b * .11) * c.sunI * .13); this.m.visible = this.v > .004 && Q.parts > .25;
   }
 }
 // how big the clouds are, how fast they drift, how high they reach, whether they rise, and where beside the road they thicken

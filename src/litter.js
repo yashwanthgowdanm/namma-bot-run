@@ -28,15 +28,15 @@ export class Litter {
     this.W = world; this.gfx = gfx; this.im = {}; this.slot = Array(N).fill(null); const G = { leaf: [leafGeo(), M.leaf], weed: [weedGeo(), M.leaf], stone: [stoneGeo(), M.uber], twig: [twigGeo(), M.uber] };
     for (const k in G) { const m = this.im[k] = new THREE.InstancedMesh(G[k][0], G[k][1], PER[k] * N); m.instanceColor = new THREE.InstancedBufferAttribute(new Float32Array(PER[k] * N * 3).fill(1), 3); for (let i = 0; i < m.count; i++) m.setMatrixAt(i, ZERO); m.frustumCulled = false; m.receiveShadow = true; m.castShadow = false; scene.add(m); gfx.noReflect.push(m); }
   }
-  clear() { this.slot.fill(null); this.seg = null; for (const k in this.im) { const m = this.im[k]; const a = m.instanceMatrix; for (let i = 0; i < m.count; i++) m.setMatrixAt(i, ZERO); a.addUpdateRange(0, a.array.length); a.needsUpdate = true; } }
+  clear() { this.slot.fill(null); this.seg = null; for (const k in this.im) { const m = this.im[k]; const a = m.instanceMatrix; for (let i = 0; i < PER[k] * N; i++) m.setMatrixAt(i, ZERO); a.addUpdateRange(0, a.array.length); a.needsUpdate = true; } }
   /** Leaves and petals under the runner's feet, or nothing. */
   at(x, s) { const L = this.W.seg.trees; if (L) for (const t of L) if (Math.abs(t[1] - s) < 3.6 && Math.abs(t[0] - x) < 5) return TREE[t[2]]; return null; }
   update(s) {
-    const q = this.gfx.Q.parts, on = q > .3 && !this.W.jam && !['metro', 'tube'].includes(this.W.seg.zone); if (on !== this.on || q !== this.q) { this.on = on; this.q = q; this.clear(); for (const k in this.im) this.im[k].visible = on; } if (!on) return;
+    const q = this.gfx.Q.parts, on = q > .3 && !this.W.jam && !['metro', 'tube'].includes(this.W.seg.zone); if (on !== this.on || q !== this.q) { this.on = on; this.q = q; this.clear(); this.per = {}; for (const k in this.im) { const m = this.im[k]; m.visible = on; this.per[k] = Math.ceil(PER[k] * Math.min(1, q * 1.15)); m.count = this.per[k] * N; } this.im.weed.geometry.setDrawRange(0, q < .65 ? 90 : Infinity); } if (!on) return;
     const g = this.W.seg, c0 = Math.floor(s / CH) - 1; let n = this.seg ? 2 : N; if (!this.seg) this.seg = 1;   // a new street is laid out a little at a time, the nearest first
     for (let c = c0; c < c0 + N && n; c++) { if (c < 0) continue; const i = c % N, h = this.slot[i]; if (h && h[0] === g && h[1] === c) continue; this.slot[i] = [g, c]; this.lay(g, c, i); n--; }
   }
-  put(k, i, g, x, y, s, ry, sc, color, tilt = 0) { const j = this.use[k]; if (j >= PER[k]) return; this.use[k]++; const m = this.im[k], a = i * PER[k] + j; m4.compose(p3.set(x, y, -s), q4.setFromEuler(e3.set(tilt, ry, 0)), typeof sc === 'number' ? s3.set(sc, sc, sc) : s3.set(...sc)).premultiply(g.M); m.setMatrixAt(a, m4); m.setColorAt(a, color); }
+  put(k, i, g, x, y, s, ry, sc, color, tilt = 0) { const j = this.use[k]; if (j >= this.per[k]) return; this.use[k]++; const m = this.im[k], a = i * this.per[k] + j; m4.compose(p3.set(x, y, -s), q4.setFromEuler(e3.set(tilt, ry, 0)), typeof sc === 'number' ? s3.set(sc, sc, sc) : s3.set(...sc)).premultiply(g.M); m.setMatrixAt(a, m4); m.setColorAt(a, color); }
   lay(g, c, i) {
     let sd = (Math.abs(Math.round(g.ox * 7 + g.oz * 13)) + c * 7919 + 11) % 2147483646 + 1; const R = () => (sd = (sd * 48271) % 2147483647) / 2147483647; R(); R(); const mood = moodName(g.zone), K = A[mood] || A.plain, [y1, x1] = PATH[ZONES[g.zone]?.ground] || [.14, 8], st = stretch(g, Math.floor((c * CH + 5) / 20)), beach = st === 'beach', kerb = x1 > 4.5, D = dust(g.zone)[0], q = Math.min(1, this.q * 1.15), s0 = c * CH; this.use = { leaf: 0, stone: 0, weed: 0, twig: 0 };
     const ok = !(INSIDE[st] || st && !beach || g.stad && s0 > 60 && s0 < 300) && s0 < g.L + 2, C = (h, k = .3) => c3.set(h).multiplyScalar(1 - k / 2 + R() * k), ground = (x) => beach ? .012 : Math.abs(x) < 4.09 ? .012 : Math.abs(x) < x1 ? y1 + .012 : kerb ? y1 * .4 + .03 : 0, side = () => R() < .5 ? -1 : 1, S = () => s0 + R() * CH;
@@ -52,7 +52,7 @@ export class Litter {
       }
       for (let j = 0; j < 20 * K[4] * q; j++) { const x = kerbX(); this.put('twig', i, g, x, ground(x), S(), R() * 6.28, .24 + R() * .36, C(['#5a4028', '#6f5236', '#8a7050'][j % 3])); }
     }
-    for (const k in this.im) { const m = this.im[k], n = PER[k]; for (let j = this.use[k]; j < n; j++) m.setMatrixAt(i * n + j, ZERO); for (const [a, w] of [[m.instanceMatrix, 16], [m.instanceColor, 3]]) { a.addUpdateRange(i * n * w, n * w); a.needsUpdate = true; } }
+    for (const k in this.im) { const m = this.im[k], n = this.per[k]; for (let j = this.use[k]; j < n; j++) m.setMatrixAt(i * n + j, ZERO); for (const [a, w] of [[m.instanceMatrix, 16], [m.instanceColor, 3]]) { a.addUpdateRange(i * n * w, n * w); a.needsUpdate = true; } }
   }
 }
 const m1 = new THREE.Color();
